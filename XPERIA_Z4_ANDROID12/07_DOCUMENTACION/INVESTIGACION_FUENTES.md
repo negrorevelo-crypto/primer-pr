@@ -56,6 +56,15 @@ Fecha de la investigación: 29/11/2026.
 * **/e/OS no oficial para karin/karin_windy**:
   https://community.e.foundation/t/unofficial-builds-sony-xperia-z4-tablet-karin-karin-windy-for-e-os-r/53855?page=2
 
+## Primer mensaje del hilo (leído por el usuario el 29/11/2026)
+
+* "There is Android 12 ROM for Xperia Tablet Z4. It's quite stable."
+* Funciona: wifi, sound, sensors, bluetooth, simcard, livedisplay, gps, microsd, camera.
+* Instalación: "1) use TWRP 3.7.0. 2) do factory reset (wipe) 3) Flash the firmware, nikgapps for
+  android 12 (not 12.1), magisk and that's it."
+* Changelog: 20240308 inicial … 20240409 "released version for karin_windy" … 20241030 "fixed error in
+  common tree, updated los sources". Descargas: enlace "Last builds (mirror) are here".
+
 ## Datos NO verificados (hay que confirmarlos en el hilo)
 
 1. Enlaces de descarga exactos, nombres de archivo, tamaños y hashes de la ROM y de TWRP.

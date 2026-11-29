@@ -415,7 +415,8 @@ function Verificar-Archivos {
     if ($g.Count -eq 1) {
         Escribir "GApps: $($g[0].Name)"
         if ($g[0].Name -notmatch 'arm64')   { Detener 'El paquete GApps no es ARM64.' }
-        if ($g[0].Name -notmatch '(^|[-_])12([.\-_]|$)') { Detener 'El paquete GApps no indica Android 12 (debe ser 12.0.0 / 12.1, NO 12L con otra base ni 13).' }
+        if ($g[0].Name -match '12\.1') { Detener 'El paquete GApps es para Android 12.1. El desarrollador de la ROM indica GApps para Android 12 (NO 12.1).' }
+        if ($g[0].Name -notmatch '(^|[-_])12([-_]|\.0)') { Detener 'El paquete GApps no indica Android 12.' }
         try { [void](Probar-Zip $g[0].FullName) } catch { Detener "El paquete GApps esta danado: $($_.Exception.Message)" }
         $Estado.Gapps = $g[0].FullName
         Escribir 'GApps validado por nombre e integridad.' 'OK'

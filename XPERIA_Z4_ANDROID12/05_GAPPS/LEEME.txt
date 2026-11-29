@@ -1,14 +1,15 @@
 05_GAPPS - Aplicaciones de Google (OPCIONAL)
 ============================================
-Paquete recomendado por la guia de la comunidad: BiTGApps, ARM64, Android 12.
-  Nombre esperado: BiTGApps-arm64-12.0.0-*.zip
-  Fuente oficial unica: https://bitgapps.io   (la licencia prohibe espejos en otros sitios)
+Indicacion del desarrollador de la ROM (primer mensaje del hilo, leido el 29/11/2026):
+  "Flash the firmware, nikgapps for android 12 (not 12.1), magisk and that's it."
 
-Requisitos que comprueba el instalador:
-  - "arm64" en el nombre (la Z4 Tablet es ARM64: Snapdragon 810, arm64-v8a);
-  - "12" como version de Android (NO 13, NO 11);
-  - ZIP integro.
+Paquete recomendado: NikGApps, ARM64, Android 12 (NO 12.1).
+  Nombre esperado: NikGapps-<variante>-arm64-12-AAAAMMDD-signed.zip
+  Fuente oficial: https://nikgapps.com  (enlaces de descarga en SourceForge del proyecto NikGApps)
+  Variante sugerida: "core" o "basic" (las mas ligeras; 3 GB de RAM).
+
+Alternativa no indicada por el desarrollador: BiTGApps arm64 12.0.0 (https://bitgapps.io).
+
+Requisitos que comprueba el instalador: "arm64" en el nombre, Android 12 y NO 12.1, ZIP integro.
 Instalacion: SIEMPRE antes del primer arranque de LineageOS (justo despues de la ROM, en TWRP).
-Si arrancas LineageOS sin GApps y las instalas despues, tendras que formatear datos otra vez.
-
 Deja la carpeta vacia si no quieres servicios de Google.

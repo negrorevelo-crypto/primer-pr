@@ -1,0 +1,30 @@
+01_ROM_ANDROID12 - LineageOS 19.1 (Android 12) NO OFICIAL
+=========================================================
+Coloca aqui UN SOLO archivo ZIP: el de TU modelo.
+
+  SGP712 (Wi-Fi)  -> lineage-19.1-AAAAMMDD-UNOFFICIAL-karin_windy.zip
+  SGP771 (LTE)    -> lineage-19.1-AAAAMMDD-UNOFFICIAL-karin.zip
+
+Fuente original (unica admitida):
+  Hilo XDA de Alex009988
+  https://xdaforums.com/t/rom-unofficial-12-s-lineageos-19-1-for-z4-tablet-sgp771-sgp712.4660787/
+  Usa los enlaces del PRIMER mensaje del hilo. No descargues la ROM de webs de "descargas de ROMs".
+
+Datos conocidos (resumidos de buscadores, sin poder leer el hilo):
+  - Hilo iniciado el 08/03/2024; registro de cambios: compilacion inicial 20240308 y correccion de
+    Bluetooth 20240309. El desarrollador indico que es la ultima ROM de LOS 19 (paso a LOS 20).
+  - Funciona segun el primer mensaje: Wi-Fi, sonido, sensores, Bluetooth, SIM, GPS, microSD, camara.
+  - Fallo comunicado por un usuario: el altavoz derecho no suena.
+  - Recovery indicado: TWRP 3.7.0.
+  - Codigo fuente: arboles de dispositivo de Alex009988 en GitHub
+    (android_device_sony_karin, android_device_sony_karin_windy, android_device_sony_kitakami-common,
+     android_kernel_sony_msm8994_new). Esos repositorios NO publican builds (sin "Releases").
+  - Estado: no oficial; ultima actualizacion conocida de 19.1 en marzo de 2024 -> considerarla
+    ESTABLE-EXPERIMENTAL Y SIN MANTENIMIENTO ACTIVO.
+
+Verificacion automatica (Instalador_Z4.ps1, opcion 6):
+  - el nombre contiene "lineage-19.1" y el codigo del dispositivo correcto;
+  - el ZIP se lee entero sin errores;
+  - META-INF/com/google/android/updater-script acepta "karin_windy" (SGP712) o "karin" (SGP771);
+  - existe boot.img en la raiz del ZIP.
+Si el hilo publica MD5/SHA256, anotalo en 08_VERIFICACION\hashes_esperados.csv.

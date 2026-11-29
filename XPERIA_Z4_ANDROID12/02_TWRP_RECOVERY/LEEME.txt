@@ -1,0 +1,20 @@
+02_TWRP_RECOVERY - Recovery TWRP y arranque
+===========================================
+Coloca aqui UN SOLO archivo .img de TWRP.
+
+Fuente original:
+  [RECOVERY][UNOFFICIAL] TWRP 3.7.0 for the Xperia Tablet Z4
+  https://xdaforums.com/t/recovery-unofficial-twrp-3-7-0-for-the-xperia-tablet-z4.4581169/
+  Es la version que indica el hilo de LineageOS 19.1.
+
+NO hay TWRP oficial reciente para karin / karin_windy en twrp.me (no se encontro en la investigacion).
+No uses imagenes antiguas (p. ej. TWRP 3.1.1 de 2017) ni las de webs de terceros.
+
+Compatibilidad por modelo: SIN CONFIRMAR. Comprueba en el hilo si hay una imagen distinta para
+SGP712 y SGP771. Si el nombre no lo indica, el instalador te pedira confirmarlo por escrito.
+
+boot.img: NO se descarga aparte. Segun los mensajes del foro, TWRP no arranca si antes no se flashea
+el boot.img de la ROM. El instalador lo extrae del ZIP de 01_ROM_ANDROID12 a 08_VERIFICACION y lo
+flashea (con confirmacion) antes de TWRP.
+
+Verificacion automatica (opcion 6): cabecera "ANDROID!", tamano razonable, codigo de modelo en el nombre.

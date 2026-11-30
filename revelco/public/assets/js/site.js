@@ -133,7 +133,7 @@
         });
       });
       hero.addEventListener('pointerenter', function () { hero.classList.add('is-aiming'); });
-      hero.addEventListener('pointerleave', function () { hero.classList.add('is-leaving'); hero.classList.remove('is-aiming'); });
+      hero.addEventListener('pointerleave', function () { hero.classList.remove('is-aiming'); });
     }
   }
 

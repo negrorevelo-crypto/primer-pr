@@ -26,3 +26,4 @@ chelart/storage/christmas-uploads/*
 
 # Revelco: credenciales reales fuera del repo
 revelco/config/revelco-secrets.php
+revelco-plesk.zip

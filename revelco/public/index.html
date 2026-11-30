@@ -91,8 +91,9 @@
         <div class="tb-cell"><dt data-i18n="tb.project">Project</dt><dd data-i18n="tb.projectv">Your website or app</dd></div>
         <div class="tb-cell"><dt data-i18n="tb.sheet">Sheet</dt><dd>A-01</dd></div>
         <div class="tb-cell"><dt data-i18n="tb.scale">Scale</dt><dd>1:1</dd></div>
-        <div class="tb-cell tb-coords" aria-hidden="true"><dt>X / Y</dt><dd><span data-x>0000</span> · <span data-y>0000</span></dd></div>
         <div class="tb-cell"><dt data-i18n="tb.rev">Rev</dt><dd>2026.11</dd></div>
+        <div class="tb-cell tb-lang"><dt data-i18n="tb.lang">Language</dt><dd><span class="lang lang-tb" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="es" aria-pressed="false">ES</button></span></dd></div>
+        <div class="tb-cell tb-coords" aria-hidden="true"><dt>X / Y</dt><dd><span data-x>0000</span> · <span data-y>0000</span></dd></div>
       </dl>
       <div class="crosshair" aria-hidden="true"><i class="ch-x"></i><i class="ch-y"></i></div>
     </section>
@@ -164,8 +165,8 @@
           <div class="plate-desk">
             <svg class="line" aria-hidden="true" preserveAspectRatio="none"><rect width="100%" height="100%" pathLength="1"/></svg>
             <img src="assets/img/work/chelart-desktop.webp" width="1600" height="1000" loading="lazy" alt="Chelart Construction home page: a Florida home with the headline Your home, thoughtfully cared for" data-i18n-alt="chelart.alt1">
-            <span class="pin" style="left:72%;top:11%">1</span>
-            <span class="pin" style="left:30%;top:79%">2</span>
+            <span class="pin" style="left:77%;top:21%">1</span>
+            <span class="pin" style="left:19%;top:85%">2</span>
           </div>
           <div class="plate-phone">
             <svg class="line" aria-hidden="true" preserveAspectRatio="none"><rect width="100%" height="100%" rx="16" pathLength="1"/></svg>
@@ -307,7 +308,7 @@
     <section class="sheet brief" id="brief" aria-labelledby="brief-title">
       <header class="sheet-head">
         <h2 id="brief-title" data-i18n="brief.title">Start your project</h2>
-        <p data-i18n="brief.lede">Tell us what you need. We reply within one business day with questions or a first plan.</p>
+        <p data-i18n="brief.lede">Tell us what you need. We will reply with questions or a first plan.</p>
         <span class="sheet-no" aria-hidden="true">A-05</span>
       </header>
 
@@ -327,13 +328,12 @@
           <label class="field"><span data-i18n="brief.name">Your name</span><input name="name" autocomplete="name" required maxlength="120"></label>
           <label class="field"><span data-i18n="brief.email">Email</span><input name="email" type="email" autocomplete="email" required maxlength="160"></label>
           <label class="field"><span data-i18n="brief.company">Company <em>(optional)</em></span><input name="company" autocomplete="organization" maxlength="160"></label>
-          <label class="field"><span data-i18n="brief.budget">Budget</span>
+          <label class="field"><span data-i18n="brief.budget">Project size</span>
             <select name="budget">
-              <option value="" data-i18n="brief.b0">Choose a range</option>
-              <option value="lt3k" data-i18n="brief.b1">Under $3,000</option>
-              <option value="3-8k" data-i18n="brief.b2">$3,000 – $8,000</option>
-              <option value="8-20k" data-i18n="brief.b3">$8,000 – $20,000</option>
-              <option value="gt20k" data-i18n="brief.b4">Over $20,000</option>
+              <option value="" data-i18n="brief.b0">Choose one</option>
+              <option value="small" data-i18n="brief.b1">Small: a few pages</option>
+              <option value="medium" data-i18n="brief.b2">Medium: site with forms or an admin</option>
+              <option value="large" data-i18n="brief.b3">Large: a custom app</option>
               <option value="unsure" data-i18n="brief.b5">Not sure yet</option>
             </select>
           </label>

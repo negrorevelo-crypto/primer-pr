@@ -26,6 +26,7 @@
     'tb.sheet': 'Plano',
     'tb.scale': 'Escala',
     'tb.rev': 'Rev',
+    'tb.lang': 'Idioma',
 
     'svc.title': 'Lo que construimos',
     'svc.lede': 'Un solo estudio para todo el trabajo: lo planeamos, lo diseñamos, escribimos el código, lo publicamos en su dominio y lo mantenemos funcionando.',
@@ -100,7 +101,7 @@
     'notes.n4': 'La versión para celular se dibuja junto con la de computador, no se acomoda al final.',
 
     'brief.title': 'Inicie su proyecto',
-    'brief.lede': 'Cuéntenos qué necesita. Respondemos en un día hábil con preguntas o un primer plan.',
+    'brief.lede': 'Cuéntenos qué necesita. Le responderemos con preguntas o un primer plan.',
     'brief.type': '¿Qué vamos a construir?',
     'brief.t1': 'Página web',
     'brief.t2': 'Aplicación web',
@@ -110,12 +111,11 @@
     'brief.name': 'Su nombre',
     'brief.email': 'Correo',
     'brief.company': 'Empresa <em>(opcional)</em>',
-    'brief.budget': 'Presupuesto',
-    'brief.b0': 'Elija un rango',
-    'brief.b1': 'Menos de US$3.000',
-    'brief.b2': 'US$3.000 – US$8.000',
-    'brief.b3': 'US$8.000 – US$20.000',
-    'brief.b4': 'Más de US$20.000',
+    'brief.budget': 'Tamaño del proyecto',
+    'brief.b0': 'Elija una opción',
+    'brief.b1': 'Pequeño: unas pocas páginas',
+    'brief.b2': 'Mediano: sitio con formularios o panel',
+    'brief.b3': 'Grande: una aplicación a la medida',
     'brief.b5': 'Aún no sé',
     'brief.msg': 'Cuéntenos del proyecto',
     'brief.msgph': '¿Para quién es, qué debe hacer y hay una fecha en la que debe estar listo?',
@@ -131,7 +131,7 @@
     'foot.sheet': 'Plano',
 
     'msg.sending': 'Enviando…',
-    'msg.ok': 'Gracias. Su brief llegó; le escribimos en un día hábil.',
+    'msg.ok': 'Gracias. Su brief llegó; pronto le escribimos.',
     'msg.err': 'No se pudo enviar. Revise su conexión e intente de nuevo, o escríbanos al correo de abajo.',
     'msg.invalid': 'Falta información: revise los campos marcados.',
     'title': 'Revelco — Páginas web y aplicaciones, diseñadas y construidas'
@@ -139,7 +139,7 @@
 
   window.REVELCO_EN_MSG = {
     'msg.sending': 'Sending…',
-    'msg.ok': 'Thank you. Your brief is in; we will write back within one business day.',
+    'msg.ok': 'Thank you. Your brief is in; we will write back soon.',
     'msg.err': 'We could not send it. Check your connection and try again, or email us at the address below.',
     'msg.invalid': 'Something is missing: check the highlighted fields.'
   };

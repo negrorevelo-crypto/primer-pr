@@ -334,6 +334,7 @@ p { margin: 0; text-wrap: pretty; }
   color: var(--paper-ink);
   border-color: var(--paper-rule);
   caret-color: var(--red);
+  overflow: hidden;
 }
 .brief .sheet-head p { color: var(--paper-ink-2); }
 .brief .sheet-no { color: var(--paper-ink-2); border-color: var(--paper-rule); }
@@ -457,10 +458,10 @@ p { margin: 0; text-wrap: pretty; }
   .sheet-head p { font-size: 17px; }
   .sheet-no { top: calc(clamp(64px, 9vw, 120px) * -1); }
   .hero h1 { font-size: clamp(42px, 12vw, 60px); }
-  .drawing { padding: 34px 4% 70px 22px; }
+  .drawing { padding: 34px 26px 70px 22px; }
   .dim-left { left: -16px; }
   .dim-right { right: -14px; }
-  .frame-phone { width: 30%; bottom: 30px; right: -2%; }
+  .frame-phone { width: 30%; bottom: 30px; right: 4px; }
   .view-tag { left: 22px; }
   .titleblock { grid-template-columns: 1fr 1fr; }
   .titleblock .tb-cell { border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); padding-left: 16px; }

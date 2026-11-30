@@ -8,16 +8,17 @@ const ESCENARIO_DEFECTO = 'subasta-v1';
 const TIEMPOS_MOMENTOS = [
     'boton_tras_apertura' => ['Aparece Lanzar Oferta', 'Desde la apertura hasta que aparece el botón', 680],
     'ventana_colocacion' => ['Ventana Colocación', 'Desde el clic en Lanzar Oferta hasta que se abre la ventana', 300],
+    'captcha_carga' => ['Aparece el captcha', 'Desde que se abre la ventana Colocación hasta que aparece la casilla del captcha', 500],
     'captcha' => ['Captcha', 'Desde el clic en la casilla hasta que queda verificado', 1300],
     'ventana_atencion' => ['Ventana Atención', 'Desde el clic en Lanzar hasta que aparece la confirmación', 200],
 ];
 const TIEMPOS_PERFILES = [
-    'grabacion' => ['Como la grabación', ['boton_tras_apertura' => [400, 700, 1500], 'ventana_colocacion' => [150, 300, 1200], 'captcha' => [700, 1300, 4000], 'ventana_atencion' => [80, 250, 1500]]],
-    'congestionada' => ['Rueda congestionada', ['boton_tras_apertura' => [600, 1200, 3000], 'ventana_colocacion' => [300, 800, 2500], 'captcha' => [1200, 2500, 6000], 'ventana_atencion' => [200, 700, 3000]]],
-    'agil' => ['Rueda ágil', ['boton_tras_apertura' => [300, 500, 900], 'ventana_colocacion' => [100, 200, 500], 'captcha' => [500, 900, 1800], 'ventana_atencion' => [50, 150, 400]]],
+    'grabacion' => ['Como la grabación', ['boton_tras_apertura' => [400, 700, 1500], 'ventana_colocacion' => [150, 300, 1200], 'captcha_carga' => [0, 400, 1500], 'captcha' => [700, 1300, 4000], 'ventana_atencion' => [80, 250, 1500]]],
+    'congestionada' => ['Rueda congestionada', ['boton_tras_apertura' => [600, 1200, 3000], 'ventana_colocacion' => [300, 800, 2500], 'captcha_carga' => [300, 1000, 3000], 'captcha' => [1200, 2500, 6000], 'ventana_atencion' => [200, 700, 3000]]],
+    'agil' => ['Rueda ágil', ['boton_tras_apertura' => [300, 500, 900], 'ventana_colocacion' => [100, 200, 500], 'captcha_carga' => [0, 150, 500], 'captcha' => [500, 900, 1800], 'ventana_atencion' => [50, 150, 400]]],
 ];
 // Mínimos que un corredor no puede bajar, si el administrador no fija otros
-const TIEMPOS_MINIMOS_DEFECTO = ['boton_tras_apertura' => 300, 'ventana_colocacion' => 100, 'captcha' => 500, 'ventana_atencion' => 50];
+const TIEMPOS_MINIMOS_DEFECTO = ['boton_tras_apertura' => 300, 'ventana_colocacion' => 100, 'captcha_carga' => 0, 'captcha' => 500, 'ventana_atencion' => 50];
 
 // Tiempo con el que se compite: el propio (sin las demoras de la plataforma); partidas antiguas usan el total
 const SQL_TIEMPO = 'COALESCE(tiempo_propio_ms, tiempo_total_ms)';
@@ -87,7 +88,8 @@ function mis_tiempos(array $u): ?array
     if (!is_array($d) || empty($d['perfil']) || $d['perfil'] === 'oficial') return null;
     if (isset(TIEMPOS_PERFILES[$d['perfil']])) return ['perfil' => $d['perfil'], 'tiempos' => TIEMPOS_PERFILES[$d['perfil']][1]];
     $t = tiempos_validos($d['tiempos'] ?? null);
-    return count($t) === count(TIEMPOS_MOMENTOS) ? ['perfil' => 'personalizado', 'tiempos' => $t] : null;
+    if (!$t) return null;
+    return ['perfil' => 'personalizado', 'tiempos' => $t + TIEMPOS_PERFILES['grabacion'][1]];
 }
 
 /** Tiempos con los que juega un corredor */

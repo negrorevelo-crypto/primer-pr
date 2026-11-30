@@ -60,8 +60,8 @@ $propio = $total;
 if ($total !== null && $escenario === 'subasta-v1') {
     $dem = $d['detalle']['demoras'] ?? [];
     $espera = 0;
-    foreach (['colocacion', 'captcha', 'atencion'] as $k) {
-        $v = $dem[$k] ?? null;
+    foreach (['colocacion', 'carga', 'captcha', 'atencion'] as $k) {
+        $v = $dem[$k] ?? ($k === 'carga' ? 0 : null);
         if (!is_numeric($v) || $v < 0 || $v > 20000) salir_json(400, ['ok' => false, 'error' => 'Tiempos inválidos.', 'token' => $nuevo]);
         $espera += (int)$v;
     }

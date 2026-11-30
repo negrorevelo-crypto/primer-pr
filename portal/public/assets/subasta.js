@@ -62,7 +62,7 @@
   const PRECIO_BASE = 500000000;
   function pantalla() {
     const cols = (arr, y) => arr.map(([t, x]) => `<span class="abs" style="left:${x}px;top:${y}px">${t}</span>`).join("");
-    const campo = (l, v, x, id = "") => `<div class="abs rp-campo" style="left:${x}px;top:458px"><b>${l}</b><span${id ? ` id="${id}"` : ""}>${v}</span></div>`;
+    const campo = (l, v, x, id = "") => `<div class="abs rp-campo" style="left:${x}px;top:479px"><b>${l}</b><span${id ? ` id="${id}"` : ""}>${v}</span></div>`;
     return `<div class="rp" id="rp">
       <div class="abs rp-nav"></div>
       <div class="abs rp-pestanas"></div>
@@ -90,7 +90,7 @@
         ${cols([["Id", 12], ["Entrar", 137], ["Nombre", 237], ["Fecha Inicio", 390], ["Hora Inicio ↑", 518], ["Rueda", 652]], 133)}
       </div>
       <div class="abs rp-adj">${cols([["Código de Bolsa", 14], ["Subasta", 176], ["Subyacente", 282], ["Operador", 412], ["Código de Operador", 529], ["Precio", 720], ["Cantidad", 814]], 24)}
-        <div class="abs rp-scroll" style="left:3px;top:135px;width:825px;height:12px;background:#264c6b"></div></div>
+        <div class="abs rp-scroll" style="left:3px;top:156px;width:825px;height:12px;background:#264c6b"></div></div>
       <div class="abs rp-sub-tab">SUBASTA ×</div>
       <div class="abs rp-banda"></div>
       ${campo("Número de Subasta", num, 226)}${campo("Identificador de Subasta", ident, 486)}${campo("Descripción", "VIGILANCIA-4", 747)}${campo("Metodología", "Descendente", 1008)}${campo("Fecha Inicio", "", 1268, "rpIni")}${campo("Fecha Fin", "", 1529, "rpFin")}
@@ -108,7 +108,7 @@
         <span class="abs rp-c rp-pos" id="rpPos"></span>
         <span class="abs rp-c rp-temp" id="rpTemp"></span>
       </div>
-      <div class="abs rp-scroll" style="left:84px;top:950px;width:1222px;height:12px;background:#264c6b"></div>
+      <div class="abs rp-scroll" style="left:84px;top:955px;width:1222px;height:12px;background:#264c6b"></div>
       <div class="abs rp-pie"></div>
       <div class="abs rp-chat"></div>
       <div class="abs rp-toast" id="rpToast"><span class="ti">i</span><span id="rpToastTxt"></span><span class="tx">X</span></div>
@@ -167,15 +167,16 @@
     ajustar();
   }
 
-  function iniciar() {
+  async function iniciar() {
     audio();
+    try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen(); } catch (e) { /* sigue en la ventana */ }
     limpiar();
     juego.classList.remove("en-pausa");
     centro.hidden = true;
     montar();
     esperando = false; errores = 0; marcas = {}; rivalHecho = false; valor = PRECIO_BASE; eventos.length = 0;
     // Demoras de la plataforma para esta partida, sorteadas desde ya para que el otro operador enfrente las mismas
-    demoras = { boton: tri(T.boton_tras_apertura), colocacion: tri(T.ventana_colocacion), captcha: tri(T.captcha), atencion: tri(T.ventana_atencion) };
+    demoras = { boton: tri(T.boton_tras_apertura), colocacion: tri(T.ventana_colocacion), carga: tri(T.captcha_carga || [0, 400, 1500]), captcha: tri(T.captcha), atencion: tri(T.ventana_atencion) };
     // La apertura cae en un minuto exacto del reloj simulado, como en la rueda
     demora = Math.round(rnd(6000, 15000));
     const base = new Date(Date.now() + demora + 60000);
@@ -206,7 +207,7 @@
       $("#rpLanzar").addEventListener("click", (e) => abrirColocacion(e.timeStamp || performance.now()));
       const d = DIFICULTAD[dificultad];
       rivalHumano = Math.round(Math.min(7000, Math.max(900, normal(d.media, d.desv))));
-      rivalTotal = rivalHumano + demoras.colocacion + demoras.captcha + demoras.atencion;
+      rivalTotal = rivalHumano + demoras.colocacion + demoras.carga + demoras.captcha + demoras.atencion;
       programar(rival, rivalTotal);
     }, demoras.boton);
     programar(() => terminar("agotada"), LIMITE_MS);
@@ -239,7 +240,7 @@
         <h3>Colocación</h3><h4>Mercados Fisicos</h4>
         <span class="abs rp-pblbl">Precio Base</span>
         <input class="abs rp-pbin" id="rpValor" type="text" inputmode="numeric" autocomplete="off" value="${fmtUS(valor)}">
-        <div class="abs rp-cap" id="rpCap" role="checkbox" aria-checked="false" tabindex="0">
+        <div class="abs rp-cap cargando" id="rpCap" role="checkbox" aria-checked="false" tabindex="0">
           <span class="abs rp-cap-caja"></span><span class="abs rp-cap-txt">Soy humano</span>
           <span class="abs rp-cap-marca"><i></i>Captcha<br>simulado</span>
         </div>
@@ -248,8 +249,10 @@
     const inp = $("#rpValor");
     inp.addEventListener("input", () => { const n = parseInt(inp.value.replace(/\D/g, ""), 10) || 0; valor = n; inp.value = n ? fmtUS(n) : ""; });
     const cap = $("#rpCap");
+    // La casilla del captcha aparece un momento después de abrir la ventana
+    programar(() => cap.classList.remove("cargando"), demoras.carga);
     const verificar = (e) => {
-      if (cap.classList.contains("girando") || cap.classList.contains("ok")) return;
+      if (cap.classList.contains("cargando") || cap.classList.contains("girando") || cap.classList.contains("ok")) return;
       marcas.captcha_clic = desdeBoton(e.timeStamp || performance.now());
       cap.classList.add("girando");
       programar(() => {
@@ -279,7 +282,12 @@
         <button class="abs rp-btn rp-bacep" id="rpAceptar" type="button">Aceptar</button>
         <button class="abs rp-btn rp-bcanc" id="rpCancelar" type="button">Cancelar</button>
       </div>`;
-    if (!rivalHecho) aviso("info", "Se realizó el calce del producto");
+    if (!rivalHecho) {
+      aviso("info", "Se realizó el calce del producto");
+      // Como en la plataforma: la fila se pone naranja y el precio base pasa a verde en ≈1 s
+      fila().className = "abs rp-fila naranja";
+      programar(() => { if (fase === "abierta") $("#rpPB").classList.add("verde"); }, 500);
+    }
     $("#rpAceptar").focus({ preventScroll: true });
     $("#rpAceptar").addEventListener("click", (e) => { marcas.aceptar = desdeBoton(e.timeStamp || performance.now()); terminar("lanzada"); });
     $("#rpCancelar").addEventListener("click", () => terminar("cancelada"));
@@ -292,12 +300,12 @@
     limpiar();
     $("#rpCapa").innerHTML = "";
     const total = resultado === "lanzada" ? marcas.aceptar : null;
-    const espera = demoras.colocacion + demoras.captcha + demoras.atencion;
+    const espera = demoras.colocacion + demoras.carga + demoras.captcha + demoras.atencion;
     const propio = total !== null ? total - espera : null;
     const gano = resultado === "lanzada" && !rivalHecho && total < rivalTotal;
     if (resultado === "lanzada") {
       if (gano) { $("#rpPB").classList.add("verde"); fila().className = "abs rp-fila azul"; }
-      else aviso("error", "Algo salió mal al lanzar la postura.");
+      else { $("#rpPB").classList.remove("verde"); fila().className = "abs rp-fila azul"; aviso("error", "Algo salió mal al lanzar la postura."); }
     }
     ponerBanda("cierre");
     reloj.textContent = propio !== null ? fmtS(propio) : "—";
@@ -346,13 +354,13 @@
         <div style="margin-top:8px">${comparar}</div></div>
       <div class="res-datos">
         <div><b>${tramo(m.lanzar)}</b><span>Reacción a Lanzar Oferta</span></div>
-        <div><b>${tramo(m.captcha_clic - m.lanzar - d.colocacion)}</b><span>Hasta marcar el captcha</span></div>
+        <div><b>${tramo(m.captcha_clic - m.lanzar - d.colocacion - d.carga)}</b><span>Hasta marcar el captcha</span></div>
         <div><b>${tramo(m.colocar - m.captcha_ok)}</b><span>De verificado a Lanzar</span></div>
         <div><b>${tramo(m.aceptar - m.colocar - d.atencion)}</b><span>Confirmación (Aceptar)</span></div>
         <div><b>${errores}</b><span>Errores</span></div>
         <div><b>${resp && resp.posicion ? resp.posicion + " de " + resp.total_ranking : "—"}</b><span>Puesto en la firma</span></div>
       </div>
-      <p class="tenue" style="font-size:13px">Esta vez la plataforma tardó: ventana Colocación ${fmtS(d.colocacion)} · captcha ${fmtS(d.captcha)} · ventana Atención ${fmtS(d.atencion)}</p>
+      <p class="tenue" style="font-size:13px">Esta vez la plataforma tardó: ventana Colocación ${fmtS(d.colocacion)} · aparición del captcha ${fmtS(d.carga)} · verificación del captcha ${fmtS(d.captcha)} · ventana Atención ${fmtS(d.atencion)}</p>
       ${fallo ? `<div class="aviso aviso-error" style="margin:0"><span>${esc(fallo)}</span></div>` : ""}
       ${selectorDificultad()}
       <div id="misTiempos"></div>
@@ -396,7 +404,7 @@
     const valores = mis.perfil === "personalizado" ? mis.tiempos : (PERFILES[mis.perfil] || PERFILES.oficial).tiempos;
     const filas = Object.entries(cfg.momentos).map(([k, m]) => `<tr>
         <td><b>${esc(m.nombre)}</b><br><small>${esc(m.desc)} · mínimo ${fmtCorto(cfg.minimos[k])} s</small></td>
-        ${[0, 1, 2].map((i) => `<td><input type="text" inputmode="decimal" data-k="${k}" data-i="${i}" value="${fmtCorto(valores[k][i])}" aria-label="${esc(m.nombre)} · ${["mínimo", "típico", "máximo"][i]}" ${mis.perfil === "personalizado" ? "" : "disabled"}></td>`).join("")}
+        ${[0, 1, 2].map((i) => `<td><input type="text" inputmode="decimal" data-k="${k}" data-i="${i}" value="${fmtCorto(valores[k][i])}" aria-label="${esc(m.nombre)} · ${["mínimo", "típico", "máximo"][i]}"></td>`).join("")}
       </tr>`).join("");
     cont.innerHTML = `<details class="mis-tiempos"${abierto ? " open" : ""}>
         <summary>Mis tiempos de la plataforma: <b>${esc((PERFILES[mis.perfil] || PERFILES.oficial).nombre)}</b></summary>
@@ -413,6 +421,14 @@
         return;
       }
       guardarMisTiempos(cont, { perfil: p });
+    }));
+    cont.querySelectorAll("input[data-k]").forEach((inp) => inp.addEventListener("input", () => {
+      if (mis.perfil === "personalizado") return;
+      mis = { perfil: "personalizado", tiempos: JSON.parse(JSON.stringify(valores)) };
+      cont.querySelectorAll("[data-perfil]").forEach((a) => a.toggleAttribute("aria-current", a.dataset.perfil === "personalizado"));
+      cont.querySelector("summary b").textContent = PERFILES.personalizado.nombre;
+      cont.querySelector("[data-guardar]").hidden = false;
+      const msg = cont.querySelector(".mt-msg"); msg.textContent = "Cambió un valor: presione Guardar mis tiempos para usarlos."; msg.style.color = "";
     }));
     const g = cont.querySelector("[data-guardar]");
     if (g) g.addEventListener("click", () => {

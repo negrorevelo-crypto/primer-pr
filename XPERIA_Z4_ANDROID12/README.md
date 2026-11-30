@@ -10,6 +10,10 @@ Sony BKB50) a **Android 12 mediante LineageOS 19.1 no oficial**.
 > cada carpeta explica qué falta y de dónde sacarlo. El instalador (`Instalador_Z4.ps1`) descarga
 > en tu PC las herramientas oficiales de Google, calcula los SHA256 y completa `inventario.csv`.
 
+> **Instalación probada con éxito en una SGP712 el 30/11/2026.** El procedimiento real (firmware
+> 32.4.A.1.54 con Flashtool, boot de LOS 18.1 + TWRP 3.5.0 de la guía de djibe) está en
+> `07_DOCUMENTACION/PROCEDIMIENTO_REAL_SGP712.md` y **prevalece** sobre la guía general.
+
 ## Antes de nada: ¿qué modelo tienes?
 
 | Modelo | Conectividad | Nombre en código | ROM que necesitas |

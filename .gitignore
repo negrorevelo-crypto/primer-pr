@@ -23,3 +23,6 @@ aturitmo/config/plesk-secrets*.php
 # Fotos de clientes (campaña de Navidad): datos privados, nunca al repositorio
 chelart/storage/christmas-uploads/*
 !chelart/storage/christmas-uploads/.gitkeep
+
+# Revelco: credenciales reales fuera del repo
+revelco/config/revelco-secrets.php

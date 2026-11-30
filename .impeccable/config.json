@@ -29,6 +29,33 @@
         ],
         "createdAt": "2026-11-28T16:47:29.399Z",
         "reason": "Claude: DESIGN.md describe el portal Revelco; SumaRitmo es otra marca con su propia tipografía"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "sofia sans",
+        "files": [
+          "revelco/public/assets/css/site.css"
+        ],
+        "createdAt": "2026-11-30T20:46:07.041Z",
+        "reason": "Claude: new Revelco studio world (blueprint direction chosen by user); DESIGN.md currently documents only the portal"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "sofia sans semi condensed",
+        "files": [
+          "revelco/public/assets/css/site.css"
+        ],
+        "createdAt": "2026-11-30T20:46:07.049Z",
+        "reason": "Claude: new Revelco studio world (blueprint direction chosen by user); DESIGN.md currently documents only the portal"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "sofia sans condensed",
+        "files": [
+          "revelco/public/assets/css/site.css"
+        ],
+        "createdAt": "2026-11-30T20:46:07.057Z",
+        "reason": "Claude: new Revelco studio world (blueprint direction chosen by user); DESIGN.md currently documents only the portal"
       }
     ]
   }

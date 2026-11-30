@@ -141,3 +141,5 @@
 .rp-cap.cargando { visibility: hidden; }
 .mt-tabla input { background: var(--papel); }
 .rp-pb { transition: background-color 1s ease, color 1s ease; }
+/* Sin barra simulada: el fondo bajo la rueda es el pie oscuro de la plataforma */
+.juego.replica .juego-escena { background: #030d21; }

@@ -64,11 +64,6 @@
     const cols = (arr, y) => arr.map(([t, x]) => `<span class="abs" style="left:${x}px;top:${y}px">${t}</span>`).join("");
     const campo = (l, v, x, id = "") => `<div class="abs rp-campo" style="left:${x}px;top:479px"><b>${l}</b><span${id ? ` id="${id}"` : ""}>${v}</span></div>`;
     return `<div class="rp" id="rp">
-      <div class="abs rp-nav"></div>
-      <div class="abs rp-pestanas"></div>
-      <div class="abs rp-pestana"><i></i>Rueda de entrenamiento</div>
-      <div class="abs rp-url">entrenamiento.revelco.com.co/simulador/subasta</div>
-      <div class="abs rp-marcadores">Simulación de entrenamiento · no es la plataforma real</div>
       <div class="abs rp-cab"></div>
       <div class="abs rp-logo">SIM</div>
       <div class="abs rp-reloj" id="rpReloj">--:--:-- --</div>
@@ -117,14 +112,15 @@
     </div>`;
   }
 
+  const ARRIBA = 150; // alto de la barra de Chrome en la grabación; la rueda empieza debajo
   function ajustar() {
     const rp = $("#rp");
     if (!rp) return;
     const r = escena.getBoundingClientRect();
-    const k = Math.min(r.width / W, r.height / H);
-    // Pegado arriba, como un navegador maximizado; centrado horizontalmente
-    rp.style.transform = `translate(${(r.width - W * k) / 2}px, 0) scale(${k})`;
+    const k = Math.min(1, r.width / W, r.height / (H - ARRIBA));
+    rp.style.transform = `translate(${(r.width - W * k) / 2}px, ${-ARRIBA * k}px) scale(${k})`;
   }
+
   window.addEventListener("resize", ajustar);
   document.addEventListener("fullscreenchange", ajustar);
 
@@ -169,7 +165,6 @@
 
   async function iniciar() {
     audio();
-    try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen(); } catch (e) { /* sigue en la ventana */ }
     limpiar();
     juego.classList.remove("en-pausa");
     centro.hidden = true;

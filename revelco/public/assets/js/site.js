@@ -108,7 +108,10 @@
       });
     }
     if ('IntersectionObserver' in window) {
+      var bar = document.querySelector('.bar');
+      var tb = hero.querySelector('.titleblock');
       new IntersectionObserver(function (entries) { heroVisible = entries[0].isIntersecting; }).observe(hero);
+      if (bar && tb) new IntersectionObserver(function (entries) { bar.classList.toggle('show-lang', !entries[0].isIntersecting); }).observe(tb);
     }
 
     /* Crosshair + coordinates in the title block */

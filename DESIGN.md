@@ -26,13 +26,16 @@ colors:
   ambar: "#855500"
   ambar-tinte: "#fbf1d9"
   escena: "#0f0e0b"
-  # Revelco Digital site (revelco/public): graphite, white, silver gray and Revelco red. Every key below prefixed studio- is scoped to that site.
-  studio-red: "#d2161e"
-  studio-red-deep: "#ae1017"
-  studio-red-tint: "#fbeaea"
+  # Revelco Digital site (revelco/public): the original logo's navy and blue, graphite, white and silver gray. Every key below prefixed studio- is scoped to that site.
+  studio-navy: "#173b67"
+  studio-navy-deep: "#102b4c"
+  studio-navy-2: "#1f4a7c"
+  studio-navy-3: "#2f5a8c"
+  studio-blue: "#168bd2"
+  studio-blue-ink: "#0f6fae"
+  studio-err: "#b3261e"
+  studio-err-tint: "#fdecea"
   studio-graphite: "#1b1e23"
-  studio-graphite-2: "#262a31"
-  studio-graphite-3: "#3a3f48"
   studio-white: "#ffffff"
   studio-silver-1: "#f4f5f7"
   studio-silver-2: "#e9ebee"
@@ -41,7 +44,7 @@ colors:
   studio-text: "#1d2127"
   studio-text-2: "#525a66"
   studio-on-dark: "#f2f3f5"
-  studio-on-dark-2: "#b4bac4"
+  studio-on-dark-2: "#bfd0e4"
 typography:
   display:
     fontFamily: "\"Segoe UI Variable Display\", \"Segoe UI\", system-ui, -apple-system, Roboto, sans-serif"
@@ -79,6 +82,18 @@ typography:
     fontWeight: 600
     lineHeight: 1.3
     letterSpacing: "0.02em"
+  studio-wordmark:
+    fontFamily: "Montserrat, system-ui, sans-serif"
+    fontSize: "27px"
+    fontWeight: 300
+    lineHeight: 1
+    letterSpacing: "-0.035em"
+  studio-wordmark-tag:
+    fontFamily: "Montserrat, system-ui, sans-serif"
+    fontSize: "11px"
+    fontWeight: 600
+    lineHeight: 1
+    letterSpacing: "0.42em"
   studio-display:
     fontFamily: "Montserrat, system-ui, sans-serif"
     fontSize: "66px"
@@ -248,17 +263,17 @@ components:
   wheel-band-fill-open:
     backgroundColor: "{colors.rojo}"
   studio-button-primary:
-    backgroundColor: "{colors.studio-red}"
+    backgroundColor: "{colors.studio-navy}"
     textColor: "{colors.studio-white}"
     typography: "{typography.studio-control}"
     rounded: "{rounded.studio-pill}"
     padding: "0 26px"
     height: "52px"
   studio-button-primary-hover:
-    backgroundColor: "{colors.studio-red-deep}"
+    backgroundColor: "{colors.studio-navy-deep}"
     textColor: "{colors.studio-white}"
   studio-button-primary-small:
-    backgroundColor: "{colors.studio-red}"
+    backgroundColor: "{colors.studio-navy}"
     textColor: "{colors.studio-white}"
     typography: "{typography.studio-control}"
     rounded: "{rounded.studio-pill}"
@@ -304,8 +319,10 @@ components:
     rounded: "{rounded.studio-field}"
     padding: "13px 14px"
   studio-field-invalid:
-    backgroundColor: "{colors.studio-red-tint}"
+    backgroundColor: "{colors.studio-err-tint}"
     textColor: "{colors.studio-text}"
+  studio-form-error:
+    textColor: "{colors.studio-err}"
   studio-form-panel:
     backgroundColor: "{colors.studio-silver-1}"
     rounded: "{rounded.studio-panel}"
@@ -328,7 +345,7 @@ components:
     rounded: "{rounded.studio-strip}"
     padding: "22px 8px"
   studio-step-number:
-    backgroundColor: "{colors.studio-graphite}"
+    backgroundColor: "{colors.studio-navy}"
     textColor: "{colors.studio-white}"
     rounded: "{rounded.studio-round}"
     size: "40px"
@@ -343,15 +360,24 @@ components:
     height: "8px"
     width: "24px"
   studio-band:
-    backgroundColor: "{colors.studio-graphite}"
+    backgroundColor: "{colors.studio-navy}"
     textColor: "{colors.studio-on-dark}"
     padding: "120px 0"
   studio-backed-pill:
-    backgroundColor: "{colors.studio-graphite-2}"
+    backgroundColor: "{colors.studio-navy-2}"
     textColor: "{colors.studio-on-dark}"
     typography: "{typography.studio-label}"
     rounded: "{rounded.studio-pill}"
     padding: "6px 14px 6px 6px"
+  studio-text-link:
+    textColor: "{colors.studio-navy}"
+    typography: "{typography.studio-label}"
+  studio-wordmark:
+    textColor: "{colors.studio-navy}"
+    typography: "{typography.studio-wordmark}"
+  studio-wordmark-tag:
+    textColor: "{colors.studio-blue-ink}"
+    typography: "{typography.studio-wordmark-tag}"
 ---
 
 # Design System: Revelco · Portal de entrenamiento
@@ -559,7 +585,7 @@ Motion is calm and single-purpose: the hero laptop and phone cross-fade through 
 - Montserrat for headings and interface labels, Inter for reading text.
 - Graphite device frames holding real screenshots of shipped work.
 - Hairline dividers in place of cards: capability strip, service grid, values list, footer.
-- Pill-shaped controls; one graphite band per page; the contact form on a silver panel.
+- Pill-shaped controls; one navy band per page; the contact form on a silver panel.
 - Line icons on a 24px grid at 1.75 stroke (1.5 when drawn at 28–30px).
 
 ### Colors
@@ -567,9 +593,10 @@ Motion is calm and single-purpose: the hero laptop and phone cross-fade through 
 A neutral, enterprise palette: graphite at three depths, white and three silver grays, two text grays, and one red used sparingly.
 
 #### Primary
-- **Revelco Red** (`studio-red`): the fill of every primary pill button ("Hablemos de tu proyecto", "Enviar mensaje"), the emphasised phrase in the hero headline, the focus outline, the text caret and an invalid field's border.
-- **Deep Red** (`studio-red-deep`): primary button hover, the inline text link that closes the services grid, and the form's error message.
-- **Red Tint** (`studio-red-tint`): the background of an invalid field, nothing else.
+- **Revelco Navy** (`studio-navy`, from the original logo): the fill of every primary pill button ("Hablemos de tu proyecto", "Enviar mensaje"), the about band, step numerals and step rules, the inline text link, text selection and the Revelco wordmark.
+- **Deep Navy** (`studio-navy-deep`): primary button hover. **Navy 2 / Navy 3** (`studio-navy-2`, `studio-navy-3`): the backing pill and the hairlines inside the about band.
+- **Revelco Blue** (`studio-blue`, from the original logo): the emphasised phrase of the hero headline (large text only), the focus outline and the text caret. **Blue Ink** (`studio-blue-ink`): the DIGITAL label under the wordmark.
+- **Error** (`studio-err` on `studio-err-tint`): an invalid field's border and background and the form's error message, nothing else.
 
 #### Neutral
 - **Graphite** (`studio-graphite`): headings, the device frames and project shots, the one band, selected chips, the active carousel dot, step numerals and the rule above each step, text selection, the skip link, secondary-button and round-button hover borders.
@@ -580,12 +607,12 @@ A neutral, enterprise palette: graphite at three depths, white and three silver 
 - **Silver 3** (`studio-silver-3`): control borders (secondary button, round arrows, chips, fields), the service-grid hairlines on silver, and resting carousel dots.
 - **Line** (`studio-line`): hairlines on white: the stuck header edge, capability strip border and dividers, the projects section top, the footer rules and the mobile menu rows.
 - **Text / Text 2** (`studio-text`, `studio-text-2`): body copy; ledes, descriptions, nav at rest, project meta and footer text.
-- **On Dark / On Dark 2** (`studio-on-dark`, `studio-on-dark-2`): text on the graphite band; headings on the band are pure white.
+- **On Dark / On Dark 2** (`studio-on-dark`, `studio-on-dark-2`): text on the navy band; headings on the band are pure white.
 
 #### Named Rules
-**The Reserved Red Rule.** Red belongs to calls to action (the primary pill fills and the deep-red text link that closes the service grid) and to the one emphasised phrase of the hero headline; otherwise it appears only as a signal (focus, caret, invalid field, error text). Section headings, icons, step numerals, selected chips, carousel dots and bands are never red.
+**The Logo Colors Rule.** The two colors of the original Revelco logo carry the brand: navy for actions, the one band, step numerals and links; blue only for the emphasised hero phrase and for focus and caret. Blue never sets small text on white (3.4:1). Headings, icons, device frames, selected chips and carousel dots stay graphite. Red appears only as an error signal.
 
-**The One Band Rule.** Graphite fills one full-width band per page, the Revelco backing section. Everywhere else graphite is type, frames and selected state on white or silver.
+**The One Band Rule.** Navy fills one full-width band per page, the Revelco backing section. Everywhere else graphite is type, frames and selected state on white or silver.
 
 The Revelco symbol is used unaltered in its own colors (grey, red `#e31e24`, near-black) beside the word "Revelco" over a spaced "DIGITAL"; those colors are the logo's, not tokens of this world.
 
@@ -644,10 +671,10 @@ Soft and round where the hand touches, square-edged in structure. Every control 
 
 #### Buttons
 - **Shape:** pill (`studio-pill`), 52px tall with 26px side padding (44px / 20px for the small header CTA), 10px icon gap, 1.5px border.
-- **Primary:** `studio-red` fill, white Montserrat 600 16px. Hover deepens to `studio-red-deep` and its trailing arrow nudges 2px right. One per view.
+- **Primary:** `studio-navy` fill, white Montserrat 600 16px. Hover deepens to `studio-navy-deep` and its trailing arrow nudges 2px right. One per view.
 - **Secondary:** white with a `studio-silver-3` border and graphite text ("Ver proyectos"); hover darkens the border to graphite.
 - **Round arrows:** 48px white circles with a silver-3 border and graphite chevron; hover borders graphite, disabled at 40% opacity.
-- **Press / focus / busy:** press scales to .98 in 150ms; focus is a 2px `studio-red` outline at 3px offset; disabled shows 65% opacity and a progress cursor.
+- **Press / focus / busy:** press scales to .98 in 150ms; focus is a 2px `studio-blue` outline at 3px offset; disabled shows 65% opacity and a progress cursor.
 
 #### Chips
 - **Style:** project-type toggles on the form: 40px tall pills, white with a 1.5px `studio-silver-3` border, Montserrat 500 14px graphite.
@@ -661,7 +688,7 @@ Soft and round where the hand touches, square-edged in structure. Every control 
 #### Inputs / Fields
 - **Style:** white, 1.5px `studio-silver-3` border, 10px corners, 13px 14px padding, Inter 400 16px. Labels above in Montserrat 600 14px graphite. Selects draw their own graphite chevron; textareas start at 128px and resize vertically.
 - **Focus:** border turns graphite with a 3px graphite halo at 12%.
-- **Error:** border `studio-red` on `studio-red-tint`; the status line reads in `studio-red-deep`. Success reads in a quiet green.
+- **Error:** border `studio-err` on `studio-err-tint`; the status line reads in `studio-err`. Success reads in a quiet green.
 
 #### Navigation
 - **Style:** Montserrat 500 15px in `studio-text-2`, graphite on hover and for the section in view. Beside it a pill ES / EN switch on silver (the pressed language is a raised white segment) and the small red CTA.
@@ -671,7 +698,7 @@ Soft and round where the hand touches, square-edged in structure. Every control 
 Five capabilities in one white strip at the bottom of the hero: 30px graphite line icon beside a Montserrat 600 15px label, cells divided by `studio-line` hairlines, the strip outlined on three sides with rounded top corners so it reads as the top edge of the page below.
 
 #### Service grid
-Seven services plus an open cell on `studio-silver-1`: four columns divided by `studio-silver-3` hairlines, each cell a 30px icon, a 20px title and a 16px description. The last cell asks for other ideas and ends in a `studio-red-deep` text link with an arrow.
+Seven services plus an open cell on `studio-silver-1`: four columns divided by `studio-silver-3` hairlines, each cell a 30px icon, a 20px title and a 16px description. The last cell asks for other ideas and ends in a `studio-navy` text link with an arrow.
 
 #### Project carousel
 A horizontally scrolling, snapping row (scrollbar hidden, arrow keys when focused) driven by the two round arrow buttons, with 8px `studio-silver-3` dots below; the current dot stretches to a 24px graphite pill. A line under the dots names projects still to come. On hover a screenshot zooms to 1.025 inside its frame.
@@ -703,7 +730,7 @@ The one dark section: white headline, `studio-on-dark-2` lede, a `studio-graphit
 
 #### Don't:
 - **Don't** use red for section headings, icons, numerals, dots, selected chips or section fills.
-- **Don't** add a second graphite band or a dark hero; graphite fills one section per page.
+- **Don't** add a second navy band or a dark hero; navy fills one section per page.
 - **Don't** use neon SaaS gradients, glows or playful agency illustration.
 - **Don't** fill a device frame or project shot with a mockup, a placeholder or invented interface.
 - **Don't** set spaced uppercase labels above headings as eyebrows.

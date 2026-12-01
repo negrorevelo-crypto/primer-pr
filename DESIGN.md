@@ -691,7 +691,7 @@ Soft and round where the hand touches, square-edged in structure. Every control 
 - **Error:** border `studio-err` on `studio-err-tint`; the status line reads in `studio-err`. Success reads in a quiet green.
 
 #### Navigation
-- **Style:** Montserrat 500 15px in `studio-text-2`, graphite on hover and for the section in view. Beside it a pill ES / EN switch on silver (the pressed language is a raised white segment) and the small red CTA.
+- **Style:** Montserrat 500 15px in `studio-text-2`, graphite on hover and for the section in view. Beside it a pill ES / EN switch on silver (the pressed language is a raised white segment) and the small navy CTA.
 - **Mobile:** under 960px a 44px menu button opens a full-width white sheet that slides down 8px and fades in; links run 17px with hairline separators and no underline; Escape closes it.
 
 #### Capability strip (signature)

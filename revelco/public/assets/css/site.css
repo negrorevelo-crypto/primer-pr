@@ -161,7 +161,7 @@ h2 { font-size: clamp(32px, 3.6vw, 46px); line-height: 1.08; font-weight: 800; l
 .lines { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--silver-3); }
 .lines li { padding: 30px 26px 34px 0; border-bottom: 1px solid var(--silver-3); }
 .lines li:not(:nth-child(4n+1)) { padding-left: 26px; border-left: 1px solid var(--silver-3); }
-.lines .ico { width: 30px; height: 30px; color: var(--graphite); stroke-width: 1.5; }
+.lines .ico { display: block; width: 30px; height: 30px; color: var(--graphite); stroke-width: 1.5; }
 .lines h3 { margin-top: 20px; font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
 .lines p { margin-top: 10px; color: var(--text-2); font-size: 16px; }
 .lines .more h3 { margin-top: 50px; }

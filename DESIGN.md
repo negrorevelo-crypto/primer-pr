@@ -1080,3 +1080,178 @@ The one dark section: white headline, `studio-on-dark-2` lede, a `studio-graphit
 - **Don't** put shadows on cards, the capability strip, the service grid, buttons or the form panel.
 - **Don't** mix in the portal's Segoe UI, warm neutrals or 6px radii; this world is Montserrat and Inter, graphite and silver, pills and 14px frames.
 - **Don't** recolor or restyle the Revelco symbol, and always pair it with the word DIGITAL.
+
+---
+
+## Revelco S.A.S. corporate site (scope: revelco-sas/public)
+
+Everything above this line describes the broker training portal and the Revelco Digital site, and stays as it is. This section describes a third, separate world: the public corporate site of Revelco S.A.S. (construction, civil works and aggregates in Villavicencio, Meta) at `revelco-sas/public`, with its project page and its content administrator. Its frontmatter tokens all carry the `corp-` prefix; it does not borrow the portal's or the studio's tokens, radii or rules, and they do not borrow these. The site is in Spanish; its system is written in English.
+
+### Overview
+
+**Creative North Star: "Industrial / Arquitectónica"**
+
+A construction company's site drawn like a technical sheet. Dark anthracite panoramas (the hero, the business-lines strip, the materials band, the footer) alternate with white and light-gray working space, and one red diagonal cuts into the bottom-left corner of the hero. Where a real photograph is not yet available, the page shows vector engineering linework (a plant drawing with dimension lines in the hero and empty states, ground strata over the materials band, a 28px drafting grid behind service icons) instead of stock imagery; nothing generic is presented as Revelco's work.
+
+Containers are square-cornered and carry a red rule along their top edge: drawn in on hover for the quick-access and service cards, permanent on the dialog, the dark quote form, the project facts list and the footer. Controls are pills. Headings are Montserrat set heavy and tight, each section title marked by a short red bar with angled ends; reading text is Roboto.
+
+Motion is drafted, not decorative: on load the hero copy rises, the red wedge grows out of its corner and the main linework draws itself once; cards lift and their top rule draws left to right; photographs zoom slightly on hover. Reduced motion shows everything at rest. The administrator is a separate Operate surface in the same palette: light ground, white cards, standard controls, no ornament.
+
+**Key Characteristics:**
+- Anthracite bands against white and light-gray ground; the logo's red for the diagonal wedge and every rule, action red for buttons.
+- Montserrat for headings, controls and labels; Roboto for reading text and fields.
+- Square containers with a red top rule; pill controls; 6px fields.
+- Vector engineering linework as the honest stand-in for photographs.
+- A four-cell strip of business lines closing the hero; service cards that open a dialog; a project grid and a project page with a keyboard lightbox.
+
+### Colors
+
+An industrial palette: anthracite at three depths, white and one light gray, two reds that split action from drawing, and the logo's gray.
+
+#### Primary
+- **Action Red** (`corp-red`): the fill of every primary pill button ("Solicitar información", "Enviar solicitud", "Solicitar cotización"), the red quick-access card, the "En desarrollo" project tag, the "Ampliar información" text button, project-name hover, error status text on light ground, and the admin's buttons and unread counts. White on it reads 5.6:1.
+- **Deep Red** (`corp-red-deep`): primary button hover, on the site and in the admin.
+- **Logo Red** (`corp-red-logo`): drawing only. The hero wedge, the 3px rule on the business-lines strip and on card tops, the 4px rule on the dialog, dark form and footer, the section-heading bar, the value rules, the corner triangle of the capacity box, the service-card notch, check and location icons, the nav underline, the red dimension line in the linework, the invalid-field border and the site focus outline.
+
+#### Neutral
+- **Anthracite** (`corp-anth`): the hero and project hero, the business-lines strip, the capacity box, the projects empty state, the materials band, the footer, headings on light ground, dark field fills, the active admin tab, selection and the skip link.
+- **Anthracite 2** (`corp-anth-2`): the dark quote form, and the media wells of quick cards, service cards and project cards before a photo exists. **Anthracite 3** (`corp-anth-3`): strip cell hover, dark field borders and footer contact-link borders.
+- **Logo Gray** (`corp-gray`): the gray of the Revelco mark and the select chevron; nothing else.
+- **Gray 2** (`corp-gray-2`): control borders on light ground (outline button, go disc, contact links, fields) and placeholder icons in media wells.
+- **Light** (`corp-light`): the quick-access and services grounds, the light contact form, the close disc and the admin ground.
+- **White** (`corp-white`): the main ground, cards, dialog, fields, header and the admin cards.
+- **Text / Text 2** (`corp-text`, `corp-text-2`): body copy; ledes, card descriptions, project location lines, fact labels.
+- **On Dark / On Dark 2** (`corp-on-dark`, `corp-on-dark-2`): text on anthracite; headings on anthracite are pure white. **Line / Line Dark** (`corp-line`, `corp-line-dark`): hairlines on white (stuck header, values, facts, mobile menu) and on anthracite (strip dividers, materials list, application chips, footer legal).
+- **OK** (`corp-ok` on `corp-ok-tint`) and **Error tint** (`corp-err-tint`): form success text and the admin's flash messages and danger-button hover.
+
+#### Named Rules
+**The Two Reds Rule.** Action red fills things a visitor presses and is the only red that carries white text. Logo red draws: wedge, rules, bars, notches, icons and focus. Logo red never fills a button or sets body text.
+
+**The Anthracite Band Rule.** Anthracite is the panorama, not a card color: the hero, the strip that closes it, the materials band with its quote form, the empty state, the capacity box and the footer. Light ground (`corp-light`) carries the quick-access row and services; everything else is white.
+
+The Revelco symbol is used unaltered in its own colors (logo gray, `#e31e24`, near-black `#231f20`) beside the word "Revelco"; the near-black is the logo's, not a token of this world.
+
+### Typography
+
+**Display Font:** Montserrat, variable 100–900 (with system-ui, sans-serif)
+**Body Font:** Roboto, variable 100–900 (with system-ui, sans-serif)
+
+**Character:** A broad geometric sans set heavy (800) and tightly tracked for anything that names, labels or acts; a sober grotesque for anything read. Both are self-hosted WOFF2 in latin and latin-ext subsets.
+
+#### Hierarchy
+- **Display** (Montserrat 800, `clamp(42px, 6vw, 82px)`, 1.02, -0.035em, max 12ch; `clamp(38px, 11vw, 52px)` under 640px): the hero headline. The project page title runs `clamp(34px, 4.6vw, 60px)`, max 18ch.
+- **Headline** (Montserrat 800, `clamp(32px, 3.8vw, 50px)`, 1.12, -0.03em): every section title.
+- **Title** (Montserrat 700–800, 21–22px, -0.02em): quick cards, project names, capacity box, values title (700, 21px); service cards (800, 22px); the dialog (800, 26px) and empty state (800, `clamp(24px, 2.6vw, 32px)`).
+- **Value** (Montserrat 800, 18px, uppercase, 0.04em): the five value names, each under a 28×3px red rule.
+- **Lede** (Roboto 400, `clamp(18px, 1.4vw, 20px)`, 1.6, max 38em): section intros in `corp-text-2` (`corp-on-dark-2` on the materials band); the hero lede runs `clamp(18px, 1.6vw, 21px)`.
+- **Body** (Roboto 400, 17px, 1.6; 16px under 640px): running text; card descriptions run 15.5–16px.
+- **Control** (Montserrat 700, 15px, 1, 0.01em; 14px small): buttons and the text button.
+- **Nav** (Montserrat 600, 14.5px): header links; 17px in the mobile sheet.
+- **Label** (Montserrat 600, 14–15px): field labels (14px), the business-lines strip and contact links (15px).
+- **Fact label / value** (Montserrat 600, 13px uppercase 0.06em / 18px): the project facts list.
+- **Tag** (Montserrat 600, 12.5px): project status tags.
+
+#### Named Rules
+**The Two Voices Rule.** Montserrat names and acts (headings, buttons, nav, labels, tags, facts); Roboto is read (body, ledes, fields). Uppercase is reserved for value names and fact labels inside the facts list; no label sits above a heading as an eyebrow.
+
+**The Heading Bar Rule.** A section title on the main page carries a 5px logo-red bar to its left, 22px in, its ends cut at an angle (`clip-path: polygon(0 0, 100% 12%, 100% 100%, 0 88%)`).
+
+### Layout
+
+A centered column up to 1280px (`corp-wrap`) with a side gutter of `clamp(20px, 4vw, 48px)`. Sections pad `clamp(72px, 9vw, 128px)`. The header is sticky at 78px (70px under 960px) on white; once scrolled it gains a hairline and a soft shadow.
+
+The hero fills `min(860px, 100svh − header)` and anchors its copy to the bottom, with the four-cell business-lines strip as its last row. Quick access is three cards on light ground (the third, red, spans both columns at tablet). Section heads are two columns, headline left and intro right, bottom-aligned. Empresa is a 1.1 / .9 split (story left, capacity right) over a five-column values row. Services are two cards per row, each split media / body. Projects are a three-column grid of 4:3 squares. Materials open with a full-bleed image or strata band, then copy beside the dark quote form. Contact is .85 / 1.15. The footer is three columns. The project page has a 460px dark hero, a 1.4 / .6 description and facts split, and a three-column gallery whose first photo spans two by two.
+
+At 1100px the nav tightens, values go three-up, service cards stack and projects go two-up. At 960px the nav becomes a menu button with a drop-down sheet, the header CTA hides, the hero shortens to `min(720px, 100svh − header)`, the strip goes two-up, splits go to one column, and the hero and empty-state linework is masked to the right third. At 640px body drops to 16px; the hero becomes a phone composition, with a 150px band of linework across the top, the copy below it and the red wedge widened to a 92vw, 290px triangle (`polygon(0 0, 100% 100%, 0 100%)`); the empty state drops its linework; strip cells stack icon over label; quick access, values, projects and fields go to one column, hero, form and project-page buttons go full width, and the gallery goes two-up.
+
+### Elevation & Depth
+
+Mostly flat with soft, low ambient shadows under the square white cards and under what floats over the page. Depth on anthracite comes from the three anthracite steps and the linework, not from shadow. No hard offset shadows.
+
+#### Shadow Vocabulary
+- **Card** (`box-shadow: 0 18px 40px -24px rgba(28, 31, 35, .45)`): quick-access and service cards at rest.
+- **Card hover** (`box-shadow: 0 26px 50px -26px rgba(28, 31, 35, .55)` with a 4px lift): quick-access cards.
+- **Stuck header** (`box-shadow: 0 8px 24px -20px rgba(28, 31, 35, .5)`) and **menu sheet** (`0 24px 40px -24px rgba(28, 31, 35, .5)`).
+- **Dialog** (`box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .6)`) over a `rgba(20, 22, 25, .62)` backdrop; the lightbox is a near-opaque `rgba(14, 16, 18, .96)` field.
+- **Field focus** (`box-shadow: 0 0 0 3px rgba(28, 31, 35, .12)`; on anthracite `0 0 0 3px rgba(255, 255, 255, .15)`).
+- **Admin login** (`box-shadow: 0 20px 50px -30px rgba(0, 0, 0, .5)`).
+
+### Shapes
+
+Square where it is built, round where it is touched. Every container is square (`corp-square`): cards, media wells, the dialog, the capacity box, the empty state, the dark form, gallery tiles and the admin login. Controls are pills (`corp-pill`): buttons, contact links, tags, application chips. Discs (`corp-round`) hold the card go-arrow (38px), the close button (44px) and the lightbox arrows (52px). Fields round at 6px. Diagonals carry the identity: the hero wedge (`polygon(0 18%, 100% 100%, 0 100%)`), the capacity box's 90px corner triangle, the service-card notch, the angled heading bar. Icons are inline 24×24 SVG line drawings in `currentColor` with round caps: 1.75 stroke at 18–20px, 1.5 at 28–32px in the strip, 1.1–1.3 at 46–84px in media wells. Linework is drawn at white 12–34% opacity with one red dimension line at 70%.
+
+#### Named Rules
+**The Red Top Rule.** A square container that is a destination shows a logo-red rule along its top edge: 3px, drawn left to right on hover, for quick and service cards; 3px permanent on the business-lines strip and the facts list; 4px permanent on the dialog, the dark quote form, the footer and the admin login.
+
+**The Linework Fallback Rule.** Until a real Revelco photograph is uploaded, a media slot shows vector engineering linework or a large line icon on anthracite 2, never a stock photo.
+
+### Components
+
+#### Buttons
+- **Shape:** pill, 52px tall with 26px side padding (44px / 20px small), 10px icon gap, 1.5px border.
+- **Primary:** `corp-red` fill, white Montserrat 700 15px; hover deepens to `corp-red-deep` and the trailing arrow nudges 3px right.
+- **Ghost (on anthracite):** 60% white border, white text; hover full white border and an 8% white wash.
+- **Line (on light):** `corp-gray-2` border, anthracite text; hover borders anthracite.
+- **Text button:** "Ampliar información" in `corp-red` Montserrat 700 15px with a trailing arrow, at the foot of each service card.
+- **Press / focus / busy:** press scales to .98 in 150ms; focus is a 2px `corp-red-logo` outline at 3px offset; disabled shows 65% opacity and a progress cursor.
+
+#### Business-lines strip (signature)
+Four cells on anthracite under a 3px logo-red top rule, closing the hero: a 32px white line icon beside a Montserrat 600 15px label, cells divided by `corp-line-dark`; hover lifts a cell to `corp-anth-3`. Each links to its service card.
+
+#### Cards / Containers
+- **Quick card:** white, square, a 180px anthracite-2 media well over a 24px body with a 21px title, a 15.5px description and a 38px go disc bottom-right; hover lifts 4px, draws the red top rule and fills the disc anthracite. The red variant (`corp-quick-card-red`) is all action red with a white icon, title and white disc.
+- **Service card:** white, square, media well (min 260px; drafting grid and 84px white icon when no photo; a logo-red notch bottom-left) beside a 30/28px body: 22px title, description, red checks list and the text button. Hover draws the red top rule and zooms the photo to 1.04.
+- **Capacity box:** anthracite, square, 36/34px padding, a 90px logo-red corner triangle top-right, white title and red check list.
+- **Empty state:** anthracite, square, min 380px, linework fading in from the right, white title, `corp-on-dark-2` text and a primary button asking for references.
+
+#### Dialog
+Native `<dialog>`, white, square, up to 640px, a 4px logo-red top rule, 40/36px padding, a 44px light close disc; opens with a 350ms rise and scale from .98.
+
+#### Project grid and project page
+- **Project card:** a square 4:3 media well with a status pill tag (anthracite at 86%, red for "En desarrollo") top-left, then a 21px name and a location line with a pin icon; hover zooms the photo and turns the name red.
+- **Project page:** dark hero with breadcrumbs, title and location; a description beside a facts list (`<dl>` under a 3px red rule, rows divided by hairlines, uppercase 13px labels over 18px values); a gallery of square tiles; a line "Todos los proyectos" and a red "Solicitar información" at the foot.
+- **Lightbox:** full-viewport near-opaque dialog, photo contained, 52px translucent white discs for previous and next (moved to the bottom under 640px), a counter, Escape and arrow keys.
+
+#### Inputs / Fields
+- **Style:** white, 1.5px `corp-gray-2` border, 6px corners, 13/14px padding, Roboto 16px; labels above in Montserrat 600 14px anthracite; selects draw a logo-gray chevron.
+- **Focus:** border turns anthracite with a 3px anthracite halo at 12% (white border and white halo on the dark form).
+- **Error / success:** invalid fields border in logo red; status text reads `corp-red` (a light red on the dark form) or `corp-ok`.
+
+#### Quote form on anthracite
+The materials quote form sits on `corp-anth-2` under a 4px logo-red rule, square, with anthracite fields bordered `corp-anth-3`, white input text and `corp-on-dark` labels. The contact form beside it uses `corp-light`.
+
+#### Navigation
+Logo (mark plus "Revelco" in Montserrat 500 26px) left; Montserrat 600 14.5px anthracite links with a 2px logo-red underline that draws in on hover and for the section in view; a small red CTA. Under 960px a 46px menu button opens a full-width white sheet that slides down 8px; links run 17px with hairlines; Escape closes it.
+
+#### Footer
+Anthracite under a 4px logo-red rule: brand and description, site links, location and contact pills bordered `corp-anth-3`, and a legal row over a `corp-line-dark` hairline.
+
+#### Administrator (Operate surface)
+A working tool, not a page: `corp-light` ground, a sticky white bar with the mark, tabs at 6px corners (the active one anthracite), white cards at 8px with hairline borders and 22px padding, standard fields at 6px, red pill buttons 42px tall, quiet and danger variants, green and red flash notices at 6px, and 16:9 thumbnails with a dashed empty state. The login box is the one square container with a 4px red top rule. Roboto 15px throughout, Montserrat for headings and buttons.
+
+#### Motion
+- **Easing:** `cubic-bezier(.16, 1, .3, 1)` for every transition and entrance.
+- **State:** color and border changes 200ms; press 150ms; arrow nudges 300ms; card lift 350ms; top-rule and nav underline draw 300–400ms; photo zoom 800ms.
+- **Hero entrance:** copy rises 18px over 900ms, staggered 100ms; the wedge grows from its corner over 1.1s after 150ms; the main linework draws over 2.4s after 300ms.
+- **Reveal:** blocks fade up from 16px over 700ms once, at 12% in view, staggered 70ms up to four siblings.
+- **Reduced motion:** no entrance, reveal, wedge, line drawing, dialog pop, card lift or zoom; smooth scrolling off.
+
+### Do's and Don'ts
+
+#### Do:
+- **Do** keep containers square and give destinations a logo-red top rule (3px on hover for cards, 4px permanent for dialogs, the dark form and the footer).
+- **Do** use action red `corp-red` for buttons and logo red `corp-red-logo` for the wedge, rules, bars, notches and icons.
+- **Do** alternate anthracite bands with white and `corp-light` ground.
+- **Do** show vector engineering linework or a line icon on anthracite 2 where a real Revelco photo is missing.
+- **Do** set headings, controls and labels in Montserrat and reading text in Roboto, in sentence case.
+- **Do** keep the administrator plain: light ground, white 8px cards, standard controls.
+
+#### Don't:
+- **Don't** round cards, media wells, dialogs or bands; the only radii are pill controls, discs, 6px fields and the admin's 8px cards.
+- **Don't** fill buttons with logo red or set text in it; don't use action red for wedges or rules.
+- **Don't** present stock or generic imagery as Revelco's work, or invent projects, figures or certifications to fill a slot.
+- **Don't** add a stock-photo slider or a row of icon boxes in place of the anthracite hero and business-lines strip.
+- **Don't** set spaced uppercase labels above headings as eyebrows.
+- **Don't** use hard offset shadows; card shadows stay soft and low.
+- **Don't** mix in the portal's Segoe UI or the studio's Inter, navy or 14px frames.
+- **Don't** recolor or restyle the Revelco symbol.

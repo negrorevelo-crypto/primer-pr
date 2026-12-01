@@ -152,7 +152,7 @@ h2 { font-size: clamp(32px, 3.8vw, 50px); font-weight: 800; letter-spacing: -.03
 .empresa h3 + p { margin-top: 10px; color: var(--text-2); }
 .mv { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
 .capacity { display: grid; gap: 20px; }
-.cap-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r); }
+.cap-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0; }
 .cap-box { position: relative; background: var(--anth); color: var(--on-dark); padding: 36px 34px; border-radius: 0; overflow: hidden; }
 .cap-box::after { content: ""; position: absolute; right: 0; top: 0; width: 90px; height: 90px; background: var(--red-logo); clip-path: polygon(100% 0, 100% 100%, 0 0); }
 .cap-box h3 { margin: 0 0 22px; color: #fff; font-size: 21px; padding-right: 60px; }
@@ -236,7 +236,7 @@ h2 { font-size: clamp(32px, 3.8vw, 50px); font-weight: 800; letter-spacing: -.03
 .apps li { padding: 9px 14px; border: 1px solid var(--line-dark); border-radius: 999px; font-size: 14.5px; color: var(--on-dark); }
 
 /* Formularios */
-.form { display: grid; gap: 20px; padding: clamp(24px, 3vw, 40px); background: var(--light); border-radius: var(--r); }
+.form { display: grid; gap: 20px; padding: clamp(24px, 3vw, 40px); background: var(--light); border-radius: 0; }
 .form h3 { font-size: 22px; font-weight: 800; }
 .form-dark { background: var(--anth-2); border-top: 4px solid var(--red-logo); border-radius: 0; }
 .form-dark h3 { color: #fff; }

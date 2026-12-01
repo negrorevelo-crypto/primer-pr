@@ -10,7 +10,7 @@
           "portal/public/assets/subasta.css"
         ],
         "createdAt": "2026-11-26T18:35:59.682Z",
-        "reason": "Claude: la réplica reproduce la tipografía de la plataforma real vista en la grabación del usuario; fidelidad del simulador"
+        "reason": "Claude: la r\u00e9plica reproduce la tipograf\u00eda de la plataforma real vista en la grabaci\u00f3n del usuario; fidelidad del simulador"
       },
       {
         "rule": "design-system-font",
@@ -19,7 +19,7 @@
           "aturitmo/public/assets/app.css"
         ],
         "createdAt": "2026-11-28T16:47:29.393Z",
-        "reason": "Claude: DESIGN.md describe el portal Revelco; SumaRitmo es otra marca con su propia tipografía"
+        "reason": "Claude: DESIGN.md describe el portal Revelco; SumaRitmo es otra marca con su propia tipograf\u00eda"
       },
       {
         "rule": "design-system-font",
@@ -28,34 +28,7 @@
           "aturitmo/public/assets/landing.css"
         ],
         "createdAt": "2026-11-28T16:47:29.399Z",
-        "reason": "Claude: DESIGN.md describe el portal Revelco; SumaRitmo es otra marca con su propia tipografía"
-      },
-      {
-        "rule": "design-system-font",
-        "value": "sofia sans",
-        "files": [
-          "revelco/public/assets/css/site.css"
-        ],
-        "createdAt": "2026-11-30T20:46:07.041Z",
-        "reason": "Claude: new Revelco studio world (blueprint direction chosen by user); DESIGN.md currently documents only the portal"
-      },
-      {
-        "rule": "design-system-font",
-        "value": "sofia sans semi condensed",
-        "files": [
-          "revelco/public/assets/css/site.css"
-        ],
-        "createdAt": "2026-11-30T20:46:07.049Z",
-        "reason": "Claude: new Revelco studio world (blueprint direction chosen by user); DESIGN.md currently documents only the portal"
-      },
-      {
-        "rule": "design-system-font",
-        "value": "sofia sans condensed",
-        "files": [
-          "revelco/public/assets/css/site.css"
-        ],
-        "createdAt": "2026-11-30T20:46:07.057Z",
-        "reason": "Claude: new Revelco studio world (blueprint direction chosen by user); DESIGN.md currently documents only the portal"
+        "reason": "Claude: DESIGN.md describe el portal Revelco; SumaRitmo es otra marca con su propia tipograf\u00eda"
       },
       {
         "rule": "design-system-font",
@@ -101,6 +74,24 @@
         ],
         "createdAt": "2026-12-01T22:37:05.260Z",
         "reason": "Claude: hero laptop/phone cross-fade carousel keeps inactive project screenshots at opacity 0 by design"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "inter",
+        "files": [
+          "revelco/public/index.html"
+        ],
+        "createdAt": "2026-12-01T22:37:52.035Z",
+        "reason": "User brand brief pins Inter / Montserrat; DESIGN.md will be updated after review"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "montserrat",
+        "files": [
+          "revelco/public/index.html"
+        ],
+        "createdAt": "2026-12-01T22:37:52.044Z",
+        "reason": "User brand brief pins Inter / Montserrat; DESIGN.md will be updated after review"
       }
     ]
   }

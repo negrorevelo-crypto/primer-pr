@@ -43,6 +43,7 @@
     'p3.alt': 'Screen calibrator of the training portal',
     'pend': 'Coming soon',
     'pend.kind': 'Case study in progress',
+    'work.soon': 'Coming soon: Charlie &amp; Co, Tinto o Miedo and Akkos.',
 
     'svc.title': 'Our services',
     'svc.lede': 'End-to-end digital solutions: from a corporate website to the software your company runs on.',
@@ -81,10 +82,10 @@
     'v1.d': 'We work in English and Spanish, and your sites can ship in both.',
     'v2.t': 'On your hours',
     'v2.d': 'Colombia runs on UTC−5 all year: the same working day as much of the United States.',
-    'v3.t': 'One team',
-    'v3.d': 'The people who design your project are the people who build it. No middlemen.',
+    'v3.t': 'Design and development together',
+    'v3.d': 'The same team designs and builds your project, start to finish.',
     'v4.t': 'Corporate trust',
-    'v4.d': 'Contracts, invoicing and the backing of an incorporated Colombian company.',
+    'v4.d': 'The backing of Revelco S.A.S., an incorporated Colombian company.',
 
     'ct.title': "Let's talk about your project",
     'ct.lede': "Tell us what you need and we'll reply with questions or a first proposal.",

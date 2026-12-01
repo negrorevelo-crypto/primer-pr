@@ -152,7 +152,7 @@ page_head([
 <?php else: ?>
             <?= icon($s['icono'] ?? 'layers', 'ico svc-ico') ?>
 <?php endif; ?>
-            <span class="svc-n"><?= sprintf('%02d', $i + 1) ?></span>
+            <span class="svc-n" aria-hidden="true"></span>
           </div>
           <div class="svc-body">
             <h3><?= h($s['titulo']) ?></h3>
@@ -198,9 +198,8 @@ page_head([
           <div class="proj-media"><?php if ($pimg): ?><img src="<?= h($pimg) ?>" alt="<?= h($p['nombre']) ?>" loading="lazy"><?php else: ?><?= icon('image', 'ico') ?><?php endif; ?>
             <span class="tag<?= ($p['estado'] ?? '') === 'En desarrollo' ? ' tag-live' : '' ?>"><?= h($p['estado'] ?? 'Ejecutado') ?></span></div>
           <div class="proj-body">
-            <p class="proj-type"><?= h($p['tipo'] ?? '') ?></p>
             <h3><?= h($p['nombre']) ?></h3>
-            <p class="proj-loc"><?= icon('pin') ?><?= h($p['ubicacion'] ?? '') ?></p>
+            <p class="proj-loc"><?= icon('pin') ?><?= h($p['ubicacion'] ?? '') ?><?= !empty($p['tipo']) ? '<span class="sep" aria-hidden="true">·</span>' . h($p['tipo']) : '' ?></p>
           </div>
         </a>
 <?php endforeach; ?>
@@ -224,7 +223,7 @@ page_head([
 <?php if ($matImg): ?>
       <img src="<?= h($matImg) ?>" alt="" loading="lazy">
 <?php else: ?>
-      <?= plant_drawing('linework mat-lines') ?>
+      <?= stockpile_drawing('linework mat-lines') ?>
 <?php endif; ?>
     </div>
     <div class="wrap mat-in">
@@ -263,7 +262,7 @@ page_head([
             </select>
           </label>
           <label class="field"><span>Cantidad aproximada (m³)</span><input name="cantidad" inputmode="decimal" maxlength="40"></label>
-          <label class="field"><span>Lugar de entrega</span><input name="lugar" maxlength="160" placeholder="Municipio o dirección de obra"></label>
+          <label class="field"><span>Lugar de entrega</span><input name="lugar" maxlength="160" placeholder="Municipio u obra"></label>
         </div>
         <label class="field"><span>Detalles</span><textarea name="mensaje" rows="3" maxlength="3000" placeholder="Fecha estimada, frecuencia de despacho u otros requisitos"></textarea></label>
         <label class="hp" aria-hidden="true">Sitio web<input name="website" tabindex="-1" autocomplete="off"></label>

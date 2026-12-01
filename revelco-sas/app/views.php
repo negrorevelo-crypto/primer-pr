@@ -57,6 +57,27 @@ function plant_drawing(string $class = 'linework'): string
         . '</svg>';
 }
 
+/** Segunda ilustración: pilas de material, zaranda y corte del terreno (sección Materiales). */
+function stockpile_drawing(string $class = 'linework'): string
+{
+    return '<svg class="' . h($class) . '" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'
+        . '<g class="lw-far"><path d="M0 250 180 190 320 230 470 170 640 220 800 160 980 215 1200 175"/></g>'
+        . '<g class="lw-main">'
+        . '<path d="M60 330 200 230 340 330"/><path d="M110 300h180M150 272h100"/>'
+        . '<path d="M300 330 470 200 640 330"/><path d="M350 300h240M400 262h140M440 232h60"/>'
+        // zaranda (criba) inclinada sobre patas
+        . '<path d="M720 200 940 250M720 216 940 266M720 200v16M940 250v16"/><path d="M760 222v108M900 258v72M760 280h140"/>'
+        . '<path d="M745 205l10 15M790 215l10 15M835 225l10 15M880 236l10 15"/>'
+        // pila bajo la zaranda y pila final
+        . '<path d="M930 330 1010 268 1090 330"/><path d="M1060 330 1130 280 1200 330"/>'
+        . '<path d="M0 330h1200"/>'
+        . '</g>'
+        // corte del terreno con estratos
+        . '<g class="lw-strata"><path d="M0 352h1200M0 374h1200M0 394h1200"/><path d="M80 352l-12 22M260 352l-12 22M440 352l-12 22M620 352l-12 22M800 352l-12 22M980 352l-12 22M1160 352l-12 22"/><path d="M170 374l-10 20M350 374l-10 20M530 374l-10 20M710 374l-10 20M890 374l-10 20M1070 374l-10 20"/></g>'
+        . '<g class="lw-dim"><path d="M300 175h340M300 167v16M640 167v16"/></g>'
+        . '</svg>';
+}
+
 function page_head(array $meta): void
 {
     $c = content();

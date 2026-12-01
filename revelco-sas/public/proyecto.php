@@ -44,7 +44,6 @@ page_head([
     <div class="hero-wedge" aria-hidden="true"></div>
     <div class="wrap phero-in">
       <nav class="crumbs" aria-label="Ruta"><a href="<?= h($home) ?>">Inicio</a><span aria-hidden="true">/</span><a href="<?= h($home . '#proyectos') ?>">Proyectos</a></nav>
-      <p class="proj-type"><?= h($p['tipo'] ?? '') ?></p>
       <h1><?= h($p['nombre']) ?></h1>
       <p class="proj-loc"><?= icon('pin') ?><?= h($p['ubicacion'] ?? '') ?></p>
     </div>

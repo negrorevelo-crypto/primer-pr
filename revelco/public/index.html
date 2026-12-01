@@ -1,369 +1,284 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Revelco — Websites &amp; apps, designed and built</title>
-  <meta name="description" content="Revelco designs and builds websites and web apps for businesses in the US and Latin America, in English and Spanish, from first sketch to launch.">
-  <meta name="theme-color" content="#12396b">
+  <title>Revelco Digital — Transformamos ideas en soluciones digitales</title>
+  <meta name="description" content="Revelco Digital diseña y desarrolla páginas web, aplicaciones, software empresarial, inteligencia de negocios y automatización para empresas en Latinoamérica y Estados Unidos.">
+  <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://revelco.com.co/">
-  <link rel="alternate" hreflang="en" href="https://revelco.com.co/">
-  <link rel="alternate" hreflang="es" href="https://revelco.com.co/?lang=es">
-  <meta property="og:title" content="Revelco — Websites & apps, designed and built">
-  <meta property="og:description" content="We draw it first, then we build it. Bilingual websites and web apps for US and Latin American businesses.">
+  <link rel="alternate" hreflang="es" href="https://revelco.com.co/">
+  <link rel="alternate" hreflang="en" href="https://revelco.com.co/?lang=en">
+  <meta property="og:title" content="Revelco Digital — Transformamos ideas en soluciones digitales">
+  <meta property="og:description" content="Diseño, desarrollo y soluciones digitales. Una empresa de Revelco.">
   <meta property="og:image" content="https://revelco.com.co/assets/img/og-revelco.jpg">
   <meta property="og:type" content="website">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/sofia-sans-semi-condensed-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/sofia-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css?v=20261130">
-  <script src="assets/js/i18n.js?v=20261130"></script>
+  <link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css?v=20261201">
+  <script src="assets/js/i18n.js?v=20261201"></script>
 </head>
 <body>
-  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+  <a class="skip" href="#main" data-i18n="skip">Saltar al contenido</a>
 
-  <header class="bar" id="top">
-    <a class="brand" href="#top" aria-label="Revelco, home">
-      <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="69" cy="32" r="25" fill="#8a8a8a"/><circle cx="32" cy="68" r="25" fill="#8a8a8a"/><path d="M65 34 36 66" stroke="#e31e24" stroke-width="35" stroke-linecap="round"/><circle cx="32" cy="31" r="17.5" fill="#231f20" stroke="#8a8a8a" stroke-width="3"/><circle cx="69" cy="68" r="17.5" fill="#231f20" stroke="#8a8a8a" stroke-width="3"/></svg>
-      <span>Revelco</span>
-    </a>
-    <nav class="nav" aria-label="Main">
-      <a href="#services" data-i18n="nav.services">Services</a>
-      <a href="#work" data-i18n="nav.work">Work</a>
-      <a href="#process" data-i18n="nav.process">Process</a>
-    </nav>
-    <div class="bar-end">
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-lang="en" aria-pressed="true">EN</button>
-        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 100 100"><circle cx="69" cy="32" r="25" fill="#8a8a8a"/><circle cx="32" cy="68" r="25" fill="#8a8a8a"/><path d="M65 34 36 66" stroke="#e31e24" stroke-width="35" stroke-linecap="round"/><circle cx="32" cy="31" r="17.5" fill="#231f20" stroke="#8a8a8a" stroke-width="3"/><circle cx="69" cy="68" r="17.5" fill="#231f20" stroke="#8a8a8a" stroke-width="3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="m7 15 4-4 3 3 5-6"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 10.5a1.5 1.5 0 0 0 1.5 1.2h8.3a1.5 1.5 0 0 0 1.5-1.1L21 8H6.3"/><circle cx="10" cy="19.5" r="1.2"/><circle cx="17" cy="19.5" r="1.2"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 19l7-7-3-3-7 7-1 4z"/><path d="m16 9 3 3M5 21h6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.8a3.2 3.2 0 0 1 0 6.4M18 14.4c1.8.9 3 2.9 3 5.6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12 2.3 2.3 4.2-4.6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+
+  <header class="top" id="inicio">
+    <div class="wrap top-in">
+      <a class="logo" href="#inicio" aria-label="Revelco Digital, inicio">
+        <svg class="logo-mark" aria-hidden="true"><use href="#mark"/></svg>
+        <span class="logo-word">Revelco<small>DIGITAL</small></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="#servicios" data-i18n="nav.services">Servicios</a>
+        <a href="#proyectos" data-i18n="nav.work">Proyectos</a>
+        <a href="#como-trabajamos" data-i18n="nav.process">Cómo trabajamos</a>
+        <a href="#nosotros" data-i18n="nav.about">Nosotros</a>
+        <a href="#contacto" data-i18n="nav.contact">Contacto</a>
+      </nav>
+      <div class="top-end">
+        <div class="lang" role="group" aria-label="Idioma" data-i18n-aria="lang.label">
+          <button type="button" data-lang="es" aria-pressed="true">ES</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="btn btn-red btn-sm top-cta" href="#contacto"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="cta.talk">Hablemos de tu proyecto</span></a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú" data-i18n-aria="nav.open"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
       </div>
-      <a class="btn btn-red btn-sm" href="#brief" data-i18n="nav.cta">Start a project</a>
     </div>
   </header>
 
   <main id="main">
-    <!-- A-01 · Hero sheet -->
-    <section class="sheet hero" id="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <h1 id="hero-title" data-i18n="hero.title">Websites and apps, drawn first, then built.</h1>
-        <p class="lede" data-i18n="hero.lede">Revelco designs and builds websites and web apps for businesses in the US and Latin America. In English and Spanish, from the first sketch to launch day.</p>
-        <div class="actions">
-          <a class="btn btn-red" href="#brief"><span data-i18n="hero.cta">Start your project</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn-line" href="#work" data-i18n="hero.work">See the work</a>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-in">
+        <div class="hero-copy">
+          <h1 id="hero-title" data-i18n="hero.title">Transformamos ideas en <em>soluciones digitales</em></h1>
+          <p class="lede" data-i18n="hero.lede">Diseñamos y desarrollamos páginas web, aplicaciones y software empresarial a la medida de tus objetivos. En español y en inglés, de la primera idea al lanzamiento.</p>
+          <div class="actions">
+            <a class="btn btn-red" href="#contacto"><span data-i18n="cta.talk">Hablemos de tu proyecto</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-line" href="#proyectos" data-i18n="hero.work">Ver proyectos</a>
+          </div>
         </div>
-        <ul class="hero-notes">
-          <li data-i18n="hero.n1">Bilingual EN / ES</li>
-          <li data-i18n="hero.n2">US time zones</li>
-          <li data-i18n="hero.n3">Design and code under one roof</li>
+
+        <div class="devices" aria-label="Proyectos reales de Revelco Digital en computador y celular" data-i18n-aria="hero.devices">
+          <div class="laptop">
+            <div class="screen">
+              <img src="assets/img/work/chelart-desktop.webp" width="1600" height="1000" alt="" class="is-on">
+              <img src="assets/img/work/sumaritmo-desktop.webp" width="1600" height="1000" alt="">
+              <img src="assets/img/work/calibrador.webp" width="1600" height="1000" alt="">
+            </div>
+            <div class="base" aria-hidden="true"></div>
+          </div>
+          <div class="phone">
+            <div class="phone-screen">
+              <img src="assets/img/work/chelart-mobile.webp" width="600" height="1299" alt="" class="is-on">
+              <img src="assets/img/work/sumaritmo-app.webp" width="600" height="1066" alt="">
+              <img src="assets/img/work/portal-login.webp" width="1600" height="1000" alt="" class="crop">
+            </div>
+          </div>
+          <p class="now"><span class="dot" aria-hidden="true"></span><span data-now>Chelart Construction</span></p>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <ul class="caps" aria-label="Capacidades" data-i18n-aria="caps.label">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg><span data-i18n="caps.1">Diseño web</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg><span data-i18n="caps.2">Aplicaciones</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg><span data-i18n="caps.3">Software empresarial</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg><span data-i18n="caps.4">Inteligencia de negocios</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg><span data-i18n="caps.5">Automatización e IA</span></li>
         </ul>
       </div>
-
-      <figure class="drawing" aria-label="A website and a phone app being drafted, then filled with a real project" data-i18n-aria="hero.figure">
-        <div class="frame frame-desk">
-          <div class="dim dim-top" aria-hidden="true"><span>1440</span></div>
-          <div class="dim dim-left" aria-hidden="true"><span>900</span></div>
-          <svg class="line" aria-hidden="true" preserveAspectRatio="none"><rect width="100%" height="100%" pathLength="1"/></svg>
-          <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><b class="url">chelart.com</b></div>
-          <div class="fill">
-            <img src="assets/img/work/chelart-desktop.webp" width="1600" height="1000" alt="" data-slide="0">
-            <img src="assets/img/work/sumaritmo-desktop.webp" width="1600" height="1000" alt="" data-slide="1">
-            <img src="assets/img/work/calibrador.webp" width="1600" height="1000" alt="" data-slide="2">
-          </div>
-          <div class="wire" aria-hidden="true"><i class="w1"></i><i class="w2"></i><i class="w3"></i><i class="w4"></i><i class="w5"></i></div>
-        </div>
-        <div class="frame frame-phone">
-          <div class="dim dim-right" aria-hidden="true"><span>390</span></div>
-          <svg class="line" aria-hidden="true" preserveAspectRatio="none"><rect width="100%" height="100%" rx="22" pathLength="1"/></svg>
-          <div class="fill">
-            <img src="assets/img/work/chelart-mobile.webp" width="600" height="1299" alt="" data-slide="0">
-            <img src="assets/img/work/sumaritmo-app.webp" width="600" height="1066" alt="" data-slide="1">
-            <img src="assets/img/work/portal-login.webp" width="1600" height="1000" alt="" data-slide="2" class="crop-right">
-          </div>
-        </div>
-        <figcaption class="view-tag">
-          <span class="bubble" aria-hidden="true">1</span>
-          <span><b class="view-name" data-slide-name>Chelart Construction</b><small data-i18n="hero.tag">Detail · built and live</small></span>
-        </figcaption>
-      </figure>
-
-      <dl class="titleblock" aria-label="Sheet information">
-        <div class="tb-cell tb-logo"><dt class="sr" data-i18n="tb.studio">Studio</dt><dd>Revelco</dd></div>
-        <div class="tb-cell"><dt data-i18n="tb.project">Project</dt><dd data-i18n="tb.projectv">Your website or app</dd></div>
-        <div class="tb-cell"><dt data-i18n="tb.sheet">Sheet</dt><dd>A-01</dd></div>
-        <div class="tb-cell"><dt data-i18n="tb.scale">Scale</dt><dd>1:1</dd></div>
-        <div class="tb-cell"><dt data-i18n="tb.rev">Rev</dt><dd>2026.11</dd></div>
-        <div class="tb-cell tb-lang"><dt data-i18n="tb.lang">Language</dt><dd><span class="lang lang-tb" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="es" aria-pressed="false">ES</button></span></dd></div>
-        <div class="tb-cell tb-coords" aria-hidden="true"><dt>X / Y</dt><dd><span data-x>0000</span> · <span data-y>0000</span></dd></div>
-      </dl>
-      <div class="crosshair" aria-hidden="true"><i class="ch-x"></i><i class="ch-y"></i></div>
     </section>
 
-    <!-- A-02 · Services as a schedule -->
-    <section class="sheet services" id="services" aria-labelledby="services-title">
-      <header class="sheet-head">
-        <h2 id="services-title" data-i18n="svc.title">What we build</h2>
-        <p data-i18n="svc.lede">One studio for the whole job: we plan it, design it, write the code, put it online on your domain and keep it running.</p>
-        <span class="sheet-no" aria-hidden="true">A-02</span>
-      </header>
+    <section class="section work" id="proyectos" aria-labelledby="work-title">
+      <div class="wrap work-in">
+        <div class="work-head reveal">
+          <h2 id="work-title" data-i18n="work.title">Conoce nuestros proyectos</h2>
+          <p data-i18n="work.lede">Una selección de sitios y aplicaciones que diseñamos y desarrollamos para empresas de distintos sectores.</p>
+          <div class="car-ctrl">
+            <button type="button" class="round" data-car="prev" aria-label="Proyecto anterior" data-i18n-aria="work.prev"><svg class="ico" aria-hidden="true"><use href="#i-left"/></svg></button>
+            <button type="button" class="round" data-car="next" aria-label="Proyecto siguiente" data-i18n-aria="work.next"><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></button>
+          </div>
+        </div>
 
-      <div class="schedule" role="table" aria-label="Schedule of services" data-i18n-aria="svc.table">
-        <div class="row head" role="row">
-          <span role="columnheader" data-i18n="svc.c1">Mark</span>
-          <span role="columnheader" data-i18n="svc.c2">Item</span>
-          <span role="columnheader" data-i18n="svc.c3">What you get</span>
-          <span role="columnheader" data-i18n="svc.c4">Built in</span>
+        <div class="carousel" tabindex="0" aria-label="Proyectos" data-i18n-aria="work.list">
+          <article class="proj">
+            <div class="shot"><img src="assets/img/work/chelart-desktop.webp" width="1600" height="1000" loading="lazy" alt="Página de inicio de Chelart Construction" data-i18n-alt="p1.alt"></div>
+            <h3>Chelart Construction</h3>
+            <p class="kind" data-i18n="p1.kind">Sitio web bilingüe · Florida, EE. UU.</p>
+            <p data-i18n="p1.body">Sitio para una empresa de remodelación que convierte visitas en solicitudes de cotización, con cotizador guiado y panel privado.</p>
+          </article>
+          <article class="proj">
+            <div class="shot"><img src="assets/img/work/sumaritmo-desktop.webp" width="1600" height="1000" loading="lazy" alt="Página de SumaRitmo" data-i18n-alt="p2.alt"></div>
+            <h3>SumaRitmo</h3>
+            <p class="kind" data-i18n="p2.kind">Aplicación de bienestar · Colombia</p>
+            <p data-i18n="p2.body">App pensada para el celular que registra deporte, sueño y alimentación, y da una sugerencia diaria con su motivo.</p>
+          </article>
+          <article class="proj">
+            <div class="shot"><img src="assets/img/work/calibrador.webp" width="1600" height="1000" loading="lazy" alt="Calibrador de pantalla del portal de entrenamiento" data-i18n-alt="p3.alt"></div>
+            <h3 data-i18n="p3.name">Portal de entrenamiento bursátil</h3>
+            <p class="kind" data-i18n="p3.kind">Plataforma empresarial · Colombia</p>
+            <p data-i18n="p3.body">Simulador para corredores de bolsa con calibración de pantalla, licencias, pagos y resultados por firma.</p>
+          </article>
+          <article class="proj pending">
+            <div class="shot"><span data-i18n="pend">Próximamente</span></div>
+            <h3>Charlie &amp; Co</h3>
+            <p class="kind" data-i18n="pend.kind">Caso en preparación</p>
+          </article>
+          <article class="proj pending">
+            <div class="shot"><span data-i18n="pend">Próximamente</span></div>
+            <h3>Tinto o Miedo</h3>
+            <p class="kind" data-i18n="pend.kind">Caso en preparación</p>
+          </article>
+          <article class="proj pending">
+            <div class="shot"><span data-i18n="pend">Próximamente</span></div>
+            <h3>Akkos</h3>
+            <p class="kind" data-i18n="pend.kind">Caso en preparación</p>
+          </article>
         </div>
-        <div class="row" role="row">
-          <span role="cell" class="mark">W-1</span>
-          <h3 role="cell" data-i18n="svc.w1">Business websites</h3>
-          <p role="cell" data-i18n="svc.w1d">Fast, bilingual sites that explain what you do and turn visits into calls: services, portfolio, reviews and a quote form that lands in your inbox.</p>
-          <span role="cell" class="ex" data-i18n="svc.w1e">Chelart Construction</span>
-        </div>
-        <div class="row" role="row">
-          <span role="cell" class="mark">W-2</span>
-          <h3 role="cell" data-i18n="svc.w2">Web applications</h3>
-          <p role="cell" data-i18n="svc.w2d">Software made for how your business works: user accounts, roles, licenses, payments records, private dashboards and reports.</p>
-          <span role="cell" class="ex" data-i18n="svc.w2e">Broker training portal</span>
-        </div>
-        <div class="row" role="row">
-          <span role="cell" class="mark">A-1</span>
-          <h3 role="cell" data-i18n="svc.a1">Mobile-first apps</h3>
-          <p role="cell" data-i18n="svc.a1d">Apps people open on their phone every day, designed thumb-first, with safe areas, bottom navigation and screens that feel native.</p>
-          <span role="cell" class="ex" data-i18n="svc.a1e">SumaRitmo</span>
-        </div>
-        <div class="row" role="row">
-          <span role="cell" class="mark">S-1</span>
-          <h3 role="cell" data-i18n="svc.s1">Simulators and tools</h3>
-          <p role="cell" data-i18n="svc.s1d">Interactive training, calculators and internal tools that measure what matters, with every screen matched to the real one.</p>
-          <span role="cell" class="ex" data-i18n="svc.s1e">Screen calibrator</span>
-        </div>
-        <div class="row" role="row">
-          <span role="cell" class="mark">D-1</span>
-          <h3 role="cell" data-i18n="svc.d1">Design and prototypes</h3>
-          <p role="cell" data-i18n="svc.d1d">Wireframes and clickable designs you approve before a line of code, so the build has no surprises.</p>
-          <span role="cell" class="ex" data-i18n="svc.d1e">Every project</span>
-        </div>
-        <div class="row" role="row">
-          <span role="cell" class="mark">H-1</span>
-          <h3 role="cell" data-i18n="svc.h1">Launch and care</h3>
-          <p role="cell" data-i18n="svc.h1d">Domain, hosting, HTTPS, email notifications, backups and the small changes that keep a site current after launch.</p>
-          <span role="cell" class="ex" data-i18n="svc.h1e">Every project</span>
-        </div>
+        <div class="dots" aria-hidden="true"></div>
       </div>
     </section>
 
-    <!-- A-03 · Work -->
-    <section class="sheet work" id="work" aria-labelledby="work-title">
-      <header class="sheet-head">
-        <h2 id="work-title" data-i18n="work.title">Built and live</h2>
-        <p data-i18n="work.lede">Real projects, captured from the live code. Each numbered callout is something we designed and built.</p>
-        <span class="sheet-no" aria-hidden="true">A-03</span>
-      </header>
-
-      <article class="detail" id="chelart">
-        <div class="detail-plate">
-          <div class="plate-desk">
-            <svg class="line" aria-hidden="true" preserveAspectRatio="none"><rect width="100%" height="100%" pathLength="1"/></svg>
-            <img src="assets/img/work/chelart-desktop.webp" width="1600" height="1000" loading="lazy" alt="Chelart Construction home page: a Florida home with the headline Your home, thoughtfully cared for" data-i18n-alt="chelart.alt1">
-            <span class="pin" style="left:77%;top:13%">1</span>
-            <span class="pin" style="left:19%;top:85%">2</span>
-          </div>
-          <div class="plate-phone">
-            <svg class="line" aria-hidden="true" preserveAspectRatio="none"><rect width="100%" height="100%" rx="16" pathLength="1"/></svg>
-            <img src="assets/img/work/chelart-mobile.webp" width="600" height="1299" loading="lazy" alt="Chelart Construction on a phone" data-i18n-alt="chelart.alt2">
-            <span class="pin" style="left:50%;top:84%">3</span>
-          </div>
+    <section class="section services" id="servicios" aria-labelledby="svc-title">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <h2 id="svc-title" data-i18n="svc.title">Nuestros servicios</h2>
+          <p data-i18n="svc.lede">Soluciones digitales integrales: desde una página corporativa hasta el software con el que opera tu empresa.</p>
         </div>
-        <div class="detail-text">
-          <h3>Chelart Construction</h3>
-          <p class="where" data-i18n="chelart.where">Repairs and remodeling · Central Florida, US</p>
-          <p data-i18n="chelart.body">A bilingual website for a Florida contractor that turns visitors into quote requests, with a private history of every request.</p>
-          <ol class="callouts">
-            <li data-i18n="chelart.c1">Switches to English or Spanish from the visitor's browser, with a manual EN / ES control.</li>
-            <li data-i18n="chelart.c2">Guided four-step quote form: services, project, timing and contact.</li>
-            <li data-i18n="chelart.c3">Phone layout built for homeowners who browse from the couch.</li>
-            <li data-i18n="chelart.c4">Private admin with every request, email alerts and spam protection.</li>
-          </ol>
-          <p class="stack">PHP · MariaDB · Plesk · EN / ES</p>
-        </div>
-      </article>
-
-      <article class="detail flip" id="sumaritmo">
-        <div class="detail-plate">
-          <div class="plate-desk">
-            <svg class="line" aria-hidden="true" preserveAspectRatio="none"><rect width="100%" height="100%" pathLength="1"/></svg>
-            <img src="assets/img/work/sumaritmo-desktop.webp" width="1600" height="1000" loading="lazy" alt="SumaRitmo landing page with a mountain biker and the headline Tu única competencia eres tú" data-i18n-alt="suma.alt1">
-            <span class="pin" style="left:88%;top:12%">1</span>
-          </div>
-          <div class="plate-phone">
-            <svg class="line" aria-hidden="true" preserveAspectRatio="none"><rect width="100%" height="100%" rx="16" pathLength="1"/></svg>
-            <img src="assets/img/work/sumaritmo-app.webp" width="600" height="1066" loading="lazy" alt="SumaRitmo app on a phone showing today's suggestion" data-i18n-alt="suma.alt2">
-            <span class="pin" style="left:20%;top:40%">2</span>
-            <span class="pin" style="left:62%;top:94%">3</span>
-          </div>
-        </div>
-        <div class="detail-text">
-          <h3>SumaRitmo</h3>
-          <p class="where" data-i18n="suma.where">Multisport and wellness app · Colombia</p>
-          <p data-i18n="suma.body">A phone-first app to log sport, sleep, food and mood, and get one clear suggestion a day, with the reason behind it.</p>
-          <ol class="callouts">
-            <li data-i18n="suma.c1">Landing page that explains the idea in one screen and invites a free pilot.</li>
-            <li data-i18n="suma.c2">Daily suggestion built from simple rules, always with a "why am I seeing this?".</li>
-            <li data-i18n="suma.c3">Share your achievement as a 1080×1920 animated video for Instagram or TikTok.</li>
-            <li data-i18n="suma.c4">Reads watch screenshots and Garmin CSV files right in the browser; nothing is uploaded.</li>
-          </ol>
-          <p class="stack">PHP · MariaDB · JavaScript · OCR</p>
-        </div>
-      </article>
-
-      <article class="detail" id="portal">
-        <div class="detail-plate">
-          <div class="plate-desk">
-            <svg class="line" aria-hidden="true" preserveAspectRatio="none"><rect width="100%" height="100%" pathLength="1"/></svg>
-            <img src="assets/img/work/calibrador.webp" width="1600" height="1000" loading="lazy" alt="Screen calibrator detecting resolution, Windows scale and monitors" data-i18n-alt="portal.alt1">
-            <span class="pin" style="left:57%;top:76%">1</span>
-          </div>
-          <div class="plate-phone plate-wide">
-            <svg class="line" aria-hidden="true" preserveAspectRatio="none"><rect width="100%" height="100%" pathLength="1"/></svg>
-            <img src="assets/img/work/portal-login.webp" width="1600" height="1000" loading="lazy" alt="Training portal sign-in: Train your order entry on your own screen" data-i18n-alt="portal.alt2">
-            <span class="pin" style="left:20%;top:62%">2</span>
-          </div>
-        </div>
-        <div class="detail-text">
-          <h3 data-i18n="portal.name">Broker training portal</h3>
-          <p class="where" data-i18n="portal.where">Stock-exchange training · Colombia</p>
-          <p data-i18n="portal.body">A paid training portal where brokers practice placing orders in a replica of the live trading session, on their own screen.</p>
-          <ol class="callouts">
-            <li data-i18n="portal.c1">Screen calibrator that detects resolution, Windows scaling and every monitor.</li>
-            <li data-i18n="portal.c2">Timed replica of the real session; each attempt measures reaction to confirmation.</li>
-            <li data-i18n="portal.c3">Admin for users, licenses with expiry dates and payments.</li>
-            <li data-i18n="portal.c4">Rankings kept private inside each firm.</li>
-          </ol>
-          <p class="stack">PHP · MySQL · JavaScript · Plesk</p>
-        </div>
-      </article>
-
-      <div class="pending">
-        <article class="pending-sheet" id="charlie">
-          <div class="pending-frame">
-            <svg class="cloud" aria-hidden="true"></svg>
-            <span class="pending-stamp" data-i18n="pend.stamp">Images pending</span>
-          </div>
-          <h3>Charlie &amp; Co</h3>
-          <p data-i18n="pend.body">Case study in progress. Screens and details coming soon.</p>
-        </article>
-        <article class="pending-sheet" id="tinto">
-          <div class="pending-frame">
-            <svg class="cloud" aria-hidden="true"></svg>
-            <span class="pending-stamp" data-i18n="pend.stamp">Images pending</span>
-          </div>
-          <h3>Tinto o Miedo</h3>
-          <p data-i18n="pend.body">Case study in progress. Screens and details coming soon.</p>
-        </article>
+        <ul class="lines">
+          <li class="reveal"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg><h3 data-i18n="s1.t">Diseño web</h3><p data-i18n="s1.d">Páginas corporativas, landing pages y sitios comerciales que explican lo que haces y generan contactos.</p></li>
+          <li class="reveal"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><h3 data-i18n="s2.t">Aplicaciones</h3><p data-i18n="s2.d">Aplicaciones web y móviles, y sistemas empresariales hechos a la medida de tu operación.</p></li>
+          <li class="reveal"><svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg><h3 data-i18n="s3.t">E-commerce</h3><p data-i18n="s3.d">Tiendas virtuales, catálogos y pasarelas de pago para vender y gestionar tu negocio en línea.</p></li>
+          <li class="reveal"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg><h3 data-i18n="s4.t">Software empresarial</h3><p data-i18n="s4.d">ERP, CRM, plataformas administrativas y productos SaaS con usuarios, roles y reportes.</p></li>
+          <li class="reveal"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg><h3 data-i18n="s5.t">Inteligencia de negocios</h3><p data-i18n="s5.d">Dashboards, análisis de datos y sistemas de información para decidir con cifras claras.</p></li>
+          <li class="reveal"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg><h3 data-i18n="s6.t">Automatización</h3><p data-i18n="s6.d">Integraciones entre sistemas, agentes de IA y automatización de procesos para ahorrar tiempo.</p></li>
+          <li class="reveal"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg><h3 data-i18n="s7.t">Diseño UX/UI</h3><p data-i18n="s7.d">Diseño de interfaces y experiencia de usuario, con prototipos que apruebas antes de desarrollar.</p></li>
+          <li class="reveal more"><h3 data-i18n="s8.t">¿Tienes otra idea?</h3><p data-i18n="s8.d">Si no está en la lista, cuéntanos. Lo evaluamos contigo.</p><a class="link" href="#contacto"><span data-i18n="cta.talk">Hablemos de tu proyecto</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        </ul>
       </div>
     </section>
 
-    <!-- A-04 · Process -->
-    <section class="sheet process" id="process" aria-labelledby="process-title">
-      <header class="sheet-head">
-        <h2 id="process-title" data-i18n="proc.title">How a project gets built</h2>
-        <p data-i18n="proc.lede">Four stages, the same order every time. You approve each one before the next begins.</p>
-        <span class="sheet-no" aria-hidden="true">A-04</span>
-      </header>
-      <ol class="sequence">
-        <li>
-          <span class="node" aria-hidden="true"></span>
-          <h3 data-i18n="proc.s1">Brief</h3>
-          <p data-i18n="proc.s1d">A call in English or Spanish. We learn your business, your customers and what the site or app must do.</p>
-        </li>
-        <li>
-          <span class="node" aria-hidden="true"></span>
-          <h3 data-i18n="proc.s2">Drawings</h3>
-          <p data-i18n="proc.s2d">Wireframes, then the visual design, on desktop and phone. Nothing is coded until you sign off.</p>
-        </li>
-        <li>
-          <span class="node" aria-hidden="true"></span>
-          <h3 data-i18n="proc.s3">Build</h3>
-          <p data-i18n="proc.s3d">We write the code and share a live preview link on our server, so you see real progress, not slides.</p>
-        </li>
-        <li>
-          <span class="node" aria-hidden="true"></span>
-          <h3 data-i18n="proc.s4">Launch and care</h3>
-          <p data-i18n="proc.s4d">We move it to your domain with HTTPS, test forms and email, and stay on for changes.</p>
-        </li>
-      </ol>
-
-      <aside class="notes" aria-labelledby="notes-title">
-        <h3 id="notes-title" data-i18n="notes.title">General notes</h3>
-        <ol>
-          <li data-i18n="notes.n1">Every site can ship in English and Spanish, with the visitor's language picked automatically.</li>
-          <li data-i18n="notes.n2">Colombia runs on UTC−5 all year: the same clock as US Eastern in winter and Central in summer. Calls happen in your working day.</li>
-          <li data-i18n="notes.n3">The people who design your project are the people who code it. No handoffs, nothing lost in translation.</li>
-          <li data-i18n="notes.n4">Phone layouts are drawn alongside desktop, not squeezed in at the end.</li>
+    <section class="section process" id="como-trabajamos" aria-labelledby="proc-title">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <h2 id="proc-title" data-i18n="proc.title">Cómo trabajamos</h2>
+          <p data-i18n="proc.lede">Un método claro, con tu aprobación en cada etapa.</p>
+        </div>
+        <ol class="steps">
+          <li class="reveal"><span class="n">1</span><h3 data-i18n="st1.t">Descubrimiento</h3><p data-i18n="st1.d">Conocemos tu negocio, tus clientes y lo que la solución debe lograr.</p></li>
+          <li class="reveal"><span class="n">2</span><h3 data-i18n="st2.t">Diseño</h3><p data-i18n="st2.d">Prototipos y diseño visual en computador y celular. Nada se desarrolla sin tu visto bueno.</p></li>
+          <li class="reveal"><span class="n">3</span><h3 data-i18n="st3.t">Desarrollo</h3><p data-i18n="st3.d">Construimos y te compartimos avances reales que puedes probar durante el proceso.</p></li>
+          <li class="reveal"><span class="n">4</span><h3 data-i18n="st4.t">Lanzamiento y soporte</h3><p data-i18n="st4.d">Publicamos, verificamos que todo funcione y seguimos a tu lado para ajustes y mejoras.</p></li>
         </ol>
-      </aside>
+      </div>
     </section>
 
-    <!-- A-05 · Brief (whiteprint) -->
-    <section class="sheet brief" id="brief" aria-labelledby="brief-title">
-      <header class="sheet-head">
-        <h2 id="brief-title" data-i18n="brief.title">Start your project</h2>
-        <p data-i18n="brief.lede">Tell us what you need. We will reply with questions or a first plan.</p>
-        <span class="sheet-no" aria-hidden="true">A-05</span>
-      </header>
+    <section class="band" id="nosotros" aria-labelledby="about-title">
+      <div class="wrap band-in">
+        <div class="reveal">
+          <p class="backed"><svg class="logo-mark" aria-hidden="true"><use href="#mark"/></svg><span data-i18n="about.backed">Una empresa de Revelco</span></p>
+          <h2 id="about-title" data-i18n="about.title">Respaldo empresarial, visión tecnológica</h2>
+          <p class="band-lede" data-i18n="about.lede">Revelco Digital es la división de soluciones digitales de Revelco S.A.S., empresa colombiana de construcción y explotación de agregados. Llevamos a cada proyecto digital la misma disciplina de una obra: planeación, cumplimiento y responsabilidad.</p>
+        </div>
+        <ul class="values">
+          <li class="reveal"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg><div><h3 data-i18n="v1.t">Bilingüe</h3><p data-i18n="v1.d">Trabajamos en español y en inglés, y tus sitios pueden salir en ambos idiomas.</p></div></li>
+          <li class="reveal"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><div><h3 data-i18n="v2.t">En tu horario</h3><p data-i18n="v2.d">Colombia está en UTC−5 todo el año: el mismo horario de buena parte de Estados Unidos.</p></div></li>
+          <li class="reveal"><svg class="ico" aria-hidden="true"><use href="#i-team"/></svg><div><h3 data-i18n="v3.t">Un solo equipo</h3><p data-i18n="v3.d">Quienes diseñan tu proyecto son quienes lo desarrollan. Sin intermediarios.</p></div></li>
+          <li class="reveal"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><div><h3 data-i18n="v4.t">Confianza empresarial</h3><p data-i18n="v4.d">Contratos, facturación y respaldo de una empresa constituida en Colombia.</p></div></li>
+        </ul>
+      </div>
+    </section>
 
-      <form class="brief-form" action="api/brief.php" method="post" novalidate>
-        <fieldset class="field-group">
-          <legend data-i18n="brief.type">What are we building?</legend>
-          <div class="chips">
-            <label class="chip"><input type="checkbox" name="type[]" value="website"><span data-i18n="brief.t1">Website</span></label>
-            <label class="chip"><input type="checkbox" name="type[]" value="webapp"><span data-i18n="brief.t2">Web app</span></label>
-            <label class="chip"><input type="checkbox" name="type[]" value="mobile"><span data-i18n="brief.t3">Mobile app</span></label>
-            <label class="chip"><input type="checkbox" name="type[]" value="redesign"><span data-i18n="brief.t4">Redesign</span></label>
-            <label class="chip"><input type="checkbox" name="type[]" value="unsure"><span data-i18n="brief.t5">Not sure yet</span></label>
+    <section class="section contact" id="contacto" aria-labelledby="contact-title">
+      <div class="wrap contact-in">
+        <div class="contact-copy reveal">
+          <h2 id="contact-title" data-i18n="ct.title">Hablemos de tu proyecto</h2>
+          <p data-i18n="ct.lede">Cuéntanos qué necesitas y te responderemos con preguntas o una primera propuesta.</p>
+          <p class="mail"><span data-i18n="ct.alt">O escríbenos a</span> <a href="mailto:carlos.revelo@revelco.com.co">carlos.revelo@revelco.com.co</a></p>
+        </div>
+        <form class="form reveal" action="api/brief.php" method="post" novalidate>
+          <fieldset>
+            <legend data-i18n="f.type">¿Qué necesitas?</legend>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="type[]" value="website"><span data-i18n="f.t1">Página web</span></label>
+              <label class="chip"><input type="checkbox" name="type[]" value="app"><span data-i18n="f.t2">Aplicación</span></label>
+              <label class="chip"><input type="checkbox" name="type[]" value="ecommerce"><span data-i18n="f.t3">E-commerce</span></label>
+              <label class="chip"><input type="checkbox" name="type[]" value="software"><span data-i18n="f.t4">Software empresarial</span></label>
+              <label class="chip"><input type="checkbox" name="type[]" value="bi"><span data-i18n="f.t5">Inteligencia de negocios</span></label>
+              <label class="chip"><input type="checkbox" name="type[]" value="automation"><span data-i18n="f.t6">Automatización</span></label>
+              <label class="chip"><input type="checkbox" name="type[]" value="unsure"><span data-i18n="f.t7">Aún no lo sé</span></label>
+            </div>
+          </fieldset>
+          <div class="two">
+            <label class="field"><span data-i18n="f.name">Nombre</span><input name="name" autocomplete="name" required maxlength="120"></label>
+            <label class="field"><span data-i18n="f.email">Correo</span><input name="email" type="email" autocomplete="email" required maxlength="160"></label>
+            <label class="field"><span data-i18n="f.company">Empresa (opcional)</span><input name="company" autocomplete="organization" maxlength="160"></label>
+            <label class="field"><span data-i18n="f.size">Tamaño del proyecto</span>
+              <select name="budget">
+                <option value="" data-i18n="f.s0">Elige una opción</option>
+                <option value="small" data-i18n="f.s1">Pequeño: unas pocas páginas</option>
+                <option value="medium" data-i18n="f.s2">Mediano: sitio con formularios o panel</option>
+                <option value="large" data-i18n="f.s3">Grande: aplicación o software a la medida</option>
+                <option value="unsure" data-i18n="f.s4">Aún no lo sé</option>
+              </select>
+            </label>
           </div>
-        </fieldset>
-
-        <div class="grid2">
-          <label class="field"><span data-i18n="brief.name">Your name</span><input name="name" autocomplete="name" required maxlength="120"></label>
-          <label class="field"><span data-i18n="brief.email">Email</span><input name="email" type="email" autocomplete="email" required maxlength="160"></label>
-          <label class="field"><span data-i18n="brief.company">Company <em>(optional)</em></span><input name="company" autocomplete="organization" maxlength="160"></label>
-          <label class="field"><span data-i18n="brief.budget">Project size</span>
-            <select name="budget">
-              <option value="" data-i18n="brief.b0">Choose one</option>
-              <option value="small" data-i18n="brief.b1">Small: a few pages</option>
-              <option value="medium" data-i18n="brief.b2">Medium: site with forms or an admin</option>
-              <option value="large" data-i18n="brief.b3">Large: a custom app</option>
-              <option value="unsure" data-i18n="brief.b5">Not sure yet</option>
-            </select>
-          </label>
-        </div>
-        <label class="field"><span data-i18n="brief.msg">Tell us about it</span><textarea name="message" rows="5" required maxlength="4000" data-i18n-ph="brief.msgph" placeholder="Who is it for, what should it do, and is there a date it must be ready?"></textarea></label>
-        <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-        <input type="hidden" name="lang" value="en">
-
-        <div class="form-end">
-          <button class="btn btn-red" type="submit"><span data-i18n="brief.send">Send brief</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-          <p class="alt"><span data-i18n="brief.alt">Prefer email?</span> <a href="mailto:carlos.revelo@revelco.com.co">carlos.revelo@revelco.com.co</a></p>
-        </div>
-        <p class="status" role="status" aria-live="polite"></p>
-        <div class="received" aria-hidden="true"><span data-i18n="brief.stamp">Received</span></div>
-      </form>
+          <label class="field"><span data-i18n="f.msg">Cuéntanos del proyecto</span><textarea name="message" rows="5" required maxlength="4000" data-i18n-ph="f.msgph" placeholder="¿Para quién es, qué debe hacer y hay una fecha en la que debe estar listo?"></textarea></label>
+          <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+          <input type="hidden" name="lang" value="es">
+          <div class="form-end">
+            <button class="btn btn-red" type="submit"><span data-i18n="f.send">Enviar mensaje</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <p class="status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
     </section>
   </main>
 
   <footer class="foot">
-    <dl class="titleblock tb-foot">
-      <div class="tb-cell tb-logo"><dt class="sr">Studio</dt><dd>
-        <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="69" cy="32" r="25" fill="#8a8a8a"/><circle cx="32" cy="68" r="25" fill="#8a8a8a"/><path d="M65 34 36 66" stroke="#e31e24" stroke-width="35" stroke-linecap="round"/><circle cx="32" cy="31" r="17.5" fill="#231f20" stroke="#8a8a8a" stroke-width="3"/><circle cx="69" cy="68" r="17.5" fill="#231f20" stroke="#8a8a8a" stroke-width="3"/></svg>
-        Revelco</dd></div>
-      <div class="tb-cell"><dt data-i18n="foot.what">Studio</dt><dd data-i18n="foot.whatv">Websites &amp; apps</dd></div>
-      <div class="tb-cell"><dt data-i18n="foot.where">Based in</dt><dd data-i18n="foot.wherev">Colombia · serving the US &amp; LatAm</dd></div>
-      <div class="tb-cell"><dt data-i18n="foot.contact">Contact</dt><dd><a href="mailto:carlos.revelo@revelco.com.co">carlos.revelo@revelco.com.co</a></dd></div>
-      <div class="tb-cell"><dt data-i18n="foot.sheet">Sheet</dt><dd>A-06 · © 2026</dd></div>
-    </dl>
+    <div class="wrap foot-in">
+      <div>
+        <a class="logo" href="#inicio" aria-label="Revelco Digital, inicio"><svg class="logo-mark" aria-hidden="true"><use href="#mark"/></svg><span class="logo-word">Revelco<small>DIGITAL</small></span></a>
+        <p class="foot-tag" data-i18n="foot.tag">Diseño, desarrollo y soluciones digitales. Una empresa de Revelco.</p>
+      </div>
+      <nav class="foot-nav" aria-label="Pie de página" data-i18n-aria="foot.nav">
+        <a href="#servicios" data-i18n="nav.services">Servicios</a>
+        <a href="#proyectos" data-i18n="nav.work">Proyectos</a>
+        <a href="#como-trabajamos" data-i18n="nav.process">Cómo trabajamos</a>
+        <a href="#nosotros" data-i18n="nav.about">Nosotros</a>
+        <a href="#contacto" data-i18n="nav.contact">Contacto</a>
+      </nav>
+      <div class="foot-contact">
+        <a href="mailto:carlos.revelo@revelco.com.co">carlos.revelo@revelco.com.co</a>
+        <span data-i18n="foot.where">Colombia · clientes en Latinoamérica y EE. UU.</span>
+      </div>
+    </div>
+    <div class="wrap foot-legal"><span>© 2026 Revelco S.A.S.</span></div>
   </footer>
 
-  <script src="assets/js/site.js?v=20261130" defer></script>
+  <script src="assets/js/site.js?v=20261201" defer></script>
 </body>
 </html>

@@ -46,8 +46,8 @@ $company = $clean('company', 160);
 $message = $clean('message', 4000);
 $lang = ($_POST['lang'] ?? 'en') === 'es' ? 'es' : 'en';
 
-$budgets = ['small' => 'Small (a few pages)', 'medium' => 'Medium (forms or admin)', 'large' => 'Large (custom app)', 'unsure' => 'Not sure'];
-$types = ['website' => 'Website', 'webapp' => 'Web app', 'mobile' => 'Mobile app', 'redesign' => 'Redesign', 'unsure' => 'Not sure'];
+$budgets = ['small' => 'Small (a few pages)', 'medium' => 'Medium (forms or admin)', 'large' => 'Large (custom app or software)', 'unsure' => 'Not sure'];
+$types = ['website' => 'Website', 'app' => 'App', 'ecommerce' => 'E-commerce', 'software' => 'Business software', 'bi' => 'Business intelligence', 'automation' => 'Automation', 'unsure' => 'Not sure'];
 $budget = $budgets[$_POST['budget'] ?? ''] ?? '—';
 $picked = array_values(array_intersect_key($types, array_flip(array_map('strval', (array) ($_POST['type'] ?? [])))));
 
@@ -66,9 +66,9 @@ $body = "New project brief $ref\n\n"
     . "Size: $budget\nLanguage: " . strtoupper($lang) . "\n\n"
     . "Message:\n$message\n";
 
-$subject = '=?UTF-8?B?' . base64_encode("Revelco brief $ref — $name") . '?=';
+$subject = '=?UTF-8?B?' . base64_encode("Revelco Digital brief $ref — $name") . '?=';
 $headers = implode("\r\n", [
-    'From: Revelco <' . $cfg['MAIL_FROM'] . '>',
+    'From: Revelco Digital <' . $cfg['MAIL_FROM'] . '>',
     'Reply-To: ' . $email,
     'Content-Type: text/plain; charset=UTF-8',
     'X-Mailer: Revelco brief',
@@ -76,7 +76,7 @@ $headers = implode("\r\n", [
 
 $sent = @mail((string) $cfg['BRIEF_NOTIFY_EMAIL'], $subject, $body, $headers);
 if (!$sent) {
-    error_log("Revelco brief $ref: mail() failed");
+    error_log("Revelco Digital brief $ref: mail() failed");
     respond(502, ['ok' => false, 'error' => 'mail', 'ref' => $ref]);
 }
 

@@ -5,26 +5,24 @@ primary_target: "revelco"
 related_targets: []
 ---
 
-# Revelco studio site (revelco.com.co)
+# Revelco Digital (revelco.com.co)
 
-Scope: public marketing site for Revelco as a studio that designs and builds websites and web apps. Mode: Persuade.
+Scope: public site of Revelco Digital, the digital-solutions division of Revelco S.A.S. (a Colombian construction and gravel/sand mining company). Mode: Persuade.
 
-Audience: small and mid-size business owners, mostly in the US (contractors, service firms, founders), plus Latin America. Job: decide Revelco can build their site or app and send a project brief. Proof: real shipped work (Chelart Construction, SumaRitmo, broker training portal) shown as real screenshots; Charlie & Co and Tinto o Miedo pending assets. Constraints: bilingual EN (default for US) / ES; logo used unaltered; no invented prices, client counts, or testimonials; Colombia is on US Eastern time (UTC-5) is a true fact usable as proof of overlap.
+Audience: businesses in the US and Latin America that need a website, an app, business software, BI or automation. Job: trust Revelco Digital to build it and start a conversation. Proof: real shipped projects (Chelart Construction, SumaRitmo, broker training portal); Charlie & Co, Tinto o Miedo and Akkos pending assets. Constraints: bilingual ES/EN; original Revelco symbol unaltered plus the word DIGITAL; never mention tools, platforms, hosting or databases used; no invented prices, client counts, testimonials or videos.
 
 ## Direction contract
 
-THESIS: Revelco shows its work as a set of construction drawings: every project is a drawn sheet that gets built in front of you. Refuses the dark SaaS hero with neon gradients and a grid of equal project cards.
+THESIS: A sober, enterprise-grade studio page where real products sit in real devices; refuses neon SaaS gradients and playful agency theatrics.
 
-OWN-WORLD: Cyanotype blueprint blue ground with fine white grid and white linework; one whiteprint (paper, blue line) sheet for the brief form; Revelco red only as architect's redline: revision clouds, the approval stamp CTA, markup callouts. Sofia Sans family: Semi Condensed for titles, Condensed uppercase for title-block cells and dimensions, Sofia Sans for body. Title blocks, dimension lines, numbered callout bubbles, schedules as tables.
+OWN-WORLD: White and silver-gray grounds, dark graphite type and one graphite band, Revelco red reserved for the primary action and one emphasised phrase. Montserrat for headings, Inter for text. Hairline dividers, line icons at 1.75 stroke, graphite device frames, generous whitespace.
 
-STORY: Visitor sees a site being drafted then built, understands Revelco designs and builds websites and apps end to end, bilingual, on US hours; browses project sheets with feature callouts; sends a brief.
+STORY: Visitor reads the slogan "Transformamos ideas en soluciones digitales", sees real work running on a laptop and phone, scans the five capabilities and seven lines of business, browses projects, sees the four-step method and the Revelco backing, then writes to start a project.
 
-FIRST VIEWPORT: Full sheet with border and title block along the bottom (logo, project, sheet A-01, EN/ES, cursor coordinates). Left: large headline and the redline "Start your project" stamp plus "See the work". Right: browser and phone frames drawn by line with dimension lines, which then fill with a real screenshot.
+FIRST VIEWPORT: Header (logo symbol + Revelco DIGITAL, nav, ES/EN, red "Hablemos de tu proyecto"). Left: large headline with red emphasis, subline, red primary CTA and secondary "Ver proyectos". Right: graphite laptop showing a real project with a phone overlapping. At the fold: the five-capability strip.
 
-FORM: Blueprint drawing set, grounded list position 2 chosen by the user over assigned candidate 3 (split-flap board). seed:9646f0786a610738
+FORM: seed: none (pinned) — user supplied a written brand brief ("Color principal Grafito oscuro... Tipografía Inter / Montserrat... Símbolo original de Revelco acompañado de DIGITAL") and a mockup fixing the layout.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 
-Signature interaction: linework draws itself (stroke) as each sheet enters, then the drawn frame fills with the built screenshot; crosshair cursor coordinates in the title block; language switch re-letters the sheet.
-
-Unresolved: Charlie & Co and Tinto o Miedo descriptions and images; contact email confirmation; final domain.
+Signature interaction: the laptop screen cycles through real projects with a soft cross-fade; project carousel with arrows and dots; sections settle in once as they enter.

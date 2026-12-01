@@ -1,4 +1,4 @@
-# Revelco — sitio del estudio (revelco.com.co)
+# Revelco Digital — sitio de la división digital (digital.revelco.com.co)
 
 Página pública de Revelco como estudio que diseña y construye páginas web y aplicaciones. Bilingüe: inglés por defecto (clientes en EE. UU.) y español automático si el navegador está en español, con selector EN / ES. Dirección visual: un juego de planos técnicos (fondo azul de plano, líneas que se dibujan solas, «redline» rojo del arquitecto para marcas y botones).
 

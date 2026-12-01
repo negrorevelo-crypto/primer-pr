@@ -26,24 +26,22 @@ colors:
   ambar: "#855500"
   ambar-tinte: "#fbf1d9"
   escena: "#0f0e0b"
-  # Revelco studio site (revelco/public): blueprint world. Every key below prefixed studio- is scoped to that site.
-  studio-ground: "#12396b"
-  studio-ground-deep: "#0c2d57"
-  studio-ink: "#eef4fb"
-  studio-ink-2: "#bdd0e8"
-  studio-ink-3: "#9db7d9"
-  studio-grid: "rgba(238, 244, 251, .055)"
-  studio-grid-major: "rgba(238, 244, 251, .11)"
-  studio-rule: "rgba(238, 244, 251, .26)"
-  studio-rule-strong: "rgba(238, 244, 251, .55)"
+  # Revelco Digital site (revelco/public): graphite, white, silver gray and Revelco red. Every key below prefixed studio- is scoped to that site.
   studio-red: "#d2161e"
-  studio-red-deep: "#a90f16"
-  studio-redline: "#ff5a5f"
-  studio-paper: "#edf2f8"
-  studio-paper-ink: "#0f2d55"
-  studio-paper-ink-2: "#3b5a80"
-  studio-paper-rule: "rgba(15, 45, 85, .22)"
-  studio-paper-grid: "rgba(15, 45, 85, .06)"
+  studio-red-deep: "#ae1017"
+  studio-red-tint: "#fbeaea"
+  studio-graphite: "#1b1e23"
+  studio-graphite-2: "#262a31"
+  studio-graphite-3: "#3a3f48"
+  studio-white: "#ffffff"
+  studio-silver-1: "#f4f5f7"
+  studio-silver-2: "#e9ebee"
+  studio-silver-3: "#c9cdd3"
+  studio-line: "#e1e4e8"
+  studio-text: "#1d2127"
+  studio-text-2: "#525a66"
+  studio-on-dark: "#f2f3f5"
+  studio-on-dark-2: "#b4bac4"
 typography:
   display:
     fontFamily: "\"Segoe UI Variable Display\", \"Segoe UI\", system-ui, -apple-system, Roboto, sans-serif"
@@ -82,81 +80,69 @@ typography:
     lineHeight: 1.3
     letterSpacing: "0.02em"
   studio-display:
-    fontFamily: "\"Sofia Sans Semi Condensed\", \"Sofia Sans\", system-ui, sans-serif"
-    fontSize: "80px"
+    fontFamily: "Montserrat, system-ui, sans-serif"
+    fontSize: "66px"
     fontWeight: 800
-    lineHeight: 0.92
-    letterSpacing: "-0.03em"
+    lineHeight: 1.04
+    letterSpacing: "-0.035em"
   studio-headline:
-    fontFamily: "\"Sofia Sans Semi Condensed\", \"Sofia Sans\", system-ui, sans-serif"
-    fontSize: "76px"
+    fontFamily: "Montserrat, system-ui, sans-serif"
+    fontSize: "46px"
     fontWeight: 800
-    lineHeight: 0.95
-    letterSpacing: "-0.025em"
+    lineHeight: 1.08
+    letterSpacing: "-0.03em"
   studio-title:
-    fontFamily: "\"Sofia Sans Semi Condensed\", \"Sofia Sans\", system-ui, sans-serif"
-    fontSize: "52px"
-    fontWeight: 800
-    lineHeight: 0.95
-    letterSpacing: "-0.02em"
-  studio-item:
-    fontFamily: "\"Sofia Sans Semi Condensed\", \"Sofia Sans\", system-ui, sans-serif"
-    fontSize: "28px"
-    fontWeight: 800
-    lineHeight: 1.05
-    letterSpacing: "-0.015em"
-  studio-body:
-    fontFamily: "\"Sofia Sans\", system-ui, sans-serif"
-    fontSize: "17px"
-    fontWeight: 400
-    lineHeight: 1.55
-  studio-lede:
-    fontFamily: "\"Sofia Sans\", system-ui, sans-serif"
-    fontSize: "19px"
-    fontWeight: 400
-    lineHeight: 1.55
-  studio-field:
-    fontFamily: "\"Sofia Sans\", system-ui, sans-serif"
-    fontSize: "18px"
-    fontWeight: 500
-    lineHeight: 1.4
-  studio-control:
-    fontFamily: "\"Sofia Sans Semi Condensed\", \"Sofia Sans\", system-ui, sans-serif"
-    fontSize: "16px"
+    fontFamily: "Montserrat, system-ui, sans-serif"
+    fontSize: "22px"
     fontWeight: 700
+    letterSpacing: "-0.02em"
+  studio-control:
+    fontFamily: "Montserrat, system-ui, sans-serif"
+    fontSize: "16px"
+    fontWeight: 600
     lineHeight: 1
-    letterSpacing: "0.01em"
-  studio-stamp:
-    fontFamily: "\"Sofia Sans Semi Condensed\", \"Sofia Sans\", system-ui, sans-serif"
-    fontSize: "15px"
-    fontWeight: 800
-    lineHeight: 1
-    letterSpacing: "0.1em"
-  studio-tag:
-    fontFamily: "\"Sofia Sans Condensed\", \"Sofia Sans\", system-ui, sans-serif"
-    fontSize: "13px"
+    letterSpacing: "-0.005em"
+  studio-label:
+    fontFamily: "Montserrat, system-ui, sans-serif"
+    fontSize: "14px"
     fontWeight: 600
     lineHeight: 1.3
-    letterSpacing: "0.14em"
-  studio-cell-label:
-    fontFamily: "\"Sofia Sans Condensed\", \"Sofia Sans\", system-ui, sans-serif"
-    fontSize: "11px"
-    fontWeight: 600
+  studio-nav:
+    fontFamily: "Montserrat, system-ui, sans-serif"
+    fontSize: "15px"
+    fontWeight: 500
     lineHeight: 1
-    letterSpacing: "0.16em"
-  studio-cell-value:
-    fontFamily: "\"Sofia Sans Semi Condensed\", \"Sofia Sans\", system-ui, sans-serif"
+  studio-meta:
+    fontFamily: "Montserrat, system-ui, sans-serif"
+    fontSize: "14px"
+    fontWeight: 500
+    lineHeight: 1.4
+  studio-lede:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "18px"
+    fontWeight: 400
+    lineHeight: 1.6
+  studio-body:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "17px"
+    fontWeight: 400
+    lineHeight: 1.6
+  studio-field:
+    fontFamily: "Inter, system-ui, sans-serif"
     fontSize: "16px"
-    fontWeight: 600
-    lineHeight: 1.2
+    fontWeight: 400
+    lineHeight: 1.4
 rounded:
   pista: "3px"
   radio: "6px"
   tarjeta: "8px"
   pastilla: "999px"
-  studio-stamp: "3px"
-  studio-plate-phone: "16px"
-  studio-frame-phone: "22px"
+  studio-pill: "999px"
+  studio-frame: "14px"
+  studio-phone: "26px"
+  studio-strip: "18px"
+  studio-panel: "20px"
+  studio-field: "10px"
   studio-round: "50%"
 spacing:
   xs: "8px"
@@ -166,12 +152,11 @@ spacing:
   xl: "28px"
   obra: "36px"
   riel: "232px"
-  studio-grid-minor: "24px"
-  studio-grid-major: "120px"
-  studio-gutter: "56px"
-  studio-sheet-pad: "120px"
-  studio-sheet-max: "1360px"
-  studio-bar: "64px"
+  studio-wrap: "1240px"
+  studio-gutter: "48px"
+  studio-section: "120px"
+  studio-bar: "76px"
+  studio-gap: "24px"
 components:
   button-primary:
     backgroundColor: "{colors.rojo}"
@@ -262,71 +247,111 @@ components:
     height: "6px"
   wheel-band-fill-open:
     backgroundColor: "{colors.rojo}"
-  studio-button-stamp:
-    backgroundColor: "rgba(210, 22, 30, .3)"
-    textColor: "#ffffff"
-    typography: "{typography.studio-stamp}"
-    rounded: "{rounded.studio-stamp}"
-    padding: "0 24px"
-    height: "50px"
-  studio-button-stamp-hover:
+  studio-button-primary:
     backgroundColor: "{colors.studio-red}"
-    textColor: "#ffffff"
-  studio-button-stamp-paper:
-    backgroundColor: "rgba(210, 22, 30, .1)"
-    textColor: "{colors.studio-red-deep}"
-    typography: "{typography.studio-stamp}"
-    rounded: "{rounded.studio-stamp}"
-    padding: "0 24px"
-    height: "50px"
-  studio-button-line:
-    backgroundColor: "transparent"
-    textColor: "{colors.studio-ink}"
+    textColor: "{colors.studio-white}"
     typography: "{typography.studio-control}"
-    rounded: "{rounded.studio-stamp}"
-    padding: "0 24px"
-    height: "50px"
-  studio-button-line-hover:
-    backgroundColor: "rgba(238, 244, 251, .06)"
-    textColor: "{colors.studio-ink}"
-  studio-lang-pressed:
-    backgroundColor: "{colors.studio-ink}"
-    textColor: "{colors.studio-ground}"
-    typography: "{typography.studio-cell-label}"
-    rounded: "{rounded.studio-stamp}"
-    height: "36px"
-    width: "42px"
-  studio-chip:
-    backgroundColor: "transparent"
-    textColor: "{colors.studio-paper-ink}"
+    rounded: "{rounded.studio-pill}"
+    padding: "0 26px"
+    height: "52px"
+  studio-button-primary-hover:
+    backgroundColor: "{colors.studio-red-deep}"
+    textColor: "{colors.studio-white}"
+  studio-button-primary-small:
+    backgroundColor: "{colors.studio-red}"
+    textColor: "{colors.studio-white}"
     typography: "{typography.studio-control}"
-    rounded: "{rounded.studio-stamp}"
-    padding: "0 18px"
+    rounded: "{rounded.studio-pill}"
+    padding: "0 20px"
     height: "44px"
-  studio-chip-checked:
-    backgroundColor: "{colors.studio-paper-ink}"
-    textColor: "{colors.studio-paper}"
-  studio-field:
-    backgroundColor: "transparent"
-    textColor: "{colors.studio-paper-ink}"
-    typography: "{typography.studio-field}"
-    rounded: "0px"
-    padding: "8px 0 10px"
-  studio-title-block-cell:
-    backgroundColor: "{colors.studio-ground-deep}"
-    textColor: "{colors.studio-ink}"
-    typography: "{typography.studio-cell-value}"
-    padding: "12px 16px 14px"
-  studio-callout-pin:
-    backgroundColor: "{colors.studio-red}"
-    textColor: "#ffffff"
+  studio-button-secondary:
+    backgroundColor: "{colors.studio-white}"
+    textColor: "{colors.studio-graphite}"
+    typography: "{typography.studio-control}"
+    rounded: "{rounded.studio-pill}"
+    padding: "0 26px"
+    height: "52px"
+  studio-button-round:
+    backgroundColor: "{colors.studio-white}"
+    textColor: "{colors.studio-graphite}"
     rounded: "{rounded.studio-round}"
-    size: "30px"
-  studio-schedule-mark:
-    backgroundColor: "transparent"
-    textColor: "{colors.studio-ink}"
-    width: "56px"
-    height: "30px"
+    size: "48px"
+  studio-lang-switch:
+    backgroundColor: "{colors.studio-silver-1}"
+    textColor: "{colors.studio-text-2}"
+    rounded: "{rounded.studio-pill}"
+    padding: "3px"
+  studio-lang-pressed:
+    backgroundColor: "{colors.studio-white}"
+    textColor: "{colors.studio-graphite}"
+    rounded: "{rounded.studio-pill}"
+    height: "34px"
+    width: "40px"
+  studio-chip:
+    backgroundColor: "{colors.studio-white}"
+    textColor: "{colors.studio-graphite}"
+    typography: "{typography.studio-meta}"
+    rounded: "{rounded.studio-pill}"
+    padding: "0 16px"
+    height: "40px"
+  studio-chip-checked:
+    backgroundColor: "{colors.studio-graphite}"
+    textColor: "{colors.studio-white}"
+  studio-field:
+    backgroundColor: "{colors.studio-white}"
+    textColor: "{colors.studio-text}"
+    typography: "{typography.studio-field}"
+    rounded: "{rounded.studio-field}"
+    padding: "13px 14px"
+  studio-field-invalid:
+    backgroundColor: "{colors.studio-red-tint}"
+    textColor: "{colors.studio-text}"
+  studio-form-panel:
+    backgroundColor: "{colors.studio-silver-1}"
+    rounded: "{rounded.studio-panel}"
+    padding: "40px"
+  studio-device-screen:
+    backgroundColor: "{colors.studio-graphite}"
+    rounded: "{rounded.studio-frame}"
+    padding: "12px 12px 14px"
+  studio-device-phone:
+    backgroundColor: "{colors.studio-graphite}"
+    rounded: "{rounded.studio-phone}"
+    padding: "7px"
+  studio-project-shot:
+    backgroundColor: "{colors.studio-graphite}"
+    rounded: "{rounded.studio-frame}"
+    padding: "10px"
+  studio-capability-strip:
+    backgroundColor: "{colors.studio-white}"
+    textColor: "{colors.studio-graphite}"
+    rounded: "{rounded.studio-strip}"
+    padding: "22px 8px"
+  studio-step-number:
+    backgroundColor: "{colors.studio-graphite}"
+    textColor: "{colors.studio-white}"
+    rounded: "{rounded.studio-round}"
+    size: "40px"
+  studio-carousel-dot:
+    backgroundColor: "{colors.studio-silver-3}"
+    rounded: "{rounded.studio-pill}"
+    height: "8px"
+    width: "8px"
+  studio-carousel-dot-active:
+    backgroundColor: "{colors.studio-graphite}"
+    rounded: "{rounded.studio-pill}"
+    height: "8px"
+    width: "24px"
+  studio-band:
+    backgroundColor: "{colors.studio-graphite}"
+    textColor: "{colors.studio-on-dark}"
+    padding: "120px 0"
+  studio-backed-pill:
+    backgroundColor: "{colors.studio-graphite-2}"
+    textColor: "{colors.studio-on-dark}"
+    typography: "{typography.studio-label}"
+    rounded: "{rounded.studio-pill}"
+    padding: "6px 14px 6px 6px"
 ---
 
 # Design System: Revelco · Portal de entrenamiento
@@ -515,163 +540,173 @@ La línea de tiempo de tres fases que da nombre al mundo.
 
 ---
 
-## Revelco studio site (scope: revelco/public)
+## Revelco Digital site (scope: revelco/public)
 
-Everything above this line describes the broker training portal and stays as it is. This section describes a second, separate world: the public studio site at `revelco/public` (revelco.com.co). Its frontmatter tokens all carry the `studio-` prefix; it does not borrow the portal's tokens, fonts, radii or rules, and the portal does not borrow these. The site is bilingual (EN default, ES), so its system is written in English.
+Everything above this line describes the broker training portal and stays as it is. This section describes a second, separate world: the public site of Revelco Digital at `revelco/public` (revelco.com.co). Its frontmatter tokens all carry the `studio-` prefix; it does not borrow the portal's tokens, fonts, radii or rules, and the portal does not borrow these. The site is bilingual (ES default, EN), and its system is written in English.
 
 ### Overview
 
-**Creative North Star: "Drawn first, then built"**
+**Creative North Star: "Real work in real devices"**
 
-The site is a set of construction drawings. Each section is a numbered sheet (A-01 to A-06) on a cyanotype blueprint ground: deep blue with a fine white grid, white linework, and sheet borders with registration ticks at the top corners. Work is shown the way an architect shows a building: frames are drawn as lines with dimension lines beside them, then fill with the real, built screenshot; features are marked with numbered callout pins; services are a schedule; process is a sequence on a drawn line; small print is "General notes".
+A sober, enterprise-grade studio page. The proof is the product itself: shipped projects sit inside graphite device frames (a laptop with a phone overlapping it in the hero, framed screenshots in the project carousel), and everything around them stays quiet so the screens carry the page. Grounds are white and silver gray, type is dark graphite, and sections separate by hairlines and changes of ground rather than by boxes and shadows.
 
-Revelco red appears only as an architect's redline: the double-ruled approval stamp that is the call to action, revision clouds around unfinished work, callout pins and their numbered rings, the "Received" stamp, focus and selection. One sheet, the project brief, flips to a whiteprint (pale paper, blue line) because it is the sheet the visitor fills in. The type is one family, Sofia Sans, in three widths, the way a drafting office letters titles, title-block cells and dimensions.
+Revelco red is held back for the moments that ask the visitor to act: the pill buttons that start a conversation, the one emphasised phrase in the hero headline, and the system's own signals (focus, caret, an invalid field). Graphite carries everything else that needs weight: headings, device frames, selected chips, the active carousel dot, step numerals, and one full-width band that tells the Revelco backing story. Headings and interface labels are Montserrat; reading text is Inter.
 
-The signature motion is draw-then-fill: the linework strokes itself in as a sheet enters, the content fills the drawn frame, and the pins land last. Switching language re-letters the sheet in place.
+Motion is calm and single-purpose: the hero laptop and phone cross-fade through real projects, sections settle in once as they enter, and switching language fades the strings in place. Reduced motion shows everything at rest and stops the cycle.
 
 **Key Characteristics:**
-- Cyanotype ground with a 24px minor and 120px major white grid; content sits on numbered sheets with 1px white rules.
-- Red is markup, never surface: stamp, cloud, pin, ring, focus.
-- One whiteprint sheet, for the brief form only.
-- Sofia Sans in three widths: Semi Condensed titles, Condensed uppercase tags, regular-width body.
-- Title blocks on the hero and footer; dimension lines on drawn frames; numbered callouts tie pins on screenshots to the list beside them.
-- Linework draws, content fills, pins land; reduced motion shows the finished drawing.
+- White and silver-gray grounds, graphite type, Revelco red reserved for actions and one headline phrase.
+- Montserrat for headings and interface labels, Inter for reading text.
+- Graphite device frames holding real screenshots of shipped work.
+- Hairline dividers in place of cards: capability strip, service grid, values list, footer.
+- Pill-shaped controls; one graphite band per page; the contact form on a silver panel.
+- Line icons on a 24px grid at 1.75 stroke (1.5 when drawn at 28–30px).
 
 ### Colors
 
-A cyanotype print: one deep blue at two depths, white ink at three strengths, white rules at two strengths, a pale whiteprint for the one paper sheet, and red kept to markup.
+A neutral, enterprise palette: graphite at three depths, white and three silver grays, two text grays, and one red used sparingly.
 
 #### Primary
-- **Architect's Redline** (`studio-redline`): the drawn red on blue. The stamp button's double rule, revision cloud strokes, callout-list rings, the `Images pending` stamp border, the schedule mark on row hover, the focus outline and the text caret on the blue ground.
-- **Revelco Red** (`studio-red`): the inked red. The stamp button's fill on hover and press, the callout pins on screenshots, text selection, and on the whiteprint the stamp border, the focus outline, the active field rule and the "Received" stamp.
-- **Deep Red** (`studio-red-deep`): stamp text on the whiteprint and the form's error message.
+- **Revelco Red** (`studio-red`): the fill of every primary pill button ("Hablemos de tu proyecto", "Enviar mensaje"), the emphasised phrase in the hero headline, the focus outline, the text caret and an invalid field's border.
+- **Deep Red** (`studio-red-deep`): primary button hover, the inline text link that closes the services grid, and the form's error message.
+- **Red Tint** (`studio-red-tint`): the background of an invalid field, nothing else.
 
 #### Neutral
-- **Cyanotype** (`studio-ground`): the page ground, the sticky top bar, and the knock-out behind dimension figures and sequence numbers so lines appear to pass under them.
-- **Deep Cyanotype** (`studio-ground-deep`): what sits inside a drawn frame before it fills, the title-block band, the scrollbar track, the ring around each callout pin.
-- **White Ink** (`studio-ink`, `studio-ink-2`, `studio-ink-3`): headings and linework; secondary text, nav, ledes and tags; title-block labels, schedule column heads, stack lines and sequence numbers.
-- **Grid** (`studio-grid`, `studio-grid-major`): the two background grids. Nothing else uses them.
-- **Rules** (`studio-rule`, `studio-rule-strong`): sheet borders, title-block dividers, row rules, dashed separators between details; the strong rule for dimension lines, registration ticks, the line button's border and the top edge of schedules and title blocks.
-- **Whiteprint** (`studio-paper`, `studio-paper-ink`, `studio-paper-ink-2`, `studio-paper-rule`, `studio-paper-grid`): the brief sheet's paper, its blue ink, its secondary ink, its sheet border and its 24px grid.
+- **Graphite** (`studio-graphite`): headings, the device frames and project shots, the one band, selected chips, the active carousel dot, step numerals and the rule above each step, text selection, the skip link, secondary-button and round-button hover borders.
+- **Graphite 2 / 3** (`studio-graphite-2`, `studio-graphite-3`): on the band only; the "backed by Revelco" pill and the hairlines between values.
+- **White** (`studio-white`): the main ground, the capability strip, secondary buttons, form fields, chips at rest and the pressed language segment.
+- **Silver 1** (`studio-silver-1`): the services section ground, the contact form panel, the language switch track and the bottom of the hero's vertical fade.
+- **Silver 2** (`studio-silver-2`): the large soft circle behind the hero devices.
+- **Silver 3** (`studio-silver-3`): control borders (secondary button, round arrows, chips, fields), the service-grid hairlines on silver, and resting carousel dots.
+- **Line** (`studio-line`): hairlines on white: the stuck header edge, capability strip border and dividers, the projects section top, the footer rules and the mobile menu rows.
+- **Text / Text 2** (`studio-text`, `studio-text-2`): body copy; ledes, descriptions, nav at rest, project meta and footer text.
+- **On Dark / On Dark 2** (`studio-on-dark`, `studio-on-dark-2`): text on the graphite band; headings on the band are pure white.
 
 #### Named Rules
-**The Redline Rule.** Red is markup on the drawing, never a surface or a heading color. It may draw (stamp rule, cloud, ring, focus) or ink a small mark (pin, pressed stamp, selection); it never fills a band, a card or a section.
+**The Reserved Red Rule.** Red belongs to calls to action (the primary pill fills and the deep-red text link that closes the service grid) and to the one emphasised phrase of the hero headline; otherwise it appears only as a signal (focus, caret, invalid field, error text). Section headings, icons, step numerals, selected chips, carousel dots and bands are never red.
 
-**The One Whiteprint Rule.** The pale paper sheet is reserved for the sheet the visitor fills in. Every other sheet sits on cyanotype. On the whiteprint, red moves from `studio-redline` to `studio-red` and `studio-red-deep` so it reads on paper.
+**The One Band Rule.** Graphite fills one full-width band per page, the Revelco backing section. Everywhere else graphite is type, frames and selected state on white or silver.
 
-The logo is used unaltered in its own colors (grey, red `#e31e24`, near-black) on the blue ground; those colors are the logo's, not tokens of this world.
+The Revelco symbol is used unaltered in its own colors (grey, red `#e31e24`, near-black) beside the word "Revelco" over a spaced "DIGITAL"; those colors are the logo's, not tokens of this world.
 
 ### Typography
 
-**Display Font:** Sofia Sans Semi Condensed, 500–900 (with Sofia Sans, system-ui)
-**Body Font:** Sofia Sans, 300–800 (with system-ui)
-**Label/Mono Font:** Sofia Sans Condensed 600, uppercase and spaced, for title-block cells, dimensions and tags
+**Display Font:** Montserrat, variable 100–900 (with system-ui, sans-serif)
+**Body Font:** Inter, variable 100–900 (with system-ui, sans-serif)
 
-**Character:** A drafting office's lettering: compressed, heavy titles that sit like sheet titles; a narrow uppercase tag face for the bookkeeping of a drawing; a plain, warm body. All three are self-hosted WOFF2 (latin and latin-ext), with the Semi Condensed and regular cuts preloaded.
+**Character:** A confident geometric sans for everything that names or acts, set heavy and tightly tracked; a neutral, highly legible text face for everything that is read. Both are self-hosted WOFF2 (latin and latin-ext subsets), with the latin cuts preloaded.
 
 #### Hierarchy
-- **Display** (800, `clamp(46px, 5.6vw, 80px)`, 0.92, -0.03em; 42–60px under 760px): the hero headline only, max 9.5em wide.
-- **Headline** (800, `clamp(40px, 6vw, 76px)`, 0.95, -0.025em): each sheet's title, in the left column of the sheet head.
-- **Title** (800, `clamp(34px, 4vw, 52px)`, 0.95, -0.02em): project names on work details. Pending sheets use 28–38px.
-- **Item** (800, `clamp(22px, 2.2vw, 28px)`, 1.05): schedule items; sequence steps run 26–34px at line-height 1.
-- **Lede** (400, 19px; hero `clamp(18px, 1.5vw, 21px)`): sheet-head and detail intros in `studio-ink-2`, 36–46ch.
-- **Body** (400, 17px, 1.55; 16px under 760px): running text, 32–58ch.
-- **Control** (700, 16px, 0.01em): line buttons, chips, the brand word at 21px.
-- **Stamp** (800, 15px, 0.1em, uppercase): the redline stamp button only.
-- **Tag** (Condensed 600, 12–15px, 0.08–0.16em, uppercase): nav, title-block labels (11px, 0.16em), sheet numbers, dimension figures, the meta line under a project title, stack lines, schedule heads, field labels on the whiteprint.
-- **Cell value** (Semi Condensed 600, 16px, 1.2): title-block values; the logo cell runs 800 at 22px.
+- **Display** (Montserrat 800, `clamp(40px, 5vw, 66px)`, 1.04, -0.035em; `clamp(36px, 10.5vw, 46px)` under 600px): the hero headline only, its emphasised phrase in red.
+- **Headline** (Montserrat 800, `clamp(32px, 3.6vw, 46px)`, 1.08, -0.03em): every section title.
+- **Title** (Montserrat 700, 18–22px, -0.02em, body leading): project names (22px), steps (21px), services (20px), band values (18px).
+- **Lede** (Inter 400, 18px, 1.6; hero `clamp(17px, 1.4vw, 19px)`): section intros in `studio-text-2`, 32–34em wide.
+- **Body** (Inter 400, 17px, 1.6; 16px under 600px): running text; descriptions under titles run 16px.
+- **Control** (Montserrat 600, 16px, 1, -0.005em; 15px small): buttons.
+- **Nav** (Montserrat 500, 15px, 1): header and footer navigation.
+- **Label** (Montserrat 600, 14–15px, 1.25–1.3): form legends and field labels, capability names (15px), the text link, the "backed by" pill.
+- **Meta** (Montserrat 500, 14px, 1.4): the project type line under a project name, the live caption under the hero devices, chips.
 
 #### Named Rules
-**The Title Block Rule.** Spaced uppercase Condensed type is the drawing's bookkeeping: title-block cells, dimensions, sheet numbers, nav, field labels and the meta line under a title. It never sits above a heading as an eyebrow.
-
-**The Lettered Numbers Rule.** Numbers that belong to the drawing (pins, callout rings, notes, steps) are lettered in Semi Condensed 700, never in the body face; cursor coordinates in the title block use tabular figures.
+**The Two Voices Rule.** Montserrat names and acts (headings, buttons, nav, labels, chips, meta lines, numerals); Inter is read (body, ledes, field input). Text is sentence case throughout; the only spaced uppercase is "DIGITAL" in the logo lockup, and no label sits above a heading as an eyebrow.
 
 ### Layout
 
-A drawing set. Sheets are centered columns up to 1360px wide (`studio-sheet-max`) with 1px side borders and a top rule between sheets; each carries a registration tick at both top corners and a sheet-number tab (A-0n) in its top-right corner, ruled on the left and bottom. Side gutter is `clamp(16px, 4vw, 56px)`; vertical sheet padding is `clamp(64px, 9vw, 120px)`. The top bar is sticky, 64px (58px under 760px), on the ground with a bottom rule.
+A centered column up to 1240px (`studio-wrap`) with a side gutter of `clamp(20px, 4vw, 48px)`. Sections pad `clamp(72px, 9vw, 120px)` top and bottom. The header is sticky at 76px (68px under 960px) on 96% white; once the page scrolls it gains a hairline and a soft shadow.
 
-The sheet head is a two-column grid: headline left, lede right, bottom-aligned. The hero is a 5fr / 7fr split filling the first viewport, with the drawn browser-and-phone frames on the right and a full-width title block along the bottom (studio, project, sheet, scale, revision, language, X/Y). Work details alternate 7fr plate / 5fr text, flipping on every second project, separated by dashed rules. Services are a four-column schedule (mark 88px, item, description, example). Process is a four-step sequence on one drawn line, followed by General notes in a 1fr / 3fr grid. The footer is a second title block.
+The hero is a two-column split (1fr / 1.08fr): headline, lede and the two pill buttons on the left; the laptop with the overlapping phone on the right, over a white-to-silver vertical fade and a large silver circle. The capability strip closes the hero as a white tab with rounded top corners and no bottom border, five cells divided by hairlines. Section heads are two columns: headline left, lede right, bottom-aligned. Projects use a 330px head column (title, lede, round arrows) beside a horizontally scrolling, snapping carousel of 46%-wide items, with dots below. Services sit on silver in a four-column hairline grid whose eighth cell invites other ideas. Process is four numbered steps. The band is two columns (story left, values list right). Contact is .85 / 1.15 (copy left, form panel right). The footer is three columns under a hairline.
 
-At 1080px the hero, details and schedule collapse (schedule drops its example column, title block goes to a four-up grid with 1px gaps, the sequence goes two-up and loses its line). At 760px sheets lose their side borders and ticks, the nav hides, everything becomes one column, buttons go full width except in the bar, and the title blocks stack.
+At 1100px the nav tightens, capability cells stack icon over label, services and steps go two-up. At 960px the nav becomes a menu button with a drop-down sheet, the header CTA hides, and the hero, projects, section heads, band and contact go to one column; capabilities go three-up and carousel items 70%. At 600px body drops to 16px, hero and form buttons go full width, capabilities go two-up with the fifth spanning, carousel items 84%, services, steps and fields go to one column.
+
+#### Named Rules
+**The Hairline Rule.** Structure is drawn with 1px lines in the ground's own gray (`studio-line` on white, `studio-silver-3` on silver, `studio-graphite-3` on graphite), not with boxed cards.
 
 ### Elevation & Depth
 
-Depth is drawn, not lit. Sheets, frames and title blocks separate by rule and by the two blue depths. The only shadows sit under the objects that lie on top of the drawing: the phone frames and the callout pins.
+Flat by default; depth belongs to physical objects and to things that float above the page. The laptop and phone cast soft, low shadows like real devices on a desk; the stuck header, the open mobile menu and the pressed language segment lift slightly. Cards, the capability strip, the service grid, buttons and the form panel are flat and separate by hairline or by silver ground.
 
 #### Shadow Vocabulary
-- **Phone on the sheet** (`box-shadow: 0 24px 48px -20px rgba(4, 16, 34, .7)`; work plates use `0 24px 40px -18px rgba(4, 16, 34, .75)`): the phone frame overlapping the desktop frame.
-- **Pin** (`box-shadow: 0 6px 14px -4px rgba(0, 0, 0, .5)`): callout pins on screenshots, with a 3px `studio-ground-deep` ring.
-- **Field rule** (`box-shadow: 0 2px 0 0` in `studio-red`): keyboard focus on whiteprint fields, thickening the red bottom rule.
+- **Laptop** (`filter: drop-shadow(0 34px 40px rgba(27, 30, 35, .22))`): the hero laptop.
+- **Phone** (`box-shadow: 0 30px 40px -18px rgba(27, 30, 35, .45)`): the hero phone over the laptop.
+- **Stuck header** (`box-shadow: 0 6px 20px -16px rgba(27, 30, 35, .35)`): the header once the page has scrolled.
+- **Menu sheet** (`box-shadow: 0 20px 30px -24px rgba(27, 30, 35, .4)`): the mobile nav drop-down.
+- **Pressed segment** (`box-shadow: 0 1px 3px rgba(27, 30, 35, .16)`): the active language in the switch.
+- **Field focus** (`box-shadow: 0 0 0 3px rgba(27, 30, 35, .12)`): a graphite halo around a focused field.
 
 #### Named Rules
-**The Linework Rule.** Containers are rules on the drawing, not raised cards. A shadow is allowed only under a physical object laid on the sheet (a phone, a pin); sheets, schedule rows, title blocks and buttons stay flat.
+**The Objects Cast Rule.** A shadow is allowed only under a device or under something floating over the page (header, menu, pressed segment, focused field). Content containers never carry one.
 
 ### Shapes
 
-Drafting geometry: square sheets and frames with 1px and 1.5px lines, nearly square controls (3px on buttons, chips and the language switch), and true circles for everything numbered (callout pins 30px, callout rings 26px, the view bubble 34px, sequence nodes 15px). Phone frames are the one rounded rectangle (22px in the hero, 16px on work plates). Dimension lines end in short perpendicular ticks. Revision clouds are scalloped SVG paths (13px arcs) drawn around the frame they mark. Stamps are rotated a few degrees (-4deg pending, -9deg received). Hero notes use small outlined diamonds as bullets. Icons are inline 24×24 SVG with a 1.75 stroke, round caps and `currentColor`, drawn at 18px.
+Soft and round where the hand touches, square-edged in structure. Every control is a pill (`studio-pill`): buttons, chips, the language switch and its segments, the "backed by" pill, carousel dots. Arrow buttons and step numerals are true circles. Device frames and project shots have 14px corners, with screenshots inset 10–12px at 3–4px corners; the phone runs 26px (20px under 600px). The capability strip rounds only its top corners (18px; 14px under 600px), the form panel 20px, fields 10px. Grids, steps and lists are square, divided by hairlines; each step carries a 2px graphite rule on top. Icons are inline 24×24 SVG with round caps and joins in `currentColor`: 1.75 stroke at 18–24px, 1.5 stroke for the 28–30px capability, service and value icons.
 
 ### Components
 
 #### Buttons
-- **Shape:** 3px corners, 50px tall (40px small in the bar), 24px side padding, 10px icon gap.
-- **Redline stamp (primary):** a translucent red wash with a 3px double rule in `studio-redline`, white uppercase stamp type. On hover and press it inks solid `studio-red`, and its arrow nudges 3px right. On the whiteprint it becomes `studio-red-deep` text on a fainter wash with a `studio-red` double rule. One per view: "Start your project" / "Start a project" / "Send brief".
-- **Line (secondary):** transparent with a `studio-rule-strong` border and white text; hover brightens the border to `studio-ink` over a faint white wash.
-- **Press:** `translateY(1px) scale(.985)` in 120ms. Disabled at 60% opacity with a progress cursor.
+- **Shape:** pill (`studio-pill`), 52px tall with 26px side padding (44px / 20px for the small header CTA), 10px icon gap, 1.5px border.
+- **Primary:** `studio-red` fill, white Montserrat 600 16px. Hover deepens to `studio-red-deep` and its trailing arrow nudges 2px right. One per view.
+- **Secondary:** white with a `studio-silver-3` border and graphite text ("Ver proyectos"); hover darkens the border to graphite.
+- **Round arrows:** 48px white circles with a silver-3 border and graphite chevron; hover borders graphite, disabled at 40% opacity.
+- **Press / focus / busy:** press scales to .98 in 150ms; focus is a 2px `studio-red` outline at 3px offset; disabled shows 65% opacity and a progress cursor.
 
 #### Chips
-- **Style:** whiteprint toggles for project type: 44px tall, 18px padding, 1px `studio-paper-ink` border, 3px corners, Semi Condensed 700 16px.
-- **State:** checked inks solid `studio-paper-ink` with paper text; hover on unchecked adds a faint blue wash; focus is a 2px `studio-red` outline.
+- **Style:** project-type toggles on the form: 40px tall pills, white with a 1.5px `studio-silver-3` border, Montserrat 500 14px graphite.
+- **State:** checked fills graphite with white text; hover on unchecked borders graphite; keyboard focus is a 2px red outline.
 
 #### Cards / Containers
-There are no cards. Containers are sheets (see Layout), drawn frames and plates: `studio-ground-deep` boxes outlined by a 1.5px `studio-ink` SVG rectangle that draws itself, holding a screenshot inset 5–6px.
+- **Device frames (signature):** a graphite laptop screen (16:10, 14px top corners, 12px bezel) on a silver aluminum base with a notch, and a graphite phone (9:19, 26px corners, 7px bezel) overlapping its lower right. Both hold real project screenshots that cross-fade every 5s while the hero is visible; a caption with a graphite dot names the project on screen.
+- **Project shot:** a graphite frame (14px corners, 10px padding) around a real screenshot, followed by the project name, a meta line and a short description. No card background, no border, no shadow.
+- **Form panel:** `studio-silver-1`, 20px corners, `clamp(24px, 3vw, 40px)` padding, 24px gaps.
 
 #### Inputs / Fields
-- **Style:** on the whiteprint only. Transparent, no box: a 1.5px `studio-paper-ink` bottom rule, 500 18px body type (16px under 760px). The textarea is the one boxed field (1.5px rule all round, 14px 16px padding). Selects draw their own chevron in paper ink. Labels are uppercase Condensed tags in `studio-paper-ink-2` above.
-- **Focus:** the rule turns `studio-red`; keyboard focus adds a 2px red underline.
-- **Error:** the rule turns `studio-red`; the status line below goes `studio-red-deep`.
+- **Style:** white, 1.5px `studio-silver-3` border, 10px corners, 13px 14px padding, Inter 400 16px. Labels above in Montserrat 600 14px graphite. Selects draw their own graphite chevron; textareas start at 128px and resize vertically.
+- **Focus:** border turns graphite with a 3px graphite halo at 12%.
+- **Error:** border `studio-red` on `studio-red-tint`; the status line reads in `studio-red-deep`. Success reads in a quiet green.
 
 #### Navigation
-- **Style:** uppercase Condensed 600 15px, 0.1em, in `studio-ink-2`, white on hover. A two-button EN / ES switch with a 1px rule; the pressed language inks white with blue text. On wide screens the switch lives in the hero title block instead of the bar. Under 760px the nav links hide and the brand drops to its mark.
+- **Style:** Montserrat 500 15px in `studio-text-2`, graphite on hover and for the section in view. Beside it a pill ES / EN switch on silver (the pressed language is a raised white segment) and the small red CTA.
+- **Mobile:** under 960px a 44px menu button opens a full-width white sheet that slides down 8px and fades in; links run 17px with hairline separators and no underline; Escape closes it.
 
-#### Title block (signature)
-A ruled band of cells across the bottom of the hero and as the footer, on `studio-ground-deep` with a strong top rule and 1px cell dividers. Each cell is a tiny uppercase Condensed label (11px, 0.16em, `studio-ink-3`) over a Semi Condensed 600 16px value. The hero block carries the live crosshair coordinates on fine pointers.
+#### Capability strip (signature)
+Five capabilities in one white strip at the bottom of the hero: 30px graphite line icon beside a Montserrat 600 15px label, cells divided by `studio-line` hairlines, the strip outlined on three sides with rounded top corners so it reads as the top edge of the page below.
 
-#### Drawn frame with dimension lines (signature)
-A browser frame (30px chrome with three outlined dots and the project URL) and an overlapping phone frame, each outlined by a self-drawing SVG line. Dimension lines (1px strong rule with end ticks, Condensed figures knocked out on the ground) give the drawn width and height (1440, 900, 390). Dashed wireframe blocks sit inside until the frame fills; a numbered bubble and caption name the project shown. The fill cycles through real projects every 5.2s while the hero is visible.
+#### Service grid
+Seven services plus an open cell on `studio-silver-1`: four columns divided by `studio-silver-3` hairlines, each cell a 30px icon, a 20px title and a 16px description. The last cell asks for other ideas and ends in a `studio-red-deep` text link with an arrow.
 
-#### Callout pins and callout list (signature)
-Red filled pins (30px, 26px under 760px) placed on a screenshot at the feature, numbered 1–3, each matching a list item beside it whose number sits in a 26px `studio-redline` ring.
+#### Project carousel
+A horizontally scrolling, snapping row (scrollbar hidden, arrow keys when focused) driven by the two round arrow buttons, with 8px `studio-silver-3` dots below; the current dot stretches to a 24px graphite pill. A line under the dots names projects still to come. On hover a screenshot zooms to 1.025 inside its frame.
 
-#### Schedule
-A table of services: a ruled header row of uppercase tags, then rows with a boxed mark (W-1, A-1, H-1; 56×30px, strong rule), the item title, the description and a named example. On hover a row gets a faint wash and its mark turns redline.
+#### Numbered steps
+Four steps, each under a 2px graphite rule: a 40px graphite disc with a white Montserrat 700 16px numeral, a 21px title and a 16px description.
 
-#### Revision cloud and stamps
-Unfinished work sits in a hatched frame wrapped by a scalloped `studio-redline` cloud with a rotated "Images pending" stamp. A submitted brief is answered by a "Received" stamp (900 weight, 4px double red rule, -9deg) that thumps in from 1.6× scale.
+#### Graphite band
+The one dark section: white headline, `studio-on-dark-2` lede, a `studio-graphite-2` pill with the Revelco symbol and "Una empresa de Revelco", and a values list of 28px white icons, 18px titles and descriptions divided by `studio-graphite-3` hairlines.
 
 #### Motion
-- **Draw:** SVG outlines stroke in over 1.3s (`cubic-bezier(.65, 0, .35, 1)`); dimension lines fade in after 0.9s.
-- **Fill:** hero screenshots wipe in top to bottom with `clip-path` over 1s (`cubic-bezier(.16, 1, .3, 1)`); work screenshots fade in over 0.9s after 0.7s.
-- **Pins land:** from 0.4 scale and 0 opacity, staggered at 1.3s, 1.45s and 1.6s.
-- **Sequence:** the process line draws left to right over 1.6s; nodes ink in at 0.45s steps.
-- **Re-letter:** on language change each string fades in from a 3px blur over 0.45s.
-- **Trigger:** each sheet draws once, when 25% is in view.
-- **Reduced motion:** every drawing shows finished, the hero does not cycle, stamps appear without the thump.
+- **Easing:** `cubic-bezier(.16, 1, .3, 1)` for everything.
+- **State:** color and border changes 200ms; press 150ms; arrow nudges and carousel dot width 300ms.
+- **Hero entrance:** copy rises 16px and fades in over 800ms, staggered 80ms; the devices follow over 1s after 120ms.
+- **Device cycle:** screenshots cross-fade over 900ms every 5s, only while the hero is in view and the tab is visible.
+- **Reveal:** section heads, grid cells, steps and the form fade up from 14px over 700ms once, at 15% in view, staggered 60ms in groups of four.
+- **Language switch:** translated strings fade in over 350ms.
+- **Reduced motion:** no entrance, reveal, cross-fade or cycle; smooth scrolling and carousel smooth-scroll are off.
 
 ### Do's and Don'ts
 
 #### Do:
-- **Do** put every new section on a numbered sheet with its sheet-number tab, on the cyanotype ground.
-- **Do** show work as drawn frames with dimension lines that fill with a real screenshot, and mark features with numbered pins that match a numbered list.
-- **Do** keep one redline stamp per view as the call to action, with a line button beside it for the secondary path.
-- **Do** use spaced uppercase Condensed type for title-block cells, dimensions, sheet numbers, nav, field labels and the meta line under a title.
-- **Do** draw linework first, fill second, land pins last, and show the finished drawing under reduced motion.
-- **Do** mark unfinished work with a revision cloud and a stamp rather than placeholder imagery.
+- **Do** keep red to the primary pill button and the one emphasised hero phrase; use graphite for every other selected or numbered state.
+- **Do** show work in graphite device frames or framed shots with real screenshots of shipped projects.
+- **Do** separate content with 1px hairlines in the ground's own gray and with changes between white and silver grounds.
+- **Do** make every control a pill (buttons, chips, switches) and pair one red primary with a white outlined secondary.
+- **Do** set headings, controls and labels in Montserrat and reading text in Inter, in sentence case.
+- **Do** draw icons as inline line SVG in `currentColor` with round caps, 1.75 stroke (1.5 at 28–30px).
 
 #### Don't:
-- **Don't** use red as a fill for bands, cards or sections, or as a heading color; it is redline markup only.
-- **Don't** put any sheet other than the visitor's form on the whiteprint.
+- **Don't** use red for section headings, icons, numerals, dots, selected chips or section fills.
+- **Don't** add a second graphite band or a dark hero; graphite fills one section per page.
+- **Don't** use neon SaaS gradients, glows or playful agency illustration.
+- **Don't** fill a device frame or project shot with a mockup, a placeholder or invented interface.
 - **Don't** set spaced uppercase labels above headings as eyebrows.
-- **Don't** lay out projects as a grid of equal cards or put neon gradients on a dark hero.
-- **Don't** put shadows on sheets, rows, title blocks or buttons; shadows belong only under phones and pins.
-- **Don't** mix in the portal's Segoe UI, warm neutrals or 6px radii; this world is Sofia Sans, blueprint blue and 3px.
-- **Don't** recolor or restyle the logo.
+- **Don't** put shadows on cards, the capability strip, the service grid, buttons or the form panel.
+- **Don't** mix in the portal's Segoe UI, warm neutrals or 6px radii; this world is Montserrat and Inter, graphite and silver, pills and 14px frames.
+- **Don't** recolor or restyle the Revelco symbol, and always pair it with the word DIGITAL.

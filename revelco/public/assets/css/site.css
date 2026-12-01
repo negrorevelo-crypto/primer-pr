@@ -82,7 +82,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .logo-word small { margin-top: 4px; font: 600 11px/1 var(--f-head); letter-spacing: .4em; color: #6b727d; }
 .nav { display: flex; gap: 4px; margin-left: auto; }
 .nav a { position: relative; padding: 10px 12px; font: 500 15px/1 var(--f-head); color: var(--text-2); text-decoration: none; transition: color .2s; }
-.nav a::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
+.nav a::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px; background: var(--graphite); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
 .nav a:hover, .nav a[aria-current="true"] { color: var(--graphite); }
 .nav a[aria-current="true"]::after { transform: scaleX(1); }
 .top-end { display: flex; align-items: center; gap: 14px; }

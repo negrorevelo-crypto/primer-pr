@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-30T21:01:34+00:00",
+  "generatedAt": "2026-12-01T22:44:51+00:00",
   "title": "Design System: Revelco · Portal de entrenamiento",
   "extensions": {
     "colorMeta": {
@@ -388,275 +388,258 @@
           "#efeeec"
         ]
       },
-      "studio-ground": {
-        "role": "neutral",
-        "displayName": "Cyanotype",
-        "canonical": "#12396b",
-        "tonalRamp": [
-          "oklch(15% 0.032 256)",
-          "oklch(26% 0.051 256)",
-          "oklch(38% 0.070 256)",
-          "oklch(49% 0.088 256)",
-          "oklch(61% 0.088 256)",
-          "oklch(72% 0.070 256)",
-          "oklch(84% 0.051 256)",
-          "oklch(95% 0.032 256)"
-        ],
-        "scope": "revelco/public"
-      },
-      "studio-ground-deep": {
-        "role": "neutral",
-        "displayName": "Deep Cyanotype",
-        "canonical": "#0c2d57",
-        "tonalRamp": [
-          "oklch(15% 0.028 256)",
-          "oklch(26% 0.044 256)",
-          "oklch(38% 0.061 256)",
-          "oklch(49% 0.077 256)",
-          "oklch(61% 0.077 256)",
-          "oklch(72% 0.061 256)",
-          "oklch(84% 0.044 256)",
-          "oklch(95% 0.028 256)"
-        ],
-        "scope": "revelco/public"
-      },
-      "studio-ink": {
-        "role": "neutral",
-        "displayName": "White Ink",
-        "canonical": "#eef4fb",
-        "tonalRamp": [
-          "oklch(15% 0.004 252)",
-          "oklch(26% 0.006 252)",
-          "oklch(38% 0.008 252)",
-          "oklch(49% 0.010 252)",
-          "oklch(61% 0.010 252)",
-          "oklch(72% 0.008 252)",
-          "oklch(84% 0.006 252)",
-          "oklch(95% 0.004 252)"
-        ],
-        "scope": "revelco/public"
-      },
-      "studio-ink-2": {
-        "role": "neutral",
-        "displayName": "White Ink, secondary",
-        "canonical": "#bdd0e8",
-        "tonalRamp": [
-          "oklch(15% 0.013 254)",
-          "oklch(26% 0.021 254)",
-          "oklch(38% 0.028 254)",
-          "oklch(49% 0.036 254)",
-          "oklch(61% 0.036 254)",
-          "oklch(72% 0.028 254)",
-          "oklch(84% 0.021 254)",
-          "oklch(95% 0.013 254)"
-        ],
-        "scope": "revelco/public"
-      },
-      "studio-ink-3": {
-        "role": "neutral",
-        "displayName": "White Ink, tertiary",
-        "canonical": "#9db7d9",
-        "tonalRamp": [
-          "oklch(15% 0.019 255)",
-          "oklch(26% 0.030 255)",
-          "oklch(38% 0.040 255)",
-          "oklch(49% 0.051 255)",
-          "oklch(61% 0.051 255)",
-          "oklch(72% 0.040 255)",
-          "oklch(84% 0.030 255)",
-          "oklch(95% 0.019 255)"
-        ],
-        "scope": "revelco/public"
-      },
-      "studio-grid": {
-        "role": "neutral",
-        "displayName": "Minor Grid",
-        "canonical": "rgba(238, 244, 251, .055)",
-        "tonalRamp": [
-          "oklch(15% 0.004 252)",
-          "oklch(26% 0.006 252)",
-          "oklch(38% 0.008 252)",
-          "oklch(49% 0.010 252)",
-          "oklch(61% 0.010 252)",
-          "oklch(72% 0.008 252)",
-          "oklch(84% 0.006 252)",
-          "oklch(95% 0.004 252)"
-        ],
-        "scope": "revelco/public"
-      },
-      "studio-grid-major": {
-        "role": "neutral",
-        "displayName": "Major Grid",
-        "canonical": "rgba(238, 244, 251, .11)",
-        "tonalRamp": [
-          "oklch(15% 0.004 252)",
-          "oklch(26% 0.006 252)",
-          "oklch(38% 0.008 252)",
-          "oklch(49% 0.010 252)",
-          "oklch(61% 0.010 252)",
-          "oklch(72% 0.008 252)",
-          "oklch(84% 0.006 252)",
-          "oklch(95% 0.004 252)"
-        ],
-        "scope": "revelco/public"
-      },
-      "studio-rule": {
-        "role": "neutral",
-        "displayName": "Rule",
-        "canonical": "rgba(238, 244, 251, .26)",
-        "tonalRamp": [
-          "oklch(15% 0.004 252)",
-          "oklch(26% 0.006 252)",
-          "oklch(38% 0.008 252)",
-          "oklch(49% 0.010 252)",
-          "oklch(61% 0.010 252)",
-          "oklch(72% 0.008 252)",
-          "oklch(84% 0.006 252)",
-          "oklch(95% 0.004 252)"
-        ],
-        "scope": "revelco/public"
-      },
-      "studio-rule-strong": {
-        "role": "neutral",
-        "displayName": "Strong Rule",
-        "canonical": "rgba(238, 244, 251, .55)",
-        "tonalRamp": [
-          "oklch(15% 0.004 252)",
-          "oklch(26% 0.006 252)",
-          "oklch(38% 0.008 252)",
-          "oklch(49% 0.010 252)",
-          "oklch(61% 0.010 252)",
-          "oklch(72% 0.008 252)",
-          "oklch(84% 0.006 252)",
-          "oklch(95% 0.004 252)"
-        ],
-        "scope": "revelco/public"
-      },
       "studio-red": {
         "role": "primary",
         "displayName": "Revelco Red",
         "canonical": "#d2161e",
+        "oklch": "oklch(55.0% 0.215 27)",
         "tonalRamp": [
-          "oklch(15% 0.072 27)",
-          "oklch(26% 0.113 27)",
-          "oklch(38% 0.154 27)",
-          "oklch(49% 0.194 27)",
-          "oklch(61% 0.194 27)",
-          "oklch(72% 0.154 27)",
-          "oklch(84% 0.113 27)",
-          "oklch(95% 0.072 27)"
+          "oklch(15% 0.113 27)",
+          "oklch(26% 0.141 27)",
+          "oklch(38% 0.172 27)",
+          "oklch(49% 0.200 27)",
+          "oklch(61% 0.200 27)",
+          "oklch(72% 0.172 27)",
+          "oklch(84% 0.141 27)",
+          "oklch(95% 0.113 27)"
         ],
         "scope": "revelco/public"
       },
       "studio-red-deep": {
         "role": "primary",
         "displayName": "Deep Red",
-        "canonical": "#a90f16",
+        "canonical": "#ae1017",
+        "oklch": "oklch(47.8% 0.187 27)",
         "tonalRamp": [
-          "oklch(15% 0.061 27)",
-          "oklch(26% 0.096 27)",
-          "oklch(38% 0.131 27)",
-          "oklch(49% 0.166 27)",
-          "oklch(61% 0.166 27)",
-          "oklch(72% 0.131 27)",
-          "oklch(84% 0.096 27)",
-          "oklch(95% 0.061 27)"
+          "oklch(15% 0.099 27)",
+          "oklch(26% 0.123 27)",
+          "oklch(38% 0.149 27)",
+          "oklch(49% 0.174 27)",
+          "oklch(61% 0.174 27)",
+          "oklch(72% 0.149 27)",
+          "oklch(84% 0.123 27)",
+          "oklch(95% 0.099 27)"
         ],
         "scope": "revelco/public"
       },
-      "studio-redline": {
+      "studio-red-tint": {
         "role": "primary",
-        "displayName": "Architect's Redline",
-        "canonical": "#ff5a5f",
+        "displayName": "Red Tint",
+        "canonical": "#fbeaea",
+        "oklch": "oklch(95.1% 0.019 17)",
         "tonalRamp": [
-          "oklch(15% 0.067 22)",
-          "oklch(26% 0.105 22)",
-          "oklch(38% 0.143 22)",
-          "oklch(49% 0.181 22)",
-          "oklch(61% 0.181 22)",
-          "oklch(72% 0.143 22)",
-          "oklch(84% 0.105 22)",
-          "oklch(95% 0.067 22)"
+          "oklch(15% 0.010 17)",
+          "oklch(26% 0.012 17)",
+          "oklch(38% 0.015 17)",
+          "oklch(49% 0.017 17)",
+          "oklch(61% 0.017 17)",
+          "oklch(72% 0.015 17)",
+          "oklch(84% 0.012 17)",
+          "oklch(95% 0.010 17)"
         ],
         "scope": "revelco/public"
       },
-      "studio-paper": {
+      "studio-graphite": {
         "role": "neutral",
-        "displayName": "Whiteprint",
-        "canonical": "#edf2f8",
+        "displayName": "Graphite",
+        "canonical": "#1b1e23",
+        "oklch": "oklch(23.4% 0.011 261)",
         "tonalRamp": [
-          "oklch(15% 0.003 253)",
-          "oklch(26% 0.005 253)",
-          "oklch(38% 0.007 253)",
-          "oklch(49% 0.009 253)",
-          "oklch(61% 0.009 253)",
-          "oklch(72% 0.007 253)",
-          "oklch(84% 0.005 253)",
-          "oklch(95% 0.003 253)"
+          "oklch(15% 0.006 261)",
+          "oklch(26% 0.007 261)",
+          "oklch(38% 0.009 261)",
+          "oklch(49% 0.010 261)",
+          "oklch(61% 0.010 261)",
+          "oklch(72% 0.009 261)",
+          "oklch(84% 0.007 261)",
+          "oklch(95% 0.006 261)"
         ],
         "scope": "revelco/public"
       },
-      "studio-paper-ink": {
+      "studio-graphite-2": {
         "role": "neutral",
-        "displayName": "Whiteprint Ink",
-        "canonical": "#0f2d55",
+        "displayName": "Graphite 2",
+        "canonical": "#262a31",
+        "oklch": "oklch(28.4% 0.014 262)",
         "tonalRamp": [
-          "oklch(15% 0.027 257)",
-          "oklch(26% 0.042 257)",
-          "oklch(38% 0.058 257)",
-          "oklch(49% 0.073 257)",
-          "oklch(61% 0.073 257)",
-          "oklch(72% 0.058 257)",
-          "oklch(84% 0.042 257)",
-          "oklch(95% 0.027 257)"
+          "oklch(15% 0.007 262)",
+          "oklch(26% 0.009 262)",
+          "oklch(38% 0.011 262)",
+          "oklch(49% 0.013 262)",
+          "oklch(61% 0.013 262)",
+          "oklch(72% 0.011 262)",
+          "oklch(84% 0.009 262)",
+          "oklch(95% 0.007 262)"
         ],
         "scope": "revelco/public"
       },
-      "studio-paper-ink-2": {
+      "studio-graphite-3": {
         "role": "neutral",
-        "displayName": "Whiteprint Ink, secondary",
-        "canonical": "#3b5a80",
+        "displayName": "Graphite 3",
+        "canonical": "#3a3f48",
+        "oklch": "oklch(36.7% 0.017 262)",
         "tonalRamp": [
-          "oklch(15% 0.024 254)",
-          "oklch(26% 0.038 254)",
-          "oklch(38% 0.052 254)",
-          "oklch(49% 0.066 254)",
-          "oklch(61% 0.066 254)",
-          "oklch(72% 0.052 254)",
-          "oklch(84% 0.038 254)",
-          "oklch(95% 0.024 254)"
+          "oklch(15% 0.009 262)",
+          "oklch(26% 0.011 262)",
+          "oklch(38% 0.014 262)",
+          "oklch(49% 0.016 262)",
+          "oklch(61% 0.016 262)",
+          "oklch(72% 0.014 262)",
+          "oklch(84% 0.011 262)",
+          "oklch(95% 0.009 262)"
         ],
         "scope": "revelco/public"
       },
-      "studio-paper-rule": {
+      "studio-white": {
         "role": "neutral",
-        "displayName": "Whiteprint Rule",
-        "canonical": "rgba(15, 45, 85, .22)",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 90)",
         "tonalRamp": [
-          "oklch(15% 0.027 257)",
-          "oklch(26% 0.042 257)",
-          "oklch(38% 0.058 257)",
-          "oklch(49% 0.073 257)",
-          "oklch(61% 0.073 257)",
-          "oklch(72% 0.058 257)",
-          "oklch(84% 0.042 257)",
-          "oklch(95% 0.027 257)"
+          "oklch(15% 0.000 90)",
+          "oklch(26% 0.000 90)",
+          "oklch(38% 0.000 90)",
+          "oklch(49% 0.000 90)",
+          "oklch(61% 0.000 90)",
+          "oklch(72% 0.000 90)",
+          "oklch(84% 0.000 90)",
+          "oklch(95% 0.000 90)"
         ],
         "scope": "revelco/public"
       },
-      "studio-paper-grid": {
+      "studio-silver-1": {
         "role": "neutral",
-        "displayName": "Whiteprint Grid",
-        "canonical": "rgba(15, 45, 85, .06)",
+        "displayName": "Silver 1",
+        "canonical": "#f4f5f7",
+        "oklch": "oklch(97.0% 0.003 265)",
         "tonalRamp": [
-          "oklch(15% 0.027 257)",
-          "oklch(26% 0.042 257)",
-          "oklch(38% 0.058 257)",
-          "oklch(49% 0.073 257)",
-          "oklch(61% 0.073 257)",
-          "oklch(72% 0.058 257)",
-          "oklch(84% 0.042 257)",
-          "oklch(95% 0.027 257)"
+          "oklch(15% 0.002 265)",
+          "oklch(26% 0.002 265)",
+          "oklch(38% 0.002 265)",
+          "oklch(49% 0.003 265)",
+          "oklch(61% 0.003 265)",
+          "oklch(72% 0.002 265)",
+          "oklch(84% 0.002 265)",
+          "oklch(95% 0.002 265)"
+        ],
+        "scope": "revelco/public"
+      },
+      "studio-silver-2": {
+        "role": "neutral",
+        "displayName": "Silver 2",
+        "canonical": "#e9ebee",
+        "oklch": "oklch(93.9% 0.005 258)",
+        "tonalRamp": [
+          "oklch(15% 0.002 258)",
+          "oklch(26% 0.003 258)",
+          "oklch(38% 0.004 258)",
+          "oklch(49% 0.004 258)",
+          "oklch(61% 0.004 258)",
+          "oklch(72% 0.004 258)",
+          "oklch(84% 0.003 258)",
+          "oklch(95% 0.002 258)"
+        ],
+        "scope": "revelco/public"
+      },
+      "studio-silver-3": {
+        "role": "neutral",
+        "displayName": "Silver 3",
+        "canonical": "#c9cdd3",
+        "oklch": "oklch(84.7% 0.009 258)",
+        "tonalRamp": [
+          "oklch(15% 0.005 258)",
+          "oklch(26% 0.006 258)",
+          "oklch(38% 0.008 258)",
+          "oklch(49% 0.009 258)",
+          "oklch(61% 0.009 258)",
+          "oklch(72% 0.008 258)",
+          "oklch(84% 0.006 258)",
+          "oklch(95% 0.005 258)"
+        ],
+        "scope": "revelco/public"
+      },
+      "studio-line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#e1e4e8",
+        "oklch": "oklch(91.8% 0.006 255)",
+        "tonalRamp": [
+          "oklch(15% 0.003 255)",
+          "oklch(26% 0.004 255)",
+          "oklch(38% 0.005 255)",
+          "oklch(49% 0.006 255)",
+          "oklch(61% 0.006 255)",
+          "oklch(72% 0.005 255)",
+          "oklch(84% 0.004 255)",
+          "oklch(95% 0.003 255)"
+        ],
+        "scope": "revelco/public"
+      },
+      "studio-text": {
+        "role": "neutral",
+        "displayName": "Text",
+        "canonical": "#1d2127",
+        "oklch": "oklch(24.6% 0.013 258)",
+        "tonalRamp": [
+          "oklch(15% 0.007 258)",
+          "oklch(26% 0.008 258)",
+          "oklch(38% 0.010 258)",
+          "oklch(49% 0.012 258)",
+          "oklch(61% 0.012 258)",
+          "oklch(72% 0.010 258)",
+          "oklch(84% 0.008 258)",
+          "oklch(95% 0.007 258)"
+        ],
+        "scope": "revelco/public"
+      },
+      "studio-text-2": {
+        "role": "neutral",
+        "displayName": "Text 2",
+        "canonical": "#525a66",
+        "oklch": "oklch(46.5% 0.022 258)",
+        "tonalRamp": [
+          "oklch(15% 0.012 258)",
+          "oklch(26% 0.014 258)",
+          "oklch(38% 0.018 258)",
+          "oklch(49% 0.020 258)",
+          "oklch(61% 0.020 258)",
+          "oklch(72% 0.018 258)",
+          "oklch(84% 0.014 258)",
+          "oklch(95% 0.012 258)"
+        ],
+        "scope": "revelco/public"
+      },
+      "studio-on-dark": {
+        "role": "neutral",
+        "displayName": "On Dark",
+        "canonical": "#f2f3f5",
+        "oklch": "oklch(96.4% 0.003 265)",
+        "tonalRamp": [
+          "oklch(15% 0.002 265)",
+          "oklch(26% 0.002 265)",
+          "oklch(38% 0.002 265)",
+          "oklch(49% 0.003 265)",
+          "oklch(61% 0.003 265)",
+          "oklch(72% 0.002 265)",
+          "oklch(84% 0.002 265)",
+          "oklch(95% 0.002 265)"
+        ],
+        "scope": "revelco/public"
+      },
+      "studio-on-dark-2": {
+        "role": "neutral",
+        "displayName": "On Dark 2",
+        "canonical": "#b4bac4",
+        "oklch": "oklch(78.7% 0.016 261)",
+        "tonalRamp": [
+          "oklch(15% 0.008 261)",
+          "oklch(26% 0.010 261)",
+          "oklch(38% 0.013 261)",
+          "oklch(49% 0.015 261)",
+          "oklch(61% 0.015 261)",
+          "oklch(72% 0.013 261)",
+          "oklch(84% 0.010 261)",
+          "oklch(95% 0.008 261)"
         ],
         "scope": "revelco/public"
       }
@@ -687,63 +670,53 @@
         "purpose": "Solo los nombres de fase de la banda de rueda, en mayúsculas."
       },
       "studio-display": {
-        "displayName": "Studio Display",
-        "purpose": "Hero headline only; clamp(46px, 5.6vw, 80px).",
+        "displayName": "Display",
+        "purpose": "Hero headline only, clamp(40px, 5vw, 66px); its one emphasised phrase in red.",
         "scope": "revelco/public"
       },
       "studio-headline": {
-        "displayName": "Studio Headline",
-        "purpose": "Sheet titles; clamp(40px, 6vw, 76px).",
+        "displayName": "Headline",
+        "purpose": "Every section title, clamp(32px, 3.6vw, 46px).",
         "scope": "revelco/public"
       },
       "studio-title": {
-        "displayName": "Studio Title",
-        "purpose": "Project names on work details; clamp(34px, 4vw, 52px).",
-        "scope": "revelco/public"
-      },
-      "studio-item": {
-        "displayName": "Studio Item",
-        "purpose": "Schedule items and process steps; clamp(22px, 2.2vw, 28px).",
-        "scope": "revelco/public"
-      },
-      "studio-body": {
-        "displayName": "Studio Body",
-        "purpose": "Running text; 16px under 760px.",
-        "scope": "revelco/public"
-      },
-      "studio-lede": {
-        "displayName": "Studio Lede",
-        "purpose": "Sheet-head and detail intros in secondary ink.",
-        "scope": "revelco/public"
-      },
-      "studio-field": {
-        "displayName": "Studio Field",
-        "purpose": "Whiteprint form fields; 16px under 760px.",
+        "displayName": "Title",
+        "purpose": "Project, service, step and value names, 18-22px; inherits body leading.",
         "scope": "revelco/public"
       },
       "studio-control": {
-        "displayName": "Studio Control",
-        "purpose": "Line buttons, chips, brand word.",
+        "displayName": "Control",
+        "purpose": "Pill buttons; 15px in the small header CTA.",
         "scope": "revelco/public"
       },
-      "studio-stamp": {
-        "displayName": "Studio Stamp",
-        "purpose": "Uppercase redline stamp button only.",
+      "studio-label": {
+        "displayName": "Label",
+        "purpose": "Form legends and field labels, capability names (15px), text link, backed-by pill.",
         "scope": "revelco/public"
       },
-      "studio-tag": {
-        "displayName": "Studio Tag",
-        "purpose": "Uppercase Condensed tags: nav, sheet numbers, dimensions, meta lines, field labels (12-15px, 0.08-0.16em).",
+      "studio-nav": {
+        "displayName": "Nav",
+        "purpose": "Header and footer navigation.",
         "scope": "revelco/public"
       },
-      "studio-cell-label": {
-        "displayName": "Studio Cell Label",
-        "purpose": "Uppercase title-block labels.",
+      "studio-meta": {
+        "displayName": "Meta",
+        "purpose": "Project type line, live device caption, chips.",
         "scope": "revelco/public"
       },
-      "studio-cell-value": {
-        "displayName": "Studio Cell Value",
-        "purpose": "Title-block values.",
+      "studio-lede": {
+        "displayName": "Lede",
+        "purpose": "Section intros in text-2; hero lede clamp(17px, 1.4vw, 19px).",
+        "scope": "revelco/public"
+      },
+      "studio-body": {
+        "displayName": "Body",
+        "purpose": "Running text; 16px under 600px; descriptions under titles run 16px.",
+        "scope": "revelco/public"
+      },
+      "studio-field": {
+        "displayName": "Field",
+        "purpose": "Text typed into inputs, selects and the textarea.",
         "scope": "revelco/public"
       }
     },
@@ -774,21 +747,39 @@
         "purpose": "Foco de teclado global."
       },
       {
-        "name": "studio-phone",
-        "value": "0 24px 48px -20px rgba(4, 16, 34, .7)",
-        "purpose": "Hero phone frame lying over the desktop frame (work plates: 0 24px 40px -18px rgba(4, 16, 34, .75)).",
+        "name": "studio-laptop",
+        "value": "drop-shadow(0 34px 40px rgba(27, 30, 35, .22))",
+        "purpose": "Filter on the hero laptop (frame plus base).",
         "scope": "revelco/public"
       },
       {
-        "name": "studio-pin",
-        "value": "0 6px 14px -4px rgba(0, 0, 0, .5)",
-        "purpose": "Callout pins on screenshots, with a 3px deep-cyanotype ring.",
+        "name": "studio-phone",
+        "value": "0 30px 40px -18px rgba(27, 30, 35, .45)",
+        "purpose": "Hero phone overlapping the laptop.",
+        "scope": "revelco/public"
+      },
+      {
+        "name": "studio-header-stuck",
+        "value": "0 6px 20px -16px rgba(27, 30, 35, .35)",
+        "purpose": "Sticky header once the page has scrolled, with a line hairline.",
+        "scope": "revelco/public"
+      },
+      {
+        "name": "studio-menu",
+        "value": "0 20px 30px -24px rgba(27, 30, 35, .4)",
+        "purpose": "Mobile navigation sheet under 960px.",
+        "scope": "revelco/public"
+      },
+      {
+        "name": "studio-segment",
+        "value": "0 1px 3px rgba(27, 30, 35, .16)",
+        "purpose": "Pressed segment of the ES / EN switch.",
         "scope": "revelco/public"
       },
       {
         "name": "studio-field-focus",
-        "value": "0 2px 0 0 #d2161e",
-        "purpose": "Keyboard focus on whiteprint fields.",
+        "value": "0 0 0 3px rgba(27, 30, 35, .12)",
+        "purpose": "Graphite halo around a focused field.",
         "scope": "revelco/public"
       }
     ],
@@ -819,63 +810,69 @@
         "purpose": "Con prefers-reduced-motion todas las animaciones y transiciones se reducen a 1ms."
       },
       {
-        "name": "studio-ease-out",
+        "name": "studio-ease",
         "value": "cubic-bezier(.16, 1, .3, 1)",
-        "purpose": "Fills, pins, button state, re-lettering, stamps.",
+        "purpose": "The one easing curve for every transition and entrance.",
         "scope": "revelco/public"
       },
       {
-        "name": "studio-ease-in-out",
-        "value": "cubic-bezier(.65, 0, .35, 1)",
-        "purpose": "Linework drawing (outlines, clouds, process line).",
-        "scope": "revelco/public"
-      },
-      {
-        "name": "studio-draw",
-        "value": "1.3s stroke-dashoffset 1 to 0 (pathLength 1)",
-        "purpose": "Frame outlines draw themselves; clouds 1.4s, process line 1.6s scaleX.",
-        "scope": "revelco/public"
-      },
-      {
-        "name": "studio-fill",
-        "value": "1s clip-path inset(0 0 100% 0) to inset(0)",
-        "purpose": "Hero screenshot wipes into the drawn frame; work screenshots fade .9s after .7s.",
-        "scope": "revelco/public"
-      },
-      {
-        "name": "studio-pin-land",
-        "value": ".45s scale(.4) to 1, staggered 1.3s / 1.45s / 1.6s",
-        "purpose": "Pins land after the drawing.",
-        "scope": "revelco/public"
-      },
-      {
-        "name": "studio-reletter",
-        "value": ".45s opacity 0 + blur(3px) to clear",
-        "purpose": "Language switch re-letters strings in place.",
-        "scope": "revelco/public"
-      },
-      {
-        "name": "studio-stamp",
-        "value": ".5s scale(1.6) to .96 to 1 at -9deg",
-        "purpose": "Received stamp on brief submit.",
+        "name": "studio-state",
+        "value": "200ms",
+        "purpose": "Background, border and color changes on buttons, chips, fields, nav.",
         "scope": "revelco/public"
       },
       {
         "name": "studio-press",
-        "value": ".12s translateY(1px) scale(.985)",
-        "purpose": "Button press.",
+        "value": "scale(.98) over 150ms",
+        "purpose": "Pill button press.",
         "scope": "revelco/public"
       },
       {
-        "name": "studio-hero-cycle",
-        "value": "5200ms",
-        "purpose": "Hero fill cycles projects while visible; off under reduced motion.",
+        "name": "studio-nudge",
+        "value": "300ms",
+        "purpose": "Arrow nudge on hover (2px on buttons, 3px on the text link) and carousel dot width.",
+        "scope": "revelco/public"
+      },
+      {
+        "name": "studio-hero-rise",
+        "value": "800ms rise 16px, stagger 80ms; devices 1s after 120ms",
+        "purpose": "Hero copy and devices entrance on load.",
+        "scope": "revelco/public"
+      },
+      {
+        "name": "studio-device-cycle",
+        "value": "900ms opacity cross-fade every 5s",
+        "purpose": "Laptop and phone screens cycle real projects only while the hero is visible and the tab is shown.",
+        "scope": "revelco/public"
+      },
+      {
+        "name": "studio-shot-zoom",
+        "value": "scale(1.025) over 800ms",
+        "purpose": "Project screenshot on hover, hover-capable pointers only.",
+        "scope": "revelco/public"
+      },
+      {
+        "name": "studio-reveal",
+        "value": "700ms fade-up from 14px, once at 15% in view, stagger 60ms in groups of four",
+        "purpose": "Section heads, grid cells, steps, values and the form.",
+        "scope": "revelco/public"
+      },
+      {
+        "name": "studio-relang",
+        "value": "350ms fade-in",
+        "purpose": "Translated strings after an ES / EN switch.",
+        "scope": "revelco/public"
+      },
+      {
+        "name": "studio-menu",
+        "value": "250ms fade and 8px slide",
+        "purpose": "Mobile navigation sheet open and close.",
         "scope": "revelco/public"
       },
       {
         "name": "studio-reduced-motion",
-        "value": "final state, no transition",
-        "purpose": "Drawings shown finished, no cycle, stamp without thump.",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "No entrance, reveal, cross-fade, cycle, relang fade or smooth scrolling; content shows at rest.",
         "scope": "revelco/public"
       }
     ],
@@ -893,13 +890,18 @@
         "value": "1000px"
       },
       {
+        "name": "studio-lg",
+        "value": "1100px",
+        "scope": "revelco/public"
+      },
+      {
         "name": "studio-md",
-        "value": "1080px",
+        "value": "960px",
         "scope": "revelco/public"
       },
       {
         "name": "studio-sm",
-        "value": "760px",
+        "value": "600px",
         "scope": "revelco/public"
       }
     ],
@@ -909,9 +911,9 @@
         "tokenPrefix": "(none)"
       },
       "studio": {
-        "appliesTo": "revelco/public (revelco.com.co studio site)",
+        "appliesTo": "revelco/public (Revelco Digital site, revelco.com.co)",
         "tokenPrefix": "studio-",
-        "designMdSection": "Revelco studio site (scope: revelco/public)"
+        "designMdSection": "Revelco Digital site (scope: revelco/public)"
       }
     }
   },
@@ -997,74 +999,92 @@
       "css": ":host{--tinta:#16140f;--tinta-2:#23201a;--tinta-3:#3a362e;--sobre-tinta:#f3f1ec;--sobre-tinta-2:#aaa498;--suelo:#f3f1ec;--papel:#fff;--papel-2:#faf9f6;--linea:#e3dfd6;--linea-fuerte:#cbc5b8;--texto:#1d1b17;--texto-2:#5c574d;--texto-3:#7a7468;--rojo:#d2161e;--rojo-hondo:#ad1016;--rojo-tinte:#fbeaea;--laton:#8a6620;--laton-vivo:#b48a32;--verde:#1d7039;--verde-tinte:#e6f3ea;--ambar:#855500;--ambar-tinte:#fbf1d9;--radio:6px;--curva:cubic-bezier(.16,1,.3,1);} .ds-marca-mejor{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;font-family:\"Segoe UI Variable Text\",\"Segoe UI\",system-ui,-apple-system,Roboto,\"Helvetica Neue\",Arial,sans-serif;font-variant-numeric:tabular-nums;} .ds-cifra{font:650 56px/1 \"Segoe UI Variable Display\",\"Segoe UI\",system-ui,sans-serif;letter-spacing:-0.02em;color:var(--texto);} .ds-u{font-size:15px;color:var(--texto-2);} .ds-record{display:inline-flex;align-items:center;gap:6px;color:var(--laton);font-weight:600;font-size:13.5px;} .ds-record svg{width:13px;height:13px;color:var(--laton-vivo);}"
     },
     {
-      "name": "Studio · Redline stamp button",
+      "name": "Studio · Primary pill button",
       "kind": "button",
-      "refersTo": "studio-button-stamp",
-      "description": "The one call to action per view: a drawn approval stamp that inks in on hover and press.",
-      "html": "<div class=\"ds-sground\"><button class=\"ds-sbtn ds-sstamp\">Start your project<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button></div>",
-      "css": ":host{--ground:#12396b;--ground-deep:#0c2d57;--ink:#eef4fb;--ink-2:#bdd0e8;--ink-3:#9db7d9;--rule:rgba(238,244,251,.26);--rule-strong:rgba(238,244,251,.55);--red:#d2161e;--red-deep:#a90f16;--redline:#ff5a5f;--paper:#edf2f8;--paper-ink:#0f2d55;--paper-ink-2:#3b5a80;--f-body:\"Sofia Sans\",system-ui,sans-serif;--f-title:\"Sofia Sans Semi Condensed\",\"Sofia Sans\",system-ui,sans-serif;--f-tag:\"Sofia Sans Condensed\",\"Sofia Sans\",system-ui,sans-serif;--ease-out:cubic-bezier(.16,1,.3,1)} .ds-sground{background:var(--ground);padding:24px} .ds-sbtn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;font:700 16px/1 var(--f-title);letter-spacing:.01em;border:1px solid transparent;border-radius:3px;cursor:pointer;transition:background-color .2s var(--ease-out),border-color .2s var(--ease-out),transform .12s var(--ease-out)} .ds-sbtn:active{transform:translateY(1px) scale(.985)} .ds-sbtn:focus-visible{outline:2px solid var(--redline);outline-offset:3px} .ds-sstamp{background:rgba(210,22,30,.3);color:#fff;border:3px double var(--redline);font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.1em} .ds-sstamp svg{transition:transform .3s var(--ease-out)} .ds-sstamp:hover,.ds-sstamp:active{background:var(--red);border-color:var(--red)} .ds-sstamp:hover svg{transform:translateX(3px)}",
+      "refersTo": "studio-button-primary",
+      "description": "The red call to action, one per view (\"Hablemos de tu proyecto\", \"Enviar mensaje\").",
+      "html": "<button class=\"ds-btn ds-btn-red\">Hablemos de tu proyecto<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>",
+      "css": ":host{--white:#ffffff;--silver-1:#f4f5f7;--silver-2:#e9ebee;--silver-3:#c9cdd3;--line:#e1e4e8;--graphite:#1b1e23;--graphite-2:#262a31;--graphite-3:#3a3f48;--text:#1d2127;--text-2:#525a66;--on-dark:#f2f3f5;--on-dark-2:#b4bac4;--red:#d2161e;--red-deep:#ae1017;--red-tint:#fbeaea;--f-head:\"Montserrat\",system-ui,sans-serif;--f-body:\"Inter\",system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:1.5px solid transparent;font:600 16px/1 var(--f-head);letter-spacing:-.005em;cursor:pointer;transition:background-color .2s var(--ease),border-color .2s var(--ease),transform .15s var(--ease)} .ds-btn:active{transform:scale(.98)} .ds-btn:focus-visible{outline:2px solid var(--red);outline-offset:3px} .ds-btn svg{transition:transform .3s var(--ease)} .ds-btn-red{background:var(--red);color:#fff} .ds-btn-red:hover{background:var(--red-deep)} .ds-btn-red:hover svg{transform:translateX(2px)}",
       "scope": "revelco/public"
     },
     {
-      "name": "Studio · Line button",
+      "name": "Studio · Secondary pill button",
       "kind": "button",
-      "refersTo": "studio-button-line",
-      "description": "Secondary path beside the stamp (See the work).",
-      "html": "<div class=\"ds-sground\"><button class=\"ds-sbtn ds-sline\">See the work</button></div>",
-      "css": ":host{--ground:#12396b;--ground-deep:#0c2d57;--ink:#eef4fb;--ink-2:#bdd0e8;--ink-3:#9db7d9;--rule:rgba(238,244,251,.26);--rule-strong:rgba(238,244,251,.55);--red:#d2161e;--red-deep:#a90f16;--redline:#ff5a5f;--paper:#edf2f8;--paper-ink:#0f2d55;--paper-ink-2:#3b5a80;--f-body:\"Sofia Sans\",system-ui,sans-serif;--f-title:\"Sofia Sans Semi Condensed\",\"Sofia Sans\",system-ui,sans-serif;--f-tag:\"Sofia Sans Condensed\",\"Sofia Sans\",system-ui,sans-serif;--ease-out:cubic-bezier(.16,1,.3,1)} .ds-sground{background:var(--ground);padding:24px} .ds-sbtn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;font:700 16px/1 var(--f-title);letter-spacing:.01em;border:1px solid transparent;border-radius:3px;cursor:pointer;transition:background-color .2s var(--ease-out),border-color .2s var(--ease-out),transform .12s var(--ease-out)} .ds-sbtn:active{transform:translateY(1px) scale(.985)} .ds-sbtn:focus-visible{outline:2px solid var(--redline);outline-offset:3px} .ds-sline{background:transparent;color:var(--ink);border-color:var(--rule-strong)} .ds-sline:hover{border-color:var(--ink);background:rgba(238,244,251,.06)}",
+      "refersTo": "studio-button-secondary",
+      "description": "White outlined pill beside the primary (\"Ver proyectos\").",
+      "html": "<button class=\"ds-btn ds-btn-line\">Ver proyectos</button>",
+      "css": ":host{--white:#ffffff;--silver-1:#f4f5f7;--silver-2:#e9ebee;--silver-3:#c9cdd3;--line:#e1e4e8;--graphite:#1b1e23;--graphite-2:#262a31;--graphite-3:#3a3f48;--text:#1d2127;--text-2:#525a66;--on-dark:#f2f3f5;--on-dark-2:#b4bac4;--red:#d2161e;--red-deep:#ae1017;--red-tint:#fbeaea;--f-head:\"Montserrat\",system-ui,sans-serif;--f-body:\"Inter\",system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:1.5px solid transparent;font:600 16px/1 var(--f-head);letter-spacing:-.005em;cursor:pointer;transition:background-color .2s var(--ease),border-color .2s var(--ease),transform .15s var(--ease)} .ds-btn:active{transform:scale(.98)} .ds-btn:focus-visible{outline:2px solid var(--red);outline-offset:3px} .ds-btn svg{transition:transform .3s var(--ease)} .ds-btn-line{background:var(--white);color:var(--graphite);border-color:var(--silver-3)} .ds-btn-line:hover{border-color:var(--graphite)}",
       "scope": "revelco/public"
     },
     {
-      "name": "Studio · Whiteprint field and chips",
-      "kind": "input",
-      "refersTo": "studio-field",
-      "description": "Brief form on the whiteprint: ruled fields with Condensed labels and project-type chips.",
-      "html": "<div class=\"ds-spaper\"><span class=\"ds-slabel\">What are we building?</span><div class=\"ds-schips\"><label class=\"ds-schip\"><input type=\"checkbox\" checked><span>Website</span></label><label class=\"ds-schip\"><input type=\"checkbox\"><span>Web app</span></label></div><label class=\"ds-sfield\"><span class=\"ds-slabel\">Your name</span><input placeholder=\"Ana Gómez\"></label></div>",
-      "css": ":host{--ground:#12396b;--ground-deep:#0c2d57;--ink:#eef4fb;--ink-2:#bdd0e8;--ink-3:#9db7d9;--rule:rgba(238,244,251,.26);--rule-strong:rgba(238,244,251,.55);--red:#d2161e;--red-deep:#a90f16;--redline:#ff5a5f;--paper:#edf2f8;--paper-ink:#0f2d55;--paper-ink-2:#3b5a80;--f-body:\"Sofia Sans\",system-ui,sans-serif;--f-title:\"Sofia Sans Semi Condensed\",\"Sofia Sans\",system-ui,sans-serif;--f-tag:\"Sofia Sans Condensed\",\"Sofia Sans\",system-ui,sans-serif;--ease-out:cubic-bezier(.16,1,.3,1)} .ds-spaper{background:#edf2f8;background-image:linear-gradient(rgba(15,45,85,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(15,45,85,.06) 1px,transparent 1px);background-size:24px 24px;color:var(--paper-ink);padding:28px;display:grid;gap:20px;max-width:420px} .ds-slabel{display:block;margin-bottom:12px;font:600 13px/1.2 var(--f-tag);letter-spacing:.16em;text-transform:uppercase;color:var(--paper-ink-2)} .ds-schips{display:flex;gap:10px;flex-wrap:wrap;margin-top:-8px} .ds-schip{position:relative} .ds-schip input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer} .ds-schip span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--paper-ink);border-radius:3px;font:700 16px/1 var(--f-title);transition:background-color .18s var(--ease-out),color .18s var(--ease-out)} .ds-schip input:checked+span{background:var(--paper-ink);color:var(--paper)} .ds-schip input:not(:checked):hover+span{background:rgba(15,45,85,.07)} .ds-schip input:focus-visible+span{outline:2px solid var(--red);outline-offset:3px} .ds-sfield input{width:100%;font:500 18px/1.4 var(--f-body);color:var(--paper-ink);background:transparent;border:0;border-bottom:1.5px solid var(--paper-ink);border-radius:0;padding:8px 0 10px;transition:border-color .2s} .ds-sfield input:focus{outline:none;border-color:var(--red)} .ds-sfield input:focus-visible{box-shadow:0 2px 0 0 var(--red)}",
-      "scope": "revelco/public"
-    },
-    {
-      "name": "Studio · Top bar and language switch",
+      "name": "Studio · Header navigation and language switch",
       "kind": "nav",
       "refersTo": "studio-lang-pressed",
-      "description": "Sticky bar: brand, Condensed uppercase nav, EN / ES switch, small stamp.",
-      "html": "<nav class=\"ds-sbar\"><b class=\"ds-sbrand\">Revelco</b><span class=\"ds-snav\"><a href=\"#\">Services</a><a href=\"#\">Work</a><a href=\"#\">Process</a></span><span class=\"ds-slang\"><button aria-pressed=\"true\">EN</button><button aria-pressed=\"false\">ES</button></span></nav>",
-      "css": ":host{--ground:#12396b;--ground-deep:#0c2d57;--ink:#eef4fb;--ink-2:#bdd0e8;--ink-3:#9db7d9;--rule:rgba(238,244,251,.26);--rule-strong:rgba(238,244,251,.55);--red:#d2161e;--red-deep:#a90f16;--redline:#ff5a5f;--paper:#edf2f8;--paper-ink:#0f2d55;--paper-ink-2:#3b5a80;--f-body:\"Sofia Sans\",system-ui,sans-serif;--f-title:\"Sofia Sans Semi Condensed\",\"Sofia Sans\",system-ui,sans-serif;--f-tag:\"Sofia Sans Condensed\",\"Sofia Sans\",system-ui,sans-serif;--ease-out:cubic-bezier(.16,1,.3,1)} .ds-sbar{display:flex;align-items:center;gap:24px;height:64px;padding:0 24px;background:var(--ground);border-bottom:1px solid var(--rule);color:var(--ink)} .ds-sbrand{font:700 21px/1 var(--f-title)} .ds-snav{display:flex;gap:4px;margin-left:auto} .ds-snav a{padding:10px 12px;font:600 15px/1 var(--f-tag);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--ink-2);transition:color .2s} .ds-snav a:hover{color:var(--ink)} .ds-snav a:focus-visible,.ds-slang button:focus-visible{outline:2px solid var(--redline);outline-offset:3px} .ds-slang{display:inline-flex;border:1px solid var(--rule);border-radius:3px} .ds-slang button{appearance:none;border:0;background:none;color:var(--ink-2);min-width:42px;min-height:36px;font:600 14px/1 var(--f-tag);letter-spacing:.1em;cursor:pointer;transition:background-color .2s,color .2s} .ds-slang button+button{border-left:1px solid var(--rule)} .ds-slang button[aria-pressed=true]{background:var(--ink);color:var(--ground)}",
+      "description": "Montserrat nav (graphite for the section in view), a pill ES / EN switch with a raised pressed segment, and the small red CTA.",
+      "html": "<div class=\"ds-top\"><nav class=\"ds-nav\"><a href=\"#\" aria-current=\"true\">Servicios</a><a href=\"#\">Proyectos</a><a href=\"#\">Contacto</a></nav><div class=\"ds-lang\"><button aria-pressed=\"true\">ES</button><button aria-pressed=\"false\">EN</button></div><a class=\"ds-cta\" href=\"#\">Hablemos de tu proyecto</a></div>",
+      "css": ":host{--white:#ffffff;--silver-1:#f4f5f7;--silver-2:#e9ebee;--silver-3:#c9cdd3;--line:#e1e4e8;--graphite:#1b1e23;--graphite-2:#262a31;--graphite-3:#3a3f48;--text:#1d2127;--text-2:#525a66;--on-dark:#f2f3f5;--on-dark-2:#b4bac4;--red:#d2161e;--red-deep:#ae1017;--red-tint:#fbeaea;--f-head:\"Montserrat\",system-ui,sans-serif;--f-body:\"Inter\",system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-top{display:flex;align-items:center;gap:14px;background:var(--white);padding:16px 20px;border-bottom:1px solid var(--line)} .ds-nav{display:flex;gap:4px;margin-right:auto} .ds-nav a{padding:10px 12px;font:500 15px/1 var(--f-head);color:var(--text-2);text-decoration:none;transition:color .2s} .ds-nav a:hover,.ds-nav a[aria-current=\"true\"]{color:var(--graphite)} .ds-nav a:focus-visible,.ds-lang button:focus-visible,.ds-cta:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:4px} .ds-lang{display:inline-flex;padding:3px;border-radius:999px;background:var(--silver-1)} .ds-lang button{appearance:none;border:0;background:none;cursor:pointer;min-width:40px;min-height:34px;border-radius:999px;font:600 13px/1 var(--f-head);color:var(--text-2);transition:background-color .2s,color .2s} .ds-lang button[aria-pressed=\"true\"]{background:var(--white);color:var(--graphite);box-shadow:0 1px 3px rgba(27,30,35,.16)} .ds-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--red);color:#fff;font:600 15px/1 var(--f-head);text-decoration:none;transition:background-color .2s var(--ease)} .ds-cta:hover{background:var(--red-deep)}",
       "scope": "revelco/public"
     },
     {
-      "name": "Studio · Title block",
+      "name": "Studio · Device frames",
       "kind": "custom",
-      "refersTo": "studio-title-block-cell",
-      "description": "Ruled band of sheet information along the hero's bottom and as the footer.",
-      "html": "<dl class=\"ds-stb\"><div><dt>Project</dt><dd>Your website or app</dd></div><div><dt>Sheet</dt><dd>A-01</dd></div><div><dt>Scale</dt><dd>1:1</dd></div><div><dt>X / Y</dt><dd class=\"ds-snum\">0412 · 0236</dd></div></dl>",
-      "css": ":host{--ground:#12396b;--ground-deep:#0c2d57;--ink:#eef4fb;--ink-2:#bdd0e8;--ink-3:#9db7d9;--rule:rgba(238,244,251,.26);--rule-strong:rgba(238,244,251,.55);--red:#d2161e;--red-deep:#a90f16;--redline:#ff5a5f;--paper:#edf2f8;--paper-ink:#0f2d55;--paper-ink-2:#3b5a80;--f-body:\"Sofia Sans\",system-ui,sans-serif;--f-title:\"Sofia Sans Semi Condensed\",\"Sofia Sans\",system-ui,sans-serif;--f-tag:\"Sofia Sans Condensed\",\"Sofia Sans\",system-ui,sans-serif;--ease-out:cubic-bezier(.16,1,.3,1)} .ds-stb{margin:0;display:grid;grid-template-columns:2fr 1fr .8fr 1.3fr;background:var(--ground-deep);border-top:1px solid var(--rule-strong);color:var(--ink)} .ds-stb div{padding:12px 16px 14px;border-left:1px solid var(--rule)} .ds-stb div:first-child{border-left:0} .ds-stb dt{font:600 11px/1 var(--f-tag);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px} .ds-stb dd{margin:0;font:600 16px/1.2 var(--f-title);white-space:nowrap} .ds-snum{font-variant-numeric:tabular-nums;color:var(--ink-2)}",
+      "refersTo": "studio-device-screen",
+      "description": "Graphite laptop on a silver base with an overlapping graphite phone; in the build both hold real project screenshots that cross-fade every 5s (shown empty here).",
+      "html": "<div class=\"ds-dev\"><div class=\"ds-laptop\"><div class=\"ds-screen\"><i></i></div><div class=\"ds-base\"></div></div><div class=\"ds-phone\"><i></i></div></div>",
+      "css": ":host{--white:#ffffff;--silver-1:#f4f5f7;--silver-2:#e9ebee;--silver-3:#c9cdd3;--line:#e1e4e8;--graphite:#1b1e23;--graphite-2:#262a31;--graphite-3:#3a3f48;--text:#1d2127;--text-2:#525a66;--on-dark:#f2f3f5;--on-dark-2:#b4bac4;--red:#d2161e;--red-deep:#ae1017;--red-tint:#fbeaea;--f-head:\"Montserrat\",system-ui,sans-serif;--f-body:\"Inter\",system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-dev{position:relative;padding:8px 9% 40px 0;background:linear-gradient(180deg,var(--white),var(--silver-1));max-width:520px} .ds-laptop{filter:drop-shadow(0 34px 40px rgba(27,30,35,.22))} .ds-screen{position:relative;aspect-ratio:16/10;background:var(--graphite);border-radius:14px 14px 0 0;padding:12px 12px 14px} .ds-screen i,.ds-phone i{display:block;height:100%;border-radius:3px;background:var(--silver-2)} .ds-base{position:relative;height:16px;margin:0 -6%;border-radius:0 0 14px 14px;background:linear-gradient(180deg,#d9dce1,#b8bdc5)} .ds-base::before{content:\"\";position:absolute;left:42%;right:42%;top:0;height:6px;border-radius:0 0 8px 8px;background:#a9aeb7} .ds-phone{position:absolute;right:0;bottom:18px;width:24%;aspect-ratio:9/19;padding:7px;background:var(--graphite);border-radius:26px;box-shadow:0 30px 40px -18px rgba(27,30,35,.45)} .ds-phone i{border-radius:20px}",
       "scope": "revelco/public"
     },
     {
-      "name": "Studio · Drawn frame with dimension line",
+      "name": "Studio · Capability strip",
       "kind": "custom",
-      "description": "A frame outlined by self-drawing linework with a dimension line above; it fills with the built screenshot.",
-      "html": "<div class=\"ds-sground\"><div class=\"ds-sframe\"><div class=\"ds-sdim\"><span>1440</span></div><svg class=\"ds-sline\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><rect width=\"100%\" height=\"100%\" pathLength=\"1\"/></svg><div class=\"ds-swire\"><i></i><i></i><i></i></div></div></div>",
-      "css": ":host{--ground:#12396b;--ground-deep:#0c2d57;--ink:#eef4fb;--ink-2:#bdd0e8;--ink-3:#9db7d9;--rule:rgba(238,244,251,.26);--rule-strong:rgba(238,244,251,.55);--red:#d2161e;--red-deep:#a90f16;--redline:#ff5a5f;--paper:#edf2f8;--paper-ink:#0f2d55;--paper-ink-2:#3b5a80;--f-body:\"Sofia Sans\",system-ui,sans-serif;--f-title:\"Sofia Sans Semi Condensed\",\"Sofia Sans\",system-ui,sans-serif;--f-tag:\"Sofia Sans Condensed\",\"Sofia Sans\",system-ui,sans-serif;--ease-out:cubic-bezier(.16,1,.3,1)} .ds-sground{background:var(--ground);padding:40px 28px 24px} .ds-sframe{position:relative;aspect-ratio:16/9.9;max-width:420px;background:var(--ground-deep)} .ds-sline{position:absolute;inset:0;width:100%;height:100%;overflow:visible} .ds-sline rect{fill:none;stroke:var(--ink);stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:ds-sdraw 1.3s cubic-bezier(.65,0,.35,1) forwards} @keyframes ds-sdraw{to{stroke-dashoffset:0}} @media (prefers-reduced-motion:reduce){.ds-sline rect{animation:none;stroke-dashoffset:0}} .ds-sdim{position:absolute;left:0;right:0;top:-22px;height:1px;background:var(--rule-strong);color:var(--ink-2);font:600 12px/1 var(--f-tag);letter-spacing:.1em} .ds-sdim::before,.ds-sdim::after{content:'';position:absolute;top:-5px;width:1px;height:11px;background:var(--rule-strong)} .ds-sdim::before{left:0} .ds-sdim::after{right:0} .ds-sdim span{position:absolute;left:50%;top:-7px;transform:translateX(-50%);background:var(--ground);padding:2px 6px} .ds-swire{position:absolute;inset:0;padding:8%;display:grid;grid-template-columns:1fr 1fr;gap:6%} .ds-swire i{border:1px dashed var(--rule-strong)} .ds-swire i:nth-child(2){grid-row:1/3}",
+      "refersTo": "studio-capability-strip",
+      "description": "Five capabilities in one white strip closing the hero: line icons beside Montserrat labels, divided by hairlines, top corners rounded.",
+      "html": "<div class=\"ds-capwrap\"><ul class=\"ds-caps\"><li><svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"1.5\"/><path d=\"M8 20h8M12 16v4\"/></svg>Diseño web</li><li><svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14\"/></svg>Aplicaciones</li><li><svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M13 3 5 13.5h6L10 21l8-10.5h-6z\"/></svg>Automatización e IA</li></ul></div>",
+      "css": ":host{--white:#ffffff;--silver-1:#f4f5f7;--silver-2:#e9ebee;--silver-3:#c9cdd3;--line:#e1e4e8;--graphite:#1b1e23;--graphite-2:#262a31;--graphite-3:#3a3f48;--text:#1d2127;--text-2:#525a66;--on-dark:#f2f3f5;--on-dark-2:#b4bac4;--red:#d2161e;--red-deep:#ae1017;--red-tint:#fbeaea;--f-head:\"Montserrat\",system-ui,sans-serif;--f-body:\"Inter\",system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-capwrap{background:var(--silver-1);padding:24px 20px 0} .ds-caps{list-style:none;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:22px 8px;background:var(--white);border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0} .ds-caps li{display:flex;align-items:center;gap:14px;padding:8px 22px;font:600 15px/1.25 var(--f-head);color:var(--graphite)} .ds-caps li+li{border-left:1px solid var(--line)} .ds-caps svg{flex:none}",
       "scope": "revelco/public"
     },
     {
-      "name": "Studio · Callout pins and list",
+      "name": "Studio · Hairline service grid",
       "kind": "custom",
-      "refersTo": "studio-callout-pin",
-      "description": "Red pins on a screenshot, numbered to match a list whose numbers sit in redline rings.",
-      "html": "<div class=\"ds-sground\"><div class=\"ds-splate\"><span class=\"ds-spin\" style=\"left:70%;top:30%\">1</span><span class=\"ds-spin\" style=\"left:25%;top:75%\">2</span></div><ol class=\"ds-scallouts\"><li>Switches between English and Spanish.</li><li>Guided four-step quote form.</li></ol></div>",
-      "css": ":host{--ground:#12396b;--ground-deep:#0c2d57;--ink:#eef4fb;--ink-2:#bdd0e8;--ink-3:#9db7d9;--rule:rgba(238,244,251,.26);--rule-strong:rgba(238,244,251,.55);--red:#d2161e;--red-deep:#a90f16;--redline:#ff5a5f;--paper:#edf2f8;--paper-ink:#0f2d55;--paper-ink-2:#3b5a80;--f-body:\"Sofia Sans\",system-ui,sans-serif;--f-title:\"Sofia Sans Semi Condensed\",\"Sofia Sans\",system-ui,sans-serif;--f-tag:\"Sofia Sans Condensed\",\"Sofia Sans\",system-ui,sans-serif;--ease-out:cubic-bezier(.16,1,.3,1)} .ds-sground{background:var(--ground);padding:24px;color:var(--ink);font:400 17px/1.55 var(--f-body)} .ds-splate{position:relative;aspect-ratio:16/9.3;max-width:360px;background:var(--ground-deep);outline:1.5px solid var(--ink)} .ds-spin{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:700 15px/1 var(--f-title);border:3px solid var(--ground-deep);box-shadow:0 6px 14px -4px rgba(0,0,0,.5)} .ds-scallouts{list-style:none;margin:24px 0 0;padding:0;counter-reset:c;display:grid;gap:14px} .ds-scallouts li{counter-increment:c;display:grid;grid-template-columns:30px 1fr;gap:14px;color:var(--ink-2)} .ds-scallouts li::before{content:counter(c);display:grid;place-items:center;width:26px;height:26px;border:1.5px solid var(--redline);border-radius:50%;color:#fff;font:700 13px/1 var(--f-title)}",
+      "description": "Services on silver in a hairline grid; the open last cell ends in a deep-red text link.",
+      "html": "<ul class=\"ds-lines\"><li><svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 4h2.5l2.2 10.5a1.5 1.5 0 0 0 1.5 1.2h8.3a1.5 1.5 0 0 0 1.5-1.1L21 8H6.3\"/><circle cx=\"10\" cy=\"19.5\" r=\"1.2\"/><circle cx=\"17\" cy=\"19.5\" r=\"1.2\"/></svg><h3>E-commerce</h3><p>Tiendas virtuales, catálogos y pasarelas de pago.</p></li><li><svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 20V4M4 20h16\"/><path d=\"m7 15 4-4 3 3 5-6\"/></svg><h3>Inteligencia de negocios</h3><p>Dashboards y análisis de datos para decidir con cifras claras.</p></li><li><h3>¿Tienes otra idea?</h3><p>Si no está en la lista, cuéntanos.</p><a class=\"ds-link\" href=\"#\">Hablemos de tu proyecto<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a></li></ul>",
+      "css": ":host{--white:#ffffff;--silver-1:#f4f5f7;--silver-2:#e9ebee;--silver-3:#c9cdd3;--line:#e1e4e8;--graphite:#1b1e23;--graphite-2:#262a31;--graphite-3:#3a3f48;--text:#1d2127;--text-2:#525a66;--on-dark:#f2f3f5;--on-dark-2:#b4bac4;--red:#d2161e;--red-deep:#ae1017;--red-tint:#fbeaea;--f-head:\"Montserrat\",system-ui,sans-serif;--f-body:\"Inter\",system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-lines{list-style:none;margin:0;padding:0 20px 20px;background:var(--silver-1);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--silver-3)} .ds-lines li{padding:30px 26px 34px;border-bottom:1px solid var(--silver-3);color:var(--graphite)} .ds-lines li+li{border-left:1px solid var(--silver-3)} .ds-lines h3{margin:20px 0 0;font:700 20px/1.3 var(--f-head);letter-spacing:-.02em;color:var(--graphite)} .ds-lines p{margin:10px 0 0;font:400 16px/1.6 var(--f-body);color:var(--text-2)} .ds-link{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font:600 15px/1.2 var(--f-head);color:var(--red-deep);text-decoration:none} .ds-link svg{transition:transform .3s var(--ease)} .ds-link:hover svg{transform:translateX(3px)} .ds-link:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:4px}",
       "scope": "revelco/public"
     },
     {
-      "name": "Studio · Schedule row",
+      "name": "Studio · Project carousel",
       "kind": "custom",
-      "refersTo": "studio-schedule-mark",
-      "description": "Services as a drawing schedule; the mark turns redline on row hover.",
-      "html": "<div class=\"ds-sground\"><div class=\"ds-srow\"><span class=\"ds-smark\">W-1</span><b>Business websites</b><p>Fast, bilingual sites that turn visits into calls.</p></div></div>",
-      "css": ":host{--ground:#12396b;--ground-deep:#0c2d57;--ink:#eef4fb;--ink-2:#bdd0e8;--ink-3:#9db7d9;--rule:rgba(238,244,251,.26);--rule-strong:rgba(238,244,251,.55);--red:#d2161e;--red-deep:#a90f16;--redline:#ff5a5f;--paper:#edf2f8;--paper-ink:#0f2d55;--paper-ink-2:#3b5a80;--f-body:\"Sofia Sans\",system-ui,sans-serif;--f-title:\"Sofia Sans Semi Condensed\",\"Sofia Sans\",system-ui,sans-serif;--f-tag:\"Sofia Sans Condensed\",\"Sofia Sans\",system-ui,sans-serif;--ease-out:cubic-bezier(.16,1,.3,1)} .ds-sground{background:var(--ground);padding:0 24px;color:var(--ink)} .ds-srow{display:grid;grid-template-columns:88px 1fr 2fr;gap:24px;align-items:baseline;padding:26px 0;border-top:1px solid var(--rule-strong);border-bottom:1px solid var(--rule);transition:background-color .25s var(--ease-out)} .ds-srow b{font:800 28px/1.05 var(--f-title);letter-spacing:-.015em} .ds-srow p{margin:0;color:var(--ink-2);font:400 17px/1.55 var(--f-body)} .ds-smark{display:inline-grid;place-items:center;width:56px;height:30px;border:1px solid var(--rule-strong);font:700 15px/1 var(--f-tag);letter-spacing:.1em} .ds-srow:hover{background:rgba(238,244,251,.04)} .ds-srow:hover .ds-smark{border-color:var(--redline);color:#fff}",
+      "refersTo": "studio-project-shot",
+      "description": "Framed real screenshots in a snapping row, round arrow buttons, and graphite dots where the current one stretches to a pill (frame shown empty here).",
+      "html": "<div class=\"ds-car\"><div class=\"ds-ctrl\"><button class=\"ds-round\" disabled aria-label=\"Anterior\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m15 6-6 6 6 6\"/></svg></button><button class=\"ds-round\" aria-label=\"Siguiente\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 6 6 6-6 6\"/></svg></button></div><article class=\"ds-proj\"><div class=\"ds-shot\"><i></i></div><h3>Chelart Construction</h3><p class=\"ds-kind\">Sitio web bilingüe · Florida, EE. UU.</p></article><div class=\"ds-dots\"><i class=\"on\"></i><i></i><i></i></div></div>",
+      "css": ":host{--white:#ffffff;--silver-1:#f4f5f7;--silver-2:#e9ebee;--silver-3:#c9cdd3;--line:#e1e4e8;--graphite:#1b1e23;--graphite-2:#262a31;--graphite-3:#3a3f48;--text:#1d2127;--text-2:#525a66;--on-dark:#f2f3f5;--on-dark-2:#b4bac4;--red:#d2161e;--red-deep:#ae1017;--red-tint:#fbeaea;--f-head:\"Montserrat\",system-ui,sans-serif;--f-body:\"Inter\",system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-car{background:var(--white);padding:20px;max-width:420px} .ds-ctrl{display:flex;gap:10px;margin-bottom:20px} .ds-round{appearance:none;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--silver-3);background:var(--white);color:var(--graphite);display:grid;place-items:center;cursor:pointer;transition:border-color .2s} .ds-round:hover:not(:disabled){border-color:var(--graphite)} .ds-round:disabled{opacity:.4;cursor:default} .ds-round:focus-visible{outline:2px solid var(--red);outline-offset:3px} .ds-shot{aspect-ratio:16/10.4;padding:10px;border-radius:14px;background:var(--graphite);overflow:hidden} .ds-shot i{display:block;height:100%;border-radius:4px;background:var(--silver-2);transition:transform .8s var(--ease)} .ds-proj:hover .ds-shot i{transform:scale(1.025)} .ds-proj h3{margin:20px 0 0;font:700 22px/1.3 var(--f-head);letter-spacing:-.02em;color:var(--graphite)} .ds-kind{margin:4px 0 0;font:500 14px/1.4 var(--f-head);color:var(--text-2)} .ds-dots{display:flex;gap:8px;justify-content:center;margin-top:18px} .ds-dots i{width:8px;height:8px;border-radius:999px;background:var(--silver-3);transition:width .3s var(--ease),background-color .3s} .ds-dots i.on{width:24px;background:var(--graphite)}",
+      "scope": "revelco/public"
+    },
+    {
+      "name": "Studio · Numbered steps",
+      "kind": "custom",
+      "refersTo": "studio-step-number",
+      "description": "Process steps under a 2px graphite rule with a graphite numeral disc.",
+      "html": "<ol class=\"ds-steps\"><li><span>1</span><h3>Descubrimiento</h3><p>Conocemos tu negocio y lo que la solución debe lograr.</p></li><li><span>2</span><h3>Diseño</h3><p>Nada se desarrolla sin tu visto bueno.</p></li></ol>",
+      "css": ":host{--white:#ffffff;--silver-1:#f4f5f7;--silver-2:#e9ebee;--silver-3:#c9cdd3;--line:#e1e4e8;--graphite:#1b1e23;--graphite-2:#262a31;--graphite-3:#3a3f48;--text:#1d2127;--text-2:#525a66;--on-dark:#f2f3f5;--on-dark-2:#b4bac4;--red:#d2161e;--red-deep:#ae1017;--red-tint:#fbeaea;--f-head:\"Montserrat\",system-ui,sans-serif;--f-body:\"Inter\",system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-steps{list-style:none;margin:0;padding:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;background:var(--white)} .ds-steps li{padding-top:28px;border-top:2px solid var(--graphite)} .ds-steps span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--graphite);color:#fff;font:700 16px/1 var(--f-head)} .ds-steps h3{margin:20px 0 0;font:700 21px/1.3 var(--f-head);letter-spacing:-.02em;color:var(--graphite)} .ds-steps p{margin:10px 0 0;font:400 16px/1.6 var(--f-body);color:var(--text-2)}",
+      "scope": "revelco/public"
+    },
+    {
+      "name": "Studio · Graphite band",
+      "kind": "custom",
+      "refersTo": "studio-band",
+      "description": "The one dark section: white headline, muted lede, the backed-by pill and a hairline values list.",
+      "html": "<section class=\"ds-band\"><h2>Respaldo empresarial, visión tecnológica</h2><p class=\"ds-pill\"><svg width=\"26\" height=\"26\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><circle cx=\"69\" cy=\"32\" r=\"25\" fill=\"#8a8a8a\"/><circle cx=\"32\" cy=\"68\" r=\"25\" fill=\"#8a8a8a\"/><path d=\"M65 34 36 66\" stroke=\"#e31e24\" stroke-width=\"35\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"31\" r=\"17.5\" fill=\"#231f20\" stroke=\"#8a8a8a\" stroke-width=\"3\"/><circle cx=\"69\" cy=\"68\" r=\"17.5\" fill=\"#231f20\" stroke=\"#8a8a8a\" stroke-width=\"3\"/></svg>Una empresa de Revelco</p><ul class=\"ds-values\"><li><svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z\"/></svg><div><h3>Bilingüe</h3><p>Trabajamos en español y en inglés.</p></div></li></ul></section>",
+      "css": ":host{--white:#ffffff;--silver-1:#f4f5f7;--silver-2:#e9ebee;--silver-3:#c9cdd3;--line:#e1e4e8;--graphite:#1b1e23;--graphite-2:#262a31;--graphite-3:#3a3f48;--text:#1d2127;--text-2:#525a66;--on-dark:#f2f3f5;--on-dark-2:#b4bac4;--red:#d2161e;--red-deep:#ae1017;--red-tint:#fbeaea;--f-head:\"Montserrat\",system-ui,sans-serif;--f-body:\"Inter\",system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-band{background:var(--graphite);color:var(--on-dark);padding:40px 28px} .ds-band h2{margin:0;font:800 34px/1.08 var(--f-head);letter-spacing:-.03em;color:#fff} .ds-pill{display:inline-flex;align-items:center;gap:10px;margin:28px 0 0;padding:6px 14px 6px 6px;border-radius:999px;background:var(--graphite-2);font:600 14px/1 var(--f-head);color:var(--on-dark)} .ds-values{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--graphite-3)} .ds-values li{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:22px 0;border-bottom:1px solid var(--graphite-3)} .ds-values svg{color:#fff} .ds-values h3{margin:0;font:700 18px/1.3 var(--f-head);color:#fff} .ds-values p{margin:6px 0 0;font:400 16px/1.6 var(--f-body);color:var(--on-dark-2)}",
+      "scope": "revelco/public"
+    },
+    {
+      "name": "Studio · Contact form on silver",
+      "kind": "input",
+      "refersTo": "studio-field",
+      "description": "Silver panel with pill chips for project type and white fields that halo graphite on focus and tint red when invalid.",
+      "html": "<form class=\"ds-form\"><fieldset><legend>¿Qué necesitas?</legend><div class=\"ds-chips\"><label class=\"ds-chip\"><input type=\"checkbox\" checked><span>Página web</span></label><label class=\"ds-chip\"><input type=\"checkbox\"><span>Aplicación</span></label></div></fieldset><label class=\"ds-field\"><span>Nombre</span><input placeholder=\"Tu nombre\"></label><label class=\"ds-field\"><span>Correo</span><input aria-invalid=\"true\" value=\"correo@\"></label></form>",
+      "css": ":host{--white:#ffffff;--silver-1:#f4f5f7;--silver-2:#e9ebee;--silver-3:#c9cdd3;--line:#e1e4e8;--graphite:#1b1e23;--graphite-2:#262a31;--graphite-3:#3a3f48;--text:#1d2127;--text-2:#525a66;--on-dark:#f2f3f5;--on-dark-2:#b4bac4;--red:#d2161e;--red-deep:#ae1017;--red-tint:#fbeaea;--f-head:\"Montserrat\",system-ui,sans-serif;--f-body:\"Inter\",system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-form{display:grid;gap:24px;padding:32px;background:var(--silver-1);border-radius:20px;max-width:480px} fieldset{border:0;margin:0;padding:0} legend,.ds-field>span{display:block;margin-bottom:10px;font:600 14px/1.3 var(--f-head);color:var(--graphite)} .ds-chips{display:flex;flex-wrap:wrap;gap:8px} .ds-chip{position:relative} .ds-chip input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer} .ds-chip span{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:var(--white);border:1.5px solid var(--silver-3);font:500 14px/1 var(--f-head);color:var(--graphite);transition:background-color .18s,border-color .18s,color .18s} .ds-chip input:checked+span{background:var(--graphite);border-color:var(--graphite);color:#fff} .ds-chip input:not(:checked):hover+span{border-color:var(--graphite)} .ds-chip input:focus-visible+span{outline:2px solid var(--red);outline-offset:2px} .ds-field input{width:100%;box-sizing:border-box;padding:13px 14px;border:1.5px solid var(--silver-3);border-radius:10px;background:var(--white);font:400 16px/1.4 var(--f-body);color:var(--text);transition:border-color .2s,box-shadow .2s} .ds-field input::placeholder{color:#737a85} .ds-field input:focus{outline:none;border-color:var(--graphite);box-shadow:0 0 0 3px rgba(27,30,35,.12)} .ds-field input[aria-invalid=\"true\"]{border-color:var(--red);background:var(--red-tint)}",
       "scope": "revelco/public"
     }
   ],
@@ -1131,59 +1151,60 @@
     ],
     "studio": {
       "scope": "revelco/public",
-      "northStar": "Drawn first, then built",
-      "overview": "The site is a set of construction drawings. Each section is a numbered sheet (A-01 to A-06) on a cyanotype blueprint ground: deep blue with a fine white grid, white linework, and sheet borders with registration ticks at the top corners. Work is shown the way an architect shows a building: frames are drawn as lines with dimension lines beside them, then fill with the real, built screenshot; features are marked with numbered callout pins; services are a schedule; process is a sequence on a drawn line; small print is \"General notes\".\n\nRevelco red appears only as an architect's redline: the double-ruled approval stamp that is the call to action, revision clouds around unfinished work, callout pins and their numbered rings, the \"Received\" stamp, focus and selection. One sheet, the project brief, flips to a whiteprint (pale paper, blue line) because it is the sheet the visitor fills in. The type is one family, Sofia Sans, in three widths, the way a drafting office letters titles, title-block cells and dimensions.\n\nThe signature motion is draw-then-fill: the linework strokes itself in as a sheet enters, the content fills the drawn frame, and the pins land last. Switching language re-letters the sheet in place.",
+      "northStar": "Real work in real devices",
+      "overview": "A sober, enterprise-grade studio page. The proof is the product itself: shipped projects sit inside graphite device frames (a laptop with a phone overlapping it in the hero, framed screenshots in the project carousel), and everything around them stays quiet so the screens carry the page. Grounds are white and silver gray, type is dark graphite, and sections separate by hairlines and changes of ground rather than by boxes and shadows.\n\nRevelco red is held back for the moments that ask the visitor to act: the pill buttons that start a conversation, the one emphasised phrase in the hero headline, and the system's own signals (focus, caret, an invalid field). Graphite carries everything else that needs weight: headings, device frames, selected chips, the active carousel dot, step numerals, and one full-width band that tells the Revelco backing story. Headings and interface labels are Montserrat; reading text is Inter.\n\nMotion is calm and single-purpose: the hero laptop and phone cross-fade through real projects, sections settle in once as they enter, and switching language fades the strings in place. Reduced motion shows everything at rest and stops the cycle.",
       "keyCharacteristics": [
-        "Cyanotype ground with a 24px minor and 120px major white grid; content sits on numbered sheets with 1px white rules.",
-        "Red is markup, never surface: stamp, cloud, pin, ring, focus.",
-        "One whiteprint sheet, for the brief form only.",
-        "Sofia Sans in three widths: Semi Condensed titles, Condensed uppercase tags, regular-width body.",
-        "Title blocks on the hero and footer; dimension lines on drawn frames; numbered callouts tie pins on screenshots to the list beside them.",
-        "Linework draws, content fills, pins land; reduced motion shows the finished drawing."
+        "White and silver-gray grounds, graphite type, Revelco red reserved for actions and one headline phrase.",
+        "Montserrat for headings and interface labels, Inter for reading text.",
+        "Graphite device frames holding real screenshots of shipped work.",
+        "Hairline dividers in place of cards: capability strip, service grid, values list, footer.",
+        "Pill-shaped controls; one graphite band per page; the contact form on a silver panel.",
+        "Line icons on a 24px grid at 1.75 stroke (1.5 when drawn at 28–30px)."
       ],
       "rules": [
         {
-          "name": "The Redline Rule",
-          "body": "Red is markup on the drawing, never a surface or a heading color. It may draw (stamp rule, cloud, ring, focus) or ink a small mark (pin, pressed stamp, selection); it never fills a band, a card or a section.",
+          "name": "The Reserved Red Rule",
+          "body": "Red belongs to calls to action (the primary pill fills and the deep-red text link that closes the service grid) and to the one emphasised phrase of the hero headline; otherwise it appears only as a signal (focus, caret, invalid field, error text). Section headings, icons, step numerals, selected chips, carousel dots and bands are never red.",
           "section": "colors"
         },
         {
-          "name": "The One Whiteprint Rule",
-          "body": "The pale paper sheet is reserved for the sheet the visitor fills in. Every other sheet sits on cyanotype. On the whiteprint, red moves from `studio-redline` to `studio-red` and `studio-red-deep` so it reads on paper.",
+          "name": "The One Band Rule",
+          "body": "Graphite fills one full-width band per page, the Revelco backing section. Everywhere else graphite is type, frames and selected state on white or silver.",
           "section": "colors"
         },
         {
-          "name": "The Title Block Rule",
-          "body": "Spaced uppercase Condensed type is the drawing's bookkeeping: title-block cells, dimensions, sheet numbers, nav, field labels and the meta line under a title. It never sits above a heading as an eyebrow.",
+          "name": "The Two Voices Rule",
+          "body": "Montserrat names and acts (headings, buttons, nav, labels, chips, meta lines, numerals); Inter is read (body, ledes, field input). Text is sentence case throughout; the only spaced uppercase is \"DIGITAL\" in the logo lockup, and no label sits above a heading as an eyebrow.",
           "section": "typography"
         },
         {
-          "name": "The Lettered Numbers Rule",
-          "body": "Numbers that belong to the drawing (pins, callout rings, notes, steps) are lettered in Semi Condensed 700, never in the body face; cursor coordinates in the title block use tabular figures.",
-          "section": "typography"
+          "name": "The Hairline Rule",
+          "body": "Structure is drawn with 1px lines in the ground's own gray (`studio-line` on white, `studio-silver-3` on silver, `studio-graphite-3` on graphite), not with boxed cards.",
+          "section": "layout"
         },
         {
-          "name": "The Linework Rule",
-          "body": "Containers are rules on the drawing, not raised cards. A shadow is allowed only under a physical object laid on the sheet (a phone, a pin); sheets, schedule rows, title blocks and buttons stay flat.",
+          "name": "The Objects Cast Rule",
+          "body": "A shadow is allowed only under a device or under something floating over the page (header, menu, pressed segment, focused field). Content containers never carry one.",
           "section": "elevation"
         }
       ],
       "dos": [
-        "Do put every new section on a numbered sheet with its sheet-number tab, on the cyanotype ground.",
-        "Do show work as drawn frames with dimension lines that fill with a real screenshot, and mark features with numbered pins that match a numbered list.",
-        "Do keep one redline stamp per view as the call to action, with a line button beside it for the secondary path.",
-        "Do use spaced uppercase Condensed type for title-block cells, dimensions, sheet numbers, nav, field labels and the meta line under a title.",
-        "Do draw linework first, fill second, land pins last, and show the finished drawing under reduced motion.",
-        "Do mark unfinished work with a revision cloud and a stamp rather than placeholder imagery."
+        "Do keep red to the primary pill button and the one emphasised hero phrase; use graphite for every other selected or numbered state.",
+        "Do show work in graphite device frames or framed shots with real screenshots of shipped projects.",
+        "Do separate content with 1px hairlines in the ground's own gray and with changes between white and silver grounds.",
+        "Do make every control a pill (buttons, chips, switches) and pair one red primary with a white outlined secondary.",
+        "Do set headings, controls and labels in Montserrat and reading text in Inter, in sentence case.",
+        "Do draw icons as inline line SVG in `currentColor` with round caps, 1.75 stroke (1.5 at 28–30px)."
       ],
       "donts": [
-        "Don't use red as a fill for bands, cards or sections, or as a heading color; it is redline markup only.",
-        "Don't put any sheet other than the visitor's form on the whiteprint.",
+        "Don't use red for section headings, icons, numerals, dots, selected chips or section fills.",
+        "Don't add a second graphite band or a dark hero; graphite fills one section per page.",
+        "Don't use neon SaaS gradients, glows or playful agency illustration.",
+        "Don't fill a device frame or project shot with a mockup, a placeholder or invented interface.",
         "Don't set spaced uppercase labels above headings as eyebrows.",
-        "Don't lay out projects as a grid of equal cards or put neon gradients on a dark hero.",
-        "Don't put shadows on sheets, rows, title blocks or buttons; shadows belong only under phones and pins.",
-        "Don't mix in the portal's Segoe UI, warm neutrals or 6px radii; this world is Sofia Sans, blueprint blue and 3px.",
-        "Don't recolor or restyle the logo."
+        "Don't put shadows on cards, the capability strip, the service grid, buttons or the form panel.",
+        "Don't mix in the portal's Segoe UI, warm neutrals or 6px radii; this world is Montserrat and Inter, graphite and silver, pills and 14px frames.",
+        "Don't recolor or restyle the Revelco symbol, and always pair it with the word DIGITAL."
       ]
     }
   }

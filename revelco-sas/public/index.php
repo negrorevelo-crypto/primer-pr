@@ -130,7 +130,7 @@ page_head([
       <h3 class="values-title reveal">Nuestros valores</h3>
       <ol class="values">
 <?php foreach ($e['valores'] ?? [] as $v): ?>
-        <li class="reveal"><h4><?= h($v['titulo']) ?></h4><p><?= h($v['texto']) ?></p></li>
+        <li class="reveal"><h4><?= h($v['titulo']) ?></h4><?php if (!empty($v['texto'])): ?><p><?= h($v['texto']) ?></p><?php endif; ?></li>
 <?php endforeach; ?>
       </ol>
     </div>

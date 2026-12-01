@@ -82,8 +82,8 @@
     'v1.d': 'We work in English and Spanish, and your sites can ship in both.',
     'v2.t': 'On your hours',
     'v2.d': 'Colombia runs on UTC−5 all year: the same working day as much of the United States.',
-    'v3.t': 'Design and development together',
-    'v3.d': 'The same team designs and builds your project, start to finish.',
+    'v3.t': 'From idea to product',
+    'v3.d': 'We help you develop and improve your idea. The same team designs it and builds it, start to finish.',
     'v4.t': 'Corporate trust',
     'v4.d': 'The backing of Revelco S.A.S., an incorporated Colombian company.',
 

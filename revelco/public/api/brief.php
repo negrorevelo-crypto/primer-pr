@@ -17,7 +17,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 }
 
 $cfg = [
-    'BRIEF_NOTIFY_EMAIL' => getenv('BRIEF_NOTIFY_EMAIL') ?: 'carlos.revelo@revelco.com.co',
+    'BRIEF_NOTIFY_EMAIL' => getenv('BRIEF_NOTIFY_EMAIL') ?: 'info@digital.revelco.com.co',
     'MAIL_FROM' => getenv('MAIL_FROM') ?: 'no-reply@revelco.com.co',
 ];
 $secrets = dirname(__DIR__, 2) . '/config/revelco-secrets.php';

@@ -3,7 +3,7 @@
 // revelco-secrets.php no se sube a Git.
 return [
     // Buzón que recibe cada brief del formulario «Start your project».
-    'BRIEF_NOTIFY_EMAIL' => 'carlos.revelo@revelco.com.co',
+    'BRIEF_NOTIFY_EMAIL' => 'info@digital.revelco.com.co',
     // Remitente autorizado por el dominio (Plesk → Correo).
     'MAIL_FROM' => 'no-reply@revelco.com.co',
 ];

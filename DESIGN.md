@@ -45,6 +45,26 @@ colors:
   studio-text-2: "#525a66"
   studio-on-dark: "#f2f3f5"
   studio-on-dark-2: "#bfd0e4"
+  # Revelco S.A.S. corporate site (revelco-sas/public): anthracite, white and light gray, action red, the logo's red and gray. Every key below prefixed corp- is scoped to that site.
+  corp-red: "#c8141b"
+  corp-red-deep: "#a20f15"
+  corp-red-logo: "#e31e24"
+  corp-anth: "#1c1f23"
+  corp-anth-2: "#25292e"
+  corp-anth-3: "#343940"
+  corp-gray: "#8a8a8a"
+  corp-gray-2: "#c9ccd1"
+  corp-light: "#f3f4f5"
+  corp-white: "#ffffff"
+  corp-text: "#1d2024"
+  corp-text-2: "#545a62"
+  corp-on-dark: "#f1f2f3"
+  corp-on-dark-2: "#b9bec5"
+  corp-line: "#e2e4e7"
+  corp-line-dark: "rgba(255, 255, 255, 0.14)"
+  corp-ok: "#1d6b38"
+  corp-ok-tint: "#e7f4ec"
+  corp-err-tint: "#fdecec"
 typography:
   display:
     fontFamily: "\"Segoe UI Variable Display\", \"Segoe UI\", system-ui, -apple-system, Roboto, sans-serif"
@@ -147,6 +167,93 @@ typography:
     fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.4
+  corp-wordmark:
+    fontFamily: "Montserrat, system-ui, sans-serif"
+    fontSize: "26px"
+    fontWeight: 500
+    lineHeight: 1
+    letterSpacing: "-0.03em"
+  corp-display:
+    fontFamily: "Montserrat, system-ui, sans-serif"
+    fontSize: "82px"
+    fontWeight: 800
+    lineHeight: 1.02
+    letterSpacing: "-0.035em"
+  corp-headline:
+    fontFamily: "Montserrat, system-ui, sans-serif"
+    fontSize: "50px"
+    fontWeight: 800
+    lineHeight: 1.12
+    letterSpacing: "-0.03em"
+  corp-title:
+    fontFamily: "Montserrat, system-ui, sans-serif"
+    fontSize: "21px"
+    fontWeight: 700
+    lineHeight: 1.12
+    letterSpacing: "-0.02em"
+  corp-value:
+    fontFamily: "Montserrat, system-ui, sans-serif"
+    fontSize: "18px"
+    fontWeight: 800
+    lineHeight: 1.12
+    letterSpacing: "0.04em"
+  corp-control:
+    fontFamily: "Montserrat, system-ui, sans-serif"
+    fontSize: "15px"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "0.01em"
+  corp-nav:
+    fontFamily: "Montserrat, system-ui, sans-serif"
+    fontSize: "14.5px"
+    fontWeight: 600
+    lineHeight: 1
+  corp-label-strong:
+    fontFamily: "Montserrat, system-ui, sans-serif"
+    fontSize: "15px"
+    fontWeight: 600
+    lineHeight: 1.25
+  corp-label:
+    fontFamily: "Montserrat, system-ui, sans-serif"
+    fontSize: "14px"
+    fontWeight: 600
+    lineHeight: 1.3
+  corp-fact-label:
+    fontFamily: "Montserrat, system-ui, sans-serif"
+    fontSize: "13px"
+    fontWeight: 600
+    lineHeight: 1.3
+    letterSpacing: "0.06em"
+  corp-fact-value:
+    fontFamily: "Montserrat, system-ui, sans-serif"
+    fontSize: "18px"
+    fontWeight: 600
+    lineHeight: 1.3
+  corp-tag:
+    fontFamily: "Montserrat, system-ui, sans-serif"
+    fontSize: "12.5px"
+    fontWeight: 600
+    lineHeight: 1
+  corp-lede:
+    fontFamily: "Roboto, system-ui, sans-serif"
+    fontSize: "20px"
+    fontWeight: 400
+    lineHeight: 1.6
+  corp-body:
+    fontFamily: "Roboto, system-ui, sans-serif"
+    fontSize: "17px"
+    fontWeight: 400
+    lineHeight: 1.6
+  corp-field:
+    fontFamily: "Roboto, system-ui, sans-serif"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: 1.4
+  corp-admin-body:
+    fontFamily: "Roboto, system-ui, sans-serif"
+    fontSize: "15px"
+    fontWeight: 400
+    lineHeight: 1.5
 rounded:
   pista: "3px"
   radio: "6px"
@@ -159,6 +266,11 @@ rounded:
   studio-panel: "20px"
   studio-field: "10px"
   studio-round: "50%"
+  corp-square: "0px"
+  corp-pill: "999px"
+  corp-field: "6px"
+  corp-round: "50%"
+  corp-admin-card: "8px"
 spacing:
   xs: "8px"
   sm: "14px"
@@ -172,6 +284,11 @@ spacing:
   studio-section: "120px"
   studio-bar: "76px"
   studio-gap: "24px"
+  corp-wrap: "1280px"
+  corp-gutter: "48px"
+  corp-section: "128px"
+  corp-bar: "78px"
+  corp-gap: "28px"
 components:
   button-primary:
     backgroundColor: "{colors.rojo}"
@@ -378,6 +495,232 @@ components:
   studio-wordmark-tag:
     textColor: "{colors.studio-blue-ink}"
     typography: "{typography.studio-wordmark-tag}"
+  corp-button-primary:
+    backgroundColor: "{colors.corp-red}"
+    textColor: "{colors.corp-white}"
+    typography: "{typography.corp-control}"
+    rounded: "{rounded.corp-pill}"
+    padding: "0 26px"
+    height: "52px"
+  corp-button-primary-hover:
+    backgroundColor: "{colors.corp-red-deep}"
+    textColor: "{colors.corp-white}"
+  corp-button-small:
+    backgroundColor: "{colors.corp-red}"
+    textColor: "{colors.corp-white}"
+    typography: "{typography.corp-control}"
+    rounded: "{rounded.corp-pill}"
+    padding: "0 20px"
+    height: "44px"
+  corp-button-ghost:
+    textColor: "{colors.corp-white}"
+    typography: "{typography.corp-control}"
+    rounded: "{rounded.corp-pill}"
+    padding: "0 26px"
+    height: "52px"
+  corp-button-line:
+    textColor: "{colors.corp-anth}"
+    typography: "{typography.corp-control}"
+    rounded: "{rounded.corp-pill}"
+    padding: "0 26px"
+    height: "52px"
+  corp-link-button:
+    textColor: "{colors.corp-red}"
+    typography: "{typography.corp-control}"
+  corp-nav-link:
+    textColor: "{colors.corp-anth}"
+    typography: "{typography.corp-nav}"
+    padding: "10px 12px"
+  corp-wordmark:
+    textColor: "{colors.corp-anth}"
+    typography: "{typography.corp-wordmark}"
+  corp-hero:
+    backgroundColor: "{colors.corp-anth}"
+    textColor: "{colors.corp-white}"
+    typography: "{typography.corp-display}"
+  corp-lines-strip:
+    backgroundColor: "{colors.corp-anth}"
+    textColor: "{colors.corp-white}"
+    typography: "{typography.corp-label-strong}"
+    padding: "24px 22px"
+  corp-lines-strip-hover:
+    backgroundColor: "{colors.corp-anth-3}"
+    textColor: "{colors.corp-white}"
+  corp-quick-card:
+    backgroundColor: "{colors.corp-white}"
+    textColor: "{colors.corp-text-2}"
+    typography: "{typography.corp-title}"
+    rounded: "{rounded.corp-square}"
+    padding: "24px 24px 26px"
+  corp-quick-card-media:
+    backgroundColor: "{colors.corp-anth-2}"
+    textColor: "{colors.corp-gray-2}"
+    height: "180px"
+  corp-quick-card-red:
+    backgroundColor: "{colors.corp-red}"
+    textColor: "{colors.corp-white}"
+    rounded: "{rounded.corp-square}"
+    padding: "32px 28px"
+  corp-go-disc:
+    textColor: "{colors.corp-anth}"
+    rounded: "{rounded.corp-round}"
+    size: "38px"
+  corp-go-disc-hover:
+    backgroundColor: "{colors.corp-anth}"
+    textColor: "{colors.corp-white}"
+  corp-capacity-box:
+    backgroundColor: "{colors.corp-anth}"
+    textColor: "{colors.corp-on-dark}"
+    rounded: "{rounded.corp-square}"
+    padding: "36px 34px"
+  corp-service-card:
+    backgroundColor: "{colors.corp-white}"
+    textColor: "{colors.corp-text-2}"
+    rounded: "{rounded.corp-square}"
+    padding: "30px 28px 28px"
+  corp-service-media:
+    backgroundColor: "{colors.corp-anth-2}"
+    textColor: "{colors.corp-white}"
+    height: "260px"
+  corp-dialog:
+    backgroundColor: "{colors.corp-white}"
+    textColor: "{colors.corp-text}"
+    rounded: "{rounded.corp-square}"
+    padding: "40px 36px 36px"
+    width: "640px"
+  corp-close-disc:
+    backgroundColor: "{colors.corp-light}"
+    textColor: "{colors.corp-anth}"
+    rounded: "{rounded.corp-round}"
+    size: "44px"
+  corp-project-media:
+    backgroundColor: "{colors.corp-anth-2}"
+    textColor: "{colors.corp-gray-2}"
+    rounded: "{rounded.corp-square}"
+  corp-tag:
+    backgroundColor: "{colors.corp-anth}"
+    textColor: "{colors.corp-white}"
+    typography: "{typography.corp-tag}"
+    rounded: "{rounded.corp-pill}"
+    padding: "7px 12px"
+  corp-tag-live:
+    backgroundColor: "{colors.corp-red}"
+    textColor: "{colors.corp-white}"
+  corp-empty-state:
+    backgroundColor: "{colors.corp-anth}"
+    textColor: "{colors.corp-on-dark}"
+    rounded: "{rounded.corp-square}"
+    height: "380px"
+  corp-materials-band:
+    backgroundColor: "{colors.corp-anth}"
+    textColor: "{colors.corp-on-dark}"
+  corp-application-chip:
+    textColor: "{colors.corp-on-dark}"
+    rounded: "{rounded.corp-pill}"
+    padding: "9px 14px"
+  corp-form-light:
+    backgroundColor: "{colors.corp-light}"
+    textColor: "{colors.corp-text}"
+    padding: "40px"
+  corp-form-dark:
+    backgroundColor: "{colors.corp-anth-2}"
+    textColor: "{colors.corp-on-dark}"
+    rounded: "{rounded.corp-square}"
+    padding: "40px"
+  corp-field:
+    backgroundColor: "{colors.corp-white}"
+    textColor: "{colors.corp-text}"
+    typography: "{typography.corp-field}"
+    rounded: "{rounded.corp-field}"
+    padding: "13px 14px"
+  corp-field-dark:
+    backgroundColor: "{colors.corp-anth}"
+    textColor: "{colors.corp-white}"
+    typography: "{typography.corp-field}"
+    rounded: "{rounded.corp-field}"
+    padding: "13px 14px"
+  corp-field-label:
+    textColor: "{colors.corp-anth}"
+    typography: "{typography.corp-label}"
+  corp-contact-link:
+    textColor: "{colors.corp-anth}"
+    typography: "{typography.corp-label-strong}"
+    rounded: "{rounded.corp-pill}"
+    padding: "0 18px"
+    height: "52px"
+  corp-contact-link-hover:
+    backgroundColor: "{colors.corp-anth}"
+    textColor: "{colors.corp-white}"
+  corp-project-hero:
+    backgroundColor: "{colors.corp-anth}"
+    textColor: "{colors.corp-white}"
+    height: "460px"
+  corp-project-facts:
+    textColor: "{colors.corp-anth}"
+    typography: "{typography.corp-fact-value}"
+    padding: "16px 0"
+  corp-project-fact-label:
+    textColor: "{colors.corp-text-2}"
+    typography: "{typography.corp-fact-label}"
+  corp-lightbox-arrow:
+    textColor: "{colors.corp-white}"
+    rounded: "{rounded.corp-round}"
+    size: "52px"
+  corp-footer:
+    backgroundColor: "{colors.corp-anth}"
+    textColor: "{colors.corp-on-dark-2}"
+    padding: "64px 0 28px"
+  corp-admin-bar:
+    backgroundColor: "{colors.corp-white}"
+    textColor: "{colors.corp-text-2}"
+    typography: "{typography.corp-admin-body}"
+    padding: "12px 24px"
+  corp-admin-tab-active:
+    backgroundColor: "{colors.corp-anth}"
+    textColor: "{colors.corp-white}"
+    rounded: "{rounded.corp-field}"
+    padding: "8px 12px"
+  corp-admin-card:
+    backgroundColor: "{colors.corp-white}"
+    textColor: "{colors.corp-text}"
+    typography: "{typography.corp-admin-body}"
+    rounded: "{rounded.corp-admin-card}"
+    padding: "22px"
+  corp-admin-button:
+    backgroundColor: "{colors.corp-red}"
+    textColor: "{colors.corp-white}"
+    rounded: "{rounded.corp-pill}"
+    padding: "0 18px"
+    height: "42px"
+  corp-admin-button-hover:
+    backgroundColor: "{colors.corp-red-deep}"
+    textColor: "{colors.corp-white}"
+  corp-admin-button-quiet:
+    backgroundColor: "{colors.corp-light}"
+    textColor: "{colors.corp-anth}"
+    rounded: "{rounded.corp-pill}"
+    padding: "0 18px"
+    height: "42px"
+  corp-admin-button-danger:
+    backgroundColor: "{colors.corp-white}"
+    textColor: "{colors.corp-red}"
+    rounded: "{rounded.corp-pill}"
+    padding: "0 18px"
+    height: "42px"
+  corp-admin-button-danger-hover:
+    backgroundColor: "{colors.corp-err-tint}"
+    textColor: "{colors.corp-red}"
+  corp-admin-flash-ok:
+    backgroundColor: "{colors.corp-ok-tint}"
+    textColor: "{colors.corp-ok}"
+    rounded: "{rounded.corp-field}"
+    padding: "12px 16px"
+  corp-admin-login:
+    backgroundColor: "{colors.corp-white}"
+    textColor: "{colors.corp-text}"
+    rounded: "{rounded.corp-square}"
+    padding: "32px"
+    width: "400px"
 ---
 
 # Design System: Revelco · Portal de entrenamiento

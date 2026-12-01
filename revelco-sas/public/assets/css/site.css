@@ -355,6 +355,7 @@ h2 { font-size: clamp(32px, 3.8vw, 50px); font-weight: 800; letter-spacing: -.03
   .quick-in { grid-template-columns: 1fr 1fr; }
   .qcard-red { grid-column: 1 / -1; }
   .split, .mat-in, .contact-in, .pdetail { grid-template-columns: 1fr; }
+  .hero { min-height: min(720px, calc(100svh - var(--top-h))); }
   .sec-head { grid-template-columns: 1fr; }
   .svc-grid { grid-template-columns: 1fr; }
   .svc { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }

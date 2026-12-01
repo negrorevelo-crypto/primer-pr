@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-const VERSION_ESTATICOS = '20261130';
+const VERSION_ESTATICOS = '20261130c';
 
 function icono(string $n, string $clase = 'ico'): string
 {

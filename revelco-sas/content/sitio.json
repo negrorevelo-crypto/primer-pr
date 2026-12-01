@@ -1,0 +1,87 @@
+{
+  "empresa": {
+    "nombre": "Revelco S.A.S.",
+    "ciudad": "Villavicencio",
+    "region": "Meta",
+    "pais": "Colombia",
+    "nit": "",
+    "direccion": "",
+    "quienes_somos": "Revelco S.A.S. es una empresa colombiana con sede en Villavicencio, Meta, dedicada a la construcción, las obras civiles y la producción de materiales pétreos. Contamos con título minero para la explotación de gravas y arenas, lo que nos permite acompañar los proyectos desde el suministro de materiales hasta la ejecución en campo.",
+    "trayectoria": "",
+    "filosofia": "Trabajamos con planeación, cumplimiento y responsabilidad en cada etapa: desde el primer estudio del proyecto hasta la entrega de la obra.",
+    "mision": "",
+    "vision": "",
+    "valores": [
+      { "titulo": "Solidez", "texto": "Obras y materiales que responden a lo que se espera de ellos." },
+      { "titulo": "Ingeniería", "texto": "Decisiones técnicas fundamentadas en cada fase del proyecto." },
+      { "titulo": "Experiencia", "texto": "Conocimiento del territorio y de la operación en campo." },
+      { "titulo": "Confianza", "texto": "Cumplimiento de lo acordado con clientes y aliados." },
+      { "titulo": "Innovación", "texto": "Mejores métodos y herramientas para construir mejor." }
+    ],
+    "capacidad": [
+      "Explotación de gravas y arenas con título minero propio.",
+      "Ejecución de obras de construcción e infraestructura.",
+      "Planeación, seguimiento y gestión de proyectos.",
+      "Suministro de materiales para obra en Villavicencio y el Meta."
+    ]
+  },
+  "contacto": {
+    "telefono": "",
+    "whatsapp": "",
+    "correo": "",
+    "horario": ""
+  },
+  "imagenes": {
+    "hero": "",
+    "empresa": "",
+    "materiales": "",
+    "og": "assets/img/og-revelco.jpg"
+  },
+  "servicios": [
+    {
+      "id": "construccion",
+      "titulo": "Construcción e infraestructura",
+      "resumen": "Ejecución de obras de construcción e infraestructura para clientes públicos y privados.",
+      "descripcion": "Ejecutamos obras de construcción e infraestructura con planeación técnica, control de calidad y seguimiento permanente en campo, integrando el suministro de materiales propios cuando el proyecto lo requiere.",
+      "beneficios": ["Un solo responsable de la obra", "Materiales de origen propio", "Seguimiento técnico en campo"],
+      "imagen": "",
+      "icono": "helmet"
+    },
+    {
+      "id": "obras-civiles",
+      "titulo": "Ingeniería y obras civiles",
+      "resumen": "Obras civiles y urbanismo con soporte de ingeniería en cada etapa.",
+      "descripcion": "Desarrollamos obras civiles y de urbanismo con soporte de ingeniería: revisión de diseños, planeación de la ejecución, control de cantidades y entrega documentada.",
+      "beneficios": ["Planeación de la ejecución", "Control de cantidades y calidad", "Entrega documentada"],
+      "imagen": "",
+      "icono": "road"
+    },
+    {
+      "id": "materiales",
+      "titulo": "Materiales pétreos",
+      "resumen": "Gravas y arenas para construcción, producidas con título minero propio.",
+      "descripcion": "Producimos y suministramos gravas y arenas para construcción a partir de nuestra explotación con título minero, con despacho para obras en Villavicencio y el departamento del Meta.",
+      "beneficios": ["Origen propio y legal del material", "Despacho a obra", "Atención a proyectos de todos los tamaños"],
+      "imagen": "",
+      "icono": "stones"
+    },
+    {
+      "id": "gestion",
+      "titulo": "Gestión y desarrollo de proyectos",
+      "resumen": "Acompañamiento desde la idea hasta la entrega del proyecto.",
+      "descripcion": "Acompañamos a nuestros clientes en la estructuración, planeación y gestión de sus proyectos, coordinando recursos, cronogramas y proveedores para cumplir alcance, tiempo y presupuesto.",
+      "beneficios": ["Estructuración y planeación", "Coordinación de recursos", "Seguimiento de alcance y cronograma"],
+      "imagen": "",
+      "icono": "layers"
+    }
+  ],
+  "materiales": {
+    "presentacion": "Contamos con título minero para la explotación de gravas y arenas en el Meta. Producimos y despachamos material para obras de construcción, vías, urbanismo y concretos.",
+    "items": [
+      { "nombre": "Arena", "descripcion": "Arena para construcción.", "usos": "Morteros, pañetes, concretos y rellenos." },
+      { "nombre": "Grava", "descripcion": "Grava para construcción.", "usos": "Concretos, bases, filtros y obras viales." }
+    ],
+    "aplicaciones": ["Concretos y morteros", "Vías y pavimentos", "Rellenos y adecuación de terrenos", "Urbanismo y obras civiles"]
+  },
+  "proyectos": []
+}

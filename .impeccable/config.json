@@ -10,7 +10,7 @@
           "portal/public/assets/subasta.css"
         ],
         "createdAt": "2026-11-26T18:35:59.682Z",
-        "reason": "Claude: la r\u00e9plica reproduce la tipograf\u00eda de la plataforma real vista en la grabaci\u00f3n del usuario; fidelidad del simulador"
+        "reason": "Claude: la réplica reproduce la tipografía de la plataforma real vista en la grabación del usuario; fidelidad del simulador"
       },
       {
         "rule": "design-system-font",
@@ -19,7 +19,7 @@
           "aturitmo/public/assets/app.css"
         ],
         "createdAt": "2026-11-28T16:47:29.393Z",
-        "reason": "Claude: DESIGN.md describe el portal Revelco; SumaRitmo es otra marca con su propia tipograf\u00eda"
+        "reason": "Claude: DESIGN.md describe el portal Revelco; SumaRitmo es otra marca con su propia tipografía"
       },
       {
         "rule": "design-system-font",
@@ -28,7 +28,7 @@
           "aturitmo/public/assets/landing.css"
         ],
         "createdAt": "2026-11-28T16:47:29.399Z",
-        "reason": "Claude: DESIGN.md describe el portal Revelco; SumaRitmo es otra marca con su propia tipograf\u00eda"
+        "reason": "Claude: DESIGN.md describe el portal Revelco; SumaRitmo es otra marca con su propia tipografía"
       },
       {
         "rule": "design-system-font",
@@ -92,6 +92,51 @@
         ],
         "createdAt": "2026-12-01T22:37:52.044Z",
         "reason": "User brand brief pins Inter / Montserrat; DESIGN.md will be updated after review"
+      },
+      {
+        "rule": "overused-font",
+        "value": "montserrat",
+        "files": [
+          "revelco-sas/**"
+        ],
+        "createdAt": "2026-12-01T23:22:18.533Z",
+        "reason": "User brief Propuesta 2 pins Montserrat / Roboto"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "montserrat",
+        "files": [
+          "revelco-sas/**"
+        ],
+        "createdAt": "2026-12-01T23:22:18.541Z",
+        "reason": "User brief Propuesta 2 pins Montserrat / Roboto"
+      },
+      {
+        "rule": "overused-font",
+        "value": "roboto",
+        "files": [
+          "revelco-sas/**"
+        ],
+        "createdAt": "2026-12-01T23:22:18.549Z",
+        "reason": "User brief Propuesta 2 pins Montserrat / Roboto"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "roboto",
+        "files": [
+          "revelco-sas/**"
+        ],
+        "createdAt": "2026-12-01T23:22:18.557Z",
+        "reason": "User brief Propuesta 2 pins Montserrat / Roboto"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "revelco-sas/public/assets/css/*.css"
+        ],
+        "createdAt": "2026-12-01T23:31:32.359Z",
+        "reason": "Claude: the red top rule sits on square containers (border-radius: 0 on .form-dark and .login-box); the detector reads the base .form radius"
       }
     ]
   }

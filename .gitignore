@@ -27,3 +27,15 @@ chelart/storage/christmas-uploads/*
 # Revelco: credenciales reales fuera del repo
 revelco/config/revelco-secrets.php
 revelco-plesk.zip
+
+# Revelco S.A.S.: credenciales, solicitudes y fotos subidas desde el administrador
+revelco-sas/config/revelco-sas-secrets.php
+revelco-sas/storage/*
+!revelco-sas/storage/.gitkeep
+!revelco-sas/storage/.htaccess
+!revelco-sas/storage/web.config
+revelco-sas/public/uploads/*
+!revelco-sas/public/uploads/.gitkeep
+!revelco-sas/public/uploads/.htaccess
+!revelco-sas/public/uploads/web.config
+revelco-sas.zip

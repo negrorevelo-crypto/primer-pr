@@ -40,11 +40,15 @@ En `https://revelco.com.co/admin/` se edita, sin tocar código:
 
 ## Ver en local
 
+Requiere PHP 8.2 o superior, con las extensiones gd y fileinfo. Desde la raíz del repositorio:
+
 ```bash
-php -S 127.0.0.1:8120 -t revelco-sas/public
+php -S 127.0.0.1:8120 -t revelco-sas/public revelco-sas/dev/router.php
 ```
 
-En local, las direcciones `/proyectos/...` necesitan el reescritor del servidor (web.config en IIS, .htaccess en Apache). Para probarlas sin servidor, abra `proyecto.php?slug=nombre`.
+Abra http://127.0.0.1:8120. El enrutador `dev/router.php` imita las reglas del servidor (`/proyectos/...` y `/sitemap.xml`). En el servidor real no se usa.
+
+Para entrar a `/admin/` en local, cree `revelco-sas/config/revelco-sas-secrets.php` a partir del ejemplo, con `ADMIN_USER`, `ADMIN_PASSWORD_HASH` y `SITE_URL` en `http://127.0.0.1:8120`. En local el correo no sale, pero las solicitudes se guardan y se ven en el administrador.
 
 ## Publicar en Plesk (revelco.com.co)
 

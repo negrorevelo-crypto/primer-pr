@@ -113,8 +113,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .quick-in { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .qcard { position: relative; display: grid; grid-template-rows: 180px 1fr; background: var(--white); border-radius: 0; overflow: hidden; text-decoration: none; box-shadow: var(--shadow); transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
 .qcard::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--red-logo); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); z-index: 2; }
-.qmedia { background: var(--anth-2); display: grid; place-items: center; }
-.qmedia img { width: 100%; height: 100%; object-fit: cover; }
+.qmedia { position: relative; overflow: hidden; background: var(--anth-2); display: grid; place-items: center; }
+.qmedia img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+@media (hover: hover) { .qcard:hover .qmedia img { transform: scale(1.04); } }
 .qico { width: 64px; height: 64px; stroke-width: 1.2; color: var(--gray-2); }
 .qbody { position: relative; padding: 24px 24px 26px; }
 .qbody h2 { font-size: 21px; font-weight: 700; }

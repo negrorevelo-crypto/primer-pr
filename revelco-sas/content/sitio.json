@@ -47,9 +47,9 @@
     "horario": ""
   },
   "imagenes": {
-    "hero": "",
-    "empresa": "",
-    "materiales": "",
+    "hero": "assets/img/fotos/casa-piscina-santa-teresita.webp",
+    "empresa": "assets/img/fotos/club-house-santa-teresita.webp",
+    "materiales": "assets/img/fotos/maquinaria-rio-salinas.webp",
     "og": "assets/img/og-revelco.jpg"
   },
   "servicios": [
@@ -62,7 +62,7 @@
         "Materiales de origen propio",
         "Seguimiento técnico en campo"
       ],
-      "imagen": "",
+      "imagen": "assets/img/fotos/vivienda-santa-teresita.webp",
       "icono": "helmet"
     },
     {
@@ -74,7 +74,7 @@
         "Planeación de la ejecución",
         "Control de cantidades y calidad"
       ],
-      "imagen": "",
+      "imagen": "assets/img/fotos/adecuacion-terreno.webp",
       "icono": "road"
     },
     {
@@ -86,7 +86,7 @@
         "Origen propio y legal del material",
         "Suministro para obras en el Meta"
       ],
-      "imagen": "",
+      "imagen": "assets/img/fotos/maquinaria-rio-salinas.webp",
       "icono": "stones"
     },
     {
@@ -99,7 +99,7 @@
         "Coordinación de recursos",
         "Seguimiento de alcance y cronograma"
       ],
-      "imagen": "",
+      "imagen": "assets/img/fotos/santa-teresita-aerea.webp",
       "icono": "layers"
     }
   ],
@@ -189,8 +189,24 @@
       "anio": "",
       "descripcion": "Revelco participó en la construcción del condominio Santa Teresita y en la construcción de más de diez casas dentro del condominio.",
       "publicado": true,
-      "galeria": [],
-      "portada": "",
+      "galeria": [
+        "assets/img/fotos/santa-teresita-aerea.webp",
+        "assets/img/fotos/casa-piscina-santa-teresita.webp",
+        "assets/img/fotos/acceso-santa-teresita.webp",
+        "assets/img/fotos/club-house-santa-teresita.webp",
+        "assets/img/fotos/piscina-noche-santa-teresita.webp",
+        "assets/img/fotos/vivienda-santa-teresita.webp",
+        "assets/img/fotos/piscina-terraza-santa-teresita.webp",
+        "assets/img/fotos/cancha-tenis-santa-teresita.webp",
+        "assets/img/fotos/kiosco-piscina-santa-teresita.webp",
+        "assets/img/fotos/sendero-santa-teresita.webp",
+        "assets/img/fotos/interior-sala-santa-teresita.webp",
+        "assets/img/fotos/interior-cocina-santa-teresita.webp",
+        "assets/img/fotos/zonas-verdes-santa-teresita.webp",
+        "assets/img/fotos/pradera-santa-teresita.webp",
+        "assets/img/fotos/adecuacion-terreno.webp"
+      ],
+      "portada": "assets/img/fotos/santa-teresita-aerea.webp",
       "poligono": [
         [
           4.213783,

@@ -4,10 +4,10 @@
     "ciudad": "Villavicencio",
     "region": "Meta",
     "pais": "Colombia",
-    "nit": "",
+    "nit": "900.454.411-7",
     "direccion": "",
-    "quienes_somos": "Revelco S.A.S. es una empresa colombiana con sede en Villavicencio, Meta, dedicada a la construcción, las obras civiles y la producción de materiales pétreos. Contamos con título minero para la explotación de gravas y arenas, lo que nos permite acompañar los proyectos desde el suministro de materiales hasta la ejecución en campo.",
-    "trayectoria": "",
+    "quienes_somos": "Revelco S.A.S. es una empresa colombiana con sede en Villavicencio, Meta, dedicada a la construcción, las obras civiles y la producción de materiales pétreos. Somos titulares del título minero ICQ-081511 para arenas y gravas en el río Salinas, lo que nos permite acompañar los proyectos desde el suministro de materiales hasta la ejecución en obra.",
+    "trayectoria": "Hemos participado en la construcción del condominio Santa Teresita, en el Meta, y en la construcción de más de diez casas dentro del condominio.",
     "filosofia": "",
     "mision": "",
     "vision": "",
@@ -34,8 +34,8 @@
       }
     ],
     "capacidad": [
-      "Explotación de gravas y arenas con título minero propio.",
-      "Ejecución de obras de construcción e infraestructura.",
+      "Título minero ICQ-081511 para arenas y gravas, en etapa de explotación.",
+      "Construcción de vivienda y obras de urbanismo.",
       "Planeación, seguimiento y gestión de proyectos.",
       "Suministro de materiales para obra en Villavicencio y el Meta."
     ]
@@ -104,17 +104,22 @@
     }
   ],
   "materiales": {
-    "presentacion": "Contamos con título minero para la explotación de gravas y arenas en el Meta. Producimos y suministramos material para obras de construcción.",
+    "presentacion": "Somos titulares del título minero ICQ-081511, un contrato de concesión de 85,7 hectáreas sobre el río Salinas, en los municipios de Restrepo y Villavicencio, Meta. Producimos y suministramos arenas y gravas para obras de construcción.",
     "items": [
       {
         "nombre": "Arena",
-        "descripcion": "Arena para construcción.",
-        "usos": "Morteros, pañetes, concretos y rellenos."
+        "descripcion": "Arena de río para construcción.",
+        "usos": "Morteros, pañetes y rellenos."
       },
       {
         "nombre": "Grava",
-        "descripcion": "Grava para construcción.",
-        "usos": "Concretos, bases, filtros y obras viales."
+        "descripcion": "Grava de río para construcción.",
+        "usos": "Bases, filtros, rellenos y obras viales."
+      },
+      {
+        "nombre": "Material granular para subbase",
+        "descripcion": "Material del río Salinas con ensayos de laboratorio para subbase granular.",
+        "usos": "Vías, urbanismos, plataformas y parqueaderos, según la especificación de cada proyecto."
       }
     ],
     "aplicaciones": [
@@ -122,7 +127,184 @@
       "Vías y pavimentos",
       "Rellenos y adecuación de terrenos",
       "Urbanismo y obras civiles"
-    ]
+    ],
+    "titulo": {
+      "expediente": "ICQ-081511",
+      "modalidad": "Contrato de concesión (Ley 685 de 2001)",
+      "minerales": "Arenas y gravas",
+      "area": "85,7 ha",
+      "ubicacion": "Río Salinas · Restrepo y Villavicencio, Meta",
+      "etapa": "Explotación",
+      "vigencia": "Hasta febrero de 2036",
+      "nota": "Ensayos de laboratorio del material y documentación del título disponibles a solicitud.",
+      "poligono": [
+        [
+          4.18003,
+          -73.541332
+        ],
+        [
+          4.182296,
+          -73.549257
+        ],
+        [
+          4.18863,
+          -73.555017
+        ],
+        [
+          4.190446,
+          -73.565913
+        ],
+        [
+          4.187733,
+          -73.565915
+        ],
+        [
+          4.185918,
+          -73.556009
+        ],
+        [
+          4.180488,
+          -73.551059
+        ],
+        [
+          4.17777,
+          -73.542054
+        ],
+        [
+          4.18003,
+          -73.541332
+        ]
+      ]
+    }
   },
-  "proyectos": []
+  "proyectos": [
+    {
+      "id": "santateresita",
+      "nombre": "Condominio Santa Teresita",
+      "slug": "condominio-santa-teresita",
+      "ubicacion": "Meta, Colombia",
+      "tipo": "Construcción e infraestructura",
+      "estado": "Ejecutado",
+      "cliente": "",
+      "anio": "",
+      "descripcion": "Revelco participó en la construcción del condominio Santa Teresita y en la construcción de más de diez casas dentro del condominio.",
+      "publicado": true,
+      "galeria": [],
+      "portada": "",
+      "poligono": [
+        [
+          4.213783,
+          -73.584024
+        ],
+        [
+          4.209558,
+          -73.577781
+        ],
+        [
+          4.210157,
+          -73.577127
+        ],
+        [
+          4.210733,
+          -73.576651
+        ],
+        [
+          4.21165,
+          -73.576767
+        ],
+        [
+          4.212129,
+          -73.57672
+        ],
+        [
+          4.212208,
+          -73.576747
+        ],
+        [
+          4.21223,
+          -73.576767
+        ],
+        [
+          4.213427,
+          -73.577056
+        ],
+        [
+          4.21467,
+          -73.577326
+        ],
+        [
+          4.215454,
+          -73.577929
+        ],
+        [
+          4.216278,
+          -73.578147
+        ],
+        [
+          4.217105,
+          -73.577912
+        ],
+        [
+          4.21829,
+          -73.577621
+        ],
+        [
+          4.219351,
+          -73.576948
+        ],
+        [
+          4.219844,
+          -73.576571
+        ],
+        [
+          4.223488,
+          -73.581085
+        ],
+        [
+          4.22196,
+          -73.581256
+        ],
+        [
+          4.221015,
+          -73.581421
+        ],
+        [
+          4.220086,
+          -73.581626
+        ],
+        [
+          4.218634,
+          -73.581947
+        ],
+        [
+          4.218311,
+          -73.581982
+        ],
+        [
+          4.21684,
+          -73.582552
+        ],
+        [
+          4.216222,
+          -73.582933
+        ],
+        [
+          4.216137,
+          -73.583162
+        ],
+        [
+          4.214803,
+          -73.583379
+        ],
+        [
+          4.214636,
+          -73.583583
+        ],
+        [
+          4.213783,
+          -73.584024
+        ]
+      ]
+    }
+  ]
 }

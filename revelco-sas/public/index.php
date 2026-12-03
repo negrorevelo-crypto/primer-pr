@@ -269,6 +269,20 @@ page_head([
         <div class="form-end"><button class="btn btn-red" type="submit">Enviar solicitud <?= icon('arrow') ?></button><p class="status" role="status" aria-live="polite"></p></div>
       </form>
     </div>
+<?php $t = $mat['titulo'] ?? []; if (!empty($t['expediente'])): ?>
+    <div class="wrap titulo reveal">
+      <div class="titulo-data">
+        <h3>Título minero <?= h($t['expediente']) ?></h3>
+        <dl class="tfacts">
+<?php foreach (['modalidad' => 'Modalidad', 'minerales' => 'Minerales', 'area' => 'Área', 'ubicacion' => 'Ubicación', 'etapa' => 'Etapa', 'vigencia' => 'Vigencia'] as $k2 => $l2): if (!empty($t[$k2])): ?>
+          <div><dt><?= h($l2) ?></dt><dd><?= h($t[$k2]) ?></dd></div>
+<?php endif; endforeach; ?>
+        </dl>
+<?php if (!empty($t['nota'])): ?><p class="tnote"><?= h($t['nota']) ?></p><?php endif; ?>
+      </div>
+      <?= geo_map([['name' => 'Título minero ' . $t['expediente'], 'points' => $t['poligono'] ?? [], 'kind' => 'titulo']], 'Mapa satelital del polígono del título minero ' . $t['expediente'] . ' sobre el río Salinas') ?>
+    </div>
+<?php endif; ?>
   </section>
 
   <!-- Contacto -->

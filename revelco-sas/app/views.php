@@ -78,6 +78,14 @@ function stockpile_drawing(string $class = 'linework'): string
         . '</svg>';
 }
 
+/** Mapa satelital con uno o más polígonos; Leaflet se carga solo cuando el mapa entra en pantalla. */
+function geo_map(array $shapes, string $label): string
+{
+    $shapes = array_values(array_filter($shapes, fn($x) => !empty($x['points']) && count($x['points']) >= 3));
+    if (!$shapes) return '';
+    return '<div class="map" role="img" aria-label="' . h($label) . '" data-map="' . h(json_encode($shapes, JSON_UNESCAPED_UNICODE)) . '"><p class="map-wait">Cargando mapa…</p></div>';
+}
+
 function page_head(array $meta): void
 {
     $c = content();

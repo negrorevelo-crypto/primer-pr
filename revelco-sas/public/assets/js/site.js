@@ -118,6 +118,62 @@
     });
   }
 
+  /* Mapas: contorno en SVG de inmediato; mapa satelital (Leaflet) cuando hay conexión */
+  var maps = document.querySelectorAll('[data-map]');
+  function svgOutline(el, shapes) {
+    var all = []; shapes.forEach(function (s) { all = all.concat(s.points); });
+    var la = all.map(function (p) { return p[0]; }), lo = all.map(function (p) { return p[1]; });
+    var minLa = Math.min.apply(0, la), maxLa = Math.max.apply(0, la), minLo = Math.min.apply(0, lo), maxLo = Math.max.apply(0, lo);
+    var k = Math.cos((minLa + maxLa) / 2 * Math.PI / 180);
+    var w = (maxLo - minLo) * k || 1e-6, h = (maxLa - minLa) || 1e-6, W = 600, H = 400, pad = 40;
+    var sc = Math.min((W - 2 * pad) / w, (H - 2 * pad) / h);
+    var ox = (W - w * sc) / 2, oy = (H - h * sc) / 2;
+    var paths = shapes.map(function (s) {
+      return '<polygon points="' + s.points.map(function (p) {
+        return ((p[1] - minLo) * k * sc + ox).toFixed(1) + ',' + ((maxLa - p[0]) * sc + oy).toFixed(1);
+      }).join(' ') + '"/>';
+    }).join('');
+    el.innerHTML = '<svg class="map-svg" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><defs><pattern id="mg" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="rgba(255,255,255,.07)"/></pattern></defs><rect width="100%" height="100%" fill="url(#mg)"/>' + paths + '</svg>' +
+      '<a class="map-link" href="https://www.google.com/maps?q=' + ((minLa + maxLa) / 2).toFixed(5) + ',' + ((minLo + maxLo) / 2).toFixed(5) + '&t=k" target="_blank" rel="noopener">Ver en Google Maps</a>';
+  }
+  var leafletP = null;
+  function loadLeaflet() {
+    if (window.L) return Promise.resolve(window.L);
+    if (leafletP) return leafletP;
+    leafletP = new Promise(function (ok, fail) {
+      var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.appendChild(css);
+      var js = document.createElement('script'); js.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+      js.onload = function () { window.L ? ok(window.L) : fail(); }; js.onerror = fail; document.head.appendChild(js);
+      setTimeout(fail, 8000);
+    });
+    return leafletP;
+  }
+  function initMap(el) {
+    var shapes; try { shapes = JSON.parse(el.getAttribute('data-map')); } catch (e) { return; }
+    svgOutline(el, shapes);
+    loadLeaflet().then(function (L) {
+      var box = document.createElement('div'); box.className = 'map-leaflet';
+      var map = L.map(box, { scrollWheelZoom: false, attributionControl: true });
+      var tiles = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18, attribution: 'Imágenes © Esri' });
+      var bounds = null, ready = false;
+      tiles.on('load', function () { if (!ready) { ready = true; el.classList.add('is-live'); } });
+      tiles.addTo(map);
+      shapes.forEach(function (s) {
+        var poly = L.polygon(s.points, { color: '#e31e24', weight: 2.5, fillColor: '#e31e24', fillOpacity: .18 }).addTo(map).bindTooltip(s.name);
+        bounds = bounds ? bounds.extend(poly.getBounds()) : poly.getBounds();
+      });
+      el.appendChild(box);
+      map.invalidateSize();
+      map.fitBounds(bounds, { padding: [30, 30] });
+    }).catch(function () {});
+  }
+  if (maps.length) {
+    if ('IntersectionObserver' in window) {
+      var mo = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { initMap(e.target); mo.unobserve(e.target); } }); }, { rootMargin: '300px 0px' });
+      maps.forEach(function (m) { mo.observe(m); });
+    } else maps.forEach(initMap);
+  }
+
   /* Formularios */
   var MSG = {
     sending: 'Enviando…',

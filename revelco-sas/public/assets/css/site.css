@@ -235,6 +235,25 @@ h2 { font-size: clamp(32px, 3.8vw, 50px); font-weight: 800; letter-spacing: -.03
 .apps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .apps li { padding: 9px 14px; border: 1px solid var(--line-dark); border-radius: 999px; font-size: 14.5px; color: var(--on-dark); }
 
+/* Título minero y mapas */
+.titulo { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 72px); align-items: stretch; margin-top: clamp(56px, 7vw, 96px); padding-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--line-dark); }
+.titulo h3 { color: #fff; font-size: clamp(22px, 2.2vw, 28px); font-weight: 800; }
+.tfacts { margin: 22px 0 0; border-top: 3px solid var(--red-logo); }
+.tfacts div { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line-dark); }
+.tfacts dt { font: 600 13px/1.4 var(--f-head); letter-spacing: .04em; color: var(--on-dark-2); }
+.tfacts dd { margin: 0; color: #fff; font-size: 16px; }
+.tnote { margin-top: 18px; font-size: 15px; color: var(--on-dark-2); }
+.map { position: relative; min-height: 380px; background: var(--anth-2); overflow: hidden; }
+.map-wait { position: absolute; inset: 0; display: grid; place-items: center; color: var(--on-dark-2); font-size: 14px; }
+.map-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map-svg polygon { fill: rgba(227, 30, 36, .22); stroke: var(--red-logo); stroke-width: 2.5; stroke-linejoin: round; }
+.map-link { position: absolute; right: 12px; bottom: 12px; z-index: 500; padding: 9px 14px; border-radius: 999px; background: rgba(28, 31, 35, .9); color: #fff; font: 600 13px/1 var(--f-head); text-decoration: none; }
+.map-link:hover { background: var(--anth); text-decoration: underline; }
+.map-leaflet { position: absolute; inset: 0; opacity: 0; transition: opacity .6s var(--ease); }
+.map.is-live .map-leaflet { opacity: 1; }
+.map.is-live .map-svg { display: none; }
+.pdetail + .wrap .map, .section .wrap > .map { min-height: 420px; }
+
 /* Formularios */
 .form { display: grid; gap: 20px; padding: clamp(24px, 3vw, 40px); background: var(--light); border-radius: 0; }
 .form h3 { font-size: 22px; font-weight: 800; }
@@ -354,7 +373,7 @@ h2 { font-size: clamp(32px, 3.8vw, 50px); font-weight: 800; letter-spacing: -.03
   .lines-strip li:nth-child(n+3) a { border-top: 1px solid var(--line-dark); }
   .quick-in { grid-template-columns: 1fr 1fr; }
   .qcard-red { grid-column: 1 / -1; }
-  .split, .mat-in, .contact-in, .pdetail { grid-template-columns: 1fr; }
+  .split, .mat-in, .contact-in, .pdetail, .titulo { grid-template-columns: 1fr; }
   .hero { min-height: min(720px, calc(100svh - var(--top-h))); }
   .sec-head { grid-template-columns: 1fr; }
   .svc-grid { grid-template-columns: 1fr; }
@@ -393,5 +412,7 @@ h2 { font-size: clamp(32px, 3.8vw, 50px); font-weight: 800; letter-spacing: -.03
   .lb-prev, .lb-next { top: auto; bottom: 16px; transform: none; }
   .foot-in { grid-template-columns: 1fr; }
   .pcta .btn { flex: 1 1 100%; }
+  .tfacts div { grid-template-columns: 1fr; gap: 4px; }
+  .map { min-height: 300px; }
   .clink { justify-self: stretch; }
 }

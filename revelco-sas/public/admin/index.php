@@ -110,6 +110,11 @@ if ($logged && $act !== '') {
                     if ($n !== '') $items[] = ['nombre' => $n, 'descripcion' => mb_substr(trim((string) ($_POST['m_desc'][$i] ?? '')), 0, 400), 'usos' => mb_substr(trim((string) ($_POST['m_usos'][$i] ?? '')), 0, 300)];
                 }
                 $c['materiales']['items'] = $items;
+                $t = $c['materiales']['titulo'] ?? [];
+                foreach (['expediente', 'modalidad', 'minerales', 'area', 'ubicacion', 'etapa', 'vigencia', 'nota'] as $f) $t[$f] = post('t_' . $f, 300);
+                if (!empty($_POST['t_quitar_mapa'])) $t['poligono'] = [];
+                if ($f = upload_field('t_kml')) $t['poligono'] = parse_kml_polygon((string) file_get_contents($f['tmp_name']));
+                $c['materiales']['titulo'] = $t;
                 break;
             case 'proyecto':
                 $id = (string) ($_POST['id'] ?? '');
@@ -137,6 +142,8 @@ if ($logged && $act !== '') {
                         if ($one['error'] === UPLOAD_ERR_OK) $p['galeria'][] = store_image($one, $slug);
                     }
                 }
+                if (!empty($_POST['quitar_mapa'])) $p['poligono'] = [];
+                if ($f = upload_field('kml')) $p['poligono'] = parse_kml_polygon((string) file_get_contents($f['tmp_name']));
                 $portada = (string) ($_POST['portada'] ?? '');
                 if ($portada !== '' && in_array($portada, $p['galeria'], true)) $p['portada'] = $portada;
                 if ($p['portada'] === '' && $p['galeria']) $p['portada'] = $p['galeria'][0];
@@ -312,7 +319,7 @@ function thumb(string $path): string { $u = img($path); return $u ? '<img class=
 <?php elseif ($s === 'materiales'): $m = $c['materiales']; ?>
     <h1>Materiales</h1>
     <p class="hint">Liste solo los materiales que Revelco produce o comercializa realmente.</p>
-    <form method="post" class="card"><?= $hidden ?><input type="hidden" name="act" value="materiales">
+    <form method="post" enctype="multipart/form-data" class="card"><?= $hidden ?><input type="hidden" name="act" value="materiales">
       <label>Presentación<textarea name="presentacion" rows="3"><?= h($m['presentacion'] ?? '') ?></textarea></label>
       <fieldset><legend>Materiales</legend>
 <?php $items = $m['items'] ?? []; $items[] = ['nombre' => '', 'descripcion' => '', 'usos' => '']; foreach ($items as $it): ?>
@@ -321,6 +328,18 @@ function thumb(string $path): string { $u = img($path); return $u ? '<img class=
         <p class="hint">Deje el nombre vacío para quitar un material. La última fila sirve para agregar uno nuevo.</p>
       </fieldset>
       <label>Aplicaciones generales <small>(una por línea)</small><textarea name="aplicaciones" rows="4"><?= h(implode("\n", $m['aplicaciones'] ?? [])) ?></textarea></label>
+<?php $t = $m['titulo'] ?? []; ?>
+      <fieldset><legend>Título minero</legend>
+        <p class="hint">Publique solo datos que consten en el certificado del Registro Minero Nacional o en actos de la ANM. Deje el expediente vacío para ocultar el bloque.</p>
+        <div class="grid2">
+<?php foreach (['expediente' => 'Expediente', 'modalidad' => 'Modalidad', 'minerales' => 'Minerales', 'area' => 'Área', 'ubicacion' => 'Ubicación', 'etapa' => 'Etapa', 'vigencia' => 'Vigencia'] as $k2 => $l2): ?>
+          <label><?= $l2 ?><input name="t_<?= $k2 ?>" value="<?= h($t[$k2] ?? '') ?>"></label>
+<?php endforeach; ?>
+        </div>
+        <label>Nota<input name="t_nota" value="<?= h($t['nota'] ?? '') ?>"></label>
+        <label>Polígono del título <small>(archivo KML de Google Earth)<?= !empty($t['poligono']) ? ' · cargado: ' . count($t['poligono']) . ' vértices' : '' ?></small><input type="file" name="t_kml" accept=".kml,application/vnd.google-earth.kml+xml"></label>
+<?php if (!empty($t['poligono'])): ?><label class="check"><input type="checkbox" name="t_quitar_mapa" value="1"> Quitar el mapa</label><?php endif; ?>
+      </fieldset>
       <button class="btn" type="submit">Guardar materiales</button>
     </form>
 
@@ -355,6 +374,8 @@ function thumb(string $path): string { $u = img($path); return $u ? '<img class=
 <?php endif; ?>
         <label>Agregar fotos<input type="file" name="fotos[]" accept="image/jpeg,image/png,image/webp" multiple></label>
       </fieldset>
+      <label>Ubicación en el mapa <small>(archivo KML de Google Earth)<?= !empty($p['poligono']) ? ' · cargado: ' . count($p['poligono']) . ' vértices' : '' ?></small><input type="file" name="kml" accept=".kml,application/vnd.google-earth.kml+xml"></label>
+<?php if (!empty($p['poligono'])): ?><label class="check"><input type="checkbox" name="quitar_mapa" value="1"> Quitar el mapa</label><?php endif; ?>
       <label class="check"><input type="checkbox" name="publicado" value="1"<?= !empty($p['publicado']) ? ' checked' : '' ?>> Publicado en el sitio</label>
       <div class="btns"><button class="btn" type="submit">Guardar proyecto</button><?php if (!empty($p['publicado']) && $p['slug']): ?><a href="<?= h(url('proyectos/' . $p['slug'])) ?>" target="_blank" rel="noopener">Ver en el sitio ↗</a><?php endif; ?></div>
     </form>

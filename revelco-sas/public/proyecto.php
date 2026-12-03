@@ -63,6 +63,12 @@ page_head([
 <?php if (!empty($p['anio'])): ?><div><dt>Año</dt><dd><?= h($p['anio']) ?></dd></div><?php endif; ?>
       </dl>
     </div>
+<?php if (!empty($p['poligono'])): ?>
+    <div class="wrap">
+      <h2 class="gal-title">Ubicación</h2>
+      <?= geo_map([['name' => $p['nombre'], 'points' => $p['poligono'], 'kind' => 'proyecto']], 'Mapa satelital con el polígono de ' . $p['nombre']) ?>
+    </div>
+<?php endif; ?>
 <?php if ($gal): ?>
     <div class="wrap">
       <h2 class="gal-title">Galería</h2>

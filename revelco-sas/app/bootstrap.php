@@ -216,3 +216,22 @@ function delete_upload(?string $path): void
     $full = RV_ROOT . '/public/' . $path;
     if (is_file($full)) @unlink($full);
 }
+
+/* ---------- Mapas ---------- */
+
+/** Extrae el primer polígono de un archivo KML como [[lat, lng], ...]. */
+function parse_kml_polygon(string $xml): array
+{
+    if (!preg_match('#<coordinates>(.*?)</coordinates>#s', $xml, $m)) throw new RuntimeException('El KML no tiene coordenadas.');
+    $pts = [];
+    foreach (preg_split('/\s+/', trim($m[1])) ?: [] as $t) {
+        $p = explode(',', $t);
+        if (count($p) < 2 || !is_numeric($p[0]) || !is_numeric($p[1])) continue;
+        $lng = (float) $p[0];
+        $lat = (float) $p[1];
+        if ($lat < -90 || $lat > 90 || $lng < -180 || $lng > 180) continue;
+        $pts[] = [round($lat, 6), round($lng, 6)];
+    }
+    if (count($pts) < 3) throw new RuntimeException('El KML no tiene un polígono válido.');
+    return array_slice($pts, 0, 2000);
+}

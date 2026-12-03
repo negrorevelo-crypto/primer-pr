@@ -7,7 +7,7 @@
     "nit": "900.454.411-7",
     "direccion": "",
     "quienes_somos": "Revelco S.A.S. es una empresa colombiana con sede en Villavicencio, Meta, dedicada a la construcción, las obras civiles y la producción de materiales pétreos. Somos titulares del título minero ICQ-081511 para arenas y gravas en el río Salinas, lo que nos permite acompañar los proyectos desde el suministro de materiales hasta la ejecución en obra.",
-    "trayectoria": "Hemos participado en la construcción del condominio Santa Teresita, en el Meta, y en la construcción de más de diez casas dentro del condominio.",
+    "trayectoria": "Hemos participado en la construcción del condominio Santa Teresita, en Restrepo (Meta), y en la construcción de más de diez casas dentro del condominio, un proyecto ya concluido.",
     "filosofia": "",
     "mision": "",
     "vision": "",
@@ -50,7 +50,8 @@
     "hero": "assets/img/fotos/casa-piscina-santa-teresita.webp",
     "empresa": "assets/img/fotos/club-house-santa-teresita.webp",
     "materiales": "assets/img/fotos/maquinaria-rio-salinas.webp",
-    "og": "assets/img/og-revelco.jpg"
+    "og": "assets/img/og-revelco.jpg",
+    "materiales_pie": "Operación en el título minero ICQ-081511, río Salinas."
   },
   "servicios": [
     {
@@ -182,12 +183,12 @@
       "id": "santateresita",
       "nombre": "Condominio Santa Teresita",
       "slug": "condominio-santa-teresita",
-      "ubicacion": "Meta, Colombia",
+      "ubicacion": "Restrepo, Meta",
       "tipo": "Construcción e infraestructura",
       "estado": "Ejecutado",
       "cliente": "",
       "anio": "",
-      "descripcion": "Revelco participó en la construcción del condominio Santa Teresita y en la construcción de más de diez casas dentro del condominio.",
+      "descripcion": "Revelco participó en la construcción del condominio Santa Teresita, en el municipio de Restrepo (Meta), y en la construcción de más de diez casas dentro del condominio. El proyecto está concluido.",
       "publicado": true,
       "galeria": [
         "assets/img/fotos/santa-teresita-aerea.webp",

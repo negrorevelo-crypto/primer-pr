@@ -219,9 +219,12 @@ page_head([
 
   <!-- Materiales -->
   <section class="section materiales" id="materiales" aria-labelledby="materiales-title">
-    <div class="mat-media" aria-hidden="true">
+    <div class="mat-media">
 <?php if ($matImg): ?>
       <img src="<?= h($matImg) ?>" alt="" loading="lazy">
+<?php if (!empty($c['imagenes']['materiales_pie'])): ?>
+      <p class="mat-cap"><?= h($c['imagenes']['materiales_pie']) ?></p>
+<?php endif; ?>
 <?php else: ?>
       <?= stockpile_drawing('linework mat-lines') ?>
 <?php endif; ?>

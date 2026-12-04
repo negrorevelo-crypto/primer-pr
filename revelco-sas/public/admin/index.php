@@ -76,7 +76,7 @@ if ($logged && $act !== '') {
                 break;
             case 'imagen':
                 $slot = (string) ($_POST['slot'] ?? '');
-                if (!in_array($slot, ['hero', 'empresa', 'materiales', 'og'], true)) throw new RuntimeException('Imagen no válida.');
+                if (!in_array($slot, ['hero', 'empresa', 'quick_proyectos', 'empresa_foto', 'materiales', 'og'], true)) throw new RuntimeException('Imagen no válida.');
                 if (!empty($_POST['quitar'])) {
                     delete_upload($c['imagenes'][$slot] ?? '');
                     $c['imagenes'][$slot] = $slot === 'og' ? 'assets/img/og-revelco.jpg' : '';
@@ -287,7 +287,7 @@ function thumb(string $path): string { $u = img($path); return $u ? '<img class=
       <button class="btn" type="submit">Guardar contacto</button>
     </form>
 
-<?php elseif ($s === 'imagenes'): $slots = ['hero' => ['Portada', 'Panorámica horizontal de obra o planta, mínimo 2000 px de ancho.'], 'empresa' => ['Empresa', 'Equipo, maquinaria propia u oficina. Horizontal 4:3.'], 'materiales' => ['Materiales', 'Planta, frente de explotación o pilas de material. Muy horizontal.'], 'og' => ['Redes sociales', 'Imagen que aparece al compartir el enlace. 1200 × 630 px.']]; ?>
+<?php elseif ($s === 'imagenes'): $slots = ['hero' => ['Portada', 'Panorámica horizontal de obra o planta, mínimo 2000 px de ancho.'], 'empresa' => ['Tarjeta «Experiencia y respaldo»', 'Horizontal. No repita una foto usada en otra sección.'], 'quick_proyectos' => ['Tarjeta «Nuestros proyectos»', 'Horizontal. No repita una foto usada en otra sección.'], 'empresa_foto' => ['Foto de la sección Empresa (opcional)', 'Equipo, maquinaria propia u oficina. Horizontal 4:3.'], 'materiales' => ['Materiales', 'Planta, frente de explotación o pilas de material. Muy horizontal.'], 'og' => ['Redes sociales', 'Imagen que aparece al compartir el enlace. 1200 × 630 px.']]; ?>
     <h1>Imágenes generales</h1>
     <p class="hint">Use fotografías reales de Revelco. Se convierten a WebP y se reducen a 2000 px automáticamente. Mientras no haya foto, el sitio muestra una ilustración técnica.</p>
     <div class="cards">

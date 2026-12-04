@@ -17,15 +17,17 @@ if (!$p) {
     exit;
 }
 
-$gal = array_values(array_filter(array_map('img', $p['galeria'] ?? [])));
-$cover = img($p['portada'] ?? '') ?: ($gal[0] ?? '');
+$galRefs = array_values(array_filter($p['galeria'] ?? [], fn($g) => img($g) !== ''));
+$gal = array_map('img', $galRefs);
+$coverRef = (string) (($p['cabecera'] ?? '') ?: ($p['portada'] ?? '') ?: ($galRefs[0] ?? ''));
+$cover = img($coverRef);
 $desc = mb_substr(trim(preg_replace('/\s+/', ' ', (string) ($p['descripcion'] ?? ''))), 0, 155);
 
 page_head([
     'title' => $p['nombre'] . ' | Proyectos Revelco S.A.S.',
     'description' => $desc !== '' ? $desc : ($p['tipo'] ?? 'Proyecto') . ' en ' . ($p['ubicacion'] ?? 'el Meta') . ' ejecutado por Revelco S.A.S.',
     'path' => 'proyectos/' . $p['slug'],
-    'image' => $cover ? ltrim(str_replace(base(), '', $cover), '/') : null,
+    'image' => $cover ? ltrim(substr(img($coverRef, 1400), strlen(base())), '/') : null,
     'jsonld' => [
         '@context' => 'https://schema.org',
         '@type' => 'CreativeWork',
@@ -40,7 +42,7 @@ page_head([
 <?php site_header($home); ?>
 <main id="main">
   <section class="phero<?= $cover ? ' has-photo' : '' ?>">
-    <div class="hero-media" aria-hidden="true"><?php if ($cover): ?><img src="<?= h($cover) ?>" alt=""><?php else: ?><?= plant_drawing('linework hero-lines') ?><?php endif; ?></div>
+    <div class="hero-media" aria-hidden="true"><?php if ($cover): ?><?= pic($coverRef, '(max-width: 640px) 620px, 100vw', '', '', true) ?><?php else: ?><?= plant_drawing('linework hero-lines') ?><?php endif; ?></div>
     <div class="hero-wedge" aria-hidden="true"></div>
     <div class="wrap phero-in">
       <nav class="crumbs" aria-label="Ruta"><a href="<?= h($home) ?>">Inicio</a><span aria-hidden="true">/</span><a href="<?= h($home . '#proyectos') ?>">Proyectos</a></nav>
@@ -73,8 +75,8 @@ page_head([
     <div class="wrap">
       <h2 class="gal-title">Galería</h2>
       <div class="gallery" data-gallery>
-<?php foreach ($gal as $i => $g): ?>
-        <a class="gitem" href="<?= h($g) ?>" data-index="<?= $i ?>"><img src="<?= h($g) ?>" alt="<?= h($p['nombre']) ?>, foto <?= $i + 1 ?>" loading="lazy"></a>
+<?php foreach ($galRefs as $i => $g): ?>
+        <a class="gitem" href="<?= h(img_large($g)) ?>" data-index="<?= $i ?>"><?= pic($g, '(max-width: 640px) calc(50vw - 26px), (max-width: 1100px) calc(33vw - 30px), 300px', $p['nombre'] . ', foto ' . ($i + 1)) ?></a>
 <?php endforeach; ?>
       </div>
     </div>

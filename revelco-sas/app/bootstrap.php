@@ -111,12 +111,71 @@ function published_projects(): array
     return array_values(array_filter(content()['proyectos'] ?? [], fn($p) => !empty($p['publicado'])));
 }
 
-/** Imagen subida (ruta relativa a public/) o cadena vacía. */
-function img(?string $path): string
+/* ---------- Fotografías ---------- */
+
+/** Manifiesto de fotos responsivas: assets/img/fotos/manifest.json (slug => anchos, ancho y alto máximos). */
+function photo_manifest(): array
+{
+    static $m = null;
+    if ($m === null) {
+        $f = RV_ROOT . '/public/assets/img/fotos/manifest.json';
+        $m = is_file($f) ? (json_decode((string) file_get_contents($f), true) ?: []) : [];
+    }
+    return $m;
+}
+
+/** Datos de una foto del manifiesto a partir de una referencia "fotos:slug", o null. */
+function photo(?string $ref): ?array
+{
+    $ref = (string) $ref;
+    if (strpos($ref, 'fotos:') !== 0) return null;
+    $slug = substr($ref, 6);
+    $m = photo_manifest()[$slug] ?? null;
+    if (!$m || empty($m['w'])) return null;
+    $m['slug'] = $slug;
+    return $m;
+}
+
+function photo_url(array $ph, int $w): string
+{
+    return url('assets/img/fotos/' . $w . '/' . $ph['slug'] . '.webp');
+}
+
+/** URL de una imagen (foto del manifiesto o archivo subido) o cadena vacía. $want = ancho preferido. */
+function img(?string $path, int $want = 1400): string
 {
     $path = (string) $path;
     if ($path === '') return '';
+    if ($ph = photo($path)) {
+        $pick = $ph['w'][0];
+        foreach ($ph['w'] as $w) if ($w <= $want) $pick = $w;
+        return photo_url($ph, $pick);
+    }
     return is_file(RV_ROOT . '/public/' . ltrim($path, '/')) ? url($path) : '';
+}
+
+/** URL de la variante más grande (galería ampliada). */
+function img_large(?string $path): string
+{
+    $ph = photo($path);
+    return $ph ? photo_url($ph, max($ph['w'])) : img($path);
+}
+
+/**
+ * <img> responsivo con srcset y sizes. Para fotos subidas desde el administrador (una sola versión) cae a <img> simple.
+ * $eager = true para la imagen principal visible al cargar.
+ */
+function pic(?string $ref, string $sizes, string $alt = '', string $class = '', bool $eager = false): string
+{
+    $attrs = ($class !== '' ? ' class="' . h($class) . '"' : '') . ' alt="' . h($alt) . '" decoding="async"'
+        . ($eager ? ' fetchpriority="high"' : ' loading="lazy"');
+    if ($ph = photo($ref)) {
+        $set = implode(', ', array_map(fn($w) => photo_url($ph, $w) . ' ' . $w . 'w', $ph['w']));
+        $fallback = img($ref, 1024);
+        return '<img src="' . h($fallback) . '" srcset="' . h($set) . '" sizes="' . h($sizes) . '" width="' . (int) $ph['width'] . '" height="' . (int) $ph['height'] . '"' . $attrs . '>';
+    }
+    $u = img($ref);
+    return $u !== '' ? '<img src="' . h($u) . '"' . $attrs . '>' : '';
 }
 
 /* ---------- Sesión y seguridad ---------- */

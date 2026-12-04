@@ -304,9 +304,8 @@ h2 { font-size: clamp(32px, 3.8vw, 50px); font-weight: 800; letter-spacing: -.03
 .pfacts dt { font: 600 13px/1.3 var(--f-head); letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); }
 .pfacts dd { margin: 6px 0 0; font: 600 18px/1.3 var(--f-head); color: var(--anth); }
 .gal-title { margin: 64px 0 24px; font-size: clamp(26px, 2.6vw, 34px); }
-.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .gitem { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 0; }
-.gitem:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
 .gitem img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
 @media (hover: hover) { .gitem:hover img { transform: scale(1.04); } }
 .pcta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; margin-top: 56px; }
@@ -360,6 +359,7 @@ h2 { font-size: clamp(32px, 3.8vw, 50px); font-weight: 800; letter-spacing: -.03
   .svc { grid-template-columns: 1fr; }
   .svc-media { min-height: 200px; }
   .proj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 960px) {
   :root { --top-h: 70px; }

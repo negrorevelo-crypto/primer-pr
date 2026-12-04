@@ -165,9 +165,10 @@ function img_large(?string $path): string
  * <img> responsivo con srcset y sizes. Para fotos subidas desde el administrador (una sola versión) cae a <img> simple.
  * $eager = true para la imagen principal visible al cargar.
  */
-function pic(?string $ref, string $sizes, string $alt = '', string $class = '', bool $eager = false): string
+function pic(?string $ref, string $sizes, string $alt = '', string $class = '', bool $eager = false, string $focus = ''): string
 {
-    $attrs = ($class !== '' ? ' class="' . h($class) . '"' : '') . ' alt="' . h($alt) . '" decoding="async"'
+    $focus = preg_match('/^\d{1,3}% \d{1,3}%$/', $focus) ? $focus : '';
+    $attrs = ($class !== '' ? ' class="' . h($class) . '"' : '') . ($focus !== '' ? ' style="object-position: ' . $focus . '"' : '') . ' alt="' . h($alt) . '" decoding="async"'
         . ($eager ? ' fetchpriority="high"' : ' loading="lazy"');
     if ($ph = photo($ref)) {
         $set = implode(', ', array_map(fn($w) => photo_url($ph, $w) . ' ' . $w . 'w', $ph['w']));

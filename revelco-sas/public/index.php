@@ -158,7 +158,7 @@ page_head([
         <article class="svc reveal" id="servicio-<?= h($s['id']) ?>">
           <div class="svc-media<?= $simg ? '' : ' is-drawn' ?>">
 <?php if ($simg): ?>
-            <?= pic($s['imagen'] ?? '', $S_SVC, $s['titulo']) ?>
+            <?= pic($s['imagen'] ?? '', $S_SVC, $s['imagen_alt'] ?? $s['titulo'], '', false, (string) ($s['imagen_foco'] ?? '')) ?>
 <?php else: ?>
             <?= icon($s['icono'] ?? 'layers', 'ico svc-ico') ?>
 <?php endif; ?>

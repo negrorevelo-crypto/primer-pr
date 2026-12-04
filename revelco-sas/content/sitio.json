@@ -89,8 +89,10 @@
         "Origen propio y legal del material",
         "Suministro para obras en el Meta"
       ],
-      "imagen": "",
-      "icono": "stones"
+      "imagen": "fotos:lecho-rio-gravas",
+      "icono": "stones",
+      "imagen_foco": "72% 78%",
+      "imagen_alt": "Lecho de río con gravas y arenas"
     },
     {
       "id": "gestion",

@@ -32,7 +32,7 @@ Repositorio de práctica para aprender a trabajar con ramas y pull requests en G
 
 ---
 
-> **Tinto o Miedo** (microapp, v0.3 local): ver [`tinto-o-miedo/README.md`](tinto-o-miedo/README.md).
+> **Tinto o Miedo** (microapp, v0.4): ver [`tinto-o-miedo/README.md`](tinto-o-miedo/README.md).
 
 ---
 

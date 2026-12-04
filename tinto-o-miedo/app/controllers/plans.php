@@ -53,7 +53,7 @@ function pagePlan(): void
         'feedback' => myFeedback($me['id'], (int) $plan['id']),
         'feedbackOpen' => feedbackWindowOpen($plan),
         'mutual' => mutualRepeat($plan),
-        'cities' => cityOptions(),
+        'cities' => cityOptions((int) $plan['city_id'], $me['city_id'] ?? null, $other['city_id'] ?? null),
     ]);
 }
 

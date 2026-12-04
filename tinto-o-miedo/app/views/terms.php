@@ -1,7 +1,7 @@
 <article class="doc">
-    <p class="badge-draft">Borrador pendiente de revisión jurídica</p>
+    <p class="badge-draft">Versión piloto · diciembre de 2026</p>
     <h1 class="actions">Condiciones de uso</h1>
-    <p class="lead actions">Versión <?= e(TERMS_VERSION) ?>. Reglas básicas para que todas las personas se sientan seguras.</p>
+    <p class="lead actions">Reglas básicas para que todas las personas se sientan seguras.</p>
     <h2>Para quién es</h2>
     <p>Para personas mayores de 18 años que quieren conversar tomando un tinto. No es una app de citas, ni un directorio, ni un lugar para vender o captar clientes.</p>
     <h2>Cómo funciona</h2>

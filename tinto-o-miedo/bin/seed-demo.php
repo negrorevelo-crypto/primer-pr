@@ -30,7 +30,7 @@ foreach ($people as $i => [$name, $city, $interests]) {
     if (scalar('SELECT 1 FROM users WHERE email = ?', [$email])) {
         continue;
     }
-    $cityId = (int) scalar('SELECT id FROM cities WHERE name = ? LIMIT 1', [$city]);
+    $cityId = (int) scalar('SELECT id FROM cities WHERE active = 1 AND (name = ? OR name_es = ?) ORDER BY population DESC LIMIT 1', [$city, $city]);
     q('INSERT INTO users (email, password_hash, adult_confirmed_at, terms_version, terms_accepted_at, email_verified_at, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
         [$email, $hash, nowUtc(), TERMS_VERSION, nowUtc(), nowUtc(), nowUtc()]);
     $id = (int) db()->lastInsertId();

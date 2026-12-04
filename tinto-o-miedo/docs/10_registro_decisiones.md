@@ -64,4 +64,18 @@ Responsable: Claude Code, a partir del prompt de continuidad. **Todas son propue
 | D-052 | Correo deshabilitado (`mail_driver = disabled`) fuera del entorno local hasta validar un proveedor SMTP | D-036 deja el proveedor pendiente; no se envían correos a personas sin autorización | Sin SMTP no se puede verificar el correo ni completar un registro en el servidor | 03, 08 |
 | D-053 | Estructura para Plesk sobre Windows/IIS: raíz del documento en `tinto-o-miedo/public`, resto del código fuera de ella con `web.config` de denegación | Coincide con los otros proyectos del repositorio | Ver `README.md` y `08_plan_despliegue.md` | 03, 08 |
 
+## Decisiones del propietario (2026-12-04)
+
+Responsable: propietario del producto, en conversación con Claude Code.
+
+| ID | Decisión | Justificación | Impacto | Documentos afectados |
+|---|---|---|---|---|
+| D-054 | **MVP-SPEC-1.0 aprobada.** | Aprobación expresa del propietario | Las decisiones D-013 a D-039 quedan aprobadas como parte de la especificación. D-041 a D-053 siguen como propuestas técnicas hasta que se revisen | 02, 11 |
+| D-055 | **Despliegue autorizado** en `tinto-o-miedo.revelco.com.co` (Plesk, PHP 8.4.28) | Autorización expresa del propietario | La subida es manual y la hace el propietario desde Plesk; ver `README.md`. Mientras D-036 siga pendiente, el correo está desactivado y nadie puede completar el registro | 08 |
+| D-056 | **Catálogo GeoNames aprobado y cargado** (ciudades de 15 000+ habitantes, 34 258 filas, nombres en español cuando existen) | Aprobación expresa; aplica D-038 | `database/data/geonames-ciudades.tsv` se carga con la migración `005_geonames_ciudades.php`. Las 30 ciudades provisionales (D-041) se enlazan y desactivan. Se corrigen a mano 20 nombres de país con forma oficial larga y se quitan prefijos administrativos. Atribución CC BY 4.0 visible en perfil y privacidad. Actualización mensual: regenerar el TSV y publicarlo como migración nueva | 04, 08 |
+| D-057 | **Privacidad y condiciones se publican con el borrador actual** como «versión piloto de diciembre de 2026» (`TERMS_VERSION = 2026-12-piloto`) | Decisión del propietario; la revisión jurídica queda para después | Cuando haya una versión revisada, cambiar `TERMS_VERSION` y definir cómo se pide la nueva aceptación | 06 |
+| D-058 | **La fuente Bricolage Grotesque se reemplaza por Schibsted Grotesk** (OFL 1.1, con `OFL.txt` incluido) | Instrucción del propietario; la nueva fuente trae el texto completo de la licencia | Solo cambia la tipografía de los títulos | 05 |
+| D-059 | Con GeoNames, el formulario de planes ofrece la ciudad de cada persona y la del plan | Una lista de 34 000 ciudades no es usable en un selector | Las citas en otra ciudad requieren que alguien cambie su ciudad de perfil | 02 |
+| D-036 | El proveedor de correo sigue pendiente: el propietario lo está consultando | — | Bloquea la verificación de cuentas en el servidor | 08 |
+
 Toda nueva decisión debe registrar fecha, responsable, justificación, impacto y documentos afectados.

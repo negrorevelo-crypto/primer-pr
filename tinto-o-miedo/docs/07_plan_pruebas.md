@@ -69,4 +69,6 @@ Cubre:
 
 Además se revisaron capturas en móvil (390 px) y escritorio (1280 px) de bienvenida, inicio y plan.
 
+**2026-12-04, v0.4:** misma prueba sobre una base nueva con el catálogo GeoNames cargado por migración: 65 de 65 pasaron.
+
 No se ejecutó: prueba en Plesk/IIS, envío SMTP real, pruebas de carga, auditoría de accesibilidad con lector de pantalla, ni revisión de seguridad externa. El script de prueba queda fuera del repositorio (área temporal de la sesión).

@@ -15,7 +15,7 @@ Audience: Colombian adults who want a relaxed conversation over a tinto; mostly 
 
 THESIS: A café counter where a plan is a ticket you hand across: every proposal, request and confirmed plan is a comanda stub with a perforated edge; refuses the dating-app swipe deck and the grey SaaS dashboard of cards.
 
-OWN-WORLD: Café oscuro #2b1a12 header rail and welcome field, crema #f6efe4 working ground, cobre #b0582f for primary actions and focus, mostaza #e0a526 only for state stamps (pendiente, confirmado) and the availability switch when on. Bricolage Grotesque for headings, system sans for UI text. Square-ish 6px controls, tickets with notched sides and a dashed tear line.
+OWN-WORLD: Café oscuro #2b1a12 header rail and welcome field, crema #f6efe4 working ground, cobre #b0582f for primary actions and focus, mostaza #e0a526 only for state stamps (pendiente, confirmado) and the availability switch when on. Schibsted Grotesk (OFL, self-hosted) for headings, system sans for UI text. Square-ish 6px controls, tickets with notched sides and a dashed tear line.
 
 STORY: Visitor learns what it is (not dating, mutual consent, public places), creates an account in under a minute, sets a city, turns availability on, picks YO ELIJO or SORPRÉNDEME, sends a request, and after mutual acceptance proposes a plan that becomes a confirmed ticket.
 

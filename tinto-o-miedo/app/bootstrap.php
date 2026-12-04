@@ -46,10 +46,10 @@ function baseUrl(): string
     return rtrim((string) config('base_url', 'http://localhost:8080'), '/');
 }
 
-const TERMS_VERSION = '2026-12-borrador';
+const TERMS_VERSION = '2026-12-piloto';
 
 foreach (['Db', 'Http', 'View', 'RateLimiter', 'Mailer', 'Notifications', 'Accounts', 'Profiles',
-          'Matching', 'Requests', 'Plans', 'Safety', 'Moderation', 'Housekeeping'] as $lib) {
+          'Matching', 'Requests', 'Plans', 'Safety', 'Moderation', 'Housekeeping', 'GeoNames'] as $lib) {
     require_once APP_DIR . '/lib/' . $lib . '.php';
 }
 

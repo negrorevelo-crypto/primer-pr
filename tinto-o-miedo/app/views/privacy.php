@@ -1,5 +1,5 @@
 <article class="doc">
-    <p class="badge-draft">Borrador pendiente de revisión jurídica</p>
+    <p class="badge-draft">Versión piloto · diciembre de 2026</p>
     <h1 class="actions">Privacidad</h1>
     <p class="lead actions">Resumen de cómo tratamos tus datos en Tinto o Miedo. Este texto aún no es la política definitiva: debe revisarlo una persona experta en la Ley 1581 de 2012 antes del lanzamiento.</p>
     <h2>Qué datos pedimos y para qué</h2>

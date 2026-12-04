@@ -1,8 +1,17 @@
 # 11. Estado de desarrollo
 
 **Corte:** 2026-12-04  
-**Versión:** primera versión funcional 0.3 (local)  
-**Estado general:** el flujo completo del MVP está implementado y probado en local con datos ficticios. No está desplegado.
+**Versión:** 0.4, lista para subir  
+**Estado general:** el flujo completo del MVP está implementado y probado en local con datos ficticios. El despliegue está autorizado (D-055), pero la subida a Plesk es manual y todavía no se ha hecho. El correo está pendiente (D-036).
+
+## Cambios 0.4 (2026-12-04)
+- MVP-SPEC-1.0 aprobada (D-054).
+- Catálogo GeoNames cargado: 34 258 ciudades (D-056).
+- Privacidad y condiciones pasan a versión piloto (D-057).
+- Fuente cambiada a Schibsted Grotesk, con su licencia (D-058).
+- Ciudades del formulario de planes (D-059).
+- `migrate.php` acepta migraciones `.php`.
+- Se volvió a correr la prueba completa: 65 de 65 comprobaciones pasaron con el catálogo GeoNames.
 
 ## Entorno donde se probó
 - Contenedor de desarrollo en la nube (Linux): PHP 8.3 CLI con servidor integrado y MariaDB 10.11.
@@ -34,20 +43,19 @@
   - Panel de moderación con advertencia, suspensión de 1 a 90 días o cierre.
   - Apelación en 7 días, resuelta por otro moderador. Mientras dura la suspensión, la cuenta solo ve la medida y la apelación.
 - **Páginas:** encuentros seguros, privacidad y condiciones (estas dos marcadas como **borrador pendiente de revisión jurídica**).
-- **Diseño:** paleta café, crema, cobre y mostaza; tipografía Bricolage Grotesque alojada en el sitio; el «tiquete de comanda» como pieza visual; navegación inferior en móvil.
+- **Diseño:** paleta café, crema, cobre y mostaza; tipografía Schibsted Grotesk alojada en el sitio; el «tiquete de comanda» como pieza visual; navegación inferior en móvil.
 - **Operación:** migraciones, cron, asignación de moderadores, datos de demostración (solo local), importador GeoNames en modo simulación y empaquetado para Plesk.
 
 ## Pruebas ejecutadas
 Ver `07_plan_pruebas.md`: 65 de 65 comprobaciones de extremo a extremo pasaron (2026-12-04) en el entorno local descrito.
 
 ## Pendiente
-- Aprobar formalmente MVP-SPEC-1.0 y las decisiones D-041 a D-053.
+- Revisar las propuestas técnicas D-041 a D-053.
 - Validar el SMTP del hosting (D-036, D-052). Sin él no se puede verificar el correo en el servidor.
-- Cargar el catálogo GeoNames tras revisar los archivos (D-038, D-041) y mostrar su atribución.
-- Revisión jurídica de privacidad, condiciones, edad y retención de datos.
+- Revisión jurídica de privacidad, condiciones, edad y retención de datos (se publica con el borrador, D-057).
 - Carga de foto (D-047), suscripción premium (D-040) y pagos: fuera de esta versión.
 - Mockups: no venían en el paquete recibido. El diseño se hizo desde `05_diseno_ux.md`.
-- Probar en Plesk/IIS (PHP, extensiones, reescritura, tarea programada) solo tras autorización.
+- Subir a Plesk y hacer el recorrido de humo descrito en `README.md` (autorizado, D-055).
 
 ## Límites
 - No se ha accedido a hosting, Plesk, DNS ni bases remotas.

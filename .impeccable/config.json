@@ -140,7 +140,7 @@
       },
       {
         "rule": "design-system-font",
-        "value": "bricolage grotesque",
+        "value": "schibsted grotesk",
         "files": [
           "tinto-o-miedo/**"
         ],

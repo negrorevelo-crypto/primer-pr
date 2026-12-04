@@ -175,7 +175,7 @@ function pageConnection(): void
         'canPropose' => !openPlanExists((int) $conn['id']) && $other['status'] === 'active',
         'favorite' => (bool) scalar('SELECT 1 FROM favorites WHERE user_id = ? AND favorite_user_id = ?', [$me['id'], $other['id']]),
         'myCity' => $me['city_id'] ? findCity((int) $me['city_id']) : null,
-        'cities' => cityOptions(),
+        'cities' => cityOptions($me['city_id'] ?? null, $other['city_id'] ?? null),
     ]);
 }
 
@@ -191,11 +191,19 @@ function doFavorite(): void
     redirect('/conexion?id=' . $conn['id']);
 }
 
-/** Lista corta de ciudades para el formulario de planes (catálogo provisional). Con GeoNames se usa el buscador. */
-function cityOptions(): array
+/**
+ * Ciudades para el formulario de planes. Con el catálogo GeoNames (miles de ciudades) se ofrecen solo
+ * las ciudades de las dos personas y la del plan; con el catálogo provisional, la lista completa.
+ */
+function cityOptions(?int ...$ids): array
 {
     if (catalogUsesGeoNames()) {
-        return [];
+        $ids = array_values(array_unique(array_filter(array_map('intval', $ids))));
+        if (!$ids) {
+            return [];
+        }
+        $marks = implode(',', array_fill(0, count($ids), '?'));
+        return q("SELECT id, name, name_es, admin1_name, country_name, timezone FROM cities WHERE active = 1 AND id IN ({$marks}) ORDER BY population DESC", $ids)->fetchAll();
     }
     return q("SELECT id, name, name_es, admin1_name, country_name FROM cities WHERE active = 1 ORDER BY name LIMIT 200")->fetchAll();
 }

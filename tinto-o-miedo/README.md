@@ -1,4 +1,4 @@
-# Tinto o Miedo · v0.3
+# Tinto o Miedo · v0.4
 
 Microapp para conocer a alguien y tomar un tinto, en persona o por videollamada. Es PHP 8 sin dependencias, usa MariaDB y está pensada para Plesk sobre Windows/IIS.
 
@@ -54,25 +54,68 @@ Para tener una cuenta de moderación:
 php bin/make-moderator.php demo1@ejemplo.test
 ```
 
-## Subir a Plesk (cuando esté autorizado)
-1. Genere el paquete desde la raíz del repositorio. Queda en `entregas/tinto-o-miedo-plesk.zip`, sin configuración real ni logs:
+## Subir a Plesk (autorizado, D-055)
+Dominio: `tinto-o-miedo.revelco.com.co`, con PHP 8.4.28 en Plesk sobre Windows.
+
+### 1. Preparar el paquete
+Desde la raíz del repositorio:
 ```bash
 sh tinto-o-miedo/bin/package.sh
 ```
-2. Descomprímalo en una carpeta del dominio, por ejemplo `httpdocs/tinto-o-miedo`, y ponga como **raíz del documento** `tinto-o-miedo\public`.
-3. En PHP (8.1 o superior) active `pdo_mysql`, `mbstring`, `iconv` y `openssl`.
-4. Cree una base y un usuario propios, con privilegios mínimos.
-5. Copie `config/config.example.php` a `config/config.php` en el servidor y rellene la base de datos y `base_url` (con HTTPS). Deje `mail_driver => 'disabled'` hasta validar el SMTP.
-6. Dé permiso de escritura en `storage/` al usuario del sitio (IIS_IUSRS / usuario del pool).
-7. Ejecute `php bin/migrate.php` desde la consola o una tarea programada de un solo uso.
-8. Programe `php bin/cron.php` **cada 5 minutos** en las tareas programadas de Plesk.
-9. Revise que HTTPS esté activo, que `https://…/config/config.php` y `https://…/../storage` no respondan, y que `robots.txt` bloquee la indexación mientras sea piloto.
-10. Asigne la moderación con `php bin/make-moderator.php correo@…`.
+Queda en `entregas/tinto-o-miedo-plesk.zip` e incluye el catálogo de ciudades. No lleva `config/config.php`, `.env`, logs ni datos de demostración.
 
-**Correo:** sin SMTP configurado (`mail_driver => 'smtp'` y sus credenciales en `config.php`, nunca en el repositorio) nadie puede verificar su cuenta. Validar el SMTP es requisito para el piloto.
+### 2. Base de datos
+**Databases → Add Database.** Use MariaDB/MySQL, por ejemplo `tinto_omiedo` con el usuario `tinto_app` y una contraseña nueva. Anote los datos.
 
-**Ciudades:** el catálogo actual es provisional (30 ciudades de Colombia). Para cargar GeoNames hay que descargar y revisar los archivos y luego ejecutar:
+### 3. Archivos
+1. Abra **Files** y entre a la carpeta raíz del dominio (la que contiene `httpdocs`).
+2. Suba el zip y extráigalo en una carpeta nueva llamada `tinto-o-miedo`. Deben quedar `app`, `bin`, `config`, `database`, `public` y `storage` lado a lado.
+3. Vaya a **Hosting & DNS → Hosting**. En **Document root** escriba `tinto-o-miedo/public` y guarde.
+4. Sobre `tinto-o-miedo/storage`, en **Change Permissions**, dé escritura al usuario del sitio.
+
+### 4. Configuración
+1. En `tinto-o-miedo/config`, copie `config.example.php` con el nombre `config.php`.
+2. Edite `config.php`: ponga los datos de la base y deje `app_env => 'production'` y `base_url => 'https://tinto-o-miedo.revelco.com.co'`.
+3. **Deje `mail_driver => 'disabled'`** hasta que el correo esté validado (D-036).
+
+Este archivo es privado: no lo suba al repositorio.
+
+### 5. Migraciones (crea las tablas y carga las 34 258 ciudades)
+1. Vaya a **Scheduled Tasks → Add Task**.
+2. Elija el tipo **Run a PHP script**, la ruta `tinto-o-miedo/bin/migrate.php` y PHP 8.4.
+3. Guárdela y pulse **Run Now**.
+4. En el resultado deben aparecer las 5 líneas «Aplicada: …». Luego puede desactivar la tarea. Ejecutarla otra vez no hace nada, porque solo aplica lo pendiente.
+
+### 6. Tarea periódica
+**Scheduled Tasks → Add Task** con el tipo **Run a PHP script**:
+- Ruta: `tinto-o-miedo/bin/cron.php`
+- Frecuencia: cada 5 minutos (`*/5 * * * *`)
+
+Esta tarea vence solicitudes y planes, y envía los recordatorios.
+
+### 7. Seguridad y HTTPS
+- En **SSL/TLS Certificates**, compruebe que el certificado cubre `tinto-o-miedo.revelco.com.co` y que la redirección a HTTPS está activa.
+- `https://tinto-o-miedo.revelco.com.co/config/config.php` debe dar «no encontrado», porque la configuración está fuera de `public`.
+- `https://tinto-o-miedo.revelco.com.co/robots.txt` debe decir `Disallow: /` mientras sea piloto.
+
+### 8. Recorrido de humo
+1. Abra la portada. Deben verse el tiquete y las tipografías.
+2. Abra `/registro`, `/entrar`, `/privacidad` y `/condiciones`.
+3. Mientras no haya correo, el registro llega hasta «Revisa tu correo», pero el enlace de verificación no se envía. Es lo esperado.
+4. Moderación, cuando exista una cuenta verificada: cree otra tarea **Run a PHP script** con `tinto-o-miedo/bin/make-moderator.php` y el correo como argumento.
+
+### Si algo falla
+- Los errores de la app quedan en `tinto-o-miedo/storage/logs/`, y los de IIS en **Logs**.
+- Para volver atrás: restaure el respaldo de **Backup & Restore** o vacíe el Document root.
+
+### Pendiente para abrir el registro: correo (D-036)
+Cuando el buzón esté validado, edite `config.php` con `mail_driver => 'smtp'`, `smtp_host`, `smtp_port` (465 o 587), `smtp_user`, `smtp_password` y `mail_from`.
+
+### Actualizar el catálogo de ciudades
+1. Descargue `cities15000.zip`, `admin1CodesASCII.txt`, `countryInfo.txt` y `alternateNamesV2.zip` de https://download.geonames.org/export/dump/ y descomprímalos.
+2. Regenere el archivo de ciudades:
 ```bash
-php bin/import-geonames.php --dir=RUTA --alternates
+php bin/import-geonames.php --dir=RUTA
 ```
-Este comando es una simulación. Después repítalo con `--aplicar`.
+3. Revise el cambio en `database/data/geonames-ciudades.tsv`.
+4. Publíquelo con una migración nueva (copia de `005_geonames_ciudades.php` con otro número).

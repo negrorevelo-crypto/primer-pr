@@ -1,0 +1,56 @@
+# Entorno local de TINTO O MIEDO: Apache + PHP 8.4 y MariaDB 11.4. Solo datos ficticios.
+#   cp .env.example .env   (y cambie las contraseñas)
+#   docker compose up --build -d
+#   docker compose exec app php bin/migrate.php
+#   docker compose exec app php bin/seed-demo.php     (opcional: personas ficticias)
+name: tinto-omiedo-local
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_ENV: local
+      APP_BASE_URL: http://localhost:8080
+      MAIL_DRIVER: log
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: ${APP_DB_NAME:?Create .env from .env.example}
+      DB_USERNAME: ${APP_DB_USER:?Create .env from .env.example}
+      DB_PASSWORD: ${APP_DB_PASSWORD:?Create .env from .env.example}
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./:/var/www/tinto
+    networks:
+      - app_net
+    init: true
+
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: ${APP_DB_NAME:?Create .env from .env.example}
+      MARIADB_USER: ${APP_DB_USER:?Create .env from .env.example}
+      MARIADB_PASSWORD: ${APP_DB_PASSWORD:?Create .env from .env.example}
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:?Create .env from .env.example}
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    networks:
+      - app_net
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+    restart: unless-stopped
+
+networks:
+  app_net: {}
+
+volumes:
+  mariadb_data:

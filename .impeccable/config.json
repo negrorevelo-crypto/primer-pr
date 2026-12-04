@@ -137,6 +137,15 @@
         ],
         "createdAt": "2026-12-01T23:31:32.359Z",
         "reason": "Claude: the red top rule sits on square containers (border-radius: 0 on .form-dark and .login-box); the detector reads the base .form radius"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "bricolage grotesque",
+        "files": [
+          "tinto-o-miedo/**"
+        ],
+        "createdAt": "2026-12-04T19:07:28.887Z",
+        "reason": "Claude: DESIGN.md describe el portal Revelco; Tinto o Miedo es otra marca con su propia tipografía"
       }
     ]
   }

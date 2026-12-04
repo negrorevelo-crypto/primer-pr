@@ -32,6 +32,10 @@ Repositorio de práctica para aprender a trabajar con ramas y pull requests en G
 
 ---
 
+> **Tinto o Miedo** (microapp, v0.3 local): ver [`tinto-o-miedo/README.md`](tinto-o-miedo/README.md).
+
+---
+
 # Sitio Chelart — entorno local
 
 El sitio de Chelart (PHP 8 + MariaDB, alojado en Plesk de Revelco) está en `chelart/`, con la misma estructura del hosting:

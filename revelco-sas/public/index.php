@@ -9,9 +9,19 @@ $k = $c['contacto'] ?? [];
 $servicios = $c['servicios'] ?? [];
 $mat = $c['materiales'] ?? [];
 $proyectos = published_projects();
-$hero = img($c['imagenes']['hero'] ?? '');
-$empresaImg = img($c['imagenes']['empresa'] ?? '');
-$matImg = img($c['imagenes']['materiales'] ?? '');
+$im = $c['imagenes'] ?? [];
+$hero = img($im['hero'] ?? '');
+$empresaImg = img($im['empresa'] ?? '');
+$empresaFoto = img($im['empresa_foto'] ?? '');
+$matImg = img($im['materiales'] ?? '');
+/* Tamaños de presentación de cada espacio (CSS: wrap 1280 px, márgenes 20–48 px) */
+$S_FULL = '100vw';
+/* La portada cubre todo el alto en pantallas angostas: la foto (≈2:1) se recorta a los lados y necesita ~2× el alto de pantalla */
+$S_HERO = '(max-width: 960px) 200vh, 100vw';
+$S_QUICK = '(max-width: 640px) calc(100vw - 40px), (max-width: 960px) calc(50vw - 44px), 395px';
+$S_SVC = '(max-width: 640px) calc(100vw - 40px), (max-width: 960px) 38vw, (max-width: 1100px) 44vw, 270px';
+$S_PROJ = '(max-width: 640px) calc(100vw - 40px), (max-width: 1100px) 45vw, 395px';
+$S_CAP = '(max-width: 960px) calc(100vw - 48px), 500px';
 $csrf = csrf_token();
 
 $jsonld = [
@@ -51,7 +61,7 @@ page_head([
   <section class="hero<?= $hero ? ' has-photo' : '' ?>" id="inicio" aria-labelledby="hero-title">
     <div class="hero-media" aria-hidden="true">
 <?php if ($hero): ?>
-      <img src="<?= h($hero) ?>" alt="" fetchpriority="high">
+      <?= pic($im['hero'] ?? '', $S_HERO, '', '', true) ?>
 <?php else: ?>
       <?= plant_drawing('linework hero-lines') ?>
 <?php endif; ?>
@@ -78,11 +88,11 @@ page_head([
   <section class="quick" aria-label="Accesos rápidos">
     <div class="wrap quick-in">
       <a class="qcard reveal" href="#empresa">
-        <div class="qmedia"><?php if ($empresaImg): ?><img src="<?= h($empresaImg) ?>" alt="" loading="lazy"><?php else: ?><?= icon('building', 'ico qico') ?><?php endif; ?></div>
+        <div class="qmedia"><?php if ($empresaImg): ?><?= pic($im['empresa'] ?? '', $S_QUICK, 'Club house del condominio Santa Teresita') ?><?php else: ?><?= icon('building', 'ico qico') ?><?php endif; ?></div>
         <div class="qbody"><h2>Experiencia y respaldo</h2><p>Una empresa del Meta que integra construcción, ingeniería y producción de materiales.</p><span class="qgo"><?= icon('arrow') ?></span></div>
       </a>
       <a class="qcard reveal" href="#proyectos">
-        <div class="qmedia"><?php $p0 = $proyectos[0] ?? null; $p0img = $p0 ? img($p0['portada'] ?? '') : ''; if ($p0img): ?><img src="<?= h($p0img) ?>" alt="" loading="lazy"><?php else: ?><?= icon('road', 'ico qico') ?><?php endif; ?></div>
+        <div class="qmedia"><?php $qp = $im['quick_proyectos'] ?? ''; if (img($qp)): ?><?= pic($qp, $S_QUICK, 'Piscina y terraza del condominio Santa Teresita') ?><?php else: ?><?= icon('road', 'ico qico') ?><?php endif; ?></div>
         <div class="qbody"><h2>Nuestros proyectos</h2><p>Obras ejecutadas y en desarrollo, con ubicación, alcance y galería.</p><span class="qgo"><?= icon('arrow') ?></span></div>
       </a>
       <a class="qcard qcard-red reveal" href="#contacto">
@@ -114,8 +124,8 @@ page_head([
 <?php endif; ?>
         </div>
         <div class="capacity reveal">
-<?php if ($empresaImg): ?>
-          <img class="cap-photo" src="<?= h($empresaImg) ?>" alt="Equipo y operación de Revelco" loading="lazy">
+<?php if ($empresaFoto): ?>
+          <?= pic($im['empresa_foto'] ?? '', $S_CAP, 'Operación y obras de Revelco', 'cap-photo') ?>
 <?php endif; ?>
           <div class="cap-box">
             <h3>Capacidad técnica y operativa</h3>
@@ -148,7 +158,7 @@ page_head([
         <article class="svc reveal" id="servicio-<?= h($s['id']) ?>">
           <div class="svc-media<?= $simg ? '' : ' is-drawn' ?>">
 <?php if ($simg): ?>
-            <img src="<?= h($simg) ?>" alt="<?= h($s['titulo']) ?>" loading="lazy">
+            <?= pic($s['imagen'] ?? '', cover_sizes($s['imagen'] ?? '', [['(max-width: 640px)', 600, 175], ['(max-width: 960px)', 330, 300], ['(max-width: 1100px)', 500, 220], ['', 280, 360]]), $s['imagen_alt'] ?? $s['titulo'], '', false, (string) ($s['imagen_foco'] ?? '')) ?>
 <?php else: ?>
             <?= icon($s['icono'] ?? 'layers', 'ico svc-ico') ?>
 <?php endif; ?>
@@ -195,7 +205,7 @@ page_head([
       <div class="proj-grid">
 <?php foreach ($proyectos as $p): $pimg = img($p['portada'] ?? ($p['galeria'][0] ?? '')); ?>
         <a class="proj reveal" href="<?= h(url('proyectos/' . $p['slug'])) ?>">
-          <div class="proj-media"><?php if ($pimg): ?><img src="<?= h($pimg) ?>" alt="<?= h($p['nombre']) ?>" loading="lazy"><?php else: ?><?= icon('image', 'ico') ?><?php endif; ?>
+          <div class="proj-media"><?php if ($pimg): ?><?= pic($p['portada'] ?? ($p['galeria'][0] ?? ''), $S_PROJ, $p['nombre']) ?><?php else: ?><?= icon('image', 'ico') ?><?php endif; ?>
             <span class="tag<?= ($p['estado'] ?? '') === 'En desarrollo' ? ' tag-live' : '' ?>"><?= h($p['estado'] ?? 'Ejecutado') ?></span></div>
           <div class="proj-body">
             <h3><?= h($p['nombre']) ?></h3>
@@ -219,9 +229,12 @@ page_head([
 
   <!-- Materiales -->
   <section class="section materiales" id="materiales" aria-labelledby="materiales-title">
-    <div class="mat-media" aria-hidden="true">
+    <div class="mat-media">
 <?php if ($matImg): ?>
-      <img src="<?= h($matImg) ?>" alt="" loading="lazy">
+      <?= pic($im['materiales'] ?? '', $S_FULL, 'Maquinaria cargando material en el río Salinas, título minero ICQ-081511') ?>
+<?php if (!empty($c['imagenes']['materiales_pie'])): ?>
+      <p class="mat-cap"><?= h($c['imagenes']['materiales_pie']) ?></p>
+<?php endif; ?>
 <?php else: ?>
       <?= stockpile_drawing('linework mat-lines') ?>
 <?php endif; ?>
@@ -269,6 +282,20 @@ page_head([
         <div class="form-end"><button class="btn btn-red" type="submit">Enviar solicitud <?= icon('arrow') ?></button><p class="status" role="status" aria-live="polite"></p></div>
       </form>
     </div>
+<?php $t = $mat['titulo'] ?? []; if (!empty($t['expediente'])): ?>
+    <div class="wrap titulo reveal">
+      <div class="titulo-data">
+        <h3>Título minero <?= h($t['expediente']) ?></h3>
+        <dl class="tfacts">
+<?php foreach (['modalidad' => 'Modalidad', 'minerales' => 'Minerales', 'area' => 'Área', 'ubicacion' => 'Ubicación', 'etapa' => 'Etapa', 'vigencia' => 'Vigencia'] as $k2 => $l2): if (!empty($t[$k2])): ?>
+          <div><dt><?= h($l2) ?></dt><dd><?= h($t[$k2]) ?></dd></div>
+<?php endif; endforeach; ?>
+        </dl>
+<?php if (!empty($t['nota'])): ?><p class="tnote"><?= h($t['nota']) ?></p><?php endif; ?>
+      </div>
+      <?= geo_map([['name' => 'Título minero ' . $t['expediente'], 'points' => $t['poligono'] ?? [], 'kind' => 'titulo']], 'Mapa satelital del polígono del título minero ' . $t['expediente'] . ' sobre el río Salinas') ?>
+    </div>
+<?php endif; ?>
   </section>
 
   <!-- Contacto -->

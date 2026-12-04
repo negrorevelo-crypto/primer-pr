@@ -50,6 +50,10 @@ Abra http://127.0.0.1:8120. El enrutador `dev/router.php` imita las reglas del s
 
 Para entrar a `/admin/` en local, cree `revelco-sas/config/revelco-sas-secrets.php` a partir del ejemplo, con `ADMIN_USER`, `ADMIN_PASSWORD_HASH` y `SITE_URL` en `http://127.0.0.1:8120`. En local el correo no sale, pero las solicitudes se guardan y se ven en el administrador.
 
+## Fotografías
+
+Las fotos del sitio están en `public/assets/img/fotos/<ancho>/<nombre>.webp`. Son las variantes WebP de `PHOTO_STUDIO/RESPONSIVE`, en anchos de 480 a 1870 px. `manifest.json` lista los anchos de cada foto. El sitio arma `srcset` y `sizes` a partir de ese archivo, y el navegador descarga solo la variante que necesita según el espacio y la pantalla. En el contenido, una foto se indica como `fotos:nombre`. Las fotos que se suben desde el administrador se guardan en `public/uploads/` en una sola versión de hasta 2000 px. Cada foto aparece una sola vez en el sitio.
+
 ## Publicar en Plesk (revelco.com.co)
 
 1. En el File Manager, dentro de la carpeta del dominio, suba y descomprima `revelco-sas.zip`. Deben quedar `public`, `app`, `content`, `config` y `storage` lado a lado.

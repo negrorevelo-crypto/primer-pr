@@ -155,6 +155,23 @@ function img(?string $path, int $want = 1400): string
 }
 
 /** URL de la variante más grande (galería ampliada). */
+/**
+ * sizes para una imagen con object-fit: cover dentro de una caja cuyo alto se conoce aproximadamente.
+ * Si la foto es más apaisada que la caja, el navegador necesita alto × proporción, no solo el ancho de la caja.
+ * $boxes: lista de [media query o '', ancho CSS en px, alto CSS en px]; el último sin media query.
+ */
+function cover_sizes(?string $ref, array $boxes): string
+{
+    $ph = photo($ref);
+    $r = $ph ? $ph['width'] / max(1, $ph['height']) : 1.5;
+    $parts = [];
+    foreach ($boxes as [$mq, $w, $hgt]) {
+        $need = (int) ceil(max($w, $hgt * $r));
+        $parts[] = ($mq !== '' ? $mq . ' ' : '') . $need . 'px';
+    }
+    return implode(', ', $parts);
+}
+
 function img_large(?string $path): string
 {
     $ph = photo($path);

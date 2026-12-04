@@ -158,7 +158,7 @@ page_head([
         <article class="svc reveal" id="servicio-<?= h($s['id']) ?>">
           <div class="svc-media<?= $simg ? '' : ' is-drawn' ?>">
 <?php if ($simg): ?>
-            <?= pic($s['imagen'] ?? '', $S_SVC, $s['imagen_alt'] ?? $s['titulo'], '', false, (string) ($s['imagen_foco'] ?? '')) ?>
+            <?= pic($s['imagen'] ?? '', cover_sizes($s['imagen'] ?? '', [['(max-width: 640px)', 600, 175], ['(max-width: 960px)', 330, 300], ['(max-width: 1100px)', 500, 220], ['', 280, 360]]), $s['imagen_alt'] ?? $s['titulo'], '', false, (string) ($s['imagen_foco'] ?? '')) ?>
 <?php else: ?>
             <?= icon($s['icono'] ?? 'layers', 'ico svc-ico') ?>
 <?php endif; ?>

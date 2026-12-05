@@ -79,7 +79,10 @@
   /* ---------- Hero devices: cycle real projects ---------- */
   var names = [
     { es: 'Chelart Construction', en: 'Chelart Construction' },
-    { es: 'SumaRitmo', en: 'SumaRitmo' },
+    { es: 'Akkos Arquitectura', en: 'Akkos Arquitectura' },
+    { es: 'Tinto o Miedo', en: 'Tinto o Miedo' },
+    { es: 'ATuRitmo', en: 'ATuRitmo' },
+    { es: 'Radar BMC–SECOP', en: 'Radar BMC–SECOP' },
     { es: 'Portal de entrenamiento bursátil', en: 'Trading training portal' }
   ];
   var slide = 0;

@@ -36,7 +36,7 @@
     'p1.alt': 'Chelart Construction home page',
     'p2.kind': 'Wellness app · Colombia',
     'p2.body': 'A phone-first app that logs sport, sleep and food, and gives one daily suggestion with the reason behind it.',
-    'p2.alt': 'SumaRitmo home page',
+    'p2.alt': 'ATuRitmo home page',
     'p3.name': 'Trading training portal',
     'p3.kind': 'Business platform · Colombia',
     'p3.body': 'A simulator for stockbrokers with screen calibration, licenses, payments and results per firm.',

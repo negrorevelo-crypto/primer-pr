@@ -22,7 +22,7 @@
 - «Ver sitio» en todos menos Radar y el portal. **Radar y el portal son privados: nunca llevan enlace.**
 - SumaRitmo se llama ahora **ATuRitmo** (https://aturitmo.revelco.com.co). Sus capturas son `aturitmo-desktop` y `aturitmo-mobile`.
 - Ya no hay línea de «Próximamente».
-- Kit de Instagram en `instagram/` (imágenes, textos y guía en su README). Usuario previsto: @revelcodigital.
+- Kit de Instagram en `instagram/` (imágenes, textos y guía en su README). Usuario: @revelco.digital (ya creado y conectado a la página de Facebook «Revelco Digital»).
 - Al cambiar CSS o JS, sube la versión `?v=` en `index.html` (hoy `20261205-3` en site.js, `20261205-2` en i18n.js y `20261205` en CSS).
 
 ## Pendientes y opciones

@@ -12,7 +12,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 PUB = os.path.normpath(os.path.join(AQUI, '..', '..', 'public'))
 WORK = 'file://' + os.path.join(PUB, 'assets', 'img', 'work') + '/'
 FONTS = 'file://' + os.path.join(PUB, 'assets', 'fonts') + '/'
-HANDLE = '@revelcodigital'
+HANDLE = '@revelco.digital'
 WEB = 'digital.revelco.com.co'
 
 ICON = {

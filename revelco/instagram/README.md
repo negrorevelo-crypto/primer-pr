@@ -15,7 +15,7 @@ Todo lo que necesitas para abrir la cuenta y dejarla lista con 9 publicaciones, 
 
 ## Textos del perfil (copiar y pegar)
 
-- **Usuario:** `revelcodigital` (si está ocupado: `revelco.digital`). Si cambias el usuario, avísame para cambiarlo en las imágenes.
+- **Usuario:** `revelco.digital` (ya creado). Las imágenes ya lo muestran.
 - **Nombre** (máximo 30 letras, es lo que Instagram usa para las búsquedas):
   `Revelco Digital | Páginas web`
 - **Presentación (biografía):**
@@ -36,7 +36,7 @@ Todo lo que necesitas para abrir la cuenta y dejarla lista con 9 publicaciones, 
 
 ### 2. Crear la cuenta
 1. Abre Instagram. Toca tu foto de perfil abajo a la derecha, luego el nombre de tu cuenta arriba, y elige **Agregar cuenta → Crear cuenta nueva**.
-2. Usuario: `revelcodigital`. Usa el correo info@digital.revelco.com.co.
+2. Usuario: `revelco.digital`. Usa el correo info@digital.revelco.com.co.
 3. Cuando pida foto de perfil, elige `perfil/foto-perfil.png`.
 
 ### 3. Pasarla a cuenta profesional
@@ -75,7 +75,7 @@ Para cada una:
 Deja unos minutos entre una y otra. No hace falta subir todo el mismo día: con 3 por día queda listo en 3 días.
 
 ### 5B. Otra opción: subir y programar desde el computador (Meta Business Suite, gratis)
-1. **Conectar Instagram a una página de Facebook.** En business.facebook.com entra con tu Facebook. Si no tienes página de la empresa, crea una llamada «Revelco Digital». Luego ve a **Configuración** (la tuerca, abajo a la izquierda) → **Cuentas** → **Cuentas de Instagram** → **Conectar** e inicia sesión con `revelcodigital`.
+1. **Conectar Instagram a una página de Facebook.** En business.facebook.com entra con tu Facebook. Si no tienes página de la empresa, crea una llamada «Revelco Digital». Luego ve a **Configuración** (la tuerca, abajo a la izquierda) → **Cuentas** → **Cuentas de Instagram** → **Conectar** e inicia sesión con `revelco.digital`.
 2. **Crear la publicación.** En el menú de la izquierda toca **Contenido** (o **Planificador**) → **Crear publicación**. Arriba, en **Publicar en**, deja marcada **solo** la cuenta de Instagram. Si dejas Facebook marcado, también se publica allá.
 3. **Agregar las imágenes.** Toca **Agregar foto** → **Subir desde el computador** y elige las imágenes de la carpeta. Si es carrusel, elige 01, 02, 03… en ese orden. Si quedan desordenadas, arrástralas. Si aparece la opción de recortar, elige **4:5 (vertical)**.
 4. **Pegar el texto** del `.txt` en «Texto».

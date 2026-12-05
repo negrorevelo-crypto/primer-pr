@@ -1,0 +1,8 @@
+.env
+config/config.php
+storage/*
+!storage/.htaccess
+!storage/web.config
+!storage/logs/
+storage/logs/*
+!storage/logs/.gitkeep

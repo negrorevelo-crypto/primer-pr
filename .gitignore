@@ -1,0 +1,41 @@
+# Credenciales reales de Plesk: nunca al repositorio
+chelart/config/plesk-secrets.php
+chelart/config/plesk-secrets*.php
+!chelart/config/plesk-secrets.example.php
+chelart/public/hash-temporal.php
+# Entorno local
+.env
+*.log
+entregas/
+# Paquete Xperia Z4: nunca subir binarios, copias de seguridad ni resultados locales
+XPERIA_Z4_ANDROID12/**/*.zip
+XPERIA_Z4_ANDROID12/**/*.img
+XPERIA_Z4_ANDROID12/**/*.exe
+XPERIA_Z4_ANDROID12/**/*.ab
+XPERIA_Z4_ANDROID12/03_ADB_FASTBOOT/platform-tools/
+XPERIA_Z4_ANDROID12/04_DRIVERS_SONY/usb_driver/
+XPERIA_Z4_ANDROID12/06_BACKUP/*/
+XPERIA_Z4_ANDROID12/08_VERIFICACION/hashes_calculados.csv
+# SumaRitmo (aturitmo): credenciales reales
+aturitmo/config/plesk-secrets.php
+aturitmo/config/plesk-secrets*.php
+!aturitmo/config/plesk-secrets.example.php
+# Fotos de clientes (campaña de Navidad): datos privados, nunca al repositorio
+chelart/storage/christmas-uploads/*
+!chelart/storage/christmas-uploads/.gitkeep
+
+# Revelco: credenciales reales fuera del repo
+revelco/config/revelco-secrets.php
+revelco-plesk.zip
+
+# Revelco S.A.S.: credenciales, solicitudes y fotos subidas desde el administrador
+revelco-sas/config/revelco-sas-secrets.php
+revelco-sas/storage/*
+!revelco-sas/storage/.gitkeep
+!revelco-sas/storage/.htaccess
+!revelco-sas/storage/web.config
+revelco-sas/public/uploads/*
+!revelco-sas/public/uploads/.gitkeep
+!revelco-sas/public/uploads/.htaccess
+!revelco-sas/public/uploads/web.config
+revelco-sas.zip

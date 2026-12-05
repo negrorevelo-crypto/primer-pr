@@ -1,0 +1,15 @@
+05_GAPPS - Aplicaciones de Google (OPCIONAL)
+============================================
+Indicacion del desarrollador de la ROM (primer mensaje del hilo, leido el 29/11/2026):
+  "Flash the firmware, nikgapps for android 12 (not 12.1), magisk and that's it."
+
+Paquete recomendado: NikGApps, ARM64, Android 12 (NO 12.1).
+  Nombre esperado: NikGapps-<variante>-arm64-12-AAAAMMDD-signed.zip
+  Fuente oficial: https://nikgapps.com  (enlaces de descarga en SourceForge del proyecto NikGApps)
+  Variante sugerida: "core" o "basic" (las mas ligeras; 3 GB de RAM).
+
+Alternativa no indicada por el desarrollador: BiTGApps arm64 12.0.0 (https://bitgapps.io).
+
+Requisitos que comprueba el instalador: "arm64" en el nombre, Android 12 y NO 12.1, ZIP integro.
+Instalacion: SIEMPRE antes del primer arranque de LineageOS (justo despues de la ROM, en TWRP).
+Deja la carpeta vacia si no quieres servicios de Google.

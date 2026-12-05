@@ -1,0 +1,12 @@
+# Equivalente de web.config para servidores Apache
+DirectoryIndex index.php
+RewriteEngine On
+RewriteRule ^proyectos/([a-z0-9-]+)/?$ proyecto.php?slug=$1 [L,QSA]
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+AddType image/webp .webp
+AddType font/woff2 .woff2

@@ -1,0 +1,12 @@
+03_ADB_FASTBOOT - ADB y Fastboot
+================================
+Android SDK Platform-Tools para Windows (Google, fuente oficial):
+  https://dl.google.com/android/repository/platform-tools-latest-windows.zip
+
+Lo descarga y descomprime aqui la opcion 2 del instalador. Tambien puedes hacerlo a mano:
+la pagina oficial es https://developer.android.com/tools/releases/platform-tools
+Resultado esperado: 03_ADB_FASTBOOT\platform-tools\adb.exe y fastboot.exe
+
+Comprobacion manual:
+  03_ADB_FASTBOOT\platform-tools\adb.exe version
+  03_ADB_FASTBOOT\platform-tools\fastboot.exe --version

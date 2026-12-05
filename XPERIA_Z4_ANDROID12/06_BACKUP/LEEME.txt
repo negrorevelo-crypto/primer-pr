@@ -1,0 +1,10 @@
+06_BACKUP - Copias de seguridad
+===============================
+La opcion 8 del instalador crea aqui una subcarpeta MODELO_AAAAMMDD_HHMMSS con:
+  getprop.txt                     propiedades del sistema (modelo, firmware, version)
+  apps_instaladas_por_usuario.txt lista de apps instaladas por ti
+  particiones_df.txt              ocupacion de particiones
+  sdcard\...                      carpetas del almacenamiento interno que elijas (DCIM, Download...)
+  apps.ab                         (opcional) adb backup
+NO incluye: particion TA (claves DRM), datos privados de apps sin permiso de copia, cuentas.
+Guarda esta carpeta FUERA de la tableta: desbloquear el bootloader y formatear datos borra todo.

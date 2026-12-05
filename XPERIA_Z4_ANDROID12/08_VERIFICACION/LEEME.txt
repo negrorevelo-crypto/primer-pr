@@ -1,0 +1,14 @@
+08_VERIFICACION
+===============
+hashes_esperados.csv  -> RELLENALO TU con los hashes que publique la fuente original
+                         (separador ';'). Ejemplo de fila:
+                         "lineage-19.1-20240309-UNOFFICIAL-karin_windy.zip";"<64 hex>";"<URL del hilo>";"publicado en post #1"
+                         Si la fuente solo publica MD5, compruebalo a mano:
+                         certutil -hashfile ARCHIVO MD5
+hashes_calculados.csv -> lo genera la opcion 7 (SHA256 de cada archivo y estado).
+registro_*.log        -> registro de cada sesion del instalador.
+boot_de_*.img         -> boot.img extraido de la ROM durante la instalacion guiada.
+
+Comprobacion manual de un hash en Windows:
+  Get-FileHash .\01_ROM_ANDROID12\ARCHIVO.zip -Algorithm SHA256
+  certutil -hashfile .\01_ROM_ANDROID12\ARCHIVO.zip SHA256

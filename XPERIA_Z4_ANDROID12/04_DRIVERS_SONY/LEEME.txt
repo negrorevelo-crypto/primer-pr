@@ -1,0 +1,20 @@
+04_DRIVERS_SONY - Controladores USB
+===================================
+1) Google USB Driver (ADB y Fastboot) - oficial, lo descarga la opcion 2:
+   https://dl.google.com/android/repository/usb_driver_r13-windows.zip
+   Se instala desde el Administrador de dispositivos (ver guia, seccion 3). Archivo: android_winusb.inf
+
+2) Driver Fastboot de Sony - oficial de Sony. Se publica en la seccion "Drivers" del programa
+   Open Devices de Sony (developer.sony.com). Descargalo SOLO desde developer.sony.com.
+   No se pudo confirmar la URL exacta vigente desde el entorno de preparacion.
+
+3) Xperia Companion (Sony) - instala los controladores MTP/ADB de Sony en modo normal y permite
+   reparar el software original. Descargalo de la web de soporte de Sony de tu pais.
+
+Identificadores USB que vera Windows (Vendor ID de Sony = 0FCE):
+   - Android encendido / MTP / ADB : USB\VID_0FCE&PID_....
+   - Fastboot (LED azul)           : USB\VID_0FCE&PID_0DDE (habitual en Xperia)
+El instalador (opcion 1) lista todos y avisa de los que no tienen controlador.
+
+Windows 10/11 x64: si el driver de Sony no esta firmado para tu version, usa el Google USB Driver
+con "Usar disco" (guia, seccion 3). No desactives la firma de controladores salvo como ultimo recurso.

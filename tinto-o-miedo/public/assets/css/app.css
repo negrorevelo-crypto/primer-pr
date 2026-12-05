@@ -355,23 +355,26 @@ body.has-tabs .foot { padding-bottom: calc(var(--tabs-h) + 2rem + env(safe-area-
 .hero__lead strong { display: block; color: var(--cafe); margin-bottom: .3rem; }
 .hero .actions { margin-top: 1.6rem; }
 .hero__fine { color: var(--tinta-2); font-size: .8125rem; margin-top: 1rem; }
-.hero__scene { position: relative; display: grid; justify-items: center; padding: 2.5rem 0 2.5rem; }
-.hero__ticket { max-width: 21rem; width: 100%; color: var(--tinta); transform: rotate(2deg); position: relative; z-index: 1; }
+.hero__scene { position: relative; display: grid; justify-items: center; padding: 1.5rem 0 .5rem; }
+.hero__ticket { width: 100%; color: var(--tinta); transform: rotate(2deg); position: relative; z-index: 1; }
 .hero__ticket .ticket__top > .stamp { position: absolute; top: 1rem; right: 1rem; margin: 0; }
-.hero__cup { position: absolute; right: max(0rem, calc(50% - 13rem)); bottom: -2.25rem; width: 7.5rem; z-index: 2; }
-.cup__mug { fill: #efe2cf; stroke: var(--cafe); stroke-width: 3; }
-.cup__coffee { fill: var(--cafe-2); }
-.cup__handle { stroke: var(--cafe); }
-.cup__plate { stroke: var(--cafe); }
-.steam { stroke: var(--cobre); opacity: .7; }
-.steam path { animation: vapor 3.2s ease-in-out infinite; }
-.steam path:nth-child(2) { animation-delay: .5s; }
-.steam path:nth-child(3) { animation-delay: 1s; }
-@keyframes vapor { 0%, 100% { opacity: .25; transform: translateY(2px); } 50% { opacity: 1; transform: translateY(-3px); } }
+.hero__photo { display: block; width: 100%; max-width: 26rem; transform: rotate(-2deg); }
+.hero__photo img { display: block; width: 100%; height: auto; border-radius: 14px; border: 6px solid var(--papel); box-shadow: 0 18px 40px -18px rgb(43 26 18 / 55%); }
+.hero__scene .hero__ticket { max-width: 19.5rem; margin-top: -3rem; margin-left: clamp(0rem, 10vw, 4.5rem); }
 .bubble { position: absolute; width: 4.25rem; fill: var(--papel); stroke: var(--cafe); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; z-index: 2; }
 .bubble circle { fill: var(--cafe); stroke: none; }
-.bubble--a { top: .25rem; right: max(0rem, calc(50% - 12rem)); transform: rotate(6deg); }
-.bubble--b { top: 45%; left: max(0rem, calc(50% - 13rem)); fill: var(--mostaza); transform: rotate(-8deg); }
+.bubble--a { top: -.5rem; right: max(0rem, calc(50% - 13.5rem)); transform: rotate(6deg); }
+.bubble--b { top: 38%; left: max(-.5rem, calc(50% - 14.5rem)); fill: var(--mostaza); transform: rotate(-8deg); }
+.real { background: var(--cafe); color: var(--crema); padding: 3rem 1.25rem; }
+.real__inner { max-width: 64rem; margin: 0 auto; display: grid; gap: 2rem; align-items: center; }
+.real__photo { display: block; max-width: 20rem; width: 100%; justify-self: center; transform: rotate(1.5deg); }
+.real__photo img { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 24px 48px -20px rgb(0 0 0 / 70%); }
+.real h2 { color: var(--crema); font-size: clamp(1.75rem, 6vw, 2.5rem); line-height: 1.05; }
+.real h2::after { content: ""; display: block; width: 3.5rem; height: 4px; border-radius: 999px; background: var(--mostaza); margin-top: .9rem; }
+.real__copy > p { color: #e2d3c0; font-size: 1.0625rem; margin-top: 1rem; max-width: 30rem; }
+.gains { list-style: none; margin: 1.75rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 1rem; }
+.gains li { display: grid; justify-items: center; text-align: center; gap: .55rem; font: 700 .8125rem/1.25 var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--crema); }
+.gains .icon { width: 2.5rem; height: 2.5rem; color: var(--mostaza); stroke-width: 1.6; }
 .band { max-width: 64rem; margin: 0 auto; padding: 3rem 1.25rem; }
 .band h2 { font-size: 1.75rem; margin-bottom: 1.25rem; }
 .steps { display: grid; gap: .9rem; list-style: none; margin: 0; padding: 0; }
@@ -405,6 +408,9 @@ body.has-tabs .foot { padding-bottom: calc(var(--tabs-h) + 2rem + env(safe-area-
   body.has-tabs .foot { padding-bottom: 2rem; }
   .hero { padding: 3.5rem 1.5rem 4.5rem; }
   .hero__inner { grid-template-columns: 1.3fr 1fr; row-gap: 1.5rem; }
+  .real { padding: 4.5rem 1.5rem; }
+  .real__inner { grid-template-columns: 1fr 1.25fr; gap: 3.5rem; }
+  .gains { grid-template-columns: repeat(4, 1fr); }
   .hero__brand { grid-column: 1 / -1; white-space: nowrap; font-size: clamp(4rem, 9vw, 7rem); }
 }
 @media (prefers-reduced-motion: reduce) {

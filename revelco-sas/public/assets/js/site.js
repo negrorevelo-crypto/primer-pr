@@ -136,35 +136,42 @@
     el.innerHTML = '<svg class="map-svg" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><defs><pattern id="mg" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="rgba(255,255,255,.07)"/></pattern></defs><rect width="100%" height="100%" fill="url(#mg)"/>' + paths + '</svg>' +
       '<a class="map-link" href="https://www.google.com/maps?q=' + ((minLa + maxLa) / 2).toFixed(5) + ',' + ((minLo + maxLo) / 2).toFixed(5) + '&t=k" target="_blank" rel="noopener">Ver en Google Maps</a>';
   }
+  /* Leaflet se sirve desde el propio sitio (assets/vendor), sin depender de un CDN */
+  var assetBase = (function () {
+    var sc = document.querySelector('script[src*="assets/js/site.js"]');
+    return sc ? sc.src.replace(/assets\/js\/site\.js.*$/, 'assets/') : 'assets/';
+  })();
   var leafletP = null;
   function loadLeaflet() {
     if (window.L) return Promise.resolve(window.L);
     if (leafletP) return leafletP;
     leafletP = new Promise(function (ok, fail) {
-      var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.appendChild(css);
-      var js = document.createElement('script'); js.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+      var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = assetBase + 'vendor/leaflet-1.9.4/leaflet.css'; document.head.appendChild(css);
+      var js = document.createElement('script'); js.src = assetBase + 'vendor/leaflet-1.9.4/leaflet.js';
       js.onload = function () { window.L ? ok(window.L) : fail(); }; js.onerror = fail; document.head.appendChild(js);
-      setTimeout(fail, 8000);
+      setTimeout(fail, 10000);
     });
     return leafletP;
   }
   function initMap(el) {
     var shapes; try { shapes = JSON.parse(el.getAttribute('data-map')); } catch (e) { return; }
-    svgOutline(el, shapes);
+    svgOutline(el, shapes); // contorno visible de inmediato; se mantiene si el satélite no carga
     loadLeaflet().then(function (L) {
+      // El contenedor se inserta ANTES de crear el mapa, para que Leaflet conozca su tamaño real
       var box = document.createElement('div'); box.className = 'map-leaflet';
-      var map = L.map(box, { scrollWheelZoom: false, attributionControl: true });
-      var tiles = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18, attribution: 'Imágenes © Esri' });
-      var bounds = null, ready = false;
-      tiles.on('load', function () { if (!ready) { ready = true; el.classList.add('is-live'); } });
-      tiles.addTo(map);
+      el.appendChild(box);
+      var map = L.map(box, { scrollWheelZoom: false, attributionControl: true, zoomSnap: 0.25 });
+      var bounds = null;
       shapes.forEach(function (s) {
         var poly = L.polygon(s.points, { color: '#e31e24', weight: 2.5, fillColor: '#e31e24', fillOpacity: .18 }).addTo(map).bindTooltip(s.name);
         bounds = bounds ? bounds.extend(poly.getBounds()) : poly.getBounds();
       });
-      el.appendChild(box);
-      map.invalidateSize();
       map.fitBounds(bounds, { padding: [30, 30] });
+      var tiles = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18, attribution: 'Imágenes © Esri' });
+      // Solo se oculta el contorno cuando al menos una tesela satelital se dibujó de verdad
+      tiles.once('tileload', function () { el.classList.add('is-live'); });
+      tiles.addTo(map);
+      window.addEventListener('resize', function () { map.invalidateSize(); });
     }).catch(function () {});
   }
   if (maps.length) {

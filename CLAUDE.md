@@ -1,0 +1,41 @@
+# Proyectos de Revelco · reglas para Claude
+
+Este repositorio reúne varios proyectos independientes, cada uno en su carpeta. **Cada sesión trabaja en un solo proyecto.**
+
+## Al empezar una sesión
+
+1. El usuario dirá en qué proyecto trabajar. Si no lo dice, pregúntale cuál antes de leer nada más.
+2. Lee **solo** la ficha `CLAUDE.md` de esa carpeta y su README. No recorras los demás proyectos.
+3. Trabaja y guarda solo dentro de esa carpeta, salvo que el usuario pida otra cosa.
+
+| Proyecto | Carpeta | Ficha |
+|---|---|---|
+| Revelco Digital (digital.revelco.com.co) | `revelco/` | `revelco/CLAUDE.md` |
+| Revelco S.A.S. (revelco.com.co) | `revelco-sas/` | `revelco-sas/CLAUDE.md` |
+| Tinto o Miedo (tinto-o-miedo.revelco.com.co) | `tinto-o-miedo/` | `tinto-o-miedo/CLAUDE.md` |
+| Chelart Construction | `chelart/` (+ `dev/`, `docker-compose.yml`) | `chelart/CLAUDE.md` |
+| SumaRitmo | `aturitmo/` | `aturitmo/CLAUDE.md` |
+| Portal de entrenamiento de corredores | `portal/` | `portal/CLAUDE.md` |
+| Calibrador de pantalla | `calibrador/` | `calibrador/CLAUDE.md` |
+| Xperia Z4 a Android 12 | `XPERIA_Z4_ANDROID12/` | `XPERIA_Z4_ANDROID12/CLAUDE.md` |
+
+Proyectos publicados que **no** están en este repositorio: Akkos Arquitectura (akkos.revelco.com.co) y Radar BMC–SECOP (radar.revelco.com.co).
+
+## Ramas y GitHub
+
+- La rama principal es `main` y tiene todo. Cada sesión trabaja en la rama que le asigne el entorno y, al terminar, se une a `main` **si el usuario lo pide**.
+- Nunca subas secretos: `config/*-secrets.php`, `config/config.php`, `.env`. Ya están en `.gitignore`.
+
+## Cómo trabaja el usuario
+
+- Escribe en español (Colombia) y suele trabajar desde el celular. Explica en lenguaje sencillo y paso a paso, sin jerga.
+- Publica él mismo en **Plesk sobre Windows/IIS** (servidor `wp20.securedwebserver.net`). Cada sitio tiene su **Document root** en la carpeta `public` de su proyecto.
+- **Zips de actualización:** arma el zip con las rutas tal como se ven desde la **carpeta del dominio** (por ejemplo `public/index.html`, no `index.html`), para que se descomprima en la raíz del dominio. Así se evita el error del 5-dic-2026, cuando un zip quedó fuera de `public`. Los zips van en `entregas/`, que no se sube a Git.
+- Antes de entregar un cambio visual, muéstrale capturas de computador y celular.
+
+## Recursos compartidos
+
+- `DESIGN.md`: sistemas de diseño de varios proyectos; usa solo la sección del proyecto en curso. `PRODUCT.md` es del portal.
+- `.impeccable/surfaces/<proyecto>.md`: dirección de diseño de cada sitio.
+- `.claude/skills/`: skills de diseño (`impeccable`), animación e Instagram (`ig-*`).
+- La red del entorno permite estos dominios: `www.revelco.com.co`, `chelartconstruction.revelco.com.co`, `tinto-o-miedo.revelco.com.co`, `akkos.revelco.com.co`, `radar.revelco.com.co` y `download.geonames.org`. `digital.revelco.com.co` no está en la lista.

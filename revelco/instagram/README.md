@@ -74,6 +74,23 @@ Para cada una:
 
 Deja unos minutos entre una y otra. No hace falta subir todo el mismo día: con 3 por día queda listo en 3 días.
 
+### 5B. Otra opción: subir y programar desde el computador (Meta Business Suite, gratis)
+1. **Conectar Instagram a una página de Facebook.** En business.facebook.com entra con tu Facebook. Si no tienes página de la empresa, crea una llamada «Revelco Digital». Luego ve a **Configuración** (la tuerca, abajo a la izquierda) → **Cuentas** → **Cuentas de Instagram** → **Conectar** e inicia sesión con `revelcodigital`.
+2. **Crear la publicación.** En el menú de la izquierda toca **Contenido** (o **Planificador**) → **Crear publicación**. Arriba, en **Publicar en**, deja marcada **solo** la cuenta de Instagram. Si dejas Facebook marcado, también se publica allá.
+3. **Agregar las imágenes.** Toca **Agregar foto** → **Subir desde el computador** y elige las imágenes de la carpeta. Si es carrusel, elige 01, 02, 03… en ese orden. Si quedan desordenadas, arrástralas. Si aparece la opción de recortar, elige **4:5 (vertical)**.
+4. **Pegar el texto** del `.txt` en «Texto».
+5. **Programar.** Abajo, en lugar de **Publicar ahora**, elige **Programar**, pon la fecha y la hora y confirma con **Programar**.
+6. Repite con las 9 publicaciones, de la 09 a la 01. Cada una debe quedar programada **más tarde** que la anterior. Ejemplo (hora de Colombia):
+
+| Día | 8:00 a. m. | 12:30 p. m. | 6:30 p. m. |
+|---|---|---|---|
+| Día 1 | 09 ATuRitmo | 08 Tinto | 07 Charlie |
+| Día 2 | 06 Akkos | 05 Revelco S.A.S. | 04 Chelart |
+| Día 3 | 03 Nosotros | 02 Servicios | 01 Proyectos |
+
+7. En **Planificador** ves el calendario con todo lo programado. Para cambiar algo, toca la publicación → **Editar** o **Reprogramar**.
+8. Cuando se publique la 01, fija las tres primeras y crea las destacadas **desde el celular** (pasos 6 y 7): eso no se puede hacer desde el computador.
+
 ### 6. Fijar las tres primeras
 Cuando estén las 9, en el perfil toca **01 Proyectos** → los **tres puntitos** → **Fijar en tu perfil**. Repite con **02 Servicios** y **03 Nosotros**. Así quedan siempre arriba, aunque publiques cosas nuevas.
 

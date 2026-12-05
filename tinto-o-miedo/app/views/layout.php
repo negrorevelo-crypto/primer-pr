@@ -18,7 +18,7 @@ $tabs = [
     <title><?= e($title) ?><?= str_contains($title, 'Tinto o Miedo') ? '' : ' · Tinto o Miedo' ?></title>
     <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/app.css?v=2">
+    <link rel="stylesheet" href="/assets/css/app.css?v=3">
     <script src="/assets/js/app.js?v=1" defer></script>
 </head>
 <body class="<?= e(trim($bodyClass . ($app ? ' has-tabs' : ''))) ?>">

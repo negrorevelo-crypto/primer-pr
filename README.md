@@ -13,7 +13,7 @@ Cada proyecto está en su propia carpeta, con una **ficha** (`CLAUDE.md`) que re
 | Calibrador de pantalla | [`calibrador/`](calibrador/CLAUDE.md) | — |
 | Xperia Z4 a Android 12 | [`XPERIA_Z4_ANDROID12/`](XPERIA_Z4_ANDROID12/CLAUDE.md) | — |
 
-Fuera de este repositorio: Akkos Arquitectura (https://akkos.revelco.com.co) y Radar BMC–SECOP (https://radar.revelco.com.co).
+Fuera de este repositorio: Akkos Arquitectura (https://akkos.revelco.com.co), Charlie & Co. (https://charlieandco.revelco.com.co) y Radar BMC–SECOP (https://radar.revelco.com.co).
 
 ## Cómo trabajar con Claude Code
 

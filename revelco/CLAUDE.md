@@ -18,14 +18,13 @@
 - Dirección de diseño: `.impeccable/surfaces/revelco.md` y la sección «Revelco Digital» de `DESIGN.md`.
 
 ## Estado (5-dic-2026)
-- **Orden de los proyectos, igual en el portátil de la portada y en «Conoce nuestros proyectos»:** Chelart Construction, Akkos Arquitectura, Tinto o Miedo («En desarrollo»), ATuRitmo, Radar BMC–SECOP y Portal de entrenamiento bursátil. Para cambiarlo hay que tocar las imágenes de `.screen` y `.phone-screen` en `index.html`, la lista `names` en `assets/js/site.js` y el orden de los `<article class="proj">`.
-- «Ver sitio» solo en Chelart, Akkos, Tinto o Miedo y ATuRitmo. **Radar y el portal son privados: nunca llevan enlace.**
+- **Orden de los proyectos, igual en el portátil de la portada y en «Conoce nuestros proyectos»:** Chelart Construction, Akkos Arquitectura, Charlie & Co. (tienda en línea), Revelco S.A.S. (revelco.com.co), Tinto o Miedo («En desarrollo»), ATuRitmo, Radar BMC–SECOP y Portal de entrenamiento bursátil. Para cambiarlo hay que tocar las imágenes de `.screen` y `.phone-screen` en `index.html`, la lista `names` en `assets/js/site.js` y el orden de los `<article class="proj">`.
+- «Ver sitio» en todos menos Radar y el portal. **Radar y el portal son privados: nunca llevan enlace.**
 - SumaRitmo se llama ahora **ATuRitmo** (https://aturitmo.revelco.com.co). Sus capturas son `aturitmo-desktop` y `aturitmo-mobile`.
-- «Próximamente: Charlie & Co.»
-- Al cambiar CSS o JS, sube la versión `?v=` en `index.html` (hoy `20261205`).
+- Ya no hay línea de «Próximamente».
+- Al cambiar CSS o JS, sube la versión `?v=` en `index.html` (hoy `20261205-2` en JS y `20261205` en CSS).
 
 ## Pendientes y opciones
 - ¿Dar crédito a Alejandro Acuña en la tarjeta de Radar? La app dice «Una iniciativa de Alejandro Acuña». El usuario aún no lo ha decidido.
-- Agregar Charlie & Co cuando tenga capturas.
 - Portal: falta una captura del simulador en plena rueda.
 - Chelart: tomar una captura nueva cuando esté en su dominio final.

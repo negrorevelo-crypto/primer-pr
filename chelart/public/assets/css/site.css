@@ -426,3 +426,6 @@ html.animations-ready .reveal.is-visible { opacity: 1; transform: translateY(0);
   .xmas-home-band { padding: 0 20px; }
   .xmas-home-band a { flex-direction: column; align-items: flex-start; }
 }
+
+/* Crédito «Website by Revelco Digital» (5-dic-2026): enlace dentro de la frase, subrayado y en la misma línea. */
+.footer-credit a, .quote-footer .footer-credit a { display: inline; min-height: 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }

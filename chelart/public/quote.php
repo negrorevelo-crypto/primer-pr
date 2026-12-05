@@ -22,8 +22,8 @@ if (!in_array($service, $allowedServices, true)) {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=20261126">
-  <script defer src="assets/js/i18n.js?v=20261126"></script>
+  <link rel="stylesheet" href="assets/css/site.css?v=20261205">
+  <script defer src="assets/js/i18n.js?v=20261205"></script>
   <script defer src="assets/js/site.js?v=20261126"></script>
 </head>
 <body class="quote-page">
@@ -120,6 +120,6 @@ if (!in_array($service, $allowedServices, true)) {
       </form>
     </section>
   </main>
-  <footer class="quote-footer"><a href="mailto:chelartusa@gmail.com">chelartusa@gmail.com</a><span>© 2026 Chelart Construction LLC</span><span>Central Florida</span></footer>
+  <footer class="quote-footer"><a href="mailto:chelartusa@gmail.com">chelartusa@gmail.com</a><span>© 2026 Chelart Construction LLC</span><span>Central Florida</span><span class="footer-credit">Website by <a href="https://digital.revelco.com.co/" target="_blank" rel="noopener">Revelco Digital</a></span></footer>
 </body>
 </html>

@@ -70,7 +70,7 @@
     'Or call (689) 250-9674': 'O llámanos al (689) 250-9674',
     'Chelart Construction': 'Chelart Construction',
     'Repairs · Remodeling · Interior design': 'Reparaciones · Remodelación · Diseño interior',
-    'Instagram': 'Instagram', 'All rights reserved.': 'Todos los derechos reservados.',
+    'Instagram': 'Instagram', 'All rights reserved.': 'Todos los derechos reservados.', 'Website by': 'Sitio desarrollado por',
     'Get a free quote →': 'Cotiza tu proyecto →',
     'A thoughtful first step': 'Un primer paso sencillo', 'Tell us about': 'Cuéntanos sobre', 'your home.': 'tu hogar.',
     'Share a few details about the property and what you have in mind. This isn’t an instant price calculator; it helps Chelart understand the scope and follow up with you.': 'Comparte algunos detalles sobre la propiedad y lo que tienes en mente. Este formulario no calcula un precio al instante; ayuda a Chelart a entender el alcance y ponerse en contacto contigo.',

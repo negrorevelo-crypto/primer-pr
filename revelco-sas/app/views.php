@@ -197,7 +197,7 @@ function site_footer(string $home = ''): void
   </div>
   <div class="wrap foot-legal">
     <span>© <?= date('Y') ?> <?= h($e['nombre'] ?? 'Revelco S.A.S.') ?><?= !empty($e['nit']) ? ' · NIT ' . h($e['nit']) : '' ?></span>
-    <a href="https://digital.revelco.com.co/" rel="noopener">Revelco Digital</a>
+    <span>Sitio desarrollado por <a href="https://digital.revelco.com.co/" target="_blank" rel="noopener">Revelco Digital</a></span>
   </div>
 </footer>
 <script src="<?= h(url('assets/js/site.js')) ?>?v=<?= RV_VERSION ?>" defer></script>

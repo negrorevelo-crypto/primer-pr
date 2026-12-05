@@ -123,10 +123,10 @@ function christmas_choice_chips(string $name, array $catalog, string $type, bool
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="<?= h($heroBase) ?>-800.jpg" imagesrcset="<?= h(implode(', ', $heroSources)) ?>" imagesizes="(max-width: 700px) 100vw, 55vw">
-  <link rel="stylesheet" href="assets/css/site.css?v=20261126">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261205">
   <link rel="stylesheet" href="assets/css/christmas.css?v=20261132">
   <script defer src="assets/js/christmas-i18n.js?v=20261128"></script>
-  <script defer src="assets/js/i18n.js?v=20261126"></script>
+  <script defer src="assets/js/i18n.js?v=20261205"></script>
   <script defer src="assets/js/site.js?v=20261126"></script>
   <script defer src="assets/js/christmas.js?v=20261131"></script>
 </head>
@@ -298,6 +298,6 @@ function christmas_choice_chips(string $name, array $catalog, string $type, bool
   <footer class="site-footer"><div class="footer-top"><a class="footer-brand" href="./">Chelart Construction<span>Repairs · Remodeling · Interior design</span></a>
     <div class="footer-contact"><a href="mailto:chelartusa@gmail.com">chelartusa@gmail.com</a><a href="tel:+16892509674">(689) 250-9674</a></div>
     <a class="text-link" href="https://www.instagram.com/chelart_construction" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a></div>
-    <div class="footer-bottom"><span>© 2026 Chelart Construction LLC. All rights reserved.</span><span>DeBary · Orlando · Central Florida</span><a href="quote.php">Get a free quote →</a></div></footer>
+    <div class="footer-bottom"><span>© 2026 Chelart Construction LLC. All rights reserved.</span><span>DeBary · Orlando · Central Florida</span><span class="footer-credit">Website by <a href="https://digital.revelco.com.co/" target="_blank" rel="noopener">Revelco Digital</a></span><a href="quote.php">Get a free quote →</a></div></footer>
   <nav class="mobile-cta" aria-label="Quick contact"><a href="tel:+16892509674">Call</a><a href="<?= h($page) ?>#christmas-quote">Book</a></nav>
 </body></html>

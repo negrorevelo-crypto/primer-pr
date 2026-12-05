@@ -367,7 +367,7 @@ body.has-tabs .foot { padding-bottom: calc(var(--tabs-h) + 2rem + env(safe-area-
 .bubble--b { top: 38%; left: max(-.5rem, calc(50% - 14.5rem)); fill: var(--mostaza); transform: rotate(-8deg); }
 .real { background: var(--cafe); color: var(--crema); padding: 3rem 1.25rem; }
 .real__inner { max-width: 64rem; margin: 0 auto; display: grid; gap: 2rem; align-items: center; }
-.real__photo { display: block; max-width: 20rem; width: 100%; justify-self: center; transform: rotate(1.5deg); }
+.real__photo { display: block; max-width: 24rem; width: 100%; justify-self: center; transform: rotate(1.5deg); }
 .real__photo img { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 24px 48px -20px rgb(0 0 0 / 70%); }
 .real h2 { color: var(--crema); font-size: clamp(1.75rem, 6vw, 2.5rem); line-height: 1.05; }
 .real h2::after { content: ""; display: block; width: 3.5rem; height: 4px; border-radius: 999px; background: var(--mostaza); margin-top: .9rem; }

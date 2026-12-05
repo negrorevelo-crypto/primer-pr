@@ -15,8 +15,8 @@
             <svg class="bubble bubble--a" viewBox="0 0 64 48" aria-hidden="true"><path d="M8 4h48a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H26l-12 9 2-9H8a6 6 0 0 1-6-6V10a6 6 0 0 1 6-6Z"/><circle cx="21" cy="20" r="2.6"/><circle cx="32" cy="20" r="2.6"/><circle cx="43" cy="20" r="2.6"/></svg>
             <svg class="bubble bubble--b" viewBox="0 0 64 48" aria-hidden="true"><path d="M8 4h48a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6h-8l2 9-12-9H8a6 6 0 0 1-6-6V10a6 6 0 0 1 6-6Z"/><path d="M14 15h28M14 24h20"/></svg>
             <picture class="hero__photo">
-                <source srcset="/assets/img/tazas.webp" type="image/webp">
-                <img src="/assets/img/tazas.jpg" width="497" height="330" alt="Dos tazas de tinto humeante sobre una mesa de madera. Una dice «Buenas charlas» y la otra «Nuevas perspectivas»." fetchpriority="high">
+                <source srcset="/assets/img/tazas-520w.webp 520w, /assets/img/tazas-877w.webp 877w" sizes="(min-width: 56rem) 26rem, 90vw" type="image/webp">
+                <img src="/assets/img/tazas.jpg" width="877" height="600" alt="Dos tazas de tinto humeante, una negra y una blanca, juntas sobre una mesa de madera en un café." fetchpriority="high">
             </picture>
             <figure class="hero__ticket ticket" aria-label="Ejemplo de un plan confirmado">
                 <div class="ticket__top">
@@ -38,8 +38,8 @@
 <section class="real">
     <div class="real__inner">
         <picture class="real__photo">
-            <source srcset="/assets/img/videollamada.webp" type="image/webp">
-            <img src="/assets/img/videollamada.jpg" width="392" height="560" loading="lazy" alt="Una tableta con una videollamada entre seis personas que sonríen y conversan.">
+            <source srcset="/assets/img/videollamada-600w.webp 600w, /assets/img/videollamada-893w.webp 893w" sizes="(min-width: 56rem) 24rem, 85vw" type="image/webp">
+            <img src="/assets/img/videollamada.jpg" width="893" height="1060" loading="lazy" alt="Un portátil sobre una mesa de madera con una videollamada entre cuatro personas que sonríen; una de ellas toma un tinto.">
         </picture>
         <div class="real__copy">
             <h2>Conversaciones reales con personas reales.</h2>

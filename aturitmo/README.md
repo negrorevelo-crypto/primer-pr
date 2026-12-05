@@ -1,4 +1,4 @@
-# SumaRitmo — segunda revisión
+# ATuRitmo — segunda revisión
 
 Aplicación web en español para registrar deporte multideporte, sueño, alimentación y ánimo, y recibir una sugerencia diaria sencilla. Usa PHP, MariaDB y JavaScript. La versión se diseñó para alojarse en un hosting PHP como los otros sitios del espacio.
 

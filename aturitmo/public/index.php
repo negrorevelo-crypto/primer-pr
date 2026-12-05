@@ -9,13 +9,13 @@ if ($user) {
         $_SESSION['login_token'] = bin2hex(random_bytes(12));
     }
     if (!isset($_SESSION['background_index'])) {
-        $savedIndex = filter_var($_COOKIE['sumaritmo_background_index'] ?? null, FILTER_VALIDATE_INT);
+        $savedIndex = filter_var($_COOKIE['aturitmo_background_index'] ?? null, FILTER_VALIDATE_INT);
         $index = $savedIndex !== false && $savedIndex !== null && $savedIndex >= 0 && $savedIndex < count($backgroundFiles)
             ? $savedIndex
             : random_int(0, count($backgroundFiles) - 1);
         $_SESSION['background_index'] = $index;
         if ($savedIndex === false || $savedIndex === null) {
-            setcookie('sumaritmo_background_index', (string) $index, [
+            setcookie('aturitmo_background_index', (string) $index, [
                 'expires' => time() + 31536000,
                 'path' => '/',
                 'secure' => app_is_https(),
@@ -59,14 +59,14 @@ function icon(string $name, string $class = 'icon'): string
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#F0ECE6">
-  <meta name="description" content="SumaRitmo te ayuda a entender tu ritmo y mejorar frente a ti mismo.">
+  <meta name="description" content="ATuRitmo te ayuda a entender tu ritmo y mejorar frente a ti mismo.">
   <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
-  <title><?= $user ? 'Mi día' : ($creating ? 'Crear cuenta' : 'Iniciar sesión') ?> — SumaRitmo</title>
+  <title><?= $user ? 'Mi día' : ($creating ? 'Crear cuenta' : 'Iniciar sesión') ?> — ATuRitmo</title>
   <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/app.css?v=20261128-1">
-  <script src="assets/app.js?v=20261128-1" defer></script>
+  <link rel="stylesheet" href="assets/app.css?v=20261205-1">
+  <script src="assets/app.js?v=20261205-1" defer></script>
 <?php if ($user): ?>
-  <script src="assets/share.js?v=20261128-2" defer></script>
+  <script src="assets/share.js?v=20261205-1" defer></script>
 <?php endif; ?>
 </head>
 <body class="<?= $user ? 'is-app' : 'is-auth' ?>"<?= $user ? ' data-login-token="' . e((string) ($_SESSION['login_token'] ?? '')) . '"' : '' ?>>
@@ -95,7 +95,7 @@ function icon(string $name, string $class = 'icon'): string
 </svg>
 <?php if (!$user): ?>
   <main class="auth-shell">
-    <a class="wordmark auth-wordmark" href="index.php"><span class="mark"><?= icon('wave') ?></span>SumaRitmo<span class="wordmark-dot">.</span></a>
+    <a class="wordmark auth-wordmark" href="index.php"><span class="mark"><?= icon('wave') ?></span>ATuRitmo<span class="wordmark-dot">.</span></a>
     <section class="auth-card">
       <div class="auth-art" aria-hidden="true"><span class="art-sun"></span><span class="art-line line-one"></span><span class="art-line line-two"></span><div class="art-message">Muévete,<br>descansa,<br><em>disfruta.</em></div><span class="art-footnote">Tu bienestar, a tu manera.</span></div>
       <div class="auth-form-wrap">
@@ -110,17 +110,17 @@ function icon(string $name, string $class = 'icon'): string
           <label class="check-row"><input type="checkbox" name="adult_confirm" id="adult-confirm" value="1" required><span>Confirmo que tengo 18 años o más.</span></label>
           <section class="terms-box" aria-labelledby="terms-title">
             <details>
-              <summary id="terms-title">Lee el acuerdo de uso y los límites de SumaRitmo</summary>
+              <summary id="terms-title">Lee el acuerdo de uso y los límites de ATuRitmo</summary>
               <div class="terms-copy">
                 <h2>Acuerdo de uso responsable</h2>
-                <p><strong>Qué ofrece.</strong> SumaRitmo ayuda a registrar actividad, descanso, alimentación y sensaciones, y ofrece orientación general a partir de esos datos. No presta atención médica, no diagnostica ni trata enfermedades, no prescribe ejercicio, alimentación o medicamentos, y no sustituye a profesionales de salud o entrenamiento.</p>
+                <p><strong>Qué ofrece.</strong> ATuRitmo ayuda a registrar actividad, descanso, alimentación y sensaciones, y ofrece orientación general a partir de esos datos. No presta atención médica, no diagnostica ni trata enfermedades, no prescribe ejercicio, alimentación o medicamentos, y no sustituye a profesionales de salud o entrenamiento.</p>
                 <p><strong>Tus decisiones y tu seguridad.</strong> Las sugerencias son orientativas, pueden ser incompletas y no detectan todas las lesiones o problemas de salud. Tú decides si seguirlas y eres quien mejor conoce cómo se siente tu cuerpo. Adapta o detén la actividad si algo no se siente bien; consulta a un profesional antes de cambiar tu actividad si tienes una condición médica, una lesión o dudas sobre tu salud.</p>
                 <p><strong>Señales de alarma.</strong> Detén el ejercicio y busca atención médica si presentas dolor o presión en el pecho, desmayo, mareo intenso, falta de aire inusual, dolor o hinchazón muscular intensos, debilidad marcada u orina oscura después del ejercicio. Ante síntomas graves o urgentes, contacta los servicios de emergencia de tu zona.</p>
                 <p><strong>Sin promesas de resultados.</strong> Los registros y recomendaciones no garantizan mejoras ni pueden asegurar que se eviten lesiones o daños. Este acuerdo explica el alcance de la herramienta y no elimina derechos ni responsabilidades que no puedan excluirse conforme a la ley.</p>
-                <p>SumaRitmo está dirigido únicamente a personas de 18 años o más.</p>
+                <p>ATuRitmo está dirigido únicamente a personas de 18 años o más.</p>
               </div>
             </details>
-            <label class="check-row"><input type="checkbox" name="terms_accept" value="1" required><span>Leí y acepto este acuerdo y autorizo el tratamiento de datos según la <a href="privacy.php" target="_blank" rel="noopener">Política de Tratamiento de Datos</a>. Entiendo que SumaRitmo ofrece orientación general, no atención médica.</span></label>
+            <label class="check-row"><input type="checkbox" name="terms_accept" value="1" required><span>Leí y acepto este acuerdo y autorizo el tratamiento de datos según la <a href="privacy.php" target="_blank" rel="noopener">Política de Tratamiento de Datos</a>. Entiendo que ATuRitmo ofrece orientación general, no atención médica.</span></label>
           </section><?php endif; ?>
           <label>Correo electrónico<input name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" placeholder="tu@correo.com" required></label>
           <label>Contraseña<input name="password" type="password" minlength="<?= $creating ? '10' : '1' ?>" autocomplete="<?= $creating ? 'new-password' : 'current-password' ?>" placeholder="<?= $creating ? 'Al menos 10 caracteres' : 'Tu contraseña' ?>" required></label>
@@ -128,16 +128,16 @@ function icon(string $name, string $class = 'icon'): string
           <button class="button-primary auth-submit" type="submit"><?= $creating ? 'Crear mi cuenta' : 'Iniciar sesión' ?> <?= icon('arrow') ?></button>
         </form>
         <p class="auth-switch"><?= $creating ? '¿Ya tienes cuenta?' : '¿Es tu primera vez?' ?> <a href="index.php<?= $creating ? '?entrar=1' : '?crear=1' ?>"><?= $creating ? 'Inicia sesión' : 'Crea tu cuenta' ?></a></p>
-        <p class="auth-switch"><a href="index.php">Volver a SumaRitmo</a></p>
+        <p class="auth-switch"><a href="index.php">Volver a ATuRitmo</a></p>
         <p class="auth-privacy">Tu rango nos ayuda a adaptar la orientación. No pedimos tu fecha de nacimiento. <a href="privacy.php" target="_blank" rel="noopener">Consulta la Política de Tratamiento de Datos.</a></p>
       </div>
     </section>
-    <footer class="auth-footer">SumaRitmo · Cada paso y cada pausa también cuentan.</footer>
+    <footer class="auth-footer">ATuRitmo · Cada paso y cada pausa también cuentan.</footer>
   </main>
 <?php else: ?>
   <div class="app-shell">
     <aside class="sidebar">
-      <a class="wordmark" href="index.php"><span class="mark"><?= icon('wave') ?></span>SumaRitmo<span class="wordmark-dot">.</span></a>
+      <a class="wordmark" href="index.php"><span class="mark"><?= icon('wave') ?></span>ATuRitmo<span class="wordmark-dot">.</span></a>
       <nav class="side-nav" aria-label="Navegación principal">
         <button class="nav-item active" data-tab="today" aria-current="page"><?= icon('day') ?> Mi día</button>
         <button class="nav-item" data-tab="progress"><?= icon('progress') ?> Mi progreso</button>
@@ -147,7 +147,7 @@ function icon(string $name, string $class = 'icon'): string
       <div class="sidebar-bottom"><p class="sidebar-tip">Lo que haces <strong>a tu ritmo, suma.</strong></p><div class="sidebar-user"><span class="avatar"><?= e(mb_strtoupper(mb_substr($user['name'], 0, 1))) ?></span><span><strong><?= e($user['name']) ?></strong><small>Cuenta personal</small></span></div></div>
     </aside>
     <main class="main-content">
-      <header class="topbar"><a class="mobile-wordmark" href="index.php"><span class="mark"><?= icon('wave') ?></span>SumaRitmo<span class="wordmark-dot">.</span></a><span class="topbar-date"><?= e($todayLabel) ?></span><form method="post" action="auth.php" class="logout-form"><input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>"><input type="hidden" name="action" value="logout"><button type="submit" class="logout-button">Salir</button></form></header>
+      <header class="topbar"><a class="mobile-wordmark" href="index.php"><span class="mark"><?= icon('wave') ?></span>ATuRitmo<span class="wordmark-dot">.</span></a><span class="topbar-date"><?= e($todayLabel) ?></span><form method="post" action="auth.php" class="logout-form"><input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>"><input type="hidden" name="action" value="logout"><button type="submit" class="logout-button">Salir</button></form></header>
 
       <section class="tab-panel active" id="tab-today" aria-labelledby="today-title">
         <section class="day-hero">
@@ -235,7 +235,7 @@ function icon(string $name, string $class = 'icon'): string
         <div class="section-title"><h2>Lo que has registrado hoy</h2></div>
         <section id="today-timeline" class="timeline"><p class="empty-state">Todavía no has añadido registros. Cuando lo hagas, aparecerán aquí.</p></section>
         <section class="quote-card" aria-label="Un recordatorio para ti"><?= icon('spark') ?><p id="daily-quote">Un paso pequeño sigue siendo un paso.</p><button type="button" id="new-quote" aria-label="Otra frase"><?= icon('refresh') ?></button></section>
-        <footer class="page-footer"><span>SumaRitmo · A tu ritmo, cada día.</span><span><a href="privacy.php">Privacidad</a> · Orientación general, no atención médica.</span></footer>
+        <footer class="page-footer"><span>ATuRitmo · A tu ritmo, cada día.</span><span><a href="privacy.php">Privacidad</a> · Orientación general, no atención médica.</span></footer>
       </section>
 
       <section class="tab-panel" id="tab-progress" aria-labelledby="progress-title" hidden>
@@ -278,7 +278,7 @@ function icon(string $name, string $class = 'icon'): string
   <dialog class="confirm-dialog" id="entry-review-dialog"><form method="dialog" id="entry-review-form"><h2>Revisa antes de guardar</h2><p id="entry-review-summary"></p><label class="capture-consent" id="capture-consent-wrap" hidden><input type="checkbox" id="capture-consent"><span>Autorizo leer esta captura en mi dispositivo y guardar solo los datos que acabo de revisar. La imagen no se conserva.</span></label><div class="dialog-actions"><button class="button-outline" value="cancel">Volver a editar</button><button class="button-primary" id="entry-review-save" value="save">Guardar registro</button></div></form></dialog>
   <dialog class="confirm-dialog" id="reason-dialog"><form method="dialog"><h2>Por qué te lo sugerimos</h2><p id="recommendation-reason"></p><div class="dialog-actions"><button class="button-primary">Entendido</button></div></form></dialog>
   <dialog class="confirm-dialog" id="delete-dialog"><form method="dialog"><h2>¿Borramos tu cuenta?</h2><p>Se eliminarán tu perfil y todos los registros asociados. Esta acción no se puede deshacer.</p><label class="confirm-check"><input type="checkbox" id="delete-confirm-check"> Sí, quiero borrar permanentemente mi cuenta y mis datos.</label><div class="dialog-actions"><button class="button-outline">Conservar mi cuenta</button><button class="button-danger" id="confirm-delete" value="confirm" disabled>Borrar cuenta</button></div></form></dialog>
-  <dialog class="confirm-dialog garmin-help-dialog" id="garmin-export-dialog" aria-labelledby="garmin-export-title"><form method="dialog"><button class="dialog-close" aria-label="Cerrar ayuda"><?= icon('close') ?></button><h2 id="garmin-export-title">Saca tus datos de Garmin</h2><p class="garmin-help-lead">La exportación se hace desde Garmin Connect en un navegador, mejor desde un computador.</p><section class="garmin-help-section"><h3>Para actividades deportivas (CSV)</h3><ol><li>Entra a <strong>Garmin Connect</strong> e inicia sesión.</li><li>Abre <strong>Actividades → Todas las actividades</strong> y pulsa <strong>Exportar CSV</strong>.</li><li>En SumaRitmo, selecciona ese CSV. Importaremos solo los últimos 60 días; las actividades ya sincronizadas se omiten.</li></ol></section><section class="garmin-help-section"><h3>Para el recorrido (GPX)</h3><ol><li>Abre la actividad en Garmin Connect o en Strava.</li><li>Pulsa el engranaje o los tres puntos y elige <strong>Exportar a GPX</strong>.</li><li>En <strong>Comparte tu logro</strong>, carga ese GPX para dibujar el recorrido. No se guarda en SumaRitmo.</li></ol></section><section class="garmin-help-section"><h3>Para sueño y bienestar</h3><ol><li>En Garmin Connect, abre tu perfil y entra a <strong>Configuración de la cuenta → Información de la cuenta</strong>.</li><li>En la parte inferior, selecciona un día y pulsa <strong>Exportar</strong>. Garmin descarga un archivo ZIP con datos de bienestar en formato FIT.</li><li>Para registrar el sueño en esta versión, usa una captura de pantalla; la importación de ZIP/FIT aún no está activa.</li></ol></section><p class="garmin-help-note"><strong>Privacidad:</strong> El archivo CSV se analiza en este dispositivo; no se guarda ni se envía completo. Al pulsar importar, SumaRitmo recibe únicamente los datos de actividad de los últimos 60 días para guardarlos en tu cuenta.</p><a class="garmin-support-link" href="https://support.garmin.com/en-US/?faq=W1TvTPW8JZ6LfJSfK512Q8" target="_blank" rel="noopener noreferrer">Ver instrucciones oficiales de Garmin</a><div class="dialog-actions"><button class="button-primary" value="close">Entendido</button></div></form></dialog>
+  <dialog class="confirm-dialog garmin-help-dialog" id="garmin-export-dialog" aria-labelledby="garmin-export-title"><form method="dialog"><button class="dialog-close" aria-label="Cerrar ayuda"><?= icon('close') ?></button><h2 id="garmin-export-title">Saca tus datos de Garmin</h2><p class="garmin-help-lead">La exportación se hace desde Garmin Connect en un navegador, mejor desde un computador.</p><section class="garmin-help-section"><h3>Para actividades deportivas (CSV)</h3><ol><li>Entra a <strong>Garmin Connect</strong> e inicia sesión.</li><li>Abre <strong>Actividades → Todas las actividades</strong> y pulsa <strong>Exportar CSV</strong>.</li><li>En ATuRitmo, selecciona ese CSV. Importaremos solo los últimos 60 días; las actividades ya sincronizadas se omiten.</li></ol></section><section class="garmin-help-section"><h3>Para el recorrido (GPX)</h3><ol><li>Abre la actividad en Garmin Connect o en Strava.</li><li>Pulsa el engranaje o los tres puntos y elige <strong>Exportar a GPX</strong>.</li><li>En <strong>Comparte tu logro</strong>, carga ese GPX para dibujar el recorrido. No se guarda en ATuRitmo.</li></ol></section><section class="garmin-help-section"><h3>Para sueño y bienestar</h3><ol><li>En Garmin Connect, abre tu perfil y entra a <strong>Configuración de la cuenta → Información de la cuenta</strong>.</li><li>En la parte inferior, selecciona un día y pulsa <strong>Exportar</strong>. Garmin descarga un archivo ZIP con datos de bienestar en formato FIT.</li><li>Para registrar el sueño en esta versión, usa una captura de pantalla; la importación de ZIP/FIT aún no está activa.</li></ol></section><p class="garmin-help-note"><strong>Privacidad:</strong> El archivo CSV se analiza en este dispositivo; no se guarda ni se envía completo. Al pulsar importar, ATuRitmo recibe únicamente los datos de actividad de los últimos 60 días para guardarlos en tu cuenta.</p><a class="garmin-support-link" href="https://support.garmin.com/en-US/?faq=W1TvTPW8JZ6LfJSfK512Q8" target="_blank" rel="noopener noreferrer">Ver instrucciones oficiales de Garmin</a><div class="dialog-actions"><button class="button-primary" value="close">Entendido</button></div></form></dialog>
 
   <dialog class="share-dialog" id="share-dialog" aria-labelledby="share-title">
     <div class="share-layout">

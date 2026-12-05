@@ -16,21 +16,21 @@ $policyVersion = '1.5';
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#C5BAAA">
-  <meta name="description" content="Política de Tratamiento de Datos Personales de SumaRitmo, de REVELCO S.A.S. (Aturitmo).">
-  <title>Política de datos — SumaRitmo</title>
+  <meta name="description" content="Política de Tratamiento de Datos Personales de ATuRitmo, de REVELCO S.A.S. (Aturitmo).">
+  <title>Política de datos — ATuRitmo</title>
   <link rel="stylesheet" href="assets/privacy.css?v=20261122-1">
 </head>
 <body>
-  <header class="policy-header"><a class="policy-brand" href="index.php"><span>∿</span> SumaRitmo</a><a class="policy-back" href="index.php">Volver a SumaRitmo</a></header>
+  <header class="policy-header"><a class="policy-brand" href="index.php"><span>∿</span> ATuRitmo</a><a class="policy-back" href="index.php">Volver a ATuRitmo</a></header>
   <main class="policy-main">
     <div class="eyebrow">PRIVACIDAD Y CUIDADO</div>
     <h1>Política de Tratamiento de Datos Personales</h1>
-    <p class="policy-lead">Te contamos qué datos utiliza SumaRitmo, para qué los usa y cómo puedes ejercer tus derechos.</p>
+    <p class="policy-lead">Te contamos qué datos utiliza ATuRitmo, para qué los usa y cómo puedes ejercer tus derechos.</p>
     <p class="policy-meta">Versión <?= e($policyVersion) ?> · Vigente desde el 22 de noviembre de 2026</p>
 
     <section class="policy-section">
       <h2>1. Responsable del tratamiento</h2>
-      <p><strong><?= e($controllerName) ?></strong>, NIT <?= e($controllerNit) ?>, es responsable del tratamiento de los datos personales usados en SumaRitmo.</p>
+      <p><strong><?= e($controllerName) ?></strong>, NIT <?= e($controllerNit) ?>, es responsable del tratamiento de los datos personales usados en ATuRitmo.</p>
       <dl class="controller-details">
         <div><dt>Domicilio y dirección</dt><dd><?= e($controllerAddress) ?></dd></div>
         <div><dt>Correo para solicitudes de privacidad</dt><dd><a href="mailto:<?= e($controllerEmail) ?>"><?= e($controllerEmail) ?></a></dd></div>
@@ -41,10 +41,10 @@ $policyVersion = '1.5';
     <section class="policy-section">
       <h2>2. Datos que podemos tratar</h2>
       <p>Para crear y proteger una cuenta tratamos nombre, correo electrónico, contraseña cifrada, rango de edad, objetivo personal, deportes que practicas y tiempo disponible. Si decides usar los registros, también tratamos la información que ingreses sobre actividad, duración, distancia, frecuencia cardiaca, calorías, esfuerzo, sensaciones del cuerpo, sueño, puntaje de sueño, HRV, alimentación, ánimo y peso.</p>
-      <p>Si eliges leer una captura del reloj, la imagen se procesa en tu navegador para proponer valores. La imagen no se envía a SumaRitmo ni se conserva; solo guardamos los datos que confirmes en la pantalla de revisión.</p>
+      <p>Si eliges leer una captura del reloj, la imagen se procesa en tu navegador para proponer valores. La imagen no se envía a ATuRitmo ni se conserva; solo guardamos los datos que confirmes en la pantalla de revisión.</p>
       <p>Si importas un CSV de Garmin Connect, el archivo completo se lee en tu navegador y no se guarda ni se envía. Solo después de pulsar “Importar actividades” se envían a tu cuenta los datos de actividad de los últimos 60 días. Las filas anteriores se dejan fuera y las actividades ya sincronizadas no se duplican.</p>
       <p>Los registros de peso, sueño y sensaciones físicas pueden revelar información relacionada con la salud, por lo que los tratamos con especial cuidado. No ingreses información que no quieras compartir.</p>
-      <p>SumaRitmo está dirigido a personas de 18 años o más. No guardamos tu fecha de nacimiento. Garmin y Strava no están conectados en esta versión.</p>
+      <p>ATuRitmo está dirigido a personas de 18 años o más. No guardamos tu fecha de nacimiento. Garmin y Strava no están conectados en esta versión.</p>
     </section>
 
     <section class="policy-section">
@@ -69,7 +69,7 @@ $policyVersion = '1.5';
 
     <section class="policy-section">
       <h2>5. Con quién se comparten</h2>
-      <p>No vendemos tus datos ni los usamos para publicidad. El proveedor de alojamiento informado para SumaRitmo es <strong><?= e($hostingProvider) ?></strong>. Boom Host declara que su infraestructura está en <?= e($hostingCountry) ?>, en el área metropolitana de Toronto. La ubicación asignada a esta cuenta concreta y las condiciones de respaldo aplicables al servicio Plesk deben confirmarse con el proveedor. Si activas la lectura de capturas, el navegador descarga el motor OCR y sus archivos de idioma desde jsDelivr y tessdata.projectnaptha.com; estos servicios reciben datos técnicos de conexión del navegador. El contenido de la captura se procesa localmente y no se les envía. Otros proveedores técnicos solo podrán tratar datos en lo necesario para operar, respaldar y proteger el servicio; también podremos atender requerimientos de autoridades cuando exista una obligación legal.</p>
+      <p>No vendemos tus datos ni los usamos para publicidad. El proveedor de alojamiento informado para ATuRitmo es <strong><?= e($hostingProvider) ?></strong>. Boom Host declara que su infraestructura está en <?= e($hostingCountry) ?>, en el área metropolitana de Toronto. La ubicación asignada a esta cuenta concreta y las condiciones de respaldo aplicables al servicio Plesk deben confirmarse con el proveedor. Si activas la lectura de capturas, el navegador descarga el motor OCR y sus archivos de idioma desde jsDelivr y tessdata.projectnaptha.com; estos servicios reciben datos técnicos de conexión del navegador. El contenido de la captura se procesa localmente y no se les envía. Otros proveedores técnicos solo podrán tratar datos en lo necesario para operar, respaldar y proteger el servicio; también podremos atender requerimientos de autoridades cuando exista una obligación legal.</p>
       <p>El alojamiento puede implicar tratamiento de datos desde fuera de Colombia. REVELCO S.A.S. debe documentar con el proveedor las condiciones y garantías aplicables a ese tratamiento internacional antes de abrir el servicio al público.</p>
     </section>
 
@@ -80,7 +80,7 @@ $policyVersion = '1.5';
 
     <section class="policy-section">
       <h2>7. Tus derechos y cómo ejercerlos</h2>
-      <p>Puedes solicitar conocer, actualizar, rectificar o suprimir tus datos, pedir prueba de tu autorización, revocarla cuando proceda y presentar consultas o reclamos sobre su tratamiento. Para hacerlo, escribe a <a href="mailto:<?= e($controllerEmail) ?>"><?= e($controllerEmail) ?></a> desde el correo asociado a tu cuenta e indica “Datos personales — SumaRitmo” en el asunto. Puedes descargar o borrar tu cuenta directamente desde la app.</p>
+      <p>Puedes solicitar conocer, actualizar, rectificar o suprimir tus datos, pedir prueba de tu autorización, revocarla cuando proceda y presentar consultas o reclamos sobre su tratamiento. Para hacerlo, escribe a <a href="mailto:<?= e($controllerEmail) ?>"><?= e($controllerEmail) ?></a> desde el correo asociado a tu cuenta e indica “Datos personales — ATuRitmo” en el asunto. Puedes descargar o borrar tu cuenta directamente desde la app.</p>
       <p>Atenderemos las consultas y reclamos dentro de los plazos establecidos por la normativa colombiana. Si consideras que tu solicitud no fue atendida, puedes acudir a la Superintendencia de Industria y Comercio, una vez agotado el trámite correspondiente ante el responsable.</p>
     </section>
 

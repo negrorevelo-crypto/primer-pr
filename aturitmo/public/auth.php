@@ -11,12 +11,12 @@ $action = (string) ($_POST['action'] ?? 'login');
 
 function set_login_background(): void
 {
-    $previous = filter_var($_COOKIE['sumaritmo_background_index'] ?? null, FILTER_VALIDATE_INT);
+    $previous = filter_var($_COOKIE['aturitmo_background_index'] ?? null, FILTER_VALIDATE_INT);
     $imageCount = 9;
     $index = $previous === false || $previous === null
         ? random_int(0, $imageCount - 1)
         : (((int) $previous + 1) % $imageCount);
-    setcookie('sumaritmo_background_index', (string) $index, [
+    setcookie('aturitmo_background_index', (string) $index, [
         'expires' => time() + 31536000,
         'path' => '/',
         'secure' => app_is_https(),
@@ -113,11 +113,11 @@ try {
         header('Location: index.php?crear=1&error=correo');
         exit;
     }
-    error_log('SumaRitmo auth database failure: ' . $exception->getMessage());
+    error_log('ATuRitmo auth database failure: ' . $exception->getMessage());
     header('Location: index.php?error=base');
     exit;
 } catch (Throwable $exception) {
-    error_log('SumaRitmo auth failure: ' . $exception->getMessage());
+    error_log('ATuRitmo auth failure: ' . $exception->getMessage());
     header('Location: index.php?error=base');
     exit;
 }

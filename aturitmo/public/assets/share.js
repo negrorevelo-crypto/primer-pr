@@ -1,4 +1,4 @@
-/* SumaRitmo · Comparte tu logro.
+/* ATuRitmo · Comparte tu logro.
    Genera en el dispositivo una publicación vertical 1080×1920 (video animado y PNG)
    con los datos que la persona elige. Nada de esto se envía al servidor: el GPX se lee
    aquí y el video se graba desde el canvas con MediaRecorder. */
@@ -360,7 +360,7 @@
     setTracking(-2);
     ctx.textBaseline = 'alphabetic';
     ctx.textAlign = 'left';
-    const name = 'SumaRitmo';
+    const name = 'ATuRitmo';
     ctx.fillText(name, M + size + 22, 192);
     const nameWidth = ctx.measureText(name).width;
     ctx.fillStyle = palette.accent;
@@ -660,7 +660,7 @@
   }
   function fileName(ext) {
     const tag = currentStory().fileTag.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    return `sumaritmo-${tag || 'logro'}-${new Date().toLocaleDateString('en-CA')}.${ext}`;
+    return `aturitmo-${tag || 'logro'}-${new Date().toLocaleDateString('en-CA')}.${ext}`;
   }
   function setStatus(message, isError = false) {
     status.textContent = message;
@@ -670,7 +670,7 @@
   async function recordVideo() {
     const mime = pickMime();
     if (!mime || !canvas.captureStream) {
-      setStatus('Este navegador no puede crear el video. Usa «Compartir imagen» o abre SumaRitmo en Chrome o Safari actualizados.', true);
+      setStatus('Este navegador no puede crear el video. Usa «Compartir imagen» o abre ATuRitmo en Chrome o Safari actualizados.', true);
       return;
     }
     stopPlayback();
@@ -715,7 +715,7 @@
       result.hidden = false;
       resultText.textContent = ext === 'mp4'
         ? 'Tu video está listo (MP4, 1080×1920).'
-        : 'Tu video está listo (WebM, 1080×1920). Si tu red social no lo acepta, usa la imagen o abre SumaRitmo en Safari o Chrome actualizados.';
+        : 'Tu video está listo (WebM, 1080×1920). Si tu red social no lo acepta, usa la imagen o abre ATuRitmo en Safari o Chrome actualizados.';
       setStatus('');
       sendVideo.focus();
     } catch (error) {
@@ -743,10 +743,10 @@
   }
   async function shareBlob(blob, name) {
     const file = new File([blob], name, { type: blob.type });
-    const text = `Mi logro en SumaRitmo · ${SITE}`;
+    const text = `Mi logro en ATuRitmo · ${SITE}`;
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       try {
-        await navigator.share({ files: [file], title: 'Mi logro en SumaRitmo', text });
+        await navigator.share({ files: [file], title: 'Mi logro en ATuRitmo', text });
         setStatus('¡Listo! Gracias por compartir tu ritmo.');
         return;
       } catch (error) {
@@ -786,7 +786,7 @@
   }
 
   async function open(source) {
-    state.dashboard = window.SumaRitmo?.dashboard || state.dashboard;
+    state.dashboard = window.ATuRitmo?.dashboard || state.dashboard;
     if (source) state.source = String(source);
     document.documentElement.style.overflow = 'hidden';
     dialog.showModal();
@@ -815,7 +815,7 @@
     if (opener) open(null);
     else if (entry) open(entry.dataset.shareEntry);
   });
-  document.addEventListener('sumaritmo:dashboard', event => {
+  document.addEventListener('aturitmo:dashboard', event => {
     state.dashboard = event.detail;
     if (dialog.open && !state.recording) { renderFields(); refresh(); }
   });

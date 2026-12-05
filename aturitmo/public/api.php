@@ -206,7 +206,7 @@ try {
             $recommendation = [
                 'title' => 'Hoy, dale espacio a tu cuerpo.',
                 'text' => 'Anotaste un dolor inusual después de una sesión. Considera pausar o evitar el esfuerzo que lo provoca y observa cómo evoluciona. Si el dolor es intenso o viene con hinchazón, debilidad marcada u orina oscura, detén el ejercicio y busca atención médica pronto.',
-                'reason' => 'Tomamos en cuenta tu registro de dolor inusual. SumaRitmo no puede determinar su causa ni evaluar una lesión; ante síntomas fuertes, busca valoración profesional.',
+                'reason' => 'Tomamos en cuenta tu registro de dolor inusual. ATuRitmo no puede determinar su causa ni evaluar una lesión; ante síntomas fuertes, busca valoración profesional.',
             ];
         } elseif (($lastSleep && (float) $lastSleep['sleep_hours'] < 6) || ($recentMoodEntry && $recentMoodEntry['mood'] === 'Cansado/a') || $recentActivity['recovery_signals'] > 0 || ($recentActivity['high_effort'] >= 3 && (($lastSleep && (float) $lastSleep['sleep_hours'] < 7) || ($recentMoodEntry && $recentMoodEntry['mood'] === 'Cansado/a')))) {
             $signals = [];
@@ -246,7 +246,7 @@ try {
             $recommendation = [
                 'title' => 'Vas avanzando desde tu propio punto de partida.',
                 'text' => 'Llevas ' . $weekMinutes . ' de ' . $weeklyGoal . ' minutos en la meta que elegiste.' . $nextStep . ' No tienes que recuperar todo de una vez.',
-                'reason' => 'En los últimos 7 días registraste ' . $recentActivity['minutes'] . ' minutos en ' . $recentActivity['sessions'] . ' sesiones y ' . $recentActivity['active_days'] . ' días con movimiento.' . ($sportHint ? ' En las últimas 4 semanas anotaste más sesiones de ' . $sportHint . '.' : '') . ' La meta es una guía que tú elegiste; SumaRitmo aún no evalúa intensidad ni prescribe un plan técnico.',
+                'reason' => 'En los últimos 7 días registraste ' . $recentActivity['minutes'] . ' minutos en ' . $recentActivity['sessions'] . ' sesiones y ' . $recentActivity['active_days'] . ' días con movimiento.' . ($sportHint ? ' En las últimas 4 semanas anotaste más sesiones de ' . $sportHint . '.' : '') . ' La meta es una guía que tú elegiste; ATuRitmo aún no evalúa intensidad ni prescribe un plan técnico.',
             ];
         } else {
             $recommendation = [
@@ -581,6 +581,6 @@ try {
     ]);
     respond(['ok' => true, 'message' => $type === 'activity' ? 'Sesión guardada. Cada actividad suma.' : ($type === 'consumption' ? 'Registro guardado solo para observar tus propios patrones.' : 'Registro guardado. Gracias por contarlo.')]);
 } catch (Throwable $exception) {
-    error_log('SumaRitmo API failure: ' . $exception->getMessage());
+    error_log('ATuRitmo API failure: ' . $exception->getMessage());
     respond(['error' => 'No pudimos guardar o consultar tus datos. Inténtalo de nuevo.'], 500);
 }

@@ -1,4 +1,28 @@
-# Subir SumaRitmo Nivel 1 Piloto a Plesk
+# Subir ATuRitmo Nivel 1 Piloto a Plesk
+
+Paquete: `aturitmo-nivel1-piloto-v1.12.0.zip` (se arma en `entregas/` y no se guarda en Git).
+
+## v1.12.0: cambio de nombre a ATuRitmo (5-dic-2026)
+
+La app pasa a llamarse **ATuRitmo**. No cambia la base de datos ni la dirección (`aturitmo.revelco.com.co`).
+
+- El nombre se actualiza en la landing, el inicio de sesión, la app, la política de datos, «Comparte tu logro» (video, imagen y texto para compartir) y la descarga de registros (`aturitmo-registros-AAAA-MM-DD.csv`).
+- `captura-app.jpg` de la landing ahora muestra «ATuRitmo.».
+- Versiones nuevas de `app.css`, `app.js` y `share.js` (`?v=20261205-1`), para que los navegadores no muestren la copia anterior.
+- Efectos menores: la frase del día y el orden de las fotos de fondo del inicio de sesión se reinician una vez, porque cambió el nombre interno con que se guardan.
+- No cambian: los nombres de la base de datos (`admin_aturitmo`, `sumaritmo_app`, `sumaritmo_user`), las migraciones antiguas ni el paquete anterior `sumaritmo-nivel1-piloto-v1.11.3.zip`.
+
+### Pasos
+
+1. En Plesk, crea un respaldo del sitio.
+2. En **Archivos**, entra a la carpeta del subdominio `aturitmo.revelco.com.co`, la que contiene `config`, `public` y `sql`.
+3. Sube el ZIP y extráelo **ahí mismo**. Reemplaza los archivos y conserva `config/plesk-secrets.php`, que no viene en el ZIP.
+4. Borra el ZIP del servidor.
+5. Abre `https://aturitmo.revelco.com.co` con **Ctrl+F5**. Debe decir **ATuRitmo** arriba a la izquierda.
+
+---
+
+# Historial: v1.11.3 (SumaRitmo)
 
 Paquete: `sumaritmo-nivel1-piloto-v1.11.3.zip`
 

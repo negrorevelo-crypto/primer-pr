@@ -352,8 +352,8 @@
 
   async function loadDashboard() {
     const payload = await request('api.php');
-    window.SumaRitmo = Object.assign(window.SumaRitmo || {}, { dashboard: payload, request, notify });
-    document.dispatchEvent(new CustomEvent('sumaritmo:dashboard', { detail: payload }));
+    window.ATuRitmo = Object.assign(window.ATuRitmo || {}, { dashboard: payload, request, notify });
+    document.dispatchEvent(new CustomEvent('aturitmo:dashboard', { detail: payload }));
     $('#today-minutes').textContent = payload.today.minutes;
     $('#today-activity-note').textContent = payload.today.minutes
       ? `Buen trabajo: cada sesión cuenta.${Number(payload.today.distance_km) > 0 ? ` Hoy sumaste ${formatDistance(payload.today.distance_km)} km.` : ''}`
@@ -386,7 +386,7 @@
     const planName = $('#plan-name');
     const planCopy = $('#plan-copy');
     const planStatus = $('#plan-status');
-    if (planName) planName.textContent = payload.plan?.code === 'nivel_1' ? 'Nivel 1 · A tu ritmo' : 'Tu plan SumaRitmo';
+    if (planName) planName.textContent = payload.plan?.code === 'nivel_1' ? 'Nivel 1 · A tu ritmo' : 'Tu plan ATuRitmo';
     if (planStatus) planStatus.textContent = payload.plan?.status === 'pilot' ? 'Piloto · sin cobro' : (payload.plan?.status || 'Activo');
     if (planCopy) planCopy.textContent = payload.plan?.status === 'pilot'
       ? 'Acceso de prueba habilitado. Durante el piloto no se realizan cobros. Incluye captura asistida, seguimiento y recomendaciones.'
@@ -987,7 +987,7 @@
     'Disfrutar el deporte también es progreso.'
   ];
   const quoteDate = new Date().toLocaleDateString('en-CA');
-  const quoteKey = `sumaritmo-quote-${quoteDate}`;
+  const quoteKey = `aturitmo-quote-${quoteDate}`;
   let savedQuote = null;
   try { savedQuote = window.localStorage.getItem(quoteKey); } catch (_) {}
   if (savedQuote && quotes.includes(savedQuote)) $('#daily-quote').textContent = savedQuote;

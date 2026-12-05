@@ -17,7 +17,7 @@ try {
     $weightStmt->execute(['user_id' => $user['id']]);
     $weightRows = $weightStmt->fetchAll();
 } catch (Throwable $exception) {
-    error_log('SumaRitmo export failure: ' . $exception->getMessage());
+    error_log('ATuRitmo export failure: ' . $exception->getMessage());
     http_response_code(503);
     echo 'No pudimos preparar tu descarga. Inténtalo de nuevo más tarde.';
     exit;
@@ -30,7 +30,7 @@ function csv_safe(?string $value): string
 }
 
 header('Content-Type: text/csv; charset=utf-8');
-header('Content-Disposition: attachment; filename="sumaritmo-registros-' . date('Y-m-d') . '.csv"');
+header('Content-Disposition: attachment; filename="aturitmo-registros-' . date('Y-m-d') . '.csv"');
 header('Cache-Control: no-store, private');
 $output = fopen('php://output', 'wb');
 fwrite($output, "\xEF\xBB\xBF");

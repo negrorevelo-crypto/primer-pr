@@ -14,7 +14,7 @@ Este repositorio reúne varios proyectos independientes, cada uno en su carpeta.
 | Revelco S.A.S. (revelco.com.co) | `revelco-sas/` | `revelco-sas/CLAUDE.md` |
 | Tinto o Miedo (tinto-o-miedo.revelco.com.co) | `tinto-o-miedo/` | `tinto-o-miedo/CLAUDE.md` |
 | Chelart Construction | `chelart/` (+ `dev/`, `docker-compose.yml`) | `chelart/CLAUDE.md` |
-| SumaRitmo | `aturitmo/` | `aturitmo/CLAUDE.md` |
+| ATuRitmo (antes SumaRitmo) | `aturitmo/` | `aturitmo/CLAUDE.md` |
 | Portal de entrenamiento de corredores | `portal/` | `portal/CLAUDE.md` |
 | Calibrador de pantalla | `calibrador/` | `calibrador/CLAUDE.md` |
 | Xperia Z4 a Android 12 | `XPERIA_Z4_ANDROID12/` | `XPERIA_Z4_ANDROID12/CLAUDE.md` |

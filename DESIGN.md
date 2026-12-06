@@ -1041,10 +1041,13 @@ Soft and round where the hand touches, square-edged in structure. Every control 
 - **Mobile:** under 960px a 44px menu button opens a full-width white sheet that slides down 8px and fades in; links run 17px with hairline separators and no underline; Escape closes it.
 
 #### Capability strip (signature)
-Five capabilities in one white strip at the bottom of the hero: 30px graphite line icon beside a Montserrat 600 15px label, cells divided by `studio-line` hairlines, the strip outlined on three sides with rounded top corners so it reads as the top edge of the page below.
+Five capabilities in one white strip at the bottom of the hero (the four lines of business plus "Sitios web que venden"): 30px graphite line icon beside a Montserrat 600 15px label, cells divided by `studio-line` hairlines, the strip outlined on three sides with rounded top corners so it reads as the top edge of the page below.
 
-#### Service grid
-Seven services plus an open cell on `studio-silver-1`: four columns divided by `studio-silver-3` hairlines, each cell a 30px icon, a 20px title and a 16px description. The last cell asks for other ideas and ends in a `studio-navy` text link with an arrow.
+#### Shift list (since 7-Dec-2026)
+The "No vendemos herramientas. Entregamos resultados." section on white, between the hero and services. A three-column list (`.78fr / 44px / 1.6fr`) under two small Montserrat 600 14px column labels ("Lo que suelen venderte" / "Lo que te entregamos"): the left item is Montserrat 500 18px `studio-text-2` struck through in `studio-silver-3`, a navy arrow, then a 22px title and a 16px description. Rows divide by `studio-line` hairlines. It closes with a navy Montserrat 600 18px promise line led by the shield icon. Under 600px the labels and arrows hide and each row stacks, the struck item at 15px above its title; the labels stay available to screen readers inside each row.
+
+#### Service grid (four lines, since 7-Dec-2026)
+Four lines of business on `studio-silver-1` in a two-column hairline grid (`studio-silver-3`): a 30px icon, a 24px Montserrat 800 title, a navy Montserrat 600 17px promise line, and a list of examples with 18px navy checks and 16px text. Under the grid a full-width row asks "¿No sabes por dónde empezar?" and ends in a navy text link. One column under 600px.
 
 #### Project carousel
 A horizontally scrolling, snapping row (scrollbar hidden, arrow keys when focused) driven by the two round arrow buttons, with 8px `studio-silver-3` dots below; the current dot stretches to a 24px graphite pill. A line under the dots names projects still to come. On hover a screenshot zooms to 1.025 inside its frame.

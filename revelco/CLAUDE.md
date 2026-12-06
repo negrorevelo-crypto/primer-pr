@@ -1,6 +1,6 @@
 # Revelco Digital · ficha del proyecto
 
-**Qué es:** sitio público de Revelco Digital, la división de soluciones digitales de Revelco S.A.S. Diseña y construye sitios web, apps, software empresarial, BI y automatización para empresas de EE. UU. y Latinoamérica.
+**Qué es:** sitio público de Revelco Digital, la división de tecnología de Revelco S.A.S. Desde el 7-dic-2026 se presenta como **integración de inteligencia artificial con equilibrio**: IA, automatización y sistemas para vender más, atender mejor y decidir con datos, sin dejar de ofrecer sitios web. Clientes en EE. UU. y Latinoamérica.
 **Dirección:** https://digital.revelco.com.co · **Estado:** publicado.
 
 ## Técnica
@@ -18,13 +18,24 @@
 - Las capturas de proyectos van en `public/assets/img/work/` (1600×1000 WebP), cada una con su `.json` de origen.
 - Dirección de diseño: `.impeccable/surfaces/revelco.md` y la sección «Revelco Digital» de `DESIGN.md`.
 
-## Estado (6-dic-2026)
+## Enfoque comercial (desde el 7-dic-2026)
+- Mensaje central: «Inteligencia artificial que trabaja para tu empresa». No vendemos herramientas, entregamos resultados; lo diseñamos, lo ponemos a funcionar y lo **mantenemos** (el usuario aprobó prometer operación y mejora mes a mes).
+- Orden de la página: portada → «No vendemos herramientas» (lo que suelen venderte / lo que te entregamos) → servicios → proyectos → cómo trabajamos → nosotros → contacto.
+- **Cuatro líneas:** Ventas y atención con IA (incluye sitios web y tiendas), Automatización de la operación, Inteligencia de negocios y Soluciones a la medida.
+- Proyectos contados por el problema que resolvieron («Para…: …»).
+- Proceso: Diagnóstico, Diseño de la solución, Implementación, Operación y mejora.
+- Formulario: «¿Qué quieres mejorar?» (valores `sales`, `service`, `automation`, `bi`, `website`, `software`, `unsure`) y tamaño de la empresa; `api/brief.php` usa los mismos valores.
+- Charlie & Co. es el caso de IA en construcción: su tarjeta dice «IA en camino». Cuando el asistente esté funcionando, actualizar la tarjeta y la descripción.
+- No nombrar marcas de proveedores de IA; sí se pueden nombrar canales y tipos de sistema (WhatsApp, correo, CRM, ERP).
+
+## Estado (7-dic-2026)
 - **Orden de los proyectos, igual en el portátil de la portada y en «Conoce nuestros proyectos»:** Chelart Construction, Revelco S.A.S. (revelco.com.co), Akkos Arquitectura, Tinto o Miedo («En desarrollo»), Charlie & Co. (tienda en línea), ATuRitmo, Radar BMC–SECOP y Portal de entrenamiento bursátil. Para cambiarlo hay que tocar las imágenes de `.screen` y `.phone-screen` en `index.html`, la lista `names` en `assets/js/site.js` y el orden de los `<article class="proj">`.
 - «Ver sitio» en todos menos Radar y el portal. **Radar y el portal son privados: nunca llevan enlace.**
 - SumaRitmo se llama ahora **ATuRitmo** (https://aturitmo.revelco.com.co). Sus capturas son `aturitmo-desktop` y `aturitmo-mobile`.
 - Ya no hay línea de «Próximamente».
+- El kit de Instagram (`instagram/`) todavía usa el mensaje anterior («Transformamos ideas en soluciones digitales»).
 - Kit de Instagram en `instagram/` (imágenes, textos y guía en su README). Usuario: @revelco.digital (ya creado y conectado a la página de Facebook «Revelco Digital»).
-- Al cambiar CSS o JS, sube la versión `?v=` en `index.html` (hoy `20261205-3` en site.js, `20261205-2` en i18n.js y `20261205` en CSS).
+- Al cambiar CSS o JS, sube la versión `?v=` en `index.html` (hoy `20261207` en site.js, i18n.js y CSS).
 
 ## Pendientes y opciones
 - ¿Dar crédito a Alejandro Acuña en la tarjeta de Radar? La app dice «Una iniciativa de Alejandro Acuña». El usuario aún no lo ha decidido.

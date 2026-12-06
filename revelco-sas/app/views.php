@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /** Piezas de vista compartidas: <head>, encabezado, pie, iconos e ilustraciones. */
 
-const RV_MARK = '<svg viewBox="0 0 100 100" aria-hidden="true" class="mark"><circle cx="69" cy="32" r="25" fill="#8a8a8a"/><circle cx="32" cy="68" r="25" fill="#8a8a8a"/><path d="M65 34 36 66" stroke="#e31e24" stroke-width="35" stroke-linecap="round"/><circle cx="32" cy="31" r="17.5" fill="#231f20" stroke="#8a8a8a" stroke-width="3"/><circle cx="69" cy="68" r="17.5" fill="#231f20" stroke="#8a8a8a" stroke-width="3"/></svg>';
+const RV_MARK = '<svg viewBox="216 216 830 830" aria-hidden="true" class="mark"><circle cx="448" cy="448" r="195" fill="#7E7E7E"/><circle cx="835" cy="433" r="205" fill="#7E7E7E"/><circle cx="428" cy="830" r="205" fill="#7E7E7E"/><path d="M625.3 451.4A163 163 0 1 1 804.0 629.8A188 188 0 0 0 625.0 808.7A163 163 0 1 1 445.7 630.2A188 188 0 0 0 625.3 451.4Z" fill="#FA0000"/><circle cx="819" cy="821" r="196" fill="#7E7E7E"/><circle cx="450" cy="452" r="169" fill="#000000"/><circle cx="815" cy="821" r="169" fill="#000000"/></svg>';
 
 function icon(string $name, string $class = 'ico'): string
 {
@@ -115,6 +115,7 @@ function page_head(array $meta): void
   <meta name="google-site-verification" content="<?= h(cfg('GSC_VERIFICATION')) ?>">
 <?php endif; ?>
   <link rel="icon" href="<?= h(url('favicon.svg')) ?>" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="<?= h(url('assets/img/brand/apple-touch-icon.png')) ?>">
   <link rel="preload" href="<?= h(url('assets/fonts/montserrat-latin.woff2')) ?>" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="<?= h(url('assets/fonts/roboto-latin.woff2')) ?>" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="<?= h(url('assets/css/site.css')) ?>?v=<?= RV_VERSION ?>">

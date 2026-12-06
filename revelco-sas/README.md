@@ -2,7 +2,7 @@
 
 Página corporativa de Revelco S.A.S. (Villavicencio, Meta): construcción e infraestructura, ingeniería y obras civiles, materiales pétreos (gravas y arenas con título minero) y gestión de proyectos. Incluye administrador de contenidos, formularios de contacto y de cotización de materiales, páginas de proyecto con galería y SEO técnico.
 
-Dirección visual: «Propuesta 2 · Industrial / Arquitectónica». Antracita, blanco, rojo corporativo y el gris del logotipo; Montserrat para títulos y Roboto para textos. El logotipo original (círculos rojo, negro y gris) se usa sin modificar.
+Dirección visual: «Propuesta 2 · Industrial / Arquitectónica». Antracita, blanco, rojo corporativo y el gris del logotipo; Montserrat para títulos y Roboto para textos. El logotipo (círculos negros con anillo gris unidos por un enlace rojo, desde el 6-dic-2026) se usa sin modificar; los archivos maestros están en `public/assets/img/brand/`.
 
 ## Diagnóstico de partida
 

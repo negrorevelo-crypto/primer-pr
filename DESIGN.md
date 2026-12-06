@@ -1132,7 +1132,7 @@ An industrial palette: anthracite at three depths, white and one light gray, two
 
 **The Anthracite Band Rule.** Anthracite is the panorama, not a card color: the hero, the strip that closes it, the materials band with its quote form, the empty state, the capacity box and the footer. Light ground (`corp-light`) carries the quick-access row and services; everything else is white.
 
-The Revelco symbol is used unaltered in its own colors (logo gray, `#e31e24`, near-black `#231f20`) beside the word "Revelco"; the near-black is the logo's, not a token of this world.
+The Revelco symbol (since 6-Dec-2026: two black circles ringed in gray, joined by a red link over gray circles) is used unaltered in its own colors (`#FA0000` red, `#000000` black, `#7E7E7E` gray) beside the word "Revelco"; those three are the logo's, not tokens of this world. Master files: `revelco-sas/public/assets/img/brand/` (SVG, 1024px transparent PNG, 180px phone icon). The gray rings keep the black circles readable on anthracite, so the mark needs no backing disc on dark bands.
 
 ### Typography
 

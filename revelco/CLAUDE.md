@@ -11,13 +11,14 @@
 
 ## Reglas de contenido
 - Bilingüe ES/EN. Cada texto nuevo lleva su `data-i18n` y su traducción en `i18n.js`.
-- Logo original de Revelco sin alterar, más la palabra DIGITAL. Colores: azul marino `#173b67` y azul del logo.
+- **Logo de Revelco Digital (desde el 6-dic-2026):** dos círculos azul marino `#002541` y una «S» celeste `#24bfda`, sobre círculos grises `#7c8387`, junto a «Revelco» y la palabra DIGITAL. Se usa sin alterar en todas las páginas y piezas. Archivos maestros en `public/assets/img/brand/` (SVG, PNG para fondo claro y oscuro, ícono para celular).
+- Colores del sitio: azul marino `#002541`; celeste del logo solo sobre azul marino; para textos se usa el celeste oscurecido (`#0e8eab` en títulos grandes, `#0a7690` en textos pequeños) porque el celeste puro no se lee sobre blanco.
 - **Nunca** mencionar herramientas, plataformas, hosting ni bases de datos usadas.
 - No inventar precios, número de clientes, testimonios ni videos.
 - Las capturas de proyectos van en `public/assets/img/work/` (1600×1000 WebP), cada una con su `.json` de origen.
 - Dirección de diseño: `.impeccable/surfaces/revelco.md` y la sección «Revelco Digital» de `DESIGN.md`.
 
-## Estado (5-dic-2026)
+## Estado (6-dic-2026)
 - **Orden de los proyectos, igual en el portátil de la portada y en «Conoce nuestros proyectos»:** Chelart Construction, Revelco S.A.S. (revelco.com.co), Akkos Arquitectura, Tinto o Miedo («En desarrollo»), Charlie & Co. (tienda en línea), ATuRitmo, Radar BMC–SECOP y Portal de entrenamiento bursátil. Para cambiarlo hay que tocar las imágenes de `.screen` y `.phone-screen` en `index.html`, la lista `names` en `assets/js/site.js` y el orden de los `<article class="proj">`.
 - «Ver sitio» en todos menos Radar y el portal. **Radar y el portal son privados: nunca llevan enlace.**
 - SumaRitmo se llama ahora **ATuRitmo** (https://aturitmo.revelco.com.co). Sus capturas son `aturitmo-desktop` y `aturitmo-mobile`.

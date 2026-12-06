@@ -9,7 +9,7 @@ related_targets: []
 
 Scope: public site of Revelco Digital, the digital-solutions division of Revelco S.A.S. (a Colombian construction and gravel/sand mining company). Mode: Persuade.
 
-Audience: businesses in the US and Latin America that need a website, an app, business software, BI or automation. Job: trust Revelco Digital to build it and start a conversation. Proof: real shipped projects (Chelart Construction, SumaRitmo, broker training portal); Charlie & Co, Tinto o Miedo and Akkos pending assets. Constraints: bilingual ES/EN; original Revelco symbol unaltered plus the word DIGITAL; never mention tools, platforms, hosting or databases used; no invented prices, client counts, testimonials or videos.
+Audience: businesses in the US and Latin America that need a website, an app, business software, BI or automation. Job: trust Revelco Digital to build it and start a conversation. Proof: real shipped projects (Chelart Construction, SumaRitmo, broker training portal); Charlie & Co, Tinto o Miedo and Akkos pending assets. Constraints: bilingual ES/EN; the Revelco Digital symbol (navy #002541, cyan #24bfda, gray #7c8387; master files in revelco/public/assets/img/brand/) unaltered plus the word DIGITAL; never mention tools, platforms, hosting or databases used; no invented prices, client counts, testimonials or videos.
 
 ## Direction contract
 

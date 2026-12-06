@@ -26,13 +26,15 @@ colors:
   ambar: "#855500"
   ambar-tinte: "#fbf1d9"
   escena: "#0f0e0b"
-  # Revelco Digital site (revelco/public): the original logo's navy and blue, graphite, white and silver gray. Every key below prefixed studio- is scoped to that site.
-  studio-navy: "#173b67"
-  studio-navy-deep: "#102b4c"
-  studio-navy-2: "#1f4a7c"
-  studio-navy-3: "#2f5a8c"
-  studio-blue: "#168bd2"
-  studio-blue-ink: "#0f6fae"
+  # Revelco Digital site (revelco/public): the Revelco Digital logo's navy, cyan and gray (logo of 6-dic-2026), graphite, white and silver gray. Every key below prefixed studio- is scoped to that site.
+  studio-navy: "#002541"
+  studio-navy-deep: "#001a2f"
+  studio-navy-2: "#0a3556"
+  studio-navy-3: "#1a4669"
+  studio-cyan: "#24bfda"
+  studio-blue: "#0e8eab"
+  studio-blue-ink: "#0a7690"
+  studio-gray-logo: "#7c8387"
   studio-err: "#b3261e"
   studio-err-tint: "#fdecea"
   studio-graphite: "#1b1e23"
@@ -936,9 +938,10 @@ Motion is calm and single-purpose: the hero laptop and phone cross-fade through 
 A neutral, enterprise palette: graphite at three depths, white and three silver grays, two text grays, and one red used sparingly.
 
 #### Primary
-- **Revelco Navy** (`studio-navy`, from the original logo): the fill of every primary pill button ("Hablemos de tu proyecto", "Enviar mensaje"), the about band, step numerals and step rules, the inline text link, text selection and the Revelco wordmark.
+- **Revelco Navy** (`studio-navy`, from the Revelco Digital logo): the fill of every primary pill button ("Hablemos de tu proyecto", "Enviar mensaje"), the about band, step numerals and step rules, the inline text link, text selection and the Revelco wordmark.
 - **Deep Navy** (`studio-navy-deep`): primary button hover. **Navy 2 / Navy 3** (`studio-navy-2`, `studio-navy-3`): the backing pill and the hairlines inside the about band.
-- **Revelco Blue** (`studio-blue`, from the original logo): the emphasised phrase of the hero headline (large text only), the focus outline and the text caret. **Blue Ink** (`studio-blue-ink`): the DIGITAL label under the wordmark.
+- **Logo Cyan** (`studio-cyan`, `#24bfda`): exactly the logo's cyan; only on navy (the value icons in the about band) and inside the logo. It is 2.2:1 on white, so it never sets text on light surfaces.
+- **Revelco Blue** (`studio-blue`, the logo cyan deepened to 3.8:1): the emphasised phrase of the hero headline (large text only), the focus outline and the text caret. **Blue Ink** (`studio-blue-ink`, 5.2:1): the DIGITAL label under the wordmark.
 - **Error** (`studio-err` on `studio-err-tint`): an invalid field's border and background and the form's error message, nothing else.
 
 #### Neutral
@@ -953,11 +956,11 @@ A neutral, enterprise palette: graphite at three depths, white and three silver 
 - **On Dark / On Dark 2** (`studio-on-dark`, `studio-on-dark-2`): text on the navy band; headings on the band are pure white.
 
 #### Named Rules
-**The Logo Colors Rule.** The two colors of the original Revelco logo carry the brand: navy for actions, the one band, step numerals and links; blue only for the emphasised hero phrase and for focus and caret. Blue never sets small text on white (3.4:1). Headings, icons, device frames, selected chips and carousel dots stay graphite. Red appears only as an error signal.
+**The Logo Colors Rule.** The Revelco Digital logo's navy and cyan carry the brand: navy for actions, the one band, step numerals and links; cyan (deepened as `studio-blue`) only for the emphasised hero phrase and for focus and caret, and the pure logo cyan only on navy. Blue never sets small text on white. Headings, icons, device frames, selected chips and carousel dots stay graphite. Red appears only as an error signal.
 
 **The One Band Rule.** Navy fills one full-width band per page, the Revelco backing section. Everywhere else graphite is type, frames and selected state on white or silver.
 
-The Revelco symbol is used unaltered in its own colors (grey, red `#e31e24`, near-black) beside the word "Revelco" over a spaced "DIGITAL"; those colors are the logo's, not tokens of this world.
+The Revelco Digital symbol (6-dic-2026): two navy circles `#002541` and a cyan S-shaped link `#24bfda` joining the other two, each over a gray `#7c8387` circle. It is used unaltered beside the word "Revelco" over a spaced "DIGITAL". Master files: `revelco/public/assets/img/brand/` (`revelco-digital-marca.svg` and `.png`, `revelco-digital-logo.png`, `revelco-digital-logo-blanco.png` for dark backgrounds, `apple-touch-icon.png`). On navy the symbol sits on a small white disc so its navy circles stay visible.
 
 ### Typography
 

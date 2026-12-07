@@ -21,7 +21,8 @@ MariaDB con base `charlie` (usuario `charlie`), `conexion.php` local apuntando a
 ## Diseño
 - Crema `#f8efe4`, tinta `#1e1a15`, rojo `#a63826`; en Navidad, pino `#1f4634` y dorado `#d8b04c`. Tipos: Playfair Display y DM Sans (archivos en `fonts/`).
 - Portada de Navidad según el mockup del 7-dic-2026: «Una Navidad para compartir.», franja verde con estrellas, sección «La mesa merece algo especial.» con tarjetas que llevan a cada producto.
-- Foto de la portada de Navidad: `Images/navidad-set-regalo-hero.webp` (1254 px) y `-760.webp` para pantallas pequeñas. Es foto de estudio con fondo blanco (enviada el 7-dic-2026, blancos llevados a 255): se muestra completa (`contain`) y con `mix-blend-mode: multiply` para que el blanco tome el crema del hero. Si se cambia, usar también fondo blanco parejo.
+- Foto de la portada de Navidad: `Images/navidad-set-mesa-hero.webp` (1254 px) y `-760.webp` para pantallas pequeñas (set sobre mesa navideña, enviada el 7-dic-2026). Se recorta con `cover` y se desvanece hacia el crema del texto (`::before`).
+- Fotos de las secciones (desayuno, Charlie Churry, Charlie Mignon): bordes desvanecidos con `mask-image` (`--fx`/`--fy` en `.feature-media img`), sin esquinas cuadradas.
 
 ## Pendientes
 - Precio del set de regalo y del queso de cabeza (precio por gramo y pesos).

@@ -220,6 +220,18 @@ p { margin: 0; }
 /* Secciones de producto */
 .feature { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(32px, 6vw, 88px); max-width: var(--wrap); margin: 0 auto; padding: clamp(56px, 7vw, 96px) var(--gutter); }
 .feature-media img { width: 100%; border-radius: 2px; }
+/* Fotos de las secciones: bordes desvanecidos hacia el fondo, como el hero (7-dic-2026). */
+.feature-media img {
+  border-radius: 0;
+  --fx: 24%; --fy: 20%;
+  --fade-h: linear-gradient(to right, transparent 0, rgba(0,0,0,.25) calc(var(--fx) * .35), rgba(0,0,0,.7) calc(var(--fx) * .7), #000 var(--fx), #000 calc(100% - var(--fx)), rgba(0,0,0,.7) calc(100% - var(--fx) * .7), rgba(0,0,0,.25) calc(100% - var(--fx) * .35), transparent 100%);
+  --fade-v: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.25) calc(var(--fy) * .35), rgba(0,0,0,.7) calc(var(--fy) * .7), #000 var(--fy), #000 calc(100% - var(--fy)), rgba(0,0,0,.7) calc(100% - var(--fy) * .7), rgba(0,0,0,.25) calc(100% - var(--fy) * .35), transparent 100%);
+  -webkit-mask-image: var(--fade-h), var(--fade-v);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--fade-h), var(--fade-v);
+  mask-composite: intersect;
+}
+.feature-mignon .feature-media img { --fx: 30%; --fy: 16%; }
 .feature-copy h2 { font-size: clamp(2.25rem, 4vw, 3.25rem); }
 .feature-copy h2 em { display: block; }
 .feature-copy p { max-width: 38ch; margin: 22px 0 32px; color: var(--ink-2); font-size: 1.25rem; }
@@ -363,10 +375,9 @@ html.es-navidad .nav-order .cart-count { background: var(--red); color: #fff; }
 
 /* Portada de Navidad: misma composición del mockup */
 .hero-navidad { background: linear-gradient(90deg, #f7ede1 0%, #f1e2cf 100%); }
-.hero-navidad .hero-media { background: radial-gradient(ellipse 55% 50% at 50% 52%, rgba(255, 250, 242, .75) 0%, rgba(255, 250, 242, 0) 70%); }
-/* Foto de estudio con fondo blanco: multiply hace que el blanco tome el color crema del hero. */
-.hero-navidad .hero-media img { inset: 5% 4% 3%; width: 92%; height: 92%; object-fit: contain; object-position: 50% 100%; mix-blend-mode: multiply; }
-.hero-navidad .hero-media::before { display: none; }
+.hero-navidad .hero-media img { object-position: 50% 22%; }
+/* La foto se desvanece hacia el crema del texto, como las fotos de las secciones. */
+.hero-navidad .hero-media::before { width: 26%; background: linear-gradient(90deg, #f3e6d5 0%, rgba(243, 230, 213, .7) 35%, rgba(243, 230, 213, 0) 100%); }
 .hero-navidad h1 em { color: var(--red); }
 @media (min-width: 961px) { .hero-navidad h1 { font-size: clamp(3.25rem, 5.2vw, 5.25rem); } }
 
@@ -404,6 +415,7 @@ html.es-navidad .nav-order .cart-count { background: var(--red); color: #fff; }
 }
 @media (max-width: 960px) {
   .hero-navidad .hero-media { aspect-ratio: 1 / 1; max-height: 560px; }
+  .hero-navidad .hero-media::before { display: block; inset: 0 0 auto 0; width: auto; height: 16%; background: linear-gradient(180deg, #f3e6d5, rgba(243, 230, 213, 0)); }
   .nav-promo { margin-top: 18px; }
   html.es-navidad .nav-order { margin-top: 10px; justify-content: center; }
   html.es-navidad .nav-order-label { position: static; width: auto; height: auto; clip: auto; overflow: visible; }

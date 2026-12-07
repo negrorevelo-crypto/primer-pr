@@ -16,10 +16,11 @@ Este repositorio reúne varios proyectos independientes, cada uno en su carpeta.
 | Chelart Construction | `chelart/` (+ `dev/`, `docker-compose.yml`) | `chelart/CLAUDE.md` |
 | ATuRitmo (antes SumaRitmo) | `aturitmo/` | `aturitmo/CLAUDE.md` |
 | Portal de entrenamiento de corredores | `portal/` | `portal/CLAUDE.md` |
+| Charlie & Co. (charlieandco.revelco.com.co) | `charlieandco/` | `charlieandco/CLAUDE.md` |
 | Calibrador de pantalla | `calibrador/` | `calibrador/CLAUDE.md` |
 | Xperia Z4 a Android 12 | `XPERIA_Z4_ANDROID12/` | `XPERIA_Z4_ANDROID12/CLAUDE.md` |
 
-Proyectos publicados que **no** están en este repositorio: Akkos Arquitectura (akkos.revelco.com.co), Charlie & Co. (charlieandco.revelco.com.co) y Radar BMC–SECOP (radar.revelco.com.co).
+Proyectos publicados que **no** están en este repositorio: Akkos Arquitectura (akkos.revelco.com.co) y Radar BMC–SECOP (radar.revelco.com.co).
 
 ## Ramas y GitHub
 

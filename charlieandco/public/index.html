@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1e1a15">
+  <meta name="description" content="Mermeladas, salsas y caldos Charlie & Co. Sabor con carácter, hecho para compartir. Haz tu pedido y te lo llevamos.">
+  <title>Charlie & Co. · Sabor con carácter</title>
+  <link rel="icon" href="Images/favicon.png" type="image/png">
+  <link rel="preload" href="fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Navidad hasta el 6 de enero (hora de Colombia). La tienda lo confirma con el servidor al cargar el catálogo.
+    (function () { var hoy = new Date(Date.now() - 5 * 36e5).toISOString().slice(0, 10); if (hoy <= '2027-01-06') document.documentElement.classList.add('es-navidad'); })();
+  </script>
+  <link rel="stylesheet" href="styles.css?v=20261207">
+  <script src="app.js?v=20261207" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <div class="topbar"><p class="sin-navidad">Sabor con carácter <span aria-hidden="true">·</span> Hecho para compartir</p><p class="solo-navidad">Navidad se sirve en la mesa</p></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#contenido" aria-label="Charlie & Co., inicio">
+        <img src="Images/charliandcologosmall.png" alt="" width="56" height="56">
+        <span class="wordmark">Charlie <em>&amp;</em> Co.</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+        <div class="nav-products">
+          <button class="nav-link nav-products-toggle" type="button" aria-expanded="false" aria-controls="nav-products-menu">Productos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <ul class="nav-products-menu" id="nav-products-menu">
+            <li><a href="#productos" data-category-link="Todos">Todos los productos</a></li>
+            <li class="solo-navidad"><a href="#productos" data-category-link="Navideño Gourmet">Navideño Gourmet</a></li>
+            <li><a href="#productos" data-category-link="Mermeladas">Mermeladas</a></li>
+            <li><a href="#productos" data-category-link="Charlie Churry">Charlie Churry</a></li>
+            <li><a href="#productos" data-category-link="Salsas">Salsas</a></li>
+            <li><a href="#productos" data-category-link="Caldos">Caldos</a></li>
+            <li><a href="#productos" data-category-link="Zumos">Zumo de limón</a></li>
+          </ul>
+        </div>
+        <a class="nav-link" href="#la-casa">La casa</a>
+        <a class="nav-link" href="#como-pedir">Cómo pedir</a>
+        <a class="button button-red nav-promo solo-navidad" href="#navidad">Ver promociones</a>
+        <a class="button button-red nav-order" href="#pedido"><span class="nav-order-text">Haz tu pedido</span><svg class="nav-order-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="nav-order-label">Tu pedido</span> <span class="cart-count" aria-label="0 productos" hidden>0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero hero-navidad solo-navidad" aria-labelledby="navidad-title">
+      <div class="hero-copy">
+        <p class="hero-kicker">Edición de Navidad</p>
+        <h1 id="navidad-title">Una Navidad<br><em>para compartir.</em></h1>
+        <p class="hero-text">Jamones y costillas gourmet para tu cena, y un set de mermeladas y Charlie Churry para regalar.</p>
+        <a class="button button-dark" href="#navidad">Descubre las promociones</a>
+      </div>
+      <figure class="hero-media">
+        <img src="Images/navidad-set-mesa.webp" alt="Set de regalo de mermeladas Charlie &amp; Co. y Charlie Churry con moño rojo, junto a velas y ramas de pino" width="1188" height="842" fetchpriority="high">
+      </figure>
+    </section>
+
+    <div class="band band-navidad solo-navidad" role="presentation">
+      <p><svg class="estrella" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/></svg><span>Sabores para compartir</span><i aria-hidden="true">·</i><span>Regalos con carácter</span><i aria-hidden="true">·</i><span>Charlie &amp; Co.</span><svg class="estrella" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/></svg></p>
+    </div>
+
+    <section class="navidad solo-navidad" id="navidad" aria-labelledby="navidad-ofertas" hidden>
+      <h2 class="section-title" id="navidad-ofertas">La mesa merece algo especial.</h2>
+      <div class="navidad-grid" id="navidad-grid"></div>
+    </section>
+
+    <section class="hero sin-navidad" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="hero-kicker">Una marca para abrir en la mesa</p>
+        <h1 id="hero-title">Un sabor.<br><em>Y que se note.</em></h1>
+        <p class="hero-text">Mermeladas, salsas y caldos para quienes disfrutan comer rico.</p>
+        <a class="button button-dark" href="#productos">Descubrir productos</a>
+      </div>
+      <figure class="hero-media">
+        <img src="Images/hero-churry-mesa.webp" alt="Frasco de Charlie Churry en la mesa, con un platico de salsa, pan tostado y un mantel de cocina" width="1304" height="948" fetchpriority="high">
+        <span class="seal" aria-hidden="true"><span>Hecho<br>para<br>compartir</span><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg></span>
+      </figure>
+    </section>
+
+    <div class="band sin-navidad" role="presentation">
+      <p><span>Sabor con carácter</span><i aria-hidden="true">·</i><span>Hecho para compartir</span><i aria-hidden="true">·</i><span>Que se note en la mesa</span></p>
+    </div>
+
+    <section class="shop" id="productos" aria-labelledby="shop-title">
+      <h2 class="section-title" id="shop-title">Pequeños frascos. <em>Grandes planes.</em></h2>
+      <p class="section-lead">Elige tus favoritos y el tamaño que quieras. Arma tu pedido y te lo llevamos.</p>
+      <div class="filter-row" id="category-filters" role="group" aria-label="Filtrar productos" hidden></div>
+      <p class="shop-count" id="shop-count" aria-live="polite"></p>
+      <p class="catalog-status" id="catalog-status" role="status" aria-live="polite">Cargando productos…</p>
+      <div class="product-grid" id="product-grid"></div>
+    </section>
+
+    <section class="feature feature-jam" id="mermeladas" aria-labelledby="jam-title">
+      <figure class="feature-media"><img src="Images/desayuno-mermeladas.webp" alt="Mermeladas Charlie &amp; Co. de fresa y mora en una mesa de desayuno con tostadas y huevos" loading="lazy" width="1400" height="933"></figure>
+      <div class="feature-copy">
+        <h2 id="jam-title">La tostada no tiene que <em>portarse bien.</em></h2>
+        <p>Fresa, mora y maracuyá, con fruta de verdad. Una cucharada y el desayuno se alarga un rato más.</p>
+        <a class="button button-dark" href="#productos" data-category-link="Mermeladas">Ver mermeladas</a>
+      </div>
+    </section>
+
+    <section class="feature feature-dark" id="churry" aria-labelledby="churry-title">
+      <div class="feature-copy">
+        <h2 id="churry-title">Charlie Churry. <em>Lleva el fuego a tu mesa.</em></h2>
+        <p>El chimichurri de la casa, tradicional o picante. Un poco de carácter cambia todo el asado.</p>
+        <a class="button button-cream" href="#productos" data-category-link="Charlie Churry">Ver Charlie Churry</a>
+      </div>
+      <figure class="feature-media"><img src="Images/charlie-churry-asado.webp" alt="Charlie Churry en una mesa de asado con mazorcas, carnes y ensalada" loading="lazy" width="960" height="626"></figure>
+    </section>
+
+    <section class="feature feature-mignon" id="mignon" aria-labelledby="mignon-title">
+      <figure class="feature-media"><img src="Images/filet-mignon.webp" alt="Filet mignon cubierto con la salsa cremosa de champiñones Charlie Mignon" loading="lazy" width="900" height="1273"></figure>
+      <div class="feature-copy">
+        <h2 id="mignon-title">Charlie Mignon. <em>Listo para servir.</em></h2>
+        <p>Salsa cremosa con champiñones para carnes, pastas y vegetales. Caliéntala suavemente, sin dejarla hervir, y sírvela a tu manera.</p>
+        <a class="button button-dark" href="#productos" data-category-link="Salsas">Ver salsas</a>
+      </div>
+    </section>
+
+    <section class="house" id="la-casa" aria-labelledby="house-title">
+      <img class="house-logo" src="Images/charliandcologosmall.png" alt="" width="120" height="120" loading="lazy">
+      <h2 id="house-title">No hacemos <em>comida de fondo.</em></h2>
+      <p>Charlie &amp; Co. es una marca colombiana creada para quienes disfrutan el sabor, la conversación y ese momento en que alguien pregunta: «¿qué le pusiste?». Productos para abrir, poner al centro y dejar que la mesa haga lo suyo.</p>
+      <a class="text-link" href="https://www.instagram.com/charliechurry/" target="_blank" rel="noopener noreferrer">Síguenos en Instagram</a>
+    </section>
+
+    <section class="order" id="pedido" aria-labelledby="order-title">
+      <div class="order-lead" id="como-pedir">
+        <h2 class="section-title" id="order-title">Tu mesa empieza <em>aquí.</em></h2>
+        <ol class="steps">
+          <li><b>Elige tus productos</b><span>Agrégalos desde la tienda, con el tamaño que prefieras.</span></li>
+          <li><b>Cuéntanos dónde los llevamos</b><span>Tu nombre, tu WhatsApp y la dirección de entrega.</span></li>
+          <li><b>Confirmamos por WhatsApp</b><span>Te decimos el valor del domicilio según tu zona antes de cerrar el pedido.</span></li>
+        </ol>
+      </div>
+      <div class="order-card">
+        <div class="order-head"><h3>Tu pedido</h3><span class="item-count" id="cart-items-label">0 productos</span></div>
+        <div class="cart-items" id="cart-items"><p class="cart-empty">Todavía no has agregado productos.</p></div>
+        <dl class="order-summary">
+          <div><dt>Subtotal</dt><dd id="cart-total">$0</dd></div>
+          <div><dt>Domicilio</dt><dd>Por confirmar</dd></div>
+        </dl>
+        <form class="order-form" id="order-form" action="guardar-pedido.php" method="post">
+          <input type="hidden" name="csrf_token" id="csrf-token" value="">
+          <h3>¿A quién le llevamos?</h3>
+          <label for="customer-name">Nombre completo</label>
+          <input id="customer-name" name="nombre" type="text" autocomplete="name" maxlength="100" required>
+          <div class="form-row">
+            <div><label for="customer-phone">WhatsApp</label><input id="customer-phone" name="telefono" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="Ej. 316 702 9243" required></div>
+            <div><label for="customer-zone">Barrio o municipio</label><input id="customer-zone" name="zona" type="text" autocomplete="address-level2" maxlength="100" required></div>
+          </div>
+          <label for="customer-address">Dirección de entrega</label>
+          <input id="customer-address" name="direccion" type="text" autocomplete="street-address" maxlength="180" placeholder="Calle, carrera, número" required>
+          <label for="delivery-notes">Indicaciones para llegar <span class="optional">(opcional)</span></label>
+          <input id="delivery-notes" name="indicaciones" type="text" maxlength="160" placeholder="Apartamento, portería o referencia">
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+          <button class="button button-red submit-order" id="submit-order" type="submit" disabled>Enviar pedido</button>
+          <p class="form-note">Al enviarlo registramos tu pedido y abrimos WhatsApp para confirmar el domicilio y la entrega.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contacto">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="Images/logo-negativo.png" alt="" width="72" height="72" loading="lazy">
+        <div><p class="wordmark">Charlie <em>&amp;</em> Co.</p><p>Comer rico también es una forma de quererse.</p></div>
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://wa.me/573167029243" target="_blank" rel="noopener noreferrer">WhatsApp · 316 702 9243</a></li>
+        <li><a href="mailto:pedidos@charlieandco.revelco.com.co">pedidos@charlieandco.revelco.com.co</a></li>
+        <li><a href="https://www.instagram.com/charliechurry/" target="_blank" rel="noopener noreferrer">Instagram · @charliechurry</a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Charlie &amp; Co. · Colombia</span>
+      <span>Sitio desarrollado por <a href="https://digital.revelco.com.co/" target="_blank" rel="noopener">Revelco Digital</a></span>
+    </div>
+  </footer>
+</body>
+</html>

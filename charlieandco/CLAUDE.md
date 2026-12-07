@@ -1,0 +1,29 @@
+# Charlie & Co. · ficha del proyecto
+
+**Qué es:** tienda en línea de Charlie & Co. (mermeladas, Charlie Churry, salsas, caldos, zumos y, desde dic-2026, productos gourmet de Navidad). El cliente arma su pedido, el sitio lo guarda, avisa por correo y abre WhatsApp para confirmar.
+**Dirección:** https://charlieandco.revelco.com.co · **Document root:** la carpeta del dominio (equivale a `charlieandco/public`). Los zips llevan `index.html`, `admin/...` en su raíz.
+
+## Técnica
+- HTML estático (`index.html`, `styles.css`, `app.js`) que pide el catálogo a `cargar-productos.php` (JSON). Pedidos en `guardar-pedido.php`.
+- PHP + MySQL por PDO. `catalogo-lib.php` es la librería común: agrega solas las columnas nuevas a `productos` (categoria, descripcion, tipo_precio, precio_gramo, peso_gramos, activo, vendido, orden) y crea la tabla `ajustes`.
+- **Productos por peso:** cada paquete es una fila con su peso. Precio = precio por gramo × gramos, redondeado según `ajustes.redondeo` (100 = a la centena). Al venderse se marca `vendido=1` y sale de la tienda (transacción con `FOR UPDATE`).
+- **Temporada:** `ajustes.navidad_hasta` (2027-01-06). Hasta esa fecha se ve la portada de Navidad (`.solo-navidad`) y la categoría «Navideño Gourmet»; después la categoría se muestra como «Gourmet» y vuelve la portada normal (`.sin-navidad`).
+- **Administración:** `/admin/` (un solo `admin/index.php` + `admin.css` + `admin.js`). Usuario y clave; la clave inicial sale de `config-admin.php` y el primer ingreso obliga a cambiarla (queda en `ajustes`). Bloqueo tras 6 intentos en 15 min. Las fotos subidas se pasan a WebP (máx. 1200 px) en `uploads/`.
+- `admin-productos.php` y `admin-pedidos.php` (viejos) solo redirigen a `/admin/`.
+- `web.config` oculta archivos internos (conexión, logs, pruebas, .txt, .bak).
+
+## Secretos (nunca a Git)
+`conexion.php`, `enviar-correo-smtp.php`, `config-admin.php`, `PHPMailer/`, `uploads/` (salvo `uploads/web/`). Ya están en `.gitignore`. El `config-admin.php` de entrega se arma aparte y va solo en el zip.
+
+## Prueba local
+MariaDB con base `charlie` (usuario `charlie`), `conexion.php` local apuntando a ella, y `php -S 127.0.0.1:8400` desde `charlieandco/public`. Datos de ejemplo del catálogo en `dev/productos.json`.
+
+## Diseño
+- Crema `#f8efe4`, tinta `#1e1a15`, rojo `#a63826`; en Navidad, pino `#1f4634` y dorado `#d8b04c`. Tipos: Playfair Display y DM Sans (archivos en `fonts/`).
+- Portada de Navidad según el mockup del 7-dic-2026: «Una Navidad para compartir.», franja verde con estrellas, sección «La mesa merece algo especial.» con tarjetas que llevan a cada producto.
+- La foto de la portada (`Images/navidad-set-mesa.webp`) es un recorte ampliado del mockup: cambiarla por una foto real cuando exista.
+
+## Pendientes
+- Precio del set de regalo y del queso de cabeza (precio por gramo y pesos).
+- Borrar del servidor archivos viejos de prueba (ver README).
+- Opcional: asistente con IA para pedidos (necesita clave de un servicio de IA y WhatsApp Business).

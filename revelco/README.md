@@ -34,4 +34,3 @@ Las capturas de `public/assets/img/work/` se tomaron del código real de este re
 - **Charlie & Co** y **Tinto o Miedo**: 1 captura de escritorio (1600×1000) y 1 de celular (600×1300) de cada uno, más una línea de qué es, para quién y dónde.
 - **Portal de corredores**: una captura del simulador en plena rueda (ahora se muestran el calibrador y el inicio de sesión).
 - **Chelart en el dominio final** (`chelart.com`) cuando esté en línea, para que la captura muestre la versión publicada.
-- **Imagen para redes** `public/assets/img/og-revelco.jpg` (1200×630) para cuando se comparta el enlace.

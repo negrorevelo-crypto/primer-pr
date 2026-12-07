@@ -160,6 +160,7 @@ h2 { font-size: clamp(32px, 3.6vw, 46px); line-height: 1.08; font-weight: 800; l
 .shot .badge { position: absolute; top: 20px; right: 20px; padding: 6px 10px; border-radius: 999px; background: #fff; color: var(--navy); font: 700 12px/1 var(--f-head); letter-spacing: .04em; text-transform: uppercase; box-shadow: 0 4px 14px -6px rgb(0 0 0 / 45%); }
 .kind { margin-top: 4px; font: 500 14px/1.4 var(--f-head); color: var(--text-2); }
 .proj p:not(.kind) { margin-top: 10px; color: var(--text-2); font-size: 16px; }
+.proj p.credit { margin-top: 8px; font-size: 14px; font-style: italic; color: var(--text-2); }
 .dots { grid-column: 2; display: flex; gap: 8px; justify-content: center; margin-top: 18px; }
 .dots i { width: 8px; height: 8px; border-radius: 999px; background: var(--silver-3); transition: width .3s var(--ease), background-color .3s; }
 .dots i.on { width: 24px; background: var(--graphite); }

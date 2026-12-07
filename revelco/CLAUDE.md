@@ -31,13 +31,17 @@
 ## Estado (7-dic-2026)
 - **Orden de los proyectos, igual en el portátil de la portada y en «Conoce nuestros proyectos»:** Chelart Construction, Revelco S.A.S. (revelco.com.co), Akkos Arquitectura, Tinto o Miedo («En desarrollo»), Charlie & Co. (tienda en línea), ATuRitmo, Radar BMC–SECOP y Portal de entrenamiento bursátil. Para cambiarlo hay que tocar las imágenes de `.screen` y `.phone-screen` en `index.html`, la lista `names` en `assets/js/site.js` y el orden de los `<article class="proj">`.
 - «Ver sitio» en todos menos Radar y el portal. **Radar y el portal son privados: nunca llevan enlace.**
+- Radar lleva el crédito «Una iniciativa de Alejandro Acuña» (aprobado el 7-dic-2026), también en Instagram.
+- Charlie & Co.: capturas de la edición de Navidad (7-dic-2026), tomadas del código de `charlieandco/`. **Cambiarlas después del 6-ene-2027.**
+- Imagen para compartir el enlace: `public/assets/img/og-revelco-ia.jpg` (1200×630, logo azul y mensaje central).
 - SumaRitmo se llama ahora **ATuRitmo** (https://aturitmo.revelco.com.co). Sus capturas son `aturitmo-desktop` y `aturitmo-mobile`.
 - Ya no hay línea de «Próximamente».
-- El kit de Instagram (`instagram/`) todavía usa el mensaje anterior («Transformamos ideas en soluciones digitales»).
-- Kit de Instagram en `instagram/` (imágenes, textos y guía en su README). Usuario: @revelco.digital (ya creado y conectado a la página de Facebook «Revelco Digital»).
-- Al cambiar CSS o JS, sube la versión `?v=` en `index.html` (hoy `20261207` en site.js, i18n.js y CSS).
+- **Instagram** (@revelco.digital, conectado a la página de Facebook «Revelco Digital»):
+  - Kit actual: `instagram/kit-ia/` (7-dic-2026), con el enfoque de IA: 9 publicaciones, destacadas, textos, perfil nuevo («Revelco | IA para empresas») y **`PLAN.md`** con el calendario semanal (martes carrusel, jueves imagen, sábado conversar), pilares, respuestas a mensajes y revisión mensual. Palabras clave de mensaje directo: **IA** y **DIAGNÓSTICO**.
+  - Para hacer las piezas de una semana: agregar frames en `instagram/kit-ia/fuente/generar.py` (reutiliza marca y estilos de `instagram/fuente/generar.py`) y renderizar con `render.js`.
+  - El kit anterior (`instagram/` raíz, «Transformamos ideas…») se dejó tal cual; sus publicaciones siguen en la cuenta.
+- Al cambiar CSS o JS, sube la versión `?v=` en `index.html` (hoy `20261207b` en site.js, i18n.js y CSS).
 
 ## Pendientes y opciones
-- ¿Dar crédito a Alejandro Acuña en la tarjeta de Radar? La app dice «Una iniciativa de Alejandro Acuña». El usuario aún no lo ha decidido.
 - Portal: falta una captura del simulador en plena rueda.
 - Chelart: tomar una captura nueva cuando esté en su dominio final.

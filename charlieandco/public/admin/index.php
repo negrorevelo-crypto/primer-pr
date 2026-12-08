@@ -70,6 +70,26 @@ function texto_post(string $clave, int $max): string
     return mb_substr($valor, 0, $max, 'UTF-8');
 }
 
+/** Como texto_post, pero respeta los saltos de línea (una línea por grupo de ingredientes). */
+function texto_lineas_post(string $clave, int $max): string
+{
+    $lineas = preg_split('/\R/u', (string)($_POST[$clave] ?? '')) ?: [];
+    $lineas = array_filter(array_map(static fn($l) => trim(preg_replace('/[ \t]+/u', ' ', $l) ?? ''), $lineas), static fn($l) => $l !== '');
+    return mb_substr(implode("\n", $lineas), 0, $max, 'UTF-8');
+}
+
+/** Datos listos para cargar un producto nuevo desde «Piezas por peso» (?ver=piezas&plantilla=...). */
+const PLANTILLAS_PIEZAS = [
+    'queso' => [
+        'nombre' => 'Queso de cabeza artesanal',
+        'precio_gramo' => 500,
+        'orden' => 4,
+        'imagen' => '/' . IMAGENES_NAVIDAD . '/queso-cabeza-artesanal-charlie-co.webp',
+        'descripcion' => 'Para la mesa de Navidad. Queso de cabeza artesanal de cerdo criollo criado en pastoreo, curado con especias y finas hierbas; el precio depende del peso de cada paquete.',
+        'ingredientes' => "Proteína: cabeza de cerdo de raza criolla (casco de mula), criado en pastoreo (no estabulado).\nCurado: especias naturales (pimienta en grano, nuez moscada y semillas de comino), finas hierbas (tomillo, laurel, romero y orégano), sal marina y azúcar morena.",
+    ],
+];
+
 /** Lista de pesos escrita a mano: «305, 369» o uno por línea; acepta «1.250» y «1250 g». */
 function leer_pesos(string $texto): array
 {
@@ -350,14 +370,21 @@ if ($metodoPost) {
                     }
                 }
                 $datos = [
-                    $nombre, $precio, imagen_elegida($actual['imagen'] ?? ''), categoria_post(), texto_post('descripcion', 400),
+                    $nombre, $precio, imagen_elegida($actual['imagen'] ?? ''), categoria_post(), texto_post('descripcion', 400), texto_lineas_post('ingredientes', 1000),
                     $tipo, $precioGramo, $peso, isset($_POST['activo']) ? 1 : 0, isset($_POST['vendido']) ? 1 : 0, (int)($_POST['orden'] ?? 0),
                 ];
                 if ($actual) {
-                    $pdo->prepare('UPDATE productos SET nombre=?, precio=?, imagen=?, categoria=?, descripcion=?, tipo_precio=?, precio_gramo=?, peso_gramos=?, activo=?, vendido=?, orden=? WHERE id=?')->execute([...$datos, $id]);
-                    aviso('Producto actualizado.');
+                    $pdo->prepare('UPDATE productos SET nombre=?, precio=?, imagen=?, categoria=?, descripcion=?, ingredientes=?, tipo_precio=?, precio_gramo=?, peso_gramos=?, activo=?, vendido=?, orden=? WHERE id=?')->execute([...$datos, $id]);
+                    // En los productos por peso, foto, categoría, descripción e ingredientes valen para todas las piezas del mismo nombre.
+                    $hermanas = 0;
+                    if ($tipo === 'peso' && ($actual['tipo_precio'] ?? '') === 'peso') {
+                        $grupo = $pdo->prepare("UPDATE productos SET nombre=?, imagen=?, categoria=?, descripcion=?, ingredientes=? WHERE tipo_precio='peso' AND nombre=? AND id<>?");
+                        $grupo->execute([$nombre, $datos[2], $datos[3], $datos[4], $datos[5], $actual['nombre'], $id]);
+                        $hermanas = $grupo->rowCount();
+                    }
+                    aviso($hermanas > 0 ? 'Producto actualizado, también en sus otras ' . $hermanas . ' piezas.' : 'Producto actualizado.');
                 } else {
-                    $pdo->prepare('INSERT INTO productos (nombre, precio, imagen, categoria, descripcion, tipo_precio, precio_gramo, peso_gramos, activo, vendido, orden) VALUES (?,?,?,?,?,?,?,?,?,?,?)')->execute($datos);
+                    $pdo->prepare('INSERT INTO productos (nombre, precio, imagen, categoria, descripcion, ingredientes, tipo_precio, precio_gramo, peso_gramos, activo, vendido, orden) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)')->execute($datos);
                     aviso('Producto creado.');
                 }
                 ir('productos');
@@ -370,9 +397,9 @@ if ($metodoPost) {
                     throw new RuntimeException('Escribe el nombre y el precio por gramo.');
                 }
                 $imagen = imagen_elegida('');
-                $insertar = $pdo->prepare("INSERT INTO productos (nombre, precio, imagen, categoria, descripcion, tipo_precio, precio_gramo, peso_gramos, activo, vendido, orden) VALUES (?,?,?,?,?,'peso',?,?,?,0,?)");
+                $insertar = $pdo->prepare("INSERT INTO productos (nombre, precio, imagen, categoria, descripcion, ingredientes, tipo_precio, precio_gramo, peso_gramos, activo, vendido, orden) VALUES (?,?,?,?,?,?,'peso',?,?,?,0,?)");
                 foreach ($pesos as $peso) {
-                    $insertar->execute([$nombre, ch_precio_pieza($precioGramo, $peso, $redondeo), $imagen, categoria_post(), texto_post('descripcion', 400), $precioGramo, $peso, isset($_POST['activo']) ? 1 : 0, (int)($_POST['orden'] ?? 0)]);
+                    $insertar->execute([$nombre, ch_precio_pieza($precioGramo, $peso, $redondeo), $imagen, categoria_post(), texto_post('descripcion', 400), texto_lineas_post('ingredientes', 1000) ?: null, $precioGramo, $peso, isset($_POST['activo']) ? 1 : 0, (int)($_POST['orden'] ?? 0)]);
                 }
                 aviso(count($pesos) === 1 ? 'Se agregó 1 pieza.' : 'Se agregaron ' . count($pesos) . ' piezas.');
                 ir('productos');
@@ -519,6 +546,14 @@ function selector_categoria(PDO $pdo, string $actual): void
     <?php
 }
 
+function campo_ingredientes(string $valor): void
+{
+    ?>
+    <label>Ingredientes <span class="suave">(opcional; se ven en la tienda al tocar «Ingredientes»)</span><textarea name="ingredientes" maxlength="1000" rows="4" placeholder="Proteína: …&#10;Curado: …"><?= h($valor) ?></textarea></label>
+    <p class="ayuda">Una línea por grupo. Lo que va antes de los dos puntos sale en negrita. Si lo dejas vacío, la tienda usa los ingredientes de siempre (mermeladas, salsas y caldos).</p>
+    <?php
+}
+
 function selector_imagen(?string $actual): void
 {
     ?>
@@ -567,7 +602,7 @@ if ($vista === 'clave'):
     <?php
 
 elseif ($vista === 'nuevo' || $vista === 'editar'):
-    $p = ['id' => 0, 'nombre' => '', 'precio' => '', 'imagen' => '', 'categoria' => 'Otros', 'descripcion' => '', 'tipo_precio' => 'fijo', 'precio_gramo' => '', 'peso_gramos' => '', 'activo' => 1, 'vendido' => 0, 'orden' => 0];
+    $p = ['id' => 0, 'nombre' => '', 'precio' => '', 'imagen' => '', 'categoria' => 'Otros', 'descripcion' => '', 'ingredientes' => '', 'tipo_precio' => 'fijo', 'precio_gramo' => '', 'peso_gramos' => '', 'activo' => 1, 'vendido' => 0, 'orden' => 0];
     if ($vista === 'editar') {
         $consulta = $pdo->prepare('SELECT * FROM productos WHERE id = ?');
         $consulta->execute([(int)($_GET['id'] ?? 0)]);
@@ -588,6 +623,8 @@ elseif ($vista === 'nuevo' || $vista === 'editar'):
       <p class="ayuda">En los productos de precio fijo, si el nombre termina en el tamaño (250cc, 1Lt) la tienda los agrupa y muestra los tamaños para escoger.</p>
       <?php selector_categoria($pdo, (string)$p['categoria']); ?>
       <label>Descripción corta <span class="suave">(opcional)</span><textarea name="descripcion" maxlength="400" rows="2"><?= h($p['descripcion']) ?></textarea></label>
+      <?php campo_ingredientes((string)($p['ingredientes'] ?? '')); ?>
+      <?php if ($porPeso): ?><p class="ayuda">Foto, categoría, descripción e ingredientes se cambian también en las demás piezas de «<?= h($p['nombre']) ?>».</p><?php endif; ?>
       <fieldset class="tipo">
         <legend>¿Cómo se cobra?</legend>
         <label class="opcion"><input type="radio" name="tipo_precio" value="fijo"<?= $porPeso ? '' : ' checked' ?> data-tipo> Precio fijo</label>
@@ -612,22 +649,24 @@ elseif ($vista === 'nuevo' || $vista === 'editar'):
     <?php
 
 elseif ($vista === 'piezas'):
+    $plantilla = PLANTILLAS_PIEZAS[(string)($_GET['plantilla'] ?? '')] ?? ['nombre' => '', 'precio_gramo' => '', 'orden' => 0, 'imagen' => '', 'descripcion' => '', 'ingredientes' => ''];
     ?>
     <p class="migas"><a href="?ver=productos">Productos</a> / Piezas por peso</p>
     <h1>Agregar piezas por peso</h1>
     <p class="suave">Para jamones, costillas, quesos y todo lo que se vende por peso. Cada peso es una pieza única: cuando alguien la compra, sale sola de la tienda.</p>
     <form method="post" enctype="multipart/form-data" class="tarjeta formulario" data-calculo data-redondeo="<?= h($ajustes['redondeo']) ?>">
       <?= campo_csrf() ?><input type="hidden" name="accion" value="piezas">
-      <label>Nombre del producto<input name="nombre" required maxlength="100" placeholder="Ej. Costilla ahumada" list="nombres-peso"></label>
+      <label>Nombre del producto<input name="nombre" required maxlength="100" placeholder="Ej. Costilla ahumada" list="nombres-peso" value="<?= h($plantilla['nombre']) ?>"></label>
       <datalist id="nombres-peso"><?php foreach ($pdo->query("SELECT DISTINCT nombre FROM productos WHERE tipo_precio = 'peso'") as $fila): ?><option value="<?= h($fila['nombre']) ?>"></option><?php endforeach; ?></datalist>
       <?php selector_categoria($pdo, (string)$ajustes['categoria_navidad']); ?>
-      <label>Descripción corta <span class="suave">(opcional)</span><textarea name="descripcion" maxlength="400" rows="2"></textarea></label>
-      <label>Precio por gramo<input name="precio_gramo" inputmode="decimal" required placeholder="Ej. 100" data-precio-gramo></label>
+      <label>Descripción corta <span class="suave">(opcional)</span><textarea name="descripcion" maxlength="400" rows="2"><?= h($plantilla['descripcion']) ?></textarea></label>
+      <?php campo_ingredientes($plantilla['ingredientes']); ?>
+      <label>Precio por gramo<input name="precio_gramo" inputmode="decimal" required placeholder="Ej. 100" data-precio-gramo value="<?= h((string)$plantilla['precio_gramo']) ?>"></label>
       <label>Pesos en gramos <span class="suave">(uno por línea o separados por comas)</span><textarea name="pesos" rows="5" required placeholder="305&#10;369&#10;332&#10;384" data-pesos></textarea></label>
       <div class="vista-previa" data-vista-previa hidden><p class="suave">Así quedarán los precios:</p><table><thead><tr><th>Peso</th><th>Precio</th></tr></thead><tbody></tbody></table></div>
-      <?php selector_imagen(''); ?>
+      <?php selector_imagen($plantilla['imagen']); ?>
       <div class="dos">
-        <label>Orden en la tienda<input name="orden" type="number" value="0" min="-999" max="999"></label>
+        <label>Orden en la tienda<input name="orden" type="number" value="<?= (int)$plantilla['orden'] ?>" min="-999" max="999"></label>
         <div class="checks"><label class="opcion"><input type="checkbox" name="activo" value="1" checked> Visible en la tienda</label></div>
       </div>
       <div class="acciones"><button class="boton">Agregar piezas</button><a class="boton boton-claro" href="?ver=productos">Cancelar</a></div>
@@ -699,6 +738,14 @@ else:
         <div><h2>Productos de Navidad</h2><p>Carga en un clic las 4 costillas ahumadas ($100 el gramo), los 4 jamones ($90 el gramo) y el set de regalo, con sus fotos. Después puedes cambiar lo que quieras.</p></div>
         <button class="boton">Cargar productos de Navidad</button>
       </form>
+    <?php endif; ?>
+    <?php
+    $hayQueso = (bool)array_filter($productos, static fn($p) => stripos((string)$p['nombre'], 'queso de cabeza') !== false);
+    if ($hayNavidad && !$hayQueso): ?>
+      <div class="tarjeta destacado">
+        <div><h2>Nuevo: queso de cabeza</h2><p>Ya está listo con foto, descripción, ingredientes y precio de $500 el gramo. Solo falta escribir el peso de cada paquete.</p></div>
+        <a class="boton" href="?ver=piezas&amp;plantilla=queso">Agregar queso de cabeza</a>
+      </div>
     <?php endif; ?>
     <?php if (!$productos): ?><p class="tarjeta">Aún no hay productos.</p><?php endif; ?>
     <?php foreach ($porCategoria as $categoria => $lista):

@@ -18,7 +18,7 @@ try {
     $ajustes = ch_ajustes($pdo);
     $navidad = ch_es_navidad($ajustes);
     $filas = $pdo->query(
-        "SELECT id, nombre, precio, imagen, categoria, descripcion, tipo_precio, precio_gramo, peso_gramos
+        "SELECT id, nombre, precio, imagen, categoria, descripcion, ingredientes, tipo_precio, precio_gramo, peso_gramos
          FROM productos
          WHERE activo = 1 AND vendido = 0 AND precio > 0
          ORDER BY orden ASC, nombre ASC, peso_gramos ASC"
@@ -32,6 +32,7 @@ try {
             'imagen' => (string)($p['imagen'] ?? ''),
             'categoria' => ch_categoria_visible($p['categoria'] ?? null, $ajustes, $navidad),
             'descripcion' => (string)($p['descripcion'] ?? ''),
+            'ingredientes' => (string)($p['ingredientes'] ?? ''),
             'tipo' => $porPeso ? 'peso' : 'fijo',
             'peso_gramos' => $porPeso ? (int)$p['peso_gramos'] : null,
             'precio_gramo' => $porPeso ? (float)$p['precio_gramo'] : null,

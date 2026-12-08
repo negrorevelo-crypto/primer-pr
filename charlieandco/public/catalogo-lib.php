@@ -5,6 +5,7 @@ declare(strict_types=1);
  * Charlie & Co. · catálogo compartido por la tienda, los pedidos y el administrador.
  * La conexión ($conexion, PDO MySQL) viene de conexion.php, que vive solo en el servidor.
  * La primera vez que corre agrega a la tabla «productos» las columnas nuevas y crea «ajustes».
+ * Si más adelante se suma una columna (como «ingredientes», 8-dic-2026), se agrega sola en la siguiente visita.
  */
 
 if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === basename(__FILE__)) {
@@ -46,6 +47,7 @@ function ch_asegurar_esquema(PDO $pdo): void
     $nuevas = [
         'categoria' => "ALTER TABLE productos ADD COLUMN categoria VARCHAR(60) NULL",
         'descripcion' => "ALTER TABLE productos ADD COLUMN descripcion VARCHAR(400) NULL",
+        'ingredientes' => "ALTER TABLE productos ADD COLUMN ingredientes VARCHAR(1000) NULL",
         'tipo_precio' => "ALTER TABLE productos ADD COLUMN tipo_precio VARCHAR(10) NOT NULL DEFAULT 'fijo'",
         'precio_gramo' => "ALTER TABLE productos ADD COLUMN precio_gramo DECIMAL(10,2) NULL",
         'peso_gramos' => "ALTER TABLE productos ADD COLUMN peso_gramos INT NULL",

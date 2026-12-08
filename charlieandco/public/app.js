@@ -26,6 +26,9 @@
   }
 
   function labelDetailsFor(product) {
+    // Si el producto trae sus ingredientes desde el administrador, mandan esos.
+    const own = String(product.ingredientes || '').trim();
+    if (own) return { lines: own.split(/\n+/).map((line) => line.trim()).filter(Boolean) };
     const name = String(product.nombre || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
     if (name.includes('mignon') || name.includes('filet')) return {
       ingredients: 'Caldo de carne, crema de leche, mantequilla, vino blanco, pectina de manzana, pasta de tomate, especias naturales, sal y pimienta.',
@@ -54,6 +57,22 @@
     const summary = document.createElement('summary');
     summary.textContent = details.use ? 'Ingredientes y uso' : 'Ingredientes';
     disclosure.append(summary);
+    if (details.lines) {
+      // «Proteína: …» → «Proteína:» en negrita y el resto normal.
+      details.lines.forEach((line) => {
+        const row = document.createElement('p');
+        const match = line.match(/^([^:]{1,40}):\s*(.+)$/);
+        if (match) {
+          const label = document.createElement('b');
+          label.textContent = `${match[1]}: `;
+          row.append(label, document.createTextNode(match[2]));
+        } else {
+          row.textContent = line;
+        }
+        disclosure.append(row);
+      });
+      return disclosure;
+    }
     const ingredients = document.createElement('p');
     const ingredientsLabel = document.createElement('b');
     ingredientsLabel.textContent = 'Ingredientes: ';

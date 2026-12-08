@@ -5,10 +5,12 @@
 
 ## Técnica
 - HTML estático (`index.html`, `styles.css`, `app.js`) que pide el catálogo a `cargar-productos.php` (JSON). Pedidos en `guardar-pedido.php`.
-- PHP + MySQL por PDO. `catalogo-lib.php` es la librería común: agrega solas las columnas nuevas a `productos` (categoria, descripcion, tipo_precio, precio_gramo, peso_gramos, activo, vendido, orden) y crea la tabla `ajustes`.
+- PHP + MySQL por PDO. `catalogo-lib.php` es la librería común: agrega solas las columnas nuevas a `productos` (categoria, descripcion, ingredientes, tipo_precio, precio_gramo, peso_gramos, activo, vendido, orden) y crea la tabla `ajustes`.
 - **Productos por peso:** cada paquete es una fila con su peso. Precio = precio por gramo × gramos, redondeado según `ajustes.redondeo` (100 = a la centena). Al venderse se marca `vendido=1` y sale de la tienda (transacción con `FOR UPDATE`).
 - **Temporada:** `ajustes.navidad_hasta` (2027-01-06). Hasta esa fecha se ve la portada de Navidad (`.solo-navidad`) y la categoría «Navideño Gourmet»; después la categoría se muestra como «Gourmet» y vuelve la portada normal (`.sin-navidad`).
 - **Administración:** `/admin/` (un solo `admin/index.php` + `admin.css` + `admin.js`). Usuario y clave; la clave inicial sale de `config-admin.php` y el primer ingreso obliga a cambiarla (queda en `ajustes`). Bloqueo tras 6 intentos en 15 min. Las fotos subidas se pasan a WebP (máx. 1200 px) en `uploads/`.
+- **Ingredientes (8-dic-2026):** columna `ingredientes` (una línea por grupo, «Proteína: …»; lo que va antes de «:» sale en negrita). Se escribe en el admin; si está vacía, `app.js` usa la lista fija de `labelDetailsFor` (mermeladas, salsas, caldos). Al editar una pieza por peso, foto, categoría, descripción e ingredientes se copian a las demás piezas del mismo nombre.
+- **Plantillas de piezas:** `PLANTILLAS_PIEZAS` en `admin/index.php` (hoy `queso`: Queso de cabeza artesanal, $500/g, orden 4). `?ver=piezas&plantilla=queso` abre el formulario lleno; el admin muestra una tarjeta «Nuevo: queso de cabeza» mientras no exista.
 - `admin-productos.php` y `admin-pedidos.php` (viejos) solo redirigen a `/admin/`.
 - `web.config` oculta archivos internos (conexión, logs, pruebas, .txt, .bak).
 
@@ -25,6 +27,7 @@ MariaDB con base `charlie` (usuario `charlie`), `conexion.php` local apuntando a
 - Fotos de las secciones (desayuno, Charlie Churry, Charlie Mignon): bordes desvanecidos con `mask-image` (`--fx`/`--fy` en `.feature-media img`), sin esquinas cuadradas.
 
 ## Pendientes
-- Precio del set de regalo y del queso de cabeza (precio por gramo y pesos).
+- Precio del set de regalo. Pesos de los paquetes de queso de cabeza (los carga el usuario).
+- Ingredientes de jamón Sellano y costilla ahumada (pedidos al usuario el 8-dic-2026).
 - Borrar del servidor archivos viejos de prueba (ver README).
 - Opcional: asistente con IA para pedidos (necesita clave de un servicio de IA y WhatsApp Business).

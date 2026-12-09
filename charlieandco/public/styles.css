@@ -375,9 +375,9 @@ html.es-navidad .nav-order .cart-count { background: var(--red); color: #fff; }
 
 /* Portada de Navidad: misma composición del mockup */
 .hero-navidad { background: linear-gradient(90deg, #f7ede1 0%, #f1e2cf 100%); }
-.hero-navidad .hero-media img { object-position: 50% 22%; }
+.hero-navidad .hero-media img { object-position: 8% 50%; } /* caja de regalo (9-dic-2026): que la caja y el moño no se corten */
 /* La foto se desvanece hacia el crema del texto, como las fotos de las secciones. */
-.hero-navidad .hero-media::before { width: 26%; background: linear-gradient(90deg, #f3e6d5 0%, rgba(243, 230, 213, .7) 35%, rgba(243, 230, 213, 0) 100%); }
+.hero-navidad .hero-media::before { width: 12%; background: linear-gradient(90deg, #f3e6d5 0%, rgba(243, 230, 213, .55) 40%, rgba(243, 230, 213, 0) 100%); }
 .hero-navidad h1 em { color: var(--red); }
 @media (min-width: 961px) { .hero-navidad h1 { font-size: clamp(3.25rem, 5.2vw, 5.25rem); } }
 
@@ -414,8 +414,9 @@ html.es-navidad .nav-order .cart-count { background: var(--red); color: #fff; }
   html.es-navidad .nav-promo { padding-inline: 16px; letter-spacing: .1em; }
 }
 @media (max-width: 960px) {
-  .hero-navidad .hero-media { aspect-ratio: 1 / 1; max-height: 560px; }
-  .hero-navidad .hero-media::before { display: block; inset: 0 0 auto 0; width: auto; height: 16%; background: linear-gradient(180deg, #f3e6d5, rgba(243, 230, 213, 0)); }
+  .hero-navidad .hero-media { aspect-ratio: 3 / 2; max-height: 560px; }
+  .hero-navidad .hero-media img { object-position: 50% 50%; }
+  .hero-navidad .hero-media::before { display: block; inset: 0 0 auto 0; width: auto; height: 10%; background: linear-gradient(180deg, #f3e6d5, rgba(243, 230, 213, 0)); }
   .nav-promo { margin-top: 18px; }
   html.es-navidad .nav-order { margin-top: 10px; justify-content: center; }
   html.es-navidad .nav-order-label { position: static; width: auto; height: auto; clip: auto; overflow: visible; }

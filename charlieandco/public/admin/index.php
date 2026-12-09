@@ -467,7 +467,7 @@ if ($metodoPost) {
                 $cat = $ajustes['categoria_navidad'];
                 $img = static fn(string $nombre): string => '/' . IMAGENES_NAVIDAD . '/' . $nombre . '-charlie-co.webp';
                 $insertar = $pdo->prepare("INSERT INTO productos (nombre, precio, imagen, categoria, descripcion, tipo_precio, precio_gramo, peso_gramos, activo, vendido, orden) VALUES (?,?,?,?,?,?,?,?,?,0,?)");
-                $insertar->execute(['Set de regalo', 0, $img('set-mermeladas'), $cat, 'Mermeladas + Charlie Churry. Mora, fresa y maracuyá con Charlie Churry, en bolsa con moño, listos para regalar.', 'fijo', null, null, 0, 1]);
+                $insertar->execute(['Set de regalo', 0, $img('set-mermeladas'), $cat, 'Mermeladas + Charlie Churry. Mora, fresa y maracuyá con Charlie Churry, en caja de regalo con moño, listos para regalar.', 'fijo', null, null, 0, 1]);
                 foreach ([305, 369, 332, 384] as $peso) {
                     $insertar->execute(['Costilla ahumada', ch_precio_pieza(100, $peso, $redondeo), $img('costilla-ahumada'), $cat, 'Una cena navideña con carácter. Costilla ahumada empacada al vacío; el precio depende del peso de cada paquete.', 'peso', 100, $peso, 1, 3]);
                 }

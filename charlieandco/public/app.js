@@ -101,6 +101,13 @@
     return match ? `uploads/web/${match[1]}.webp` : original;
   }
 
+  // Las fotos de la carpeta Images/ se reemplazan con el mismo nombre (p. ej. el set de regalo, 9-dic-2026).
+  // Subir este número cuando se cambie una de ellas, para que el navegador no muestre la vieja.
+  const IMAGES_VERSION = '20261209';
+  function versioned(path) {
+    return path.startsWith('Images/') ? `${path}?v=${IMAGES_VERSION}` : path;
+  }
+
   function setProductImage(image, raw) {
     const original = imagePath(raw);
     const light = lightPath(original);
@@ -109,7 +116,7 @@
       image.onerror = null;
       image.src = 'Images/logo300.png';
     };
-    image.src = light;
+    image.src = versioned(light);
   }
 
   const SIZE_RE = /\s*(\d+(?:[.,]\d+)?)\s*(c\.?\s*c\.?|cc|lt\.?|l\.?|ml)\s*\.?\s*$/i;

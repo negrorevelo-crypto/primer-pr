@@ -23,7 +23,7 @@ MariaDB con base `charlie` (usuario `charlie`), `conexion.php` local apuntando a
 ## Diseño
 - Crema `#f8efe4`, tinta `#1e1a15`, rojo `#a63826`; en Navidad, pino `#1f4634` y dorado `#d8b04c`. Tipos: Playfair Display y DM Sans (archivos en `fonts/`).
 - Portada de Navidad según el mockup del 7-dic-2026: «Una Navidad para compartir.», franja verde con estrellas, sección «La mesa merece algo especial.» con tarjetas que llevan a cada producto.
-- Foto de la portada de Navidad (desde el 9-dic-2026): `Images/navidad-caja-regalo-hero.webp` (1536×1024) y `-760.webp`: la caja de regalo con los 4 frascos, como se entrega el set. En computador se ancla a la izquierda (`object-position: 8% 50%`) para que no se corte la caja y el desvanecido es corto (12%); en celular se ve completa (3:2). La foto del set en el catálogo (`RESPONSIVE/*/set-mermeladas-charlie-co.webp`) es el recorte de la caja.
+- Foto de la portada de Navidad (desde el 9-dic-2026): `Images/navidad-caja-regalo-hero.webp` (1536×1024) y `-760.webp`: la caja de regalo con los 4 frascos, como se entrega el set. En computador se ancla a la izquierda (`object-position: 8% 50%`) para que no se corte la caja y el desvanecido es corto (12%); en celular se ve completa (3:2). La foto del set en el catálogo (`RESPONSIVE/*/set-mermeladas-charlie-co.webp`) es el recorte de la caja. **Si se reemplaza una foto de `Images/` con el mismo nombre, sube `IMAGES_VERSION` en `app.js`** (y la versión de `app.js` en `index.html`); si no, los navegadores siguen mostrando la vieja.
 - Fotos de las secciones (desayuno, Charlie Churry, Charlie Mignon): bordes desvanecidos con `mask-image` (`--fx`/`--fy` en `.feature-media img`), sin esquinas cuadradas.
 
 ## Pendientes

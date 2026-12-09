@@ -52,11 +52,18 @@ def executable_path(cfg: dict, *, require_ready=True) -> Path:
     return executable
 
 
+def vad_method() -> str:
+    # Revelco 9-dic-2026: «silero» se baja de la web de GitHub, que la red de la nube bloquea.
+    # WATCH_WHISPERX_VAD=pyannote usa el detector que ya viene dentro del paquete de WhisperX.
+    value = os.environ.get('WATCH_WHISPERX_VAD', 'silero').strip().lower()
+    return value if value in ('silero', 'pyannote') else 'silero'
+
+
 def command(executable: Path, audio: Path, output: Path, cfg: dict) -> list[str]:
     cmd = [str(executable), str(audio.resolve()), '--model', cfg['whisperx_model'],
            '--device', cfg['whisperx_device'], '--compute_type', cfg['whisperx_compute_type'],
            '--batch_size', str(cfg['whisperx_batch_size']), '--output_dir', str(output.resolve()),
-           '--output_format', 'json', '--task', 'transcribe', '--no_align', '--vad_method', 'silero', '--verbose', 'False']
+           '--output_format', 'json', '--task', 'transcribe', '--no_align', '--vad_method', vad_method(), '--verbose', 'False']
     if cfg['whisperx_language']:
         cmd += ['--language', cfg['whisperx_language']]
     return cmd

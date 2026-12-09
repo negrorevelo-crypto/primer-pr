@@ -55,8 +55,8 @@ def executable_path(cfg: dict, *, require_ready=True) -> Path:
 def vad_method() -> str:
     # Revelco 9-dic-2026: «silero» se baja de la web de GitHub, que la red de la nube bloquea.
     # WATCH_WHISPERX_VAD=pyannote usa el detector que ya viene dentro del paquete de WhisperX.
-    value = os.environ.get('WATCH_WHISPERX_VAD', 'silero').strip().lower()
-    return value if value in ('silero', 'pyannote') else 'silero'
+    value = os.environ.get('WATCH_WHISPERX_VAD', 'pyannote').strip().lower()
+    return value if value in ('silero', 'pyannote') else 'pyannote'
 
 
 def command(executable: Path, audio: Path, output: Path, cfg: dict) -> list[str]:

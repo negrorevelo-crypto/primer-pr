@@ -25,6 +25,8 @@ Use the host's available shell, image viewer, and question tool. `AskUserQuestio
 
 ## First run and setup
 
+> **Revelco (9-dic-2026), en la nube:** las preferencias ya están decididas: motor `local`, detalle `balanced` y transcripción `whisperx`. No preguntes nada. Si `setup.py --json` dice `first_run: true` o `whisperx_ready: false`, avísale al usuario que la primera vez tarda unos 5 minutos y ejecuta `python3 "${SKILL_DIR}/scripts/setup.py" --backend whisperx --detail balanced` (con un tiempo de espera de 10 minutos). Si `yt-dlp` falta, instálalo con `pip install yt-dlp`.
+
 On the first invocation in a session:
 
 ```bash

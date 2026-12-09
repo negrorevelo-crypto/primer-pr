@@ -38,5 +38,5 @@ Proyectos publicados que **no** están en este repositorio: Akkos Arquitectura (
 
 - `DESIGN.md`: sistemas de diseño de varios proyectos; usa solo la sección del proyecto en curso. `PRODUCT.md` es del portal.
 - `.impeccable/surfaces/<proyecto>.md`: dirección de diseño de cada sitio.
-- `.claude/skills/`: skills de diseño (`impeccable`), animación e Instagram (`ig-*`).
+- `.claude/skills/`: skills de diseño (`impeccable`), animación e Instagram (`ig-*`) y `watch` (ver videos: saca cuadros y transcripción; de bradautomates/claude-video, instalada el 9-dic-2026). `watch` necesita `yt-dlp` (`pip install yt-dlp`) y, para enlaces de YouTube u otras páginas, que la red del entorno permita esos dominios.
 - La red del entorno permite estos dominios: `www.revelco.com.co`, `chelartconstruction.revelco.com.co`, `tinto-o-miedo.revelco.com.co`, `akkos.revelco.com.co`, `radar.revelco.com.co` y `download.geonames.org`. `digital.revelco.com.co` no está en la lista.

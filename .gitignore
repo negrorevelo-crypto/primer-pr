@@ -47,3 +47,8 @@ charlieandco/public/config-admin.php
 charlieandco/public/PHPMailer/
 charlieandco/public/uploads/*
 !charlieandco/public/uploads/web/
+
+# Radar BMC–SECOP: claves fuera del repo
+radar-bmc-secop/config/*-secrets.php
+radar-bmc-secop/config/config.php
+radar-bmc-secop/.env

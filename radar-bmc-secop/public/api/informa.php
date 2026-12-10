@@ -22,6 +22,7 @@ declare(strict_types=1);
  *        pide el informe a Informa (puede gastar consultas del plan) y lo guarda.
  */
 require __DIR__ . '/common.php';
+require __DIR__ . '/informa_ficha.php';
 
 $inf = $cfg['informa'] ?? [];
 $base = rtrim((string)($inf['url'] ?? 'https://www.informacolombia.com/seiya'), '/') . '/generalaccess';
@@ -90,57 +91,16 @@ function informa_error(int $status, $j): never {
     json_out(['error' => $msg, 'codigo_informa' => $codigo], $status >= 400 && $status < 600 ? $status : 502);
 }
 
-/** Saca los datos útiles del informe para la ficha del Radar. */
+/** Datos para el panel de la ficha: campos del Radar y algunos extra. */
 function informa_resumen(array $informe): array {
-    $j = $informe['informeJson'] ?? $informe;
-    if (is_string($j)) {
-        $j = json_decode($j, true) ?: [];
-    }
-    $s = $j['ETIQUETA_EMPRESA_SINTESIS_INTERNACIONAL'] ?? [];
-    $txt = static fn($v) => is_array($v) ? (string)($v['content'] ?? '') : trim((string)($v ?? ''));
-
-    $representante = '';
-    $firma = $j['ADMINISTRADORES_PRINCIPALES_INTERNACIONAL']['LISTA_ADMINISTRADORES']['ADMIN_FIRMA']['ADMINISTRADOR'] ?? [];
-    if (isset($firma['NOMBRE'])) {
-        $firma = [$firma];
-    }
-    foreach ((array)$firma as $a) {
-        if (strtoupper(trim((string)($a['CARGO'] ?? ''))) === 'REPRESENTANTE LEGAL') {
-            $representante = (string)$a['NOMBRE'];
-            break;
+    $f = informa_ficha($informe);
+    $extra = [];
+    foreach ($f['secciones'] as $sec) {
+        if (in_array($sec['titulo'], ['Evaluación de riesgo', 'Identificación', 'Actividad', 'Actividad y tamaño'], true)) {
+            foreach ($sec['filas'] as [$k, $v]) if ($k !== 'Razón social') $extra[$k] = $v;
         }
     }
-
-    $web = $txt($s['URL'] ?? '');
-    if ($web !== '' && !preg_match('#^https?://#i', $web)) {
-        $web = 'https://' . strtolower($web);
-    }
-
-    return [
-        // Campos que coinciden con la ficha del Radar (empresas_perfil)
-        'campos' => array_filter([
-            'razon_social'        => $txt($s['DENOMINACION'] ?? ''),
-            'representante_legal' => $representante,
-            'correo_contacto'     => strtolower($txt($s['EMAIL'] ?? '')),
-            'telefono_contacto'   => $txt($s['TELEFONO'] ?? ''),
-            'direccion'           => $txt($s['DOMICILIO_SOCIAL'] ?? ''),
-            'sitio_web'           => $web,
-            'camara_comercio'     => $txt($s['CAMARA_REGISTRO_ACTUAL'] ?? ''),
-            'matricula_mercantil' => $txt($s['ID_MERCANTIL'] ?? ''),
-            'estado_registro'     => $txt($s['ESTADO_EMPRESA'] ?? ''),
-        ], static fn($v) => $v !== ''),
-        // Datos extra para mostrar (no se guardan en la ficha)
-        'extra' => array_filter([
-            'NIT'                  => $txt($s['ID_FISCAL'] ?? ''),
-            'Forma jurídica'       => $txt($s['FORMA_JURIDICA'] ?? ''),
-            'Actividad principal'  => $txt($s['ACTIVIDAD'] ?? ''),
-            'Fecha de constitución' => $txt($s['FECHA_CONSTITUCION'] ?? ''),
-            'Empleados'            => $txt($s['NUMEMPLEADOS_FIJ'] ?? ''),
-            'Capital social'       => $txt($s['CAPITAL_SOCIAL'] ?? ''),
-            'Ciudad'               => $txt($s['CIUDAD'] ?? ''),
-            'Objeto social'        => $txt($s['OBJETO_SOCIAL'] ?? ''),
-        ], static fn($v) => $v !== ''),
-    ];
+    return ['campos' => $f['campos'], 'extra' => $extra];
 }
 
 $metodo = strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET');
@@ -210,6 +170,7 @@ switch ($accion) {
         $producto = (string)($entrada['producto'] ?? 'IA-01');
         if (!in_array($producto, ['IA-01', 'IC-01', 'IF-01'], true)) json_out(['error' => 'Informe no permitido en el piloto.'], 400);
         if ($ici === '') json_out(['error' => 'Falta el ICI de la empresa.'], 400);
+        $t0 = microtime(true);
         [$st, $j] = informa_llamar($base . '/empresas/obtenerProducto/', $inf, [
             'ici' => $ici,
             'codigoProducto' => $producto,
@@ -228,6 +189,8 @@ switch ($accion) {
             'producto' => $producto,
             'fecha' => date('Y-m-d H:i:s'),
             'resumen' => informa_resumen($j),
+            'ficha' => !empty($entrada['completo']) ? informa_ficha($j) : null,
+            'segundos' => round(microtime(true) - $t0, 1),
         ]);
 
     default:

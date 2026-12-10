@@ -10,7 +10,8 @@ declare(strict_types=1);
 <style>
 :root{--navy:#10233f;--blue:#1769aa;--cyan:#1aa6a6;--bg:#f4f7fb;--card:#fff;--text:#172033;--muted:#65738a;--line:#dce4ef;--ok:#16835b;--warn:#b7791f;--danger:#b42318}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--text)}
-header{background:linear-gradient(135deg,var(--navy),#174b72);color:#fff;padding:24px 28px}
+header{background:linear-gradient(135deg,var(--navy),#174b72);color:#fff;padding:24px 28px 0}
+nav.tabs{max-width:1200px;margin:18px auto 0;display:flex;gap:4px}nav.tabs a{padding:11px 16px;border-radius:10px 10px 0 0;color:#d8e8f5;text-decoration:none;font-size:14px;font-weight:700}nav.tabs a[aria-current]{background:var(--bg);color:var(--navy)}
 .header-row{max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 header h1{margin:0;font-size:26px}header p{margin:7px 0 0;color:#d8e8f5}
 .header-credit{margin:9px 0 0!important;font-size:12px;color:#b9d5e8!important}.header-credit strong{color:#fff}
@@ -54,7 +55,7 @@ details{margin-top:4px}summary{cursor:pointer;font-weight:700;color:var(--blue);
 pre{max-height:420px;overflow:auto;background:#0f1b2d;color:#d6e4f5;padding:14px;border-radius:10px;font-size:11px}
 .site-credit{text-align:center;color:var(--muted);font-size:12px;padding:8px 20px 26px}.site-credit strong{color:var(--navy)}
 @media(max-width:800px){.steps{grid-template-columns:1fr}.tecnico{text-align:left}}
-@media(max-width:600px){header{padding:20px}dl{grid-template-columns:1fr}dd{margin-bottom:6px}.back-link{width:100%;justify-content:center}}
+@media(max-width:600px){header{padding:20px 20px 0}nav.tabs a{padding:10px 12px;font-size:13px}dl{grid-template-columns:1fr}dd{margin-bottom:6px}.back-link{width:100%;justify-content:center}}
 </style>
 </head>
 <body>
@@ -67,6 +68,10 @@ pre{max-height:420px;overflow:auto;background:#0f1b2d;color:#d6e4f5;padding:14px
     </div>
     <a class="back-link" href="index.php">← Volver al Radar</a>
   </div>
+  <nav class="tabs" aria-label="Piloto Informa">
+    <a href="piloto-informa.php" aria-current="page">Consulta por empresa</a>
+    <a href="tablero-informa.php">Tablero comparativo</a>
+  </nav>
 </header>
 
 <main class="wrap">

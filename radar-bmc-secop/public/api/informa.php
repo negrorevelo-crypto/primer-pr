@@ -18,6 +18,7 @@ declare(strict_types=1);
  *   GET  accion=buscar&q=<NIT o nombre>    empresas que coinciden (ICI)
  *   GET  accion=disponibles&ici=<ICI>      informes que se pueden pedir
  *   GET  accion=guardado&nit=<NIT>         último informe guardado en el Radar
+ *   GET  accion=tablero[&refrescar=1]       cifras del tablero comparativo (5 empresas de prueba)
  *   POST {"accion":"informe","ici":"…","nit":"…","producto":"IA-01"}
  *        pide el informe a Informa (puede gastar consultas del plan) y lo guarda.
  */
@@ -190,6 +191,60 @@ switch ($accion) {
             'fecha' => date('Y-m-d H:i:s'),
             'resumen' => informa_resumen($j),
             'ficha' => !empty($entrada['completo']) ? informa_ficha($j) : null,
+            'segundos' => round(microtime(true) - $t0, 1),
+        ]);
+
+    case 'tablero':
+        // Tablero comparativo del piloto: las 5 empresas del usuario de pruebas
+        // (instructivo IN-PS-980 v2.1). Usa el informe financiero guardado si
+        // tiene menos de 30 días; solo consulta a Informa los que falten.
+        $empresas = [
+            '1700019257800000' => '8999990681',
+            '1700010714900000' => '8600259002',
+            '1700012976500000' => '8300209150',
+            '1700041862000000' => '8909006089',
+            '1700038248100000' => '8901005776',
+        ];
+        $refrescar = !empty($entrada['refrescar']);
+        informa_tabla($pdo);
+        $buscar = $pdo->prepare("SELECT respuesta, creado FROM informa_consultas WHERE ici = ? AND producto = 'IF-01' AND ambiente = ? AND creado >= (NOW() - INTERVAL 30 DAY) ORDER BY id DESC LIMIT 1");
+        $guardar = $pdo->prepare("INSERT INTO informa_consultas (nit, ici, producto, ambiente, respuesta) VALUES (?, ?, 'IF-01', ?, ?)");
+        $t0 = microtime(true);
+        $salida = [];
+        $consultadas = 0;
+        foreach ($empresas as $ici => $nit) {
+            $j = null;
+            $fecha = '';
+            if (!$refrescar) {
+                $buscar->execute([(string)$ici, $ambiente]);
+                if ($fila = $buscar->fetch(PDO::FETCH_ASSOC)) {
+                    $j = json_decode($fila['respuesta'], true);
+                    $fecha = $fila['creado'];
+                }
+            }
+            if (!is_array($j)) {
+                [$st, $j] = informa_llamar($base . '/empresas/obtenerProducto/', $inf, [
+                    'ici' => (string)$ici,
+                    'codigoProducto' => 'IF-01',
+                    'informeJson' => ['habilitar' => true, 'codificarBase64' => false],
+                    'informeXml' => ['habilitar' => false, 'codificarBase64' => false],
+                    'informePdf' => ['habilitar' => false, 'codificarBase64' => false],
+                ]);
+                $consultadas++;
+                if ($st !== 200 || !is_array($j)) {
+                    $salida[] = ['ici' => (string)$ici, 'error' => 'Informa no entregó el informe (' . $st . ').'];
+                    continue;
+                }
+                $guardar->execute([substr($nit, 0, -1), (string)$ici, $ambiente, json_encode($j, JSON_UNESCAPED_UNICODE)]);
+                $fecha = date('Y-m-d H:i:s');
+            }
+            $salida[] = ['ici' => (string)$ici, 'fecha' => $fecha] + informa_metricas($j);
+        }
+        json_out([
+            'ambiente' => $ambiente,
+            'aviso' => $aviso,
+            'empresas' => $salida,
+            'consultadas_ahora' => $consultadas,
             'segundos' => round(microtime(true) - $t0, 1),
         ]);
 

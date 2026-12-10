@@ -364,3 +364,98 @@ function inf_ficha_completo(array $j): array {
         'secciones' => $secciones,
     ];
 }
+
+/* ---------- Cifras para el tablero comparativo (informes IC-01 / IF-01) ---------- */
+
+/** Factor para llevar una cifra a millones de pesos según la divisa del balance. */
+function inf_factor_millones(string $divisa): float {
+    $d = strtoupper($divisa);
+    if (str_contains($d, 'MILLON')) return 1.0;
+    if (str_contains($d, 'MILES')) return 0.001;
+    return 0.000001;
+}
+
+/** Nivel de riesgo a partir del texto de Informa: bajo, medio_bajo, medio_alto, alto. */
+function inf_nivel_riesgo(string $texto): string {
+    $t = strtoupper($texto);
+    if (str_contains($t, 'MEDIO ALTO')) return 'medio_alto';
+    if (str_contains($t, 'MEDIO BAJO')) return 'medio_bajo';
+    if (str_contains($t, 'ALTO')) return 'alto';
+    if (str_contains($t, 'BAJO')) return 'bajo';
+    return '';
+}
+
+function informa_metricas(array $informe): array {
+    $j = $informe['informeJson'] ?? $informe;
+    if (!is_array($j)) $j = [];
+    $f = informa_ficha($informe);
+    $ev = $j['EVALUACION'] ?? [];
+    $num = static fn($v) => ($v === null || $v === '' || !is_numeric($v)) ? null : (float)$v;
+
+    // Balances anuales (12 meses), en millones de pesos, un registro por año.
+    $anios = [];
+    foreach (inf_lista($j['BALANCES']['PRIORITARIO'] ?? null) as $b) {
+        if ((int)($b['DURACION'] ?? 12) !== 12) continue;
+        $anio = (int)($b['EJERCICIO'] ?? 0);
+        if (!$anio) continue;
+        $k = inf_factor_millones((string)($b['COD_DIVISA'] ?? ''));
+        $p = $b['PARTIDAS'] ?? [];
+        $valores = [
+            'activo' => $num($p['AC']['VALOR'] ?? null),
+            'pasivo' => $num($p['P']['PS']['VALOR'] ?? null),
+            'patrimonio' => $num($p['P']['PT']['VALOR'] ?? null),
+            'ingresos' => $num($p['R']['RAIE']['VALOR'] ?? ($p['R']['RAIE']['RAIE4120']['VALOR'] ?? null)),
+            'resultado' => $num($p['R']['VALOR'] ?? null),
+        ];
+        $anios[$anio] ??= ['anio' => $anio, 'activo' => null, 'pasivo' => null, 'patrimonio' => null, 'ingresos' => null, 'resultado' => null];
+        foreach ($valores as $campo => $v) {
+            if ($v !== null && $anios[$anio][$campo] === null) $anios[$anio][$campo] = round($v * $k, 1);
+        }
+    }
+    ksort($anios);
+    $anios = array_values($anios);
+    $ultimo = [];
+    foreach (array_reverse($anios) as $a) {
+        if ($a['ingresos'] !== null || $a['activo'] !== null) { $ultimo = $a; break; }
+    }
+
+    // Indicadores del año más reciente
+    $ratio = [];
+    foreach (inf_lista($j['BALANCES']['RATIOS']['EJERCICIO'] ?? null) as $r) {
+        if (!$ratio || (int)($r['ANYO'] ?? 0) > (int)($ratio['ANYO'] ?? 0)) $ratio = $r;
+    }
+
+    $listas = inf_txt($ev['OPINION_CLIENTE'] ?? '');
+    $oblig = inf_lista($j['OBLIGACIONES']['OBLIGACION'] ?? null);
+    usort($oblig, static fn($a, $b) => (int)($b['PERIODO'] ?? 0) <=> (int)($a['PERIODO'] ?? 0));
+    $riesgoTexto = inf_txt($ev['TEXTO_NOTA'] ?? '');
+
+    return [
+        'nombre' => $f['empresa']['nombre'],
+        'nit' => $f['empresa']['nit'],
+        'ciudad' => $f['empresa']['ciudad'],
+        'estado' => $f['empresa']['estado'],
+        'nota' => $num($ev['NOTA'] ?? null),
+        'riesgo' => $riesgoTexto,
+        'nivel' => inf_nivel_riesgo($riesgoTexto),
+        'situacion_financiera' => inf_txt($ev['SINTESIS_SITUACION_FINANCIERA'] ?? ''),
+        'trayectoria' => inf_txt($ev['SINTESIS_TRAYECTORIA'] ?? ''),
+        'opinion_credito' => inf_txt($ev['NOTA_PRUDENCIA'] ?? ''),
+        'tipo' => inf_txt($ev['SINTESIS_TIPOLOGIA'] ?? ''),
+        'empleados' => $num($j['EMPLEADOS']['ACTUAL']['FIJOS'] ?? null),
+        'anios' => $anios,
+        'ultimo' => $ultimo,
+        'ratios' => [
+            'anio' => $num($ratio['ANYO'] ?? null),
+            'razon_corriente' => $num($ratio['LIQUIDEZ']['RAZON_CORRIENTE'] ?? null),
+            'endeudamiento' => $num($ratio['ENDEUDAMIENTO']['ENDEUDAMIENTO'] ?? null),
+            'margen_operacional' => $num($ratio['RENTABILIDAD']['OPERACIONAL'] ?? null),
+            'rentabilidad_patrimonio' => $num($ratio['RENTABILIDAD']['PATRIMONIO'] ?? null),
+        ],
+        'incidentes' => inf_txt($ev['SINTESIS_INCIDENTES'] ?? ''),
+        'judiciales' => (int)($j['INCIDENCIAS']['JUDICIALES']['VIGENTES']['NUMTOTAL'] ?? count(inf_lista($j['INCIDENCIAS']['JUDICIALES']['VIGENTES']['INCIDENCIA'] ?? null))),
+        'listas' => $listas === '' ? '' : (preg_match('/no se encuentra/i', $listas) ? 'no_aparece' : 'revisar'),
+        'listas_texto' => $listas,
+        'matricula' => $oblig ? trim(inf_txt($oblig[0]['PERIODO'] ?? '') . ' · ' . ucfirst(strtolower(inf_txt($oblig[0]['DES_SITU'] ?? '')))) : '',
+    ];
+}

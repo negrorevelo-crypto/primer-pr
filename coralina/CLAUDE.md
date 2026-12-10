@@ -142,3 +142,19 @@ Documento fuente citado, que no está en este contexto: *Informe integral de ava
 - **Coherencia:** la densidad vigente es de **≈ 294 viviendas** (área bruta). Si un documento usa 207, hay que señalar la diferencia.
 - Los datos que faltan van como `[por completar]` o `[fecha]`. No se inventan.
 - La delimitación ambiental es competencia de Cormacarena y los planos son referenciales. Los conceptos de la Curaduría orientan, pero no otorgan derechos.
+
+## 11. Expediente para la revisión del POT de Villavicencio (convocatoria 2026–2027)
+
+- Carpeta `POT VILLAVICENCIO 2026-2027/`, organizada de `01_CONVOCATORIA` a `07_PENDIENTES_Y_RADICACION`. Empezar por `00_INFORME_EJECUTIVO.md`.
+- Convocatoria: oficio 1100/1559 del 20-nov-2026. Cierre: **25-ene-2027, 23:59**. Formato: Anexo 1 «Formato Propuesta Comunidad», más un oficio de presentación y soporte técnico. Radicación física (Calle 40 No. 33-64, con folios) o digital (pot@villavicencio.gov.co, un solo .zip con PDFs).
+- Documentos oficiales: se descargan de la biblioteca de la Alcaldía (GraphQL `appback.villavicencio.gov.co/cerberus`, `documentNode(id)`). El enlace de descarga es el campo `currentFile.file`, **no** el id. Nodo POT: 54 (2015 = planos; 2023 = Acuerdo 287 y MEPOT). Nodo convocatoria: 4892.
+- Hallazgos del Acuerdo 287 (texto leído completo):
+  - Accesos a **200 m** (art. 396), no 300 m.
+  - La supermanzana de 3,75 ha no aparece en el Acuerdo.
+  - El art. 386 no define si la densidad se calcula sobre el área bruta o la neta.
+  - El Cairo es Centralidad Suburbana (art. 387), pero sin polígono.
+  - El alojamiento (actividad 0203) es comercio del Grupo II (art. 286).
+  - La vía Catama–Puente Amarillo no está en el Acuerdo.
+  - Los mapas se pueden ajustar a solicitud de parte (arts. 501–503).
+- 7 propuestas en `herramientas/propuestas.json`. Los documentos se regeneran con `python3 coralina/herramientas/generar_expediente.py` y `generar_presentacion.py`, y luego `soffice --headless --convert-to pdf`.
+- **No firmar, no enviar y no radicar.** Los datos del proponente quedan resaltados como PENDIENTES DE CONFIRMACIÓN. Antes de subir a Git documentos de los propietarios (certificados, escrituras, cédulas), hay que preguntar.

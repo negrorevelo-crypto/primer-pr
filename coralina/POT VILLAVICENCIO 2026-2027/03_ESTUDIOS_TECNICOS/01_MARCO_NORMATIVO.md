@@ -1,6 +1,6 @@
 # La Coralina · Marco normativo aplicable (Fase 2)
 
-> Elaborado el 10-dic-2026 a partir de los textos oficiales descargados en `02_DOCUMENTOS_OFICIALES/`. Cada regla cita su artículo. Las normas nacionales que no se leyeron en su texto oficial completo están marcadas **(verificar texto vigente)**.
+> Elaborado el 10-dic-2026 a partir de los textos oficiales de la biblioteca pública de la Alcaldía de Villavicencio. Cada regla cita su artículo. Las normas nacionales que no se leyeron en su texto oficial completo están marcadas **(verificar texto vigente)**.
 > Estados: **CONFIRMADO** (leído en el texto oficial) · **PROBABLE** (se deduce del texto o del plano, pero falta confirmarlo) · **POR CONFIRMAR** (hay datos que no coinciden) · **PENDIENTE** (falta el documento).
 
 ## 0. Fuentes leídas
@@ -8,12 +8,12 @@
 | Documento | Origen | Estado |
 |---|---|---|
 | Acuerdo 287 de 2015 (POT «nOrTe»), 367 páginas, arts. 1 a 516 | Biblioteca de la Alcaldía, Planes › POT › 2023 | CONFIRMADO, leído |
-| Planos oficiales POT 2015: 01, 02, 03, 04, 05, 07, 10, 11, 11A y 13 | Planes › POT › 2015 | Descargados. El Plano 11 se revisó en el sector El Cairo; ver `figuras/` |
+| Planos oficiales POT 2015: 01, 02, 03, 04, 05, 07, 10, 11, 11A y 13 | Planes › POT › 2015 | Descargados. El Plano 11 se revisó en el sector El Cairo; ver las figuras del capítulo 6 |
 | Resolución Cormacarena PS-GJ 1.2.6.18.2053 de 2018 (determinantes ambientales) | Discusiones POT › Insumos | CONFIRMADO, leído (arts. 36 y 37 sobre densidades) |
 | Proyecto de Acuerdo MEPOT 2023 y su soporte (seguimiento, coherencia y suficiencia) | Planes › POT › 2023 › MEPOT | Es un proyecto, **no** una norma vigente. La convocatoria de 2026 sigue citando el Acuerdo 287 de 2015 como POT vigente. Si llegó a adoptarse: POR CONFIRMAR |
 | Resolución Cormacarena PM-GJ 1.2.6.10.0580 de 2010 (densidades) | Citada en los arts. 383 y 386 | PENDIENTE: no se ha conseguido el texto |
 | Resolución 1682 de 2022 de Cormacarena (densidad sobre área bruta, según el concepto de norma) | Citada en el concepto de norma de nov-2026 | PENDIENTE: no aparece en las bibliotecas públicas consultadas. Hay que pedirle copia a Cormacarena o a la Curaduría 2 |
-| Concepto de norma de la Curaduría 2 (nov-2026) y oficio CU2-26-2388 | Archivo del proyecto | PENDIENTE: no está en esta carpeta; adjuntarlo |
+| Concepto de norma de la Curaduría 2 (nov-2026) y oficio CU2-26-2388 | Archivo del proyecto | Se adjunta como Anexo A3 (copia PENDIENTE) |
 
 ## 1. Vigencias y alcance de la revisión
 
@@ -86,7 +86,7 @@
 
 | Norma | Valor | Artículo | Estado |
 |---|---|---|---|
-| Acceso desde vías de primer y segundo orden | Por calzada de desaceleración. Los accesos deben estar **a un mínimo de 200 m entre sí** | 396 | CONFIRMADO. ⚠ `coralina/CLAUDE.md` dice 300 m: hay que revisar si la cifra de 300 m sale del concepto de norma o de la ANI |
+| Acceso desde vías de primer y segundo orden | Por calzada de desaceleración. Los accesos deben estar **a un mínimo de 200 m entre sí** | 396 | CONFIRMADO. Otros documentos del proyecto mencionan 300 m: POR CONFIRMAR si esa cifra la exige la ANI para la vía nacional |
 | Franja de aislamiento | 5 m mínimo desde el borde de la faja de retiro de la Ley 1228 de 2008 | 396 | CONFIRMADO |
 | Calzada de desaceleración | 8 m mínimo, contigua a la franja | 396 | CONFIRMADO |
 | Accesos comerciales | A no menos de 100 m de las intersecciones | 396, parágrafo | CONFIRMADO |
@@ -158,6 +158,6 @@
 
 ## 10. Precedentes útiles
 
-- La revisión anterior (2022–2023) recibió más de 150 propuestas ciudadanas, publicadas en la biblioteca «Propuestas POT». Entre ellas hay una «Modificación de densidades – Vereda Vanguardia» y una «Actualización de escala de zonas de riesgo y fuentes hídricas». Copias en `02_DOCUMENTOS_OFICIALES/precedentes_propuestas_2023/`, como referencia de formato.
+- La revisión anterior (2022–2023) recibió más de 150 propuestas ciudadanas, publicadas en la biblioteca «Propuestas POT». Entre ellas hay una «Modificación de densidades – Vereda Vanguardia» y una «Actualización de escala de zonas de riesgo y fuentes hídricas». Se consultaron como referencia de formato.
 - El seguimiento del POT (MEPOT 2023, Tomo I cap. 3) registra licencias de parcelación en El Cairo y Cairo Alto desde 2016. Hay precedente de parcelaciones suburbanas en la vereda.
 - El proyecto MEPOT 2023 proponía: (i) que las centralidades suburbanas se ubicaran **según el Plano 11** y no por nombre (El Cairo y Apiay); (ii) un nuevo art. 12A que incorpora como determinantes las densidades del suelo rural. Si se retoma, cambia la propuesta 1 (POR CONFIRMAR).

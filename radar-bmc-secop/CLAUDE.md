@@ -34,9 +34,16 @@ Todo lo de `radar-robots/config.php` y `db.php`. Si se trae esa carpeta, va a `r
 4. Homologar categorías BMC al catálogo del Radar: automático solo lo claro, lo dudoso a revisión.
 5. Análisis documental: necesidades, cantidades, presupuesto, fechas y empresas desde estudios y anexos, citando archivo y página. No afirmar que una empresa participó si el documento no lo demuestra.
 6. Validar el piloto completo: de la búsqueda de una oportunidad a la revisión y guardado del perfil del proveedor.
-7. **Piloto con Informa** (datos y API de empresas para complementar `empresas_perfil`): en curso desde el 10-dic-2026.
+7. **Piloto con Informa** (datos y API de empresas para complementar `empresas_perfil`): conexión construida el 10-dic-2026 (ver «Piloto Informa» abajo). Falta: el usuario de preproducción de Informa y el instructivo PDF completo (el del correo llegó dañado).
 8. Limpieza: en el servidor hay copias viejas que se pueden abrir desde internet (`indexbck.php`, `indexbckp1.php`, `indexbcp1.php`, `suppliersbckp.php`, `suppliers.php_v3_bckp`, `api/bckp/`, `api/bmc_fulbck.php`, `api/company_profilebcp.php`, `api/Radar_API_v1.zip`). Conviene borrarlas.
 9. Traer `radar-robots` (sin `config.php`).
+
+## Piloto Informa (API SEIYA, 10-dic-2026)
+- `api/informa.php` (pasa por `api_proxy.php`, endpoint `informa`). Acciones: `estado`, `buscar` (NIT o nombre; el NIT se prueba sin y con dígito de verificación pegado, porque Informa guarda 899999068-1 como 8999990681), `disponibles`, `guardado` y `informe` (solo POST y con confirmación: puede gastar consultas del plan; por ahora solo el abreviado IA-01).
+- Los informes se guardan en la tabla `informa_consultas` (se crea sola). En la ficha de empresa aparece el panel «Informa Colombia (piloto)» con el botón «Usar estos datos en los campos vacíos» (no pisa lo que ya está escrito y deja la verificación en «pendiente»).
+- Mientras el ambiente no sea `produccion`, se muestra el aviso «Solo para pruebas… No usar para tomar decisiones» (lo exige Informa).
+- Configuración en `radar-robots/config.php` (nunca a Git): `'informa' => ['url' => 'https://www.informacolombia.com/seiya', 'user' => '…', 'password' => '…', 'ambiente' => 'demo']` (demo | preproduccion | produccion).
+- Prueba del 10-dic-2026 con el usuario de prueba del Postman (`UI_SEIYA_TEST_001`): sirven `productosAsignados`, `buscador` y `productosDisponibles`; ficha e informes responden 423 «no se puede con usuario de prueba». El otro usuario del Postman (`IU2147`) no está activado (401). Para ver datos reales hace falta el usuario de preproducción.
 
 ## Forma de trabajar (proyecto nuevo, ver «Para proyectos nuevos» en el `CLAUDE.md` raíz)
 - Empezar simple: un solo agente, pocas herramientas.

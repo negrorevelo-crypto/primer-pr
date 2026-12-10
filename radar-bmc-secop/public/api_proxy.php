@@ -12,7 +12,7 @@ header('Cache-Control: no-store, no-cache, must-revalidate');
 $endpoint = (string)($_GET['endpoint'] ?? '');
 if (!in_array(
     $endpoint,
-    ['bmc_full', 'suppliers', 'company_profile'],
+    ['bmc_full', 'suppliers', 'company_profile', 'informa'],
     true
 )) {
     http_response_code(400);

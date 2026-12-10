@@ -40,7 +40,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:10px 8px;
 .back{margin-bottom:12px}.process{border:1px solid var(--line);border-radius:11px;padding:13px;margin-bottom:10px}.process h3{font-size:14px;margin:0 0 6px}.process .grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 15px;font-size:12px;color:var(--muted)}.process .value{font-weight:800;color:var(--text)}a.link{color:var(--blue);font-weight:700;text-decoration:none}a.link:hover{text-decoration:underline}
 .status{font-size:12px;color:var(--muted);margin-left:auto}.error{background:#fff2f0;border:1px solid #f5c2c0;color:var(--danger);padding:12px;border-radius:9px;margin:12px 0;font-size:13px}
 .notice{background:#fff9e8;border:1px solid #f1d38a;color:#7a5613;padding:11px 12px;border-radius:9px;font-size:12px;margin-bottom:12px}
-.profile-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.profile-form .full{grid-column:1/-1}.profile-form label{margin-bottom:5px}.profile-form input,.profile-form select,.profile-form textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:13px}.profile-form textarea{min-height:76px;resize:vertical}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tabs button.active{background:var(--navy)}.profile-message{padding:10px;border-radius:8px;margin:10px 0;font-size:13px}.profile-message.ok{background:#e8f7ef;color:#176344}.profile-message.bad{background:#fff2f0;color:#b42318}@media(max-width:600px){.profile-form{grid-template-columns:1fr}.profile-form .full{grid-column:auto}}
+.profile-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.profile-form .full{grid-column:1/-1}.profile-form label{margin-bottom:5px}.profile-form input,.profile-form select,.profile-form textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:13px}.profile-form textarea{min-height:76px;resize:vertical}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tabs button.active{background:var(--navy)}.profile-message{padding:10px;border-radius:8px;margin:10px 0;font-size:13px}.profile-message.ok{background:#e8f7ef;color:#176344}.profile-message.bad{background:#fff2f0;color:#b42318}@media(max-width:600px){.profile-form{grid-template-columns:1fr}.profile-form .full{grid-column:auto}}.informa-box{margin-top:18px;padding:14px;border:1px solid var(--line);border-radius:10px;background:#f7fbfc}.informa-box h3{margin:0 0 8px;font-size:15px;color:var(--navy)}.informa-box .pill{font-size:11px;background:#1aa6a6;color:#fff;border-radius:10px;padding:2px 8px;vertical-align:middle}.informa-warn{background:#fff7e0;border:1px solid #e9c46a;color:#6b4e00;padding:10px;border-radius:8px;margin:8px 0;font-size:13px}.informa-data{display:grid;grid-template-columns:minmax(120px,30%) 1fr;gap:4px 12px;font-size:13px;margin:10px 0}.informa-data dt{color:#5b6b7f}.informa-data dd{margin:0;word-break:break-word}@media(max-width:600px){.informa-data{grid-template-columns:1fr}.informa-data dd{margin-bottom:6px}}
 @media(max-width:900px){.layout{grid-template-columns:1fr}.list{max-height:450px}.kpis{grid-template-columns:repeat(2,1fr)}} 
 </style>
 </head>
@@ -459,8 +459,10 @@ async function showCompanyProfile(company){
       <form id="companyProfileForm"><div class="profile-form">
       <div><label for="pf_nit">NIT</label><input id="pf_nit" name="nit" value="${esc(nit)}" readonly></div>
       ${profileFields.map(f=>profileInput(f,values[f[0]])).join('')}
-      </div><div class="actions"><button type="submit" id="saveProfile">Guardar ficha</button><button type="button" class="secondary" id="cancelProfile">Volver al historial</button></div></form>`;
+      </div><div class="actions"><button type="submit" id="saveProfile">Guardar ficha</button><button type="button" class="secondary" id="cancelProfile">Volver al historial</button></div></form>
+      <section class="informa-box" id="informaBox" aria-live="polite"></section>`;
     $('#cancelProfile').onclick=()=>$('#showHistory').click();
+    initInforma(nit);
     $('#companyProfileForm').onsubmit=async ev=>{
       ev.preventDefault(); const button=$('#saveProfile'); button.disabled=true; button.textContent='Guardando…';
       const form=new FormData(ev.currentTarget); const payload={nit, codigo_proveedor: String(company.codigo_proveedor || currentCompanyContext?.company?.codigo_proveedor || '').trim()};
@@ -473,6 +475,57 @@ async function showCompanyProfile(company){
       finally{button.disabled=false;button.textContent='Guardar ficha';}
     };
   }catch(e){root.innerHTML=`<div class="error">No fue posible consultar el perfil: ${esc(e.message)}</div><button type="button" class="secondary" id="retryProfile">Reintentar</button>`;$('#retryProfile').onclick=()=>showCompanyProfile(company);}
+}
+/* ---------- Piloto Informa Colombia ---------- */
+const informaEtiquetas={razon_social:'Razón social',representante_legal:'Representante legal',correo_contacto:'Correo',telefono_contacto:'Teléfono',direccion:'Dirección',sitio_web:'Sitio web',camara_comercio:'Cámara de Comercio',matricula_mercantil:'Matrícula mercantil',estado_registro:'Estado de registro'};
+function informaAviso(t){return t?`<div class="informa-warn"><strong>Solo para pruebas.</strong> ${esc(t)}</div>`:'';}
+function informaResumen(data){
+  const r=data.resumen||{}; const campos=r.campos||{}; const extra=r.extra||{};
+  const filas=[...Object.entries(campos).map(([k,v])=>[informaEtiquetas[k]||k,v]),...Object.entries(extra)];
+  if(!filas.length) return '<div class="notice">El informe no trajo datos de identificación.</div>';
+  return `${informaAviso(data.aviso)}<div class="sub">Informe ${esc(data.producto||'')} · ${esc(data.fecha||'')} · ambiente: ${esc(data.ambiente||'')}</div>
+    <dl class="informa-data">${filas.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+    <div class="actions"><button type="button" id="informaUsar">Usar estos datos en los campos vacíos</button></div>`;
+}
+function informaConectarUsar(data){
+  const b=$('#informaUsar'); if(!b) return;
+  b.onclick=()=>{
+    const campos=data.resumen?.campos||{}; let n=0;
+    for(const [k,v] of Object.entries(campos)){const el=$('#pf_'+k); if(el && !el.value.trim()){el.value=v;n++;}}
+    const f=$('#pf_fuente_datos'); const fuente=data.ambiente==='produccion'?'Informa Colombia':'Informa Colombia (prueba, no verificar con esto)';
+    if(f && !f.value.includes('Informa')) f.value=f.value.trim()?f.value.trim()+' · '+fuente:fuente;
+    const ev=$('#pf_estado_verificacion'); if(ev && data.ambiente!=='produccion') ev.value='pendiente';
+    b.textContent=n?`Listo: se llenaron ${n} campo(s). Revisa y pulsa «Guardar ficha».`:'No había campos vacíos para llenar.'; b.disabled=true;
+  };
+}
+async function initInforma(nit){
+  const box=$('#informaBox'); if(!box) return;
+  box.innerHTML='<h3>Informa Colombia <span class="pill">piloto</span></h3><div id="informaBody"><div class="empty">Revisando si ya hay un informe guardado…</div></div>';
+  const body=$('#informaBody');
+  const buscarBtn='<div class="actions"><button type="button" class="secondary" id="informaBuscar">Buscar esta empresa en Informa</button></div><div id="informaResultados"></div>';
+  try{
+    const g=await api('informa',{accion:'guardado',nit});
+    body.innerHTML=g.encontrado?informaResumen(g)+buscarBtn:`${informaAviso(g.aviso)}<div class="sub">Aún no hay informe de Informa para este NIT.</div>`+buscarBtn;
+    if(g.encontrado) informaConectarUsar(g);
+  }catch(e){body.innerHTML=`<div class="notice">${esc(e.message)}</div>`;return;}
+  $('#informaBuscar').onclick=async ()=>{
+    const out=$('#informaResultados'); out.innerHTML='<div class="empty">Buscando en Informa…</div>';
+    try{
+      const r=await api('informa',{accion:'buscar',q:nit});
+      const lista=r.resultados||[];
+      if(!lista.length){out.innerHTML='<div class="notice">Informa no encontró empresas con este NIT.</div>';return;}
+      out.innerHTML=`<table><thead><tr><th>Empresa en Informa</th><th>Código ICI</th><th>Acción</th></tr></thead><tbody>${lista.map((c,i)=>`<tr><td><strong>${esc(c.razon_social)}</strong></td><td>${esc(c.ici)}</td><td><button type="button" class="informaPedir" data-i="${i}">Pedir informe abreviado</button></td></tr>`).join('')}</tbody></table>`;
+      [...out.querySelectorAll('.informaPedir')].forEach(btn=>btn.onclick=async ()=>{
+        const c=lista[btn.dataset.i];
+        if(!confirm(`¿Pedir a Informa el informe abreviado de ${c.razon_social}?\n\nPuede gastar una consulta del plan de Informa.`)) return;
+        btn.disabled=true; btn.textContent='Pidiendo…';
+        try{
+          const inf=await apiPost('informa',{accion:'informe',ici:c.ici,nit,producto:'IA-01'});
+          body.innerHTML=informaResumen(inf); informaConectarUsar(inf);
+        }catch(err){btn.disabled=false;btn.textContent='Pedir informe abreviado';out.insertAdjacentHTML('beforeend',`<div class="error">${esc(err.message)}</div>`);}
+      });
+    }catch(e){out.innerHTML=`<div class="error">${esc(e.message)}</div>`;}
+  };
 }
 async function apiPost(path,body){
   const r=await fetch('api_proxy.php?endpoint='+encodeURIComponent(path),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});

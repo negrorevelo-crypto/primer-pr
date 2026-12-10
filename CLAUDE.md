@@ -20,6 +20,7 @@ Este repositorio reúne varios proyectos independientes, cada uno en su carpeta.
 | Calibrador de pantalla | `calibrador/` | `calibrador/CLAUDE.md` |
 | Xperia Z4 a Android 12 | `XPERIA_Z4_ANDROID12/` | `XPERIA_Z4_ANDROID12/CLAUDE.md` |
 | Radar BMC–SECOP (radar.revelco.com.co) | `radar-bmc-secop/` | `radar-bmc-secop/CLAUDE.md` |
+| La Coralina – El Desquite (POT Villavicencio) | `coralina/` | `coralina/CLAUDE.md` |
 
 Proyectos publicados que **no** están en este repositorio: Akkos Arquitectura (akkos.revelco.com.co). Radar BMC–SECOP tiene carpeta desde el 10-dic-2026 (código de la página traído de Plesk; falta `radar-robots`).
 

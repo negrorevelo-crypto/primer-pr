@@ -17,7 +17,7 @@ GRIS = RGBColor(0x4A, 0x4A, 0x4A); BLANCO = RGBColor(0xFF, 0xFF, 0xFF); AMARILLO
 
 CORTO = {
  "P1": ("El POT nombra a El Cairo como Centralidad Suburbana (art. 387), pero no hay un polígono que diga dónde aplica.",
-        ["Delimitar la centralidad en el Plano 11, con coordenadas.", "Evaluar incluir el frente de El Desquite sobre la vía a Restrepo.", "Reconocer el corredor como área estratégica en el programa de ejecución."],
+        ["Delimitar la centralidad en el Plano 11, con coordenadas.", "Evaluar incluir el frente de El Desquite sobre la vía nacional proyectada.", "Reconocer el corredor como área estratégica en el programa de ejecución."],
         "Requiere un estudio de tráfico y revisar las restricciones del aeropuerto y de la vía nacional."),
  "P2": ("El AAVT admite «demás tipologías turísticas», pero el hotel y el apartahotel son comercio del Grupo II (art. 286).",
         ["Decir qué tipos de alojamiento caben en el AAVT y con qué condiciones.", "Fijar, con Cormacarena, cómo cuenta una unidad turística frente a las 5 viv/ha.", "Incluir la recreación de bajo impacto como uso compatible."],
@@ -28,14 +28,14 @@ CORTO = {
  "P4": ("Hasta 17,3 ha de los predios tienen restricción ambiental y hoy no tienen manejo ni incentivo.",
         ["Restauración, senderos y recreación pasiva con un plan de manejo de Cormacarena.", "Que esas áreas cuenten dentro del 70 % verde.", "Reglamentar los estímulos y compensaciones por conservar (arts. 470 y 476)."],
         "La delimitación y el régimen de esas áreas los define Cormacarena."),
- "P5": ("La vía Catama–Puente Amarillo no está en el Acuerdo 287 y su trazado no es público. La afectación de 1,27 ha no tiene soporte.",
+ "P5": ("La vía nacional proyectada (Concesión Vial de los Llanos) no está adoptada en el Acuerdo 287. La afectación de 1,27 ha no tiene soporte.",
         ["Incorporar el trazado solo cuando la ANI lo defina.", "Que no se oponga una afectación sin Demarcación de Áreas de Reserva (art. 97).", "Definir la vía paralela y los accesos de El Cairo."],
         "La faja de 60 m de la Ley 1228 es nacional; el trazado lo decide la ANI."),
  "P6": ("Las rondas, la zona POMCA y la reserva vienen de mapas generales. La topografía del proyecto está a escala 1:2.500.",
         ["Plazos y un trámite conjunto con Cormacarena para ajustar los mapas (art. 503).", "Aceptar levantamientos de 1:2.000 a 1:5.000.", "Ajustar los mapas de los tres predios."],
         "Primero se necesita el aval de Cormacarena sobre los cauces y las coberturas."),
  "P7": ("El texto y los planos usan nombres distintos, y la base de la densidad (bruta o neta) no está escrita.",
-        ["Unificar AAVT/AAV1/AAV2.", "Escribir en el art. 386 la base de cálculo de la densidad.", "Corregir los arts. 387 y 395 y fijar un régimen de transición."],
+        ["Unificar AAVT/AAV1/AAV2.", "Escribir en el art. 386 la base de cálculo de la densidad.", "Corregir los arts. 387, 395 y 396 (accesos a 300 m) y fijar un régimen de transición."],
         "Si Cormacarena exige el área neta, el tope baja de ≈ 294 a 201–226 viviendas."),
 }
 
@@ -134,15 +134,15 @@ texto(sl, Cm(17.5), Cm(7.5), Cm(15), Cm(9), [[("Cuántas viviendas (5 por hectá
 # 5 Qué dice el POT hoy
 sl = base("Qué dice hoy el POT (Acuerdo 287 de 2015)", 5)
 texto(sl, Cm(1.5), Cm(3.2), Cm(16.5), Cm(14.5), [
-    [("Suelo suburbano", {"b": True}), (", Área de Vivienda y Turismo (arts. 382–385). En el Plano 11: AAV1 Vivienda Rural (probable).", {})],
+    [("Suelo suburbano", {"b": True}), (", Área de Vivienda y Turismo (arts. 382–385). AAV1 Vivienda Rural en todo el polígono (Plano 11, según el concepto de norma).", {})],
     [("Uso principal: ", {"b": True}), ("vivienda abierta o en condominio. Compatibles: comercio de primera necesidad y servicios ecoturísticos «y demás tipologías turísticas».", {})],
     [("El Cairo es una de las dos Centralidades Suburbanas ", {"b": True}), ("(art. 387), con comercio de los grupos I y II, que incluye hoteles y apartahoteles. Falta un polígono que la delimite.", {})],
-    [("Intensidad: ", {"b": True}), ("5 viv/ha, 30 % de ocupación y 70 % verde, 4 pisos, unidad mínima de 2 ha, aislamientos de 7 m y 5 m (arts. 386, 388 y 395).", {})],
-    [("Accesos ", {"b": True}), ("por calzada de desaceleración, separados al menos 200 m; franja de 5 m y calzada de 8 m (art. 396).", {})],
-    [("Rondas de 30 m ", {"b": True}), ("a cada lado de quebradas y caños (art. 28). Las zonas POMCA no admiten vivienda (art. 347).", {})],
+    [("Intensidad: ", {"b": True}), ("5 viv/ha, 30 % de ocupación y 70 % verde, 4 pisos, unidad mínima de 2 ha, aislamientos de 7 m y 5 m (arts. 386 y 395, Tabla 73).", {})],
+    [("Accesos ", {"b": True}), ("solo por vía paralela, nunca directo a la vía nacional: franja de 5 m y calzada de 8 m que se ceden; accesos cada 300 m (D. 1077/2015; el art. 396 dice 200 m).", {})],
+    [("Rondas de 30 m ", {"b": True}), ("a cada lado de quebradas y caños (art. 28). Todo el polígono está en el POMCA Guatiquía (Res. 003/2010); sus áreas de protección no admiten vivienda (art. 347).", {})],
     [("Los mapas pueden ajustarse ", {"b": True}), ("a solicitud del propietario, con un levantamiento de detalle (arts. 501–503).", {})]], tam=13)
 sl.shapes.add_picture(str(EXP / "03_ESTUDIOS_TECNICOS" / "figuras" / "Plano11_POT2015_sector_El_Cairo.png"), Cm(18.5), Cm(3.4), width=Cm(14.3))
-texto(sl, Cm(18.5), Cm(11), Cm(14.3), Cm(2), "Plano 11 del POT, sector El Cairo (recorte de referencia, sin escala). Falta superponer los linderos de los predios.", tam=10)
+texto(sl, Cm(18.5), Cm(11), Cm(14.3), Cm(2), "Plano 11 del POT, sector El Cairo (recorte de referencia, sin escala). El concepto de norma ya trae el polígono sobre los planos del POT; falta el archivo digital.", tam=10)
 
 # 6 Las siete propuestas
 sl = base("Las siete propuestas", 6)

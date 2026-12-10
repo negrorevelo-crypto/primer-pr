@@ -13,7 +13,9 @@
 | Proyecto de Acuerdo MEPOT 2023 y su soporte (seguimiento, coherencia y suficiencia) | Planes › POT › 2023 › MEPOT | Es un proyecto, **no** una norma vigente. La convocatoria de 2026 sigue citando el Acuerdo 287 de 2015 como POT vigente. Si llegó a adoptarse: POR CONFIRMAR |
 | Resolución Cormacarena PM-GJ 1.2.6.10.0580 de 2010 (densidades) | Citada en los arts. 383 y 386 | PENDIENTE: no se ha conseguido el texto |
 | Resolución 1682 de 2022 de Cormacarena (densidad sobre área bruta, según el concepto de norma) | Citada en el concepto de norma de nov-2026 | PENDIENTE: no aparece en las bibliotecas públicas consultadas. Hay que pedirle copia a Cormacarena o a la Curaduría 2 |
-| Concepto de norma de la Curaduría 2 (nov-2026) y oficio CU2-26-2388 | Archivo del proyecto | Se adjunta como Anexo A3 (copia PENDIENTE) |
+| Concepto de norma urbanística de los predios El Desquite, La Coralina y San Carlos (17-nov-2026), elaborado por el arquitecto Javier Ruiz | Archivo del proyecto | Leído el 10-dic-2026. Es un dictamen técnico, no un acto de la Curaduría ni de Planeación. Sus datos se contrastaron con este marco normativo. Se adjunta como Anexo A3 |
+| Oficio CU2-26-2388 de la Curaduría Urbana 2 (24-09-2026) | Archivo del proyecto | Tarifas y plazos de los conceptos de uso y de norma. Anexo A3 (copia PENDIENTE) |
+| Resolución 003 de 2010 de Cormacarena (POMCA del río Guatiquía) | Citada en el concepto de norma | PENDIENTE: conseguir el texto y su zonificación |
 
 ## 1. Vigencias y alcance de la revisión
 
@@ -31,7 +33,7 @@
 | Umbral de suburbanización | Máximo 15 % del municipio (20.210 ha), según la Resolución 0580 de 2010 de Cormacarena. | 383 | CONFIRMADO |
 | Áreas de actividad suburbanas | Vivienda y Turismo (AAVT), Corredor Vial (AAC), Industrial (AAIN) y Sanitaria (AAS). | 384 | CONFIRMADO |
 | Plano 11 | Las convenciones subdividen el suburbano en **AAV1 Vivienda Rural**, **AAV2 Centralidad Suburbana**, AAC1 Franja de Servicio y AAC2 Corredor de Servicio, entre otras. | Plano 11 | CONFIRMADO (convenciones) |
-| Sector El Cairo en el Plano 11 | La lectura visual muestra trama AAV1 entre la vía a Restrepo y el río Guatiquía. Se ven las franjas POMCA a lo largo de la Quebrada Blanca, el Caño Planada y el Caño Danielero, y franjas verdes de manejo al oriente. A la escala del plano no se distingue un polígono AAV2. | Plano 11 | PROBABLE AAV1. **Falta superponer los linderos topográficos sobre el plano digital** |
+| Sector El Cairo en el Plano 11 | La lectura visual muestra trama AAV1 entre la vía a Restrepo y el río Guatiquía. Se ven las franjas POMCA a lo largo de la Quebrada Blanca, el Caño Planada y el Caño Danielero, y franjas verdes de manejo al oriente. A la escala del plano no se distingue un polígono AAV2. | Plano 11 | **AAV1 en la totalidad del polígono**, según el concepto de norma, que superpone los predios sobre el Plano 11. Falta el archivo digital de la superposición |
 
 **Inconsistencia de nombres** (insumo para la propuesta 7). El texto del Acuerdo habla de «Área de Actividad Vivienda y Turismo (AAVT/AAV)» y de «Centralidad Suburbana» como áreas *dentro del AAVT* (art. 387). El plano, en cambio, usa «AAV1 Vivienda Rural» y «AAV2 Centralidad Suburbana». Cuando el texto y el plano no coinciden, **prevalece el texto** (art. 501).
 
@@ -75,10 +77,10 @@
 | Aislamientos generales | Frontal 7 m; lateral y posterior 5 m | 395 | CONFIRMADO |
 | Perfil de vías de parcelación | VL1 | 395 | CONFIRMADO |
 | Densidad | **5 viviendas por hectárea** en suelo suburbano, según la Resolución 0580 de 2010 de Cormacarena «o la norma que la modifique» | 386 | CONFIRMADO |
-| Base de cálculo de la densidad (bruta o neta) | El Acuerdo **no la define** | 386 | Según el concepto de norma de nov-2026, se usa el área bruta (Resolución 1682 de 2022): POR CONFIRMAR con copia de la resolución |
-| Ocupación 30 % y 70 % de vegetación nativa | Expreso para la Centralidad (art. 388) y como regla del suelo suburbano (Ley 99/1993 art. 31 num. 31: la CAR fija densidades; D. 1077/2015) | 388, 409 | CONFIRMADO para la Centralidad. Para AAV1, PROBABLE: viene de la norma nacional y del concepto |
+| Base de cálculo de la densidad (bruta o neta) | El Acuerdo **no la define** | 386 | El concepto de norma dice que la Resolución 1682 de 2022 de Cormacarena modificó la 0580 de 2010 y pasó la base del «área neta parcelable» al **área bruta**. POR CONFIRMAR con copia de la resolución |
+| Ocupación 30 % y 70 % de vegetación nativa | Expreso para la Centralidad (art. 388) y como regla del suelo suburbano (Ley 99/1993 art. 31 num. 31: la CAR fija densidades; D. 1077/2015) | 388, 409 | CONFIRMADO. Para todo el polígono lo aplica el concepto de norma: solo el 30 % es ocupable y el 70 % restante puede estar formado por rondas hídricas y zonas verdes |
 | Qué cuenta como ocupación | Lo construido en primer piso bajo cubierta. En corredores viales también cuentan los parqueaderos y las zonas de canopy | 409 | CONFIRMADO |
-| Supermanzana de 3,75 ha para edificios | **No aparece en el Acuerdo 287** | — | POR CONFIRMAR: ¿sale del concepto de norma? |
+| Supermanzana de 3,75 ha para edificios | **No aparece en el Acuerdo 287 ni en el concepto de norma** | — | Es un supuesto de diseño del equipo, no una norma. La regla vigente es la unidad mínima de actuación de 2 ha (Tabla 73) |
 
 **La densidad es un determinante ambiental.** La fijan Cormacarena (Ley 99 de 1993, art. 31 num. 31) y la Resolución 2053 de 2018 (arts. 36 y 37). El municipio **no puede subirla por su cuenta**; solo puede concertarla con Cormacarena. Por eso ninguna propuesta pide más densidad: se pide **aclarar cómo se calcula** y **cómo se cuentan las unidades turísticas**.
 
@@ -86,19 +88,20 @@
 
 | Norma | Valor | Artículo | Estado |
 |---|---|---|---|
-| Acceso desde vías de primer y segundo orden | Por calzada de desaceleración. Los accesos deben estar **a un mínimo de 200 m entre sí** | 396 | CONFIRMADO. Otros documentos del proyecto mencionan 300 m: POR CONFIRMAR si esa cifra la exige la ANI para la vía nacional |
-| Franja de aislamiento | 5 m mínimo desde el borde de la faja de retiro de la Ley 1228 de 2008 | 396 | CONFIRMADO |
-| Calzada de desaceleración | 8 m mínimo, contigua a la franja | 396 | CONFIRMADO |
+| Acceso desde vías de primer y segundo orden | **No hay acceso directo** desde la vía nacional: se entra por vía paralela y calzada de desaceleración. El Decreto 1077/2015 (art. 2.2.2.2.2.3) exige accesos y salidas **cada 300 m como mínimo**; el art. 396 dice 200 m, pero remite al decreto | 396; D. 1077 art. 2.2.2.2.2.3 | CONFIRMADO en el concepto de norma. **Se aplica 300 m**, la norma nacional de mayor jerarquía. La diferencia es insumo de la propuesta 7 |
+| Franja de aislamiento | 5 m mínimo desde el borde de la faja de retiro de la Ley 1228 de 2008. Se empradiza, no se cierra y se entrega como cesión pública obligatoria, con setos vivos en el lindero con la faja | 396; D. 1077 art. 2.2.2.2.2.3 par. 1 | CONFIRMADO |
+| Calzada de desaceleración | 8 m mínimo, contigua a la franja; también es cesión pública obligatoria. La franja y la calzada se dibujan en los planos de la licencia | 396; D. 1077 art. 2.2.2.2.2.3 par. 1 y 2 | CONFIRMADO |
 | Accesos comerciales | A no menos de 100 m de las intersecciones | 396, parágrafo | CONFIRMADO |
 | Retroceso en corredor vial suburbano | 10 m desde la calzada; los primeros 5 m son zona verde privada | 408 num. 6 | CONFIRMADO (aplica en AAC) |
-| Cargas de la parcelación | Franjas, calzadas, vías de acceso, equipamientos y espacio público dotado, además de las redes de autoabastecimiento | 397 | CONFIRMADO |
+| Cargas generales | El concepto de norma dice que el POT **no impone cargas generales** al polígono | — | CONFIRMADO en el concepto de norma |
+| Cargas locales de la parcelación | Franjas, calzadas, vías de acceso, equipamientos y espacio público dotado, además de las redes de autoabastecimiento | 397 | CONFIRMADO |
 | Cesiones sobre área parcelable | Vivienda: 8 % zona verde y 4 % equipamiento. Comercio: 5 % y 5 %. Equipamiento: 6 % zona verde. Industria: 8 % y 4 % | 398, Tabla 74 | CONFIRMADO |
 | Dónde no pueden quedar las cesiones | En zonas de protección, de riesgo o amenaza alta, inundables o con pendiente mayor al 25 % | 398 num. 1; 53 | CONFIRMADO |
 | Vías internas | Las que resulten del proyecto, con continuidad. Si no la hay, vías públicas VR1 cada 1.000 m como máximo | 399 | CONFIRMADO |
 | Licencia | Parcelación ante la Curaduría | 403, 408 | CONFIRMADO |
 | Servicios públicos | Permisos de captación y vertimiento de Cormacarena; solución integral para toda la unidad o licencia | 405 num. 2, 408 num. 3 | CONFIRMADO |
 | Cerramientos | Transparentes o vegetales; se prohíben tapias, muros y setos cerrados | 408 num. 5 | CONFIRMADO |
-| Unidad de Planificación Rural (UPR) | Instrumento intermedio para ordenar sectores rurales (D. 1077 art. 2.2.2.2.1.6). El municipio debía delimitarlas en la primera vigencia | 407, 457–459 | CONFIRMADO. El seguimiento del POT dice que no se formularon: PROBABLE |
+| Unidad de Planificación Rural (UPR) | Instrumento intermedio para ordenar sectores rurales (D. 1077, que compila los arts. 6 a 8 del Decreto 3600/2007). La pueden formular Planeación **o la comunidad**, y se adopta por decreto del alcalde, previa concertación con Cormacarena. El municipio debía delimitarlas en la primera vigencia | 407, 457–459 | CONFIRMADO (el concepto de norma la señala como instrumento). El seguimiento del POT dice que no se formularon: PROBABLE |
 
 ## 6. Determinantes ambientales
 
@@ -107,7 +110,8 @@
 | Retiro de quebradas y caños en suelo rural | **30 m a cada lado**, medidos desde la línea de inundación máxima, como franja de protección hídrica. Mientras Cormacarena no defina la cota máxima de inundación, se toma el **borde del barranco** | 25–28 (Tabla 4); Decreto-Ley 2811/1974 art. 83 | CONFIRMADO. Aplica a la Quebrada Blanca y los caños Planada y Danielero |
 | Quién delimita la ronda | Cormacarena (Ley 1450/2011 art. 206) | 345, parágrafo 2 | CONFIRMADO |
 | Suelo de protección | Áreas de conservación y protección, amenaza alta y riesgo no mitigable, entre otras. **No admite actuación urbanística** | 344; 395, parágrafo 1 | CONFIRMADO |
-| Zonas POMCA del río Guatiquía | Regímenes de preservación, conservación (forestal protectora, rondas, bosque de galería, nacimientos) y restauración. Todos **prohíben vivienda y asentamientos**; algunos admiten ecoturismo «sectorizado bajo reglamentación muy estricta» | 345 parágrafo 1, 347; Plano 11A | CONFIRMADO. Las 6,69 ha POMCA son preliminares: PENDIENTE de delimitación |
+| Áreas de conservación y protección del POMCA del río Guatiquía | Regímenes de preservación, conservación (forestal protectora, rondas, bosque de galería, nacimientos) y restauración. Todos **prohíben vivienda y asentamientos**; algunos admiten ecoturismo «sectorizado bajo reglamentación muy estricta» | 345 parágrafo 1, 347; Plano 11A | CONFIRMADO. Las 6,69 ha POMCA son preliminares: PENDIENTE de delimitación |
+| Zonificación del POMCA en el polígono | Según el concepto de norma, **todo el polígono** está dentro del POMCA del río Guatiquía (Resolución 003 de 2010 de Cormacarena), que es un determinante. La mayor parte está en la zona **ZASE-A-AGS, «zonas para la agricultura y ganadería semi-intensiva»**, cruzada por las franjas de protección de los cauces | Res. 003/2010; Ley 388 art. 10 | **POR CONFIRMAR**: el concepto no dice si esa zona del POMCA admite vivienda y turismo suburbanos. Hay que leer el régimen de usos de la resolución y consultar a Cormacarena |
 | Actualización del POMCA | Cuando se actualice el POMCA, su cartografía se incorpora al POT | 347, parágrafo 1 | CONFIRMADO |
 | «Reserva forestal» de 5,70 ha | Las áreas protegidas del Acuerdo (arts. 20 y 21) son las reservas de Buenavista, Caño Vanguardia/Vanguardiuno y Cerro Vanguardia, entre otras. **No se sabe si las 5,70 ha son una reserva declarada o un área de actividad «Forestal Protector»** | 20, 21, 362 | **POR CONFIRMAR**: es clave, porque cambia el régimen y la autoridad competente |
 | Amenaza por inundación | Grados bajo, medio y alto (art. 41). En amenaza media o alta, el titular hace estudios de detalle (art. 54) y no se urbaniza sin ellos (art. 53). **El Cairo está priorizada** para estudios de inundación | 41, 47, 53, 54 | El proyecto lo lee como amenaza baja (Plano 03): PROBABLE. Falta superponer |
@@ -118,8 +122,8 @@
 | Tema | Regla | Fuente | Estado |
 |---|---|---|---|
 | Vías nacionales que reconoce el POT | Variante Vanguardia (hasta el ingreso a El Cairo) y Marginal de la Selva (Guatiquía–Restrepo), entre otras | arts. 87, 410 | CONFIRMADO |
-| Faja de retiro de vía de primer orden | 60 m (30 m a cada lado del eje). Ahí no se pueden dar licencias | Ley 1228/2008 art. 2; POT arts. 410 par. 1 y 414 | CONFIRMADO (verificar texto vigente) |
-| Vía Catama – Puente Amarillo (ANI, APP 004/2015) | **No aparece en el texto del Acuerdo 287 de 2015.** Su trazado no está publicado | — | POR CONFIRMAR. Es la base de la propuesta 5 |
+| Faja de retiro de vía de primer orden | 60 m (30 m a cada lado del eje). Ahí no se pueden dar licencias | Ley 1228/2008 art. 2; POT arts. 410 par. 1 y 414 | CONFIRMADO (lo transcribe el concepto de norma) |
+| Vía nacional proyectada al occidente del polígono (Concesión Vial de los Llanos; el proyecto la identifica como Catama – Puente Amarillo, ANI, APP 004/2015) | **No aparece en el texto del Acuerdo 287 de 2015** ni en sus tablas de vías nacionales. El concepto de norma reproduce un trazado de la concesión que corre junto al costado occidental del polígono, y dice que según el POT una parte del suelo está reservada para el sistema vial nacional | — | POR CONFIRMAR: buscar esa reserva en los planos viales del POT y pedir el trazado oficial a la ANI. Es la base de la propuesta 5 |
 | Trazados viales del POT | Sirven de base informativa. La Secretaría de Infraestructura los precisa, y la Demarcación de Áreas de Reserva (resolución motivada y notificada) delimita la franja e informa a los titulares | 96, 97 | CONFIRMADO |
 | Usos provisionales en áreas de reserva | Construcciones de fácil desmonte, con concepto previo de Planeación | 98 | CONFIRMADO |
 | Cesión voluntaria o permiso de intervención para obras viales | Ley 1682 de 2013 | 99 | CONFIRMADO |
@@ -152,7 +156,8 @@
 | Decreto 1077 de 2015, modificado por el Decreto 1232 de 2020 | Revisión y modificación excepcional; la propuesta necesita soporte técnico | Citado en la convocatoria: CONFIRMADO. Número exacto de los artículos: verificar |
 | Decreto 1076 de 2015 | POMCA y áreas protegidas | Citado en el POT: CONFIRMADO |
 | Decreto-Ley 2811 de 1974, art. 83; Ley 1450 de 2011, art. 206 | Rondas hídricas de hasta 30 m; las acota la CAR | Citados en el POT: CONFIRMADO |
-| Ley 1228 de 2008 y Ley 1682 de 2013 | Fajas de retiro vial e infraestructura | CONFIRMADO (verificar texto vigente) |
+| Ley 1228 de 2008 y Ley 1682 de 2013 | Fajas de retiro vial (primer orden 60 m, segundo 45 m, tercero 30 m, la mitad a cada lado del eje) e infraestructura | CONFIRMADO (la Ley 1228 la transcribe el concepto de norma) |
+| Resolución 003 de 2010 de Cormacarena | POMCA del río Guatiquía, determinante del polígono | Citada en el concepto de norma: PENDIENTE el texto |
 | Ley 1523 de 2012 | Gestión del riesgo | Citada en la Resolución 2053/2018: CONFIRMADO |
 | Ley 2294 de 2023, art. 32 (modifica el art. 10 de la Ley 388) | Determinantes ambientales | Citada en el proyecto MEPOT 2023 (verificar texto vigente) |
 

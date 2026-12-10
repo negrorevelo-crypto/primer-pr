@@ -18,7 +18,7 @@
 | 02 | Anexo 1 «Formato Propuesta Comunidad», diligenciado y firmado | 04/01_Formato_Oficial… |
 | 03 | A1. Poder o autorización de los propietarios | Lo entregan los propietarios |
 | 04 | A2. Planos topográficos (julio de 2026) | Los entrega el topógrafo |
-| 05 | A3. Concepto de norma de la Curaduría 2 y oficio CU2-26-2388 | Archivo del proyecto |
+| 05 | A3. Concepto de norma urbanística de los predios (17-nov-2026, arq. Javier Ruiz) y oficio CU2-26-2388 de la Curaduría 2 | Archivo del proyecto |
 | 06 | A4. Documento técnico de soporte | 03/Documento_Tecnico_Soporte… |
 | 07 | A5. Planos de los predios sobre la cartografía del POT | Por elaborar |
 | 08 | A6. Certificados de tradición, escrituras y fichas catastrales | Los entregan los propietarios |

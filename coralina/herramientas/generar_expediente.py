@@ -108,13 +108,13 @@ def formato_oficial():
     poner_texto(p1.runs[1], " " + obj)
     # 2. Caracterización social
     p2 = ps[12]
-    poner_texto(p2.runs[2], " Vereda El Cairo, suelo rural suburbano del municipio de Villavicencio, sobre el corredor vial hacia Restrepo y cerca del Aeropuerto Vanguardia.")
+    poner_texto(p2.runs[2], " Vereda El Cairo, suelo rural suburbano del municipio de Villavicencio (Área de Actividad de Vivienda y Turismo, AAV1 Vivienda Rural, según el concepto de norma de los predios), en el sector del corredor hacia Restrepo y cerca del Aeropuerto Vanguardia.")
     base2 = p2.runs[2]._r.rPr
     items2 = [
         [("Número aproximado de habitantes y hogares de la vereda: ", {}), ("[" + PEND + ": dato DANE o de la JAC]", {"pend": True}), (". En los tres predios del proyecto: ", {}), ("[" + PEND + ": indicar si hay viviendas o trabajadores residentes]", {"pend": True}), (".", {})],
         [("Condiciones socioeconómicas: sector de vivienda campestre y fincas de recreo, con parcelaciones licenciadas desde 2016 en El Cairo y Cairo Alto (seguimiento del POT, MEPOT 2023, Tomo I cap. 3) y uso agropecuario. Estratificación: ", {}), ("[" + PEND + "]", {"pend": True}), (".", {})],
         [("Servicios públicos: no hay red pública de acueducto ni de alcantarillado en los predios. El POT exige autoabastecimiento (arts. 382, 405 y 408); las alternativas son un pozo con concesión de Cormacarena y PTAR propia, o los acueductos veredales La Poyata y Vanguardia. Energía, gas y aseo: ", {}), ("[" + PEND + "]", {"pend": True}), (".", {})],
-        [("Vías y equipamientos: acceso desde la vía nacional a Restrepo (Marginal de la Selva, ruta 65, POT arts. 87 y 410); vía nacional proyectada Catama – Puente Amarillo (ANI) sin trazado publicado; equipamientos educativos campestres en Cairo Alto. Equipamientos de salud y comunitarios cercanos: ", {}), ("[" + PEND + "]", {"pend": True}), (".", {})],
+        [("Vías y equipamientos: el polígono colinda al sur con la vía veredal de El Cairo y al occidente con una vía nacional proyectada (trazado de la Concesión Vial de los Llanos, que el proyecto identifica como Catama – Puente Amarillo, ANI) sin adoptar en el Acuerdo 287; la vía nacional a Restrepo (Marginal de la Selva, ruta 65, POT arts. 87 y 410) es el corredor del sector; equipamientos educativos campestres en Cairo Alto. Equipamientos de salud y comunitarios cercanos: ", {}), ("[" + PEND + "]", {"pend": True}), (".", {})],
         [("Formas de organización comunitaria: ", {}), ("[" + PEND + ": Junta de Acción Comunal de la vereda El Cairo u otras organizaciones]", {"pend": True}), (".", {})],
     ]
     ult = p2
@@ -133,7 +133,7 @@ def formato_oficial():
     # 4. Propuestas
     p4 = ps[14]
     poner_texto(p4.runs[3], " Área o polígono de aplicación: " + DATOS["poligono"].split(" Matrículas")[0] + " ")
-    agregar_tramos(p4, [("Matrículas inmobiliarias y cédulas catastrales: ", {}), ("[" + PEND + "]", {"pend": True}), (". Para cada problemática se propone:", {})], p4.runs[3]._r.rPr)
+    agregar_tramos(p4, [("Matrículas inmobiliarias: 230-38893 (El Desquite), 230-20601 (Los Patios / La Coralina) y 230-42278 (Parte San Carlos) ", {}), ("[" + PEND + " con los certificados de tradición]", {"pend": True}), (". Cédulas catastrales: ", {}), ("[" + PEND + "]", {"pend": True}), (". Para cada problemática se propone:", {})], p4.runs[3]._r.rPr)
     poner_texto(p4.runs[4], "")
     base4 = p4.runs[3]._r.rPr
     ult = p4
@@ -270,7 +270,7 @@ def documento_tecnico():
               "Lectura completa del Acuerdo 287 de 2015 y extracción de los artículos aplicables al suelo suburbano, el sistema de soporte ambiental, la gestión del riesgo, la movilidad, los instrumentos y la cartografía.",
               "Revisión visual del Plano 11 «Áreas de Actividad Suelo Rural» en el sector de El Cairo y de sus convenciones.",
               "Contraste con la norma nacional (Ley 388 de 1997, Ley 99 de 1993, Decretos 1076 y 1077 de 2015, Ley 1228 de 2008 y Decreto-Ley 2811 de 1974) y con la Resolución PS-GJ 1.2.6.18.2053 de 2018 de Cormacarena.",
-              "Revisión de los antecedentes del proyecto (topografía de julio de 2026 y concepto de norma de noviembre de 2026). Cada cifra se marca CONFIRMADO, PROBABLE, POR CONFIRMAR o PENDIENTE.",
+              "Revisión de los antecedentes del proyecto (topografía de julio de 2026 y concepto de norma urbanística de los predios del 17 de noviembre de 2026, contrastado artículo por artículo con el Acuerdo 287 y la norma nacional). Cada cifra se marca CONFIRMADO, PROBABLE, POR CONFIRMAR o PENDIENTE.",
               "Formulación de cada propuesta con seis elementos: situación actual, problema, norma aplicable, justificación técnica, modificación solicitada y beneficio."]:
         d.add_paragraph(t, style="List Number")
     d.add_heading("3. Marco normativo", level=1)
@@ -289,7 +289,7 @@ def documento_tecnico():
             d.add_paragraph(n, style="List Bullet")
         p_txt(d, ", ".join(p["anexos"]), "Soportes: ")
     d.add_heading("6. Figuras", level=1)
-    for f, cap in (("Plano11_POT2015_sector_El_Cairo.png", "Plano 11 del POT 2015 (Áreas de Actividad Suelo Rural), sector El Cairo, entre la vía nacional a Restrepo (rojo) y el río Guatiquía. Recorte sin escala, solo de referencia. Falta superponer los linderos de los predios."),
+    for f, cap in (("Plano11_POT2015_sector_El_Cairo.png", "Plano 11 del POT 2015 (Áreas de Actividad Suelo Rural), sector El Cairo, entre la vía nacional a Restrepo (rojo) y el río Guatiquía. Recorte sin escala, solo de referencia. El concepto de norma de los predios (anexo A3) muestra el polígono sobre este plano, todo en AAV1 Vivienda Rural."),
                    ("Plano11_POT2015_convenciones.png", "Convenciones del Plano 11: AAV1 Vivienda Rural, AAV2 Centralidad Suburbana y Zonificación POMCA, entre otras.")):
         d.add_picture(str(EXP / "03_ESTUDIOS_TECNICOS" / "figuras" / f), width=Cm(16))
         c = d.add_paragraph(cap); c.runs[0].italic = True; c.runs[0].font.size = Pt(8.5)

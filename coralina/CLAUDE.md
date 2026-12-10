@@ -45,14 +45,14 @@ Principio rector: *ordenar y entender primero el terreno; definir después las u
 
 **Reglas de oro:**
 - **30/70** (Ley 99/1993, art. 31; Decreto 1077/2015): como máximo el 30 % se ocupa con construcciones, vías y parqueaderos; el 70 % queda verde con vegetación nativa.
-- **4 pisos** de altura máxima (art. 388).
+- **4 pisos** de altura máxima (art. 395, Tabla 73; en la centralidad, art. 388).
 - **5 viviendas por hectárea** (art. 386).
-- Supermanzana mínima: bloque de casas de **2 ha**; bloque de edificios de **3,75 ha**.
+- Supermanzana mínima: bloque de casas de **2 ha**; bloque de edificios de **3,75 ha** (supuesto de diseño del equipo: no está en el Acuerdo 287 ni en el concepto de norma; la norma solo fija la unidad mínima de 2 ha).
 
 **Densidad, que es el dato clave y cambió en noviembre:**
 - El concepto de norma establece que, desde 2022 (Resolución 1682 de Cormacarena), la densidad se calcula sobre el **área bruta**: 58,88 ha × 5 = **≈ 294 viviendas** (cifra del equipo, por validar).
 - La cifra anterior era **207 viviendas**, calculada sobre el área neta de 41,58 ha (descontando las zonas ambientales). Esa cifra aparece en el informe de avance de septiembre y en la presentación de noviembre a propietarios.
-- Vivienda y alojamiento turístico **no se cuentan igual**: un apartahotel no gasta cupos de vivienda (arts. 286, 386 y 387, actividad 0203). Un apartamento de vivienda arrendado por plataformas sí cuenta como vivienda.
+- Vivienda y alojamiento turístico **no se cuentan igual**: un apartahotel no gasta cupos de vivienda (arts. 286, 386 y 387, actividad 0203). Un apartamento de vivienda arrendado por plataformas sí cuenta como vivienda. *Ojo:* el concepto de norma del 17-nov **no** dice esto; es una lectura del equipo, POR CONFIRMAR (propuesta 2 del POT).
 
 **Cargas (arts. 397 y 398):** no hay **cargas generales**. El proyecto debe aportar sus vías de acceso (franja de aislamiento, calzada de desaceleración y vías internas), zonas verdes y equipamiento comunal ya adecuados, y su propia agua y saneamiento.
 
@@ -149,7 +149,7 @@ Documento fuente citado, que no está en este contexto: *Informe integral de ava
 - Convocatoria: oficio 1100/1559 del 20-nov-2026. Cierre: **25-ene-2027, 23:59**. Formato: Anexo 1 «Formato Propuesta Comunidad», más un oficio de presentación y soporte técnico. Radicación física (Calle 40 No. 33-64, con folios) o digital (pot@villavicencio.gov.co, un solo .zip con PDFs).
 - Documentos oficiales: se descargan de la biblioteca de la Alcaldía (GraphQL `appback.villavicencio.gov.co/cerberus`, `documentNode(id)`). El enlace de descarga es el campo `currentFile.file`, **no** el id. Nodo POT: 54 (2015 = planos; 2023 = Acuerdo 287 y MEPOT). Nodo convocatoria: 4892.
 - Hallazgos del Acuerdo 287 (texto leído completo):
-  - Accesos a **200 m** (art. 396), no 300 m.
+  - Accesos: el art. 396 dice 200 m, pero remite al D. 1077/2015 art. 2.2.2.2.2.3, que exige **300 m**. Rige 300 m (así lo dice el concepto de norma); la propuesta 7 pide armonizarlo.
   - La supermanzana de 3,75 ha no aparece en el Acuerdo.
   - El art. 386 no define si la densidad se calcula sobre el área bruta o la neta.
   - El Cairo es Centralidad Suburbana (art. 387), pero sin polígono.
@@ -157,4 +157,5 @@ Documento fuente citado, que no está en este contexto: *Informe integral de ava
   - La vía Catama–Puente Amarillo no está en el Acuerdo.
   - Los mapas se pueden ajustar a solicitud de parte (arts. 501–503).
 - 7 propuestas en `herramientas/propuestas.json`. Los documentos se regeneran con `python3 coralina/herramientas/generar_expediente.py` y `generar_presentacion.py`, y luego `soffice --headless --convert-to pdf`.
+- **Concepto de norma (17-nov-2026):** lo elaboró el arquitecto Javier Ruiz; es un dictamen, no un acto de la Curaduría. Trae las matrículas 230-38893 (El Desquite), 230-20601 (Los Patios / La Coralina) y 230-42278 (Parte San Carlos), ubica todo el polígono en AAV1 y en el POMCA Guatiquía (Res. 003/2010, zona ZASE-A-AGS agropecuaria semi-intensiva: régimen por confirmar), y no trae cifras de área. Contraste completo en `03_ESTUDIOS_TECNICOS/03_CONTRASTE_CONCEPTO_DE_NORMA.md`. El Word original no está en Git (preguntar antes de subirlo).
 - **No firmar, no enviar y no radicar.** Los datos del proponente quedan resaltados como PENDIENTES DE CONFIRMACIÓN. Antes de subir a Git documentos de los propietarios (certificados, escrituras, cédulas), hay que preguntar.

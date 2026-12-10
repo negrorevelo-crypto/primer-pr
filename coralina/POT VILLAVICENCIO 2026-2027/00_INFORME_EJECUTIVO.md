@@ -18,13 +18,14 @@ Datos clave:
 
 ## 2. Lo que encontramos en la norma
 
-- El terreno es **suelo suburbano**, en el Área de Vivienda y Turismo (arts. 382–385). Según el Plano 11, es probablemente **AAV1 Vivienda Rural**.
+- El terreno es **suelo suburbano**, en el Área de Vivienda y Turismo (arts. 382–385). Según el concepto de norma de los predios (17-nov-2026), todo el polígono es **AAV1 Vivienda Rural** en el Plano 11.
 - **El Cairo** es una de las dos **Centralidades Suburbanas** del POT (art. 387), que permiten comercio y hoteles. Pero **no tiene un polígono delimitado**.
-- El POT **no dice** si el apartahotel u hotel cabe en AAV1 ni cómo cuenta frente a las **5 viviendas por hectárea** (art. 386). **Tampoco dice** si esa densidad se calcula sobre el área bruta o la neta.
-- Accesos: al menos **200 m entre sí** (art. 396). Los documentos previos del proyecto decían 300 m.
-- Rondas de **30 m** a cada lado de quebradas y caños (art. 28). Las zonas POMCA no admiten vivienda (art. 347).
+- El POT **no dice** si el apartahotel u hotel cabe en AAV1 ni cómo cuenta frente a las **5 viviendas por hectárea** (art. 386). **Tampoco dice** si esa densidad se calcula sobre el área bruta o la neta; el concepto de norma dice que es la bruta, por la Resolución 1682/2022 de Cormacarena (falta la copia).
+- Accesos: **no hay entrada directa** desde la vía nacional; se entra por vía paralela, con franja de 5 m y calzada de 8 m que se ceden. Los accesos van **cada 300 m** como mínimo (Decreto 1077/2015); el art. 396 dice 200 m, una diferencia que se pide corregir (propuesta 7).
+- Sin **cargas generales**; las cargas locales son las de los arts. 397 y 398.
+- Rondas de **30 m** a cada lado de quebradas y caños (art. 28). Todo el polígono está dentro del **POMCA del río Guatiquía** (Resolución 003/2010); sus áreas de protección no admiten vivienda (art. 347) y la mayor parte del polígono figura como zona agropecuaria semi-intensiva del POMCA: hay que verificar su régimen con Cormacarena.
 - Los mapas se pueden **ajustar a pedido del propietario** con una topografía de detalle (arts. 501–503).
-- La vía **Catama–Puente Amarillo no aparece** en el Acuerdo 287.
+- La vía nacional proyectada que colinda al occidente (Concesión Vial de los Llanos; Catama–Puente Amarillo según el proyecto) **no aparece** en el texto del Acuerdo 287, aunque el concepto de norma dice que el POT reserva suelo para ella: POR CONFIRMAR en los planos.
 
 ## 3. Las siete propuestas
 
@@ -34,7 +35,7 @@ Datos clave:
 4. Manejo de las áreas ambientales (restauración y senderos), que cuenten dentro del 70 % verde, e incentivos por conservar.
 5. Precisar las afectaciones viales: sin trazado oficial ni demarcación, no hay afectación.
 6. Ajustar los mapas ambientales a escala de predio, con plazos y un trámite conjunto con Cormacarena.
-7. Seguridad jurídica: unificar nombres, escribir la base de la densidad y fijar un régimen de transición.
+7. Seguridad jurídica: unificar nombres, escribir la base de la densidad, armonizar los accesos a 300 m y fijar un régimen de transición.
 
 **Ninguna** pide cambiar la clasificación del suelo, subir la densidad ni construir en zonas protegidas.
 
@@ -48,10 +49,12 @@ Datos clave:
 
 1. Definir quién radica y el poder de los propietarios.
 2. Nombre, cédula o NIT, contacto y firma del proponente.
-3. Matrículas, cédulas catastrales y certificados de tradición.
-4. Copia del concepto de norma, Resolución 1682/2022 y topografía digital.
+3. Cédulas catastrales y certificados de tradición (las matrículas ya están en el concepto de norma: verificarlas).
+4. Copia en PDF del concepto de norma, Resoluciones 1682/2022 y 003/2010 de Cormacarena y topografía digital.
 5. Plano de los predios sobre los mapas del POT (A5) y tipo de «reserva forestal».
 6. Foliar.
+
+El contraste completo con el concepto de norma está en `03_ESTUDIOS_TECNICOS/03_CONTRASTE_CONCEPTO_DE_NORMA.md`.
 
 Detalle en `07_PENDIENTES_Y_RADICACION/02_PENDIENTES_Y_DOCUMENTOS_FALTANTES.md`.
 

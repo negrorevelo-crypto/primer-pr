@@ -14,7 +14,7 @@
 | Objeto de la propuesta | Anexo 1, numeral 1 | ✅ |
 | Caracterización social | Anexo 1, numeral 2 | ⚠ Faltan habitantes, hogares, estrato y JAC (PENDIENTES) |
 | Problemática citando el artículo o plano y los soportes | Anexo 1, numeral 3 (7 problemáticas con artículos) | ✅ |
-| Propuestas con ajuste concreto, polígono y beneficio | Anexo 1, numeral 4 (7 propuestas) | ✅ El polígono queda descrito; faltan matrículas y cédulas catastrales |
+| Propuestas con ajuste concreto, polígono y beneficio | Anexo 1, numeral 4 (7 propuestas) | ✅ El polígono queda descrito, con matrículas tomadas del concepto de norma; faltan las cédulas catastrales |
 | Anexos con número de folios | Anexo 1, numeral 5, y lista de anexos | ❌ Los folios se cuentan cuando el expediente esté completo |
 | Documento técnico con marco normativo, metodología, análisis y soporte técnico | Documento técnico A4 (03) | ✅ |
 | Radicación física con hojas foliadas, o digital con un solo comprimido de PDFs | Guía de radicación (07/03) | ⚠ Lista para hacerse; la hace el proponente |
@@ -37,10 +37,11 @@
 
 | Verificación | Resultado |
 |---|---|
-| Normas del suelo suburbano tomadas del texto (arts. 382–409): 5 viv/ha, 4 pisos, unidad mínima de 2 ha, aislamientos de 7 m y 5 m, cesiones del 8 % y 4 %, accesos a 200 m | ✅ |
-| Diferencia con los documentos previos del proyecto: separación entre accesos de **200 m** (art. 396) frente a 300 m | ⚠ POR CONFIRMAR si los 300 m los exige la ANI |
-| Supermanzana de 3,75 ha para edificios: no está en el Acuerdo 287 | ⚠ POR CONFIRMAR su fuente (¿concepto de norma?) |
-| Área de actividad AAV1 frente a AAV2 | ⚠ PROBABLE AAV1 por lectura visual del Plano 11. Falta superponer los linderos |
+| Normas del suelo suburbano tomadas del texto (arts. 382–409): 5 viv/ha, 4 pisos, unidad mínima de 2 ha, aislamientos de 7 m y 5 m, cesiones del 8 % y 4 %, accesos cada 300 m (D. 1077/2015) | ✅ Contrastado con el concepto de norma del 17-nov-2026 |
+| Separación entre accesos: 300 m del Decreto 1077/2015 frente a 200 m del art. 396 | ✅ Resuelto: rige 300 m (concepto de norma). La diferencia se lleva a la propuesta 7 |
+| Supermanzana de 3,75 ha para edificios: no está en el Acuerdo 287 ni en el concepto de norma | ✅ Se trata como supuesto de diseño, no como norma |
+| Área de actividad AAV1 frente a AAV2 | ✅ AAV1 en todo el polígono, según la superposición del concepto de norma sobre el Plano 11 |
+| Zonificación POMCA (Res. 003/2010): la mayor parte del polígono en ZASE-A-AGS, agropecuaria semi-intensiva | ⚠ POR CONFIRMAR su régimen frente a la vivienda suburbana |
 | Retiros de la Centralidad (lateral 12 m, posterior 12 m, frontal 15 m) frente a los generales (7 m y 5 m) | ✅ Se distinguen en el marco normativo |
 
 ## 4. Control de áreas
@@ -60,7 +61,7 @@
 | Verificación | Resultado |
 |---|---|
 | Rondas de 30 m a cada lado, medidas desde la cota máxima de inundación o, mientras no se defina, desde el borde del barranco (art. 28) | ✅ Incorporado |
-| Las zonas POMCA no admiten vivienda (art. 347) | ✅ Ninguna propuesta pide construir en ellas |
+| Las áreas de protección del POMCA no admiten vivienda (art. 347) | ✅ Ninguna propuesta pide construir en ellas |
 | Qué figura es la «reserva forestal» de 5,70 ha | ❌ POR CONFIRMAR. Es crítico |
 | Amenaza por inundación (El Cairo está priorizada, art. 54) | ⚠ PROBABLE amenaza baja. Falta superponer los Planos 03 y 04 |
 | Agua y vertimientos (concesión y permiso de Cormacarena) | ⚠ Se menciona; no hay trámite iniciado |

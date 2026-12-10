@@ -8,9 +8,10 @@
 |---|---|---|---|
 | Nombre del proyecto | La Coralina – Ciudad Natural (en otros documentos, «La Coralina – El Desquite») | CONFIRMADO | Documentos del proyecto |
 | Municipio | Villavicencio (Meta), código 50001 | CONFIRMADO | — |
-| Localización | Vereda El Cairo, suelo suburbano, sobre el corredor Villavicencio–Restrepo | Vereda: CONFIRMADO en el concepto de norma. Frente exacto sobre la vía a Restrepo y cuál de las vías (Marginal de la Selva, ruta 65 código 6510; variante; futura Catama–Puente Amarillo): **POR CONFIRMAR** con los planos topográficos | Documentos del proyecto; POT arts. 87 y 410 |
+| Localización | Vereda El Cairo, suelo suburbano, en el sector del corredor Villavicencio–Restrepo. Según la cartografía del concepto de norma, el polígono colinda al sur con la vía veredal de El Cairo y al occidente con una vía nacional proyectada (trazado de la Concesión Vial de los Llanos); la vía a Restrepo (Marginal de la Selva, ruta 65) queda al noroccidente | Suelo suburbano y AAV1: CONFIRMADO en el concepto de norma. Frente exacto y nombre oficial de la vía proyectada: **POR CONFIRMAR** con la topografía y la ANI | Concepto de norma (17-nov-2026); POT arts. 87 y 410 |
 | Predios | La Coralina 1 / Los Patios; Parte San Carlos; El Desquite | CONFIRMADO (nombres) | Topografía, julio de 2026 |
-| Matrículas inmobiliarias y cédulas catastrales | [por completar] | PENDIENTE | Certificados de tradición y fichas catastrales |
+| Matrículas inmobiliarias | 230-38893 (El Desquite), 230-20601 (Los Patios / La Coralina) y 230-42278 (Parte San Carlos) | PROBABLE: verificar con los certificados de tradición | Concepto de norma (17-nov-2026) |
+| Cédulas catastrales | [por completar] | PENDIENTE | Fichas catastrales |
 | Propietarios | [por completar] | PENDIENTE | — |
 | Consultor | RBR Estructuradores S.A.S., representante legal Fernando Bulla. NIT [por completar] | PENDIENTE (NIT y poder) | — |
 | Topógrafo | Oscar Hernán Alarcón O., levantamiento de julio de 2026 a escala 1:2.500 (4 planos) | CONFIRMADO (existe). Amarre IGAC: PENDIENTE | — |
@@ -28,10 +29,10 @@ Hay que corregir áreas y linderos antes de radicar una licencia. Para la propue
 
 ## 3. Afectaciones preliminares: dos versiones que no coinciden
 
-| Concepto | Versión A (cuadro preliminar de áreas) | Versión B (concepto de norma, nov-2026) | Estado |
+| Concepto | Versión A (cuadro preliminar de áreas) | Versión B (presentación a propietarios, nov-2026) | Estado |
 |---|---|---|---|
 | Área bruta | 58,884 ha | 58,88 ha | PROBABLE |
-| Afectación vial | 1,2658 ha | No se descuenta | **POR CONFIRMAR**: ¿de qué vía y con qué trazado sale, si la Catama–Puente Amarillo no tiene trazado publicado? |
+| Afectación vial | 1,2658 ha | No se descuenta | **POR CONFIRMAR**: el concepto de norma dice que una parte del suelo está reservada para la vía nacional proyectada que colinda al occidente, pero no da el área. A eso se suman la franja de 5 m y la calzada de 8 m, que se ceden. La versión B debería descontarlas |
 | Quebradas y caños (rondas de 30 m) | No se descuenta | 4,91 ha | **POR CONFIRMAR**: ¿quedan incluidas dentro de la zona POMCA? |
 | Zona POMCA | 6,6903 ha | 6,69 ha | PROBABLE (coinciden) |
 | Reserva forestal | 5,6988 ha | 5,70 ha | PROBABLE el área. **El tipo de figura está POR CONFIRMAR** (¿reserva declarada o área de actividad forestal protectora?) |
@@ -43,6 +44,8 @@ Comprobación aritmética:
 - Versión B: 58,88 − 4,91 − 6,69 − 5,70 = **41,58 ha**. La suma cuadra.
 - Si se aplicaran los cuatro descuentos a la vez y sin traslapos: 58,884 − 1,2658 − 4,91 − 6,6903 − 5,6988 ≈ **40,32 ha**. Es el escenario más conservador.
 
+**Ojo:** el concepto de norma no trae cifras de área. Las 4,91 / 6,69 / 5,70 ha son del equipo del proyecto. El concepto sí confirma los cauces (Quebrada Blanca, Caño Planada y Caño Danielero) y muestra el polígono sobre el suelo de protección del POT y sobre el POMCA del río Guatiquía.
+
 **Conclusión:** el área útil queda entre **40,3 y 45,2 ha**, según los traslapos entre la ronda, la zona POMCA y la reserva, y según si hay o no afectación vial. Solo se puede cerrar con la superposición digital de las capas oficiales (Planos POT 02, 11 y 11A, POMCA Guatiquía y trazado ANI) sobre la topografía, y con la delimitación de rondas que haga Cormacarena.
 
 ## 4. Lo que implica para la norma (cálculo de referencia, no definitivo)
@@ -53,7 +56,7 @@ Comprobación aritmética:
 | Ocupación máxima del 30 % | 17,67 ha | 13,57 ha | 12,47 ha | 12,10 ha |
 | Verde mínimo del 70 % | 41,22 ha | 31,66 ha | 29,11 ha | 28,22 ha |
 
-- El concepto de norma de nov-2026 dice que la densidad se calcula sobre el área bruta, lo que da ≈ 294 viviendas. El Acuerdo 287 **no define** esa base. Depende de la Resolución 1682 de 2022 de Cormacarena, que está PENDIENTE de conseguir. Si esa resolución no se confirma, el mínimo defendible es 201 a 226 viviendas.
+- El concepto de norma (17-nov-2026) dice que, desde la Resolución 1682 de 2022 de Cormacarena, la densidad se calcula sobre el área bruta. Con 58,884 ha eso da ≈ 294 viviendas (cálculo del equipo; el concepto no trae cifras de área). El Acuerdo 287 **no define** esa base. Depende de la Resolución 1682 de 2022 de Cormacarena, que está PENDIENTE de conseguir. Si esa resolución no se confirma, el mínimo defendible es 201 a 226 viviendas.
 - Si el área útil es 45,2291 ha y no 41,58 ha, el escenario B, calculado con 207 viviendas, cambia.
 - Las unidades de alojamiento turístico no se suman aquí, porque el POT no dice si cuentan como vivienda (ver la propuesta 2).
 
@@ -71,7 +74,8 @@ Estado: **concepto preliminar**. No es diseño, licencia ni proyección financie
 
 - Certificados de tradición y libertad (menos de 30 días), escrituras y fichas catastrales de los tres predios.
 - Planos topográficos de julio de 2026 en formato digital (DWG o SHP), con amarre IGAC.
-- Concepto de norma de la Curaduría 2 (nov-2026) y oficio CU2-26-2388.
+- Copia en PDF del concepto de norma urbanística (17-nov-2026, arq. Javier Ruiz) y del oficio CU2-26-2388 de la Curaduría 2.
+- Resolución 003 de 2010 de Cormacarena (POMCA del río Guatiquía), con el régimen de usos de la zona ZASE-A-AGS.
 - Resolución 1682 de 2022 y Resolución PM-GJ 1.2.6.10.0580 de 2010 de Cormacarena.
 - Capas digitales del POMCA del río Guatiquía y de la reserva forestal, con el acto que la declara.
 - Información de la ANI sobre la vía Catama–Puente Amarillo (trazado, faja y estado de la APP 004/2015).

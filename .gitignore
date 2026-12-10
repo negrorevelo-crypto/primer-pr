@@ -52,3 +52,4 @@ charlieandco/public/uploads/*
 radar-bmc-secop/config/*-secrets.php
 radar-bmc-secop/config/config.php
 radar-bmc-secop/.env
+__pycache__/

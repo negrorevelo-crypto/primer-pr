@@ -6,7 +6,8 @@ declare(strict_types=1);
  *
  * Credenciales en radar-robots/config.php (nunca en este archivo):
  *   'informa' => [
- *     'url'      => 'https://www.informacolombia.com/seiya',
+ *     'url'      => 'https://www.informacolombia.com/seiya',   // pruebas y preproducción
+ *                   // producción: 'https://www.informacolombia.com/apiseiya'
  *     'user'     => '...',
  *     'password' => '...',
  *     'ambiente' => 'demo',   // demo | preproduccion | produccion
@@ -81,7 +82,7 @@ function informa_error(int $status, $j): never {
     $codigo = is_array($j) ? (string)($j['messageCode'] ?? '') : '';
     $mensajes = [
         '01-04-028' => 'El usuario de Informa no está activado para este servicio. Hay que pedirle a Informa que lo active.',
-        '01-04-034' => 'El usuario de prueba de Informa no puede ver datos de esta empresa. Para ver fichas e informes se necesita el usuario de preproducción (integración).',
+        '01-04-034' => 'El usuario de prueba de Informa solo puede ver 5 empresas fijas (Ecopetrol, Alpina, Informa Colombia, Éxito y Avianca). Para las demás se necesita el usuario de preproducción.',
     ];
     $msg = $mensajes[$codigo] ?? ($status === 0
         ? 'No fue posible comunicarse con Informa.'
@@ -156,23 +157,16 @@ switch ($accion) {
     case 'buscar':
         $q = trim((string)($entrada['q'] ?? ''));
         if (mb_strlen($q) < 3) json_out(['error' => 'Escribe un NIT o un nombre de al menos 3 letras.'], 400);
-        // Un NIT se prueba sin y con dígito de verificación pegado
-        // (Informa guarda, por ejemplo, 899999068-1 como 8999990681).
-        $intentos = [$q];
+        // Según el instructivo (v2.1), el NIT va en «nitEmpresa» (sirve con o sin
+        // dígito de verificación) y el nombre en «nombreEmpresa».
         if (preg_match('/^[\d.\s]+(-\d)?$/', $q)) {
-            $sinDv = $soloDigitos(preg_replace('/-\d$/', '', $q));
-            $intentos = array_values(array_unique(array_filter([
-                $sinDv,
-                preg_match('/-(\d)$/', $q, $m) ? $sinDv . $m[1] : '',
-            ])));
+            $cuerpo = ['nitEmpresa' => $soloDigitos($q)];
+        } else {
+            $cuerpo = ['nombreEmpresa' => $q];
         }
-        $j = [];
-        foreach ($intentos as $intento) {
-            [$st, $j] = informa_llamar($base . '/empresas/buscador/', $inf, ['nombreEmpresa' => $intento]);
-            if ($st === 200 && $j) break;
-            if ($st !== 204 && $st !== 200) informa_error($st, $j);
-            $j = [];
-        }
+        [$st, $j] = informa_llamar($base . '/empresas/buscador/', $inf, $cuerpo);
+        if ($st === 204) $j = [];
+        elseif ($st !== 200) informa_error($st, $j);
         $res = [];
         foreach ((array)$j as $e) {
             $res[] = ['ici' => (string)($e['ici'] ?? ''), 'razon_social' => (string)($e['razonSocial'] ?? '')];

@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Después de armar un zip del Radar en entregas/: todo debe ir bajo public/ (proyectos nuevos, 10-dic-2026)."""
+"""Después de armar un zip del Radar en entregas/ (proyectos nuevos, 10-dic-2026).
+En el servidor la carpeta pública del Radar es la del dominio (radar.revelco.com.co\\), así que el zip va
+con index.php y api/ en su raíz: nada bajo public/ y nunca config.php ni db.php (van en radar-robots\\)."""
 import glob, json, os, sys, time, zipfile
 datos = json.load(sys.stdin)
 comando = (datos.get('tool_input') or {}).get('command', '')
@@ -11,9 +13,10 @@ for ruta in glob.glob(os.path.join(raiz, 'entregas', 'radar*.zip')):
     if time.time() - os.path.getmtime(ruta) > 120:
         continue
     with zipfile.ZipFile(ruta) as z:
-        fuera = [n for n in z.namelist() if not n.startswith('public/')]
-    if fuera:
-        problemas.append(f'{os.path.basename(ruta)}: {", ".join(fuera[:5])}')
+        nombres = z.namelist()
+    mal = [n for n in nombres if n.startswith('public/') or os.path.basename(n) in ('config.php', 'db.php', '.env') or n.endswith('-secrets.php')]
+    if mal:
+        problemas.append(f'{os.path.basename(ruta)}: {", ".join(mal[:5])}')
 if problemas:
-    print('Zip mal armado: estos archivos no van bajo public/ → ' + ' | '.join(problemas), file=sys.stderr)
+    print('Zip del Radar mal armado (no debe llevar public/ ni claves): ' + ' | '.join(problemas), file=sys.stderr)
     sys.exit(2)

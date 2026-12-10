@@ -1,0 +1,360 @@
+<?php
+declare(strict_types=1);
+
+/*
+ * Radar BMC/SECOP - suppliers.php
+ * Versión corregida: no depende de funciones inexistentes de common.php.
+ */
+
+header('Content-Type: application/json; charset=utf-8');
+
+function radar_config_local(): array
+{
+    $configPath = dirname(__DIR__) . DIRECTORY_SEPARATOR . '..' .
+        DIRECTORY_SEPARATOR . 'radar-robots' . DIRECTORY_SEPARATOR . 'config.php';
+
+    $configPath = realpath($configPath);
+
+    if ($configPath === false || !is_file($configPath)) {
+        throw new RuntimeException('No se encontró config.php en la ruta privada de radar-robots.');
+    }
+
+    $cfg = require $configPath;
+
+    if (!is_array($cfg)) {
+        throw new RuntimeException('config.php no devolvió una configuración válida.');
+    }
+
+    return $cfg;
+}
+
+function radar_auth_local(array $cfg): void
+{
+    $expectedKey = (string)($cfg['radar']['api_key'] ?? '');
+
+    if ($expectedKey === '') {
+        throw new RuntimeException('No existe radar.api_key en config.php.');
+    }
+
+    $providedKey = (string)($_GET['k'] ?? ($_SERVER['HTTP_X_RADAR_KEY'] ?? ''));
+
+    if ($providedKey === '' || !hash_equals($expectedKey, $providedKey)) {
+        http_response_code(403);
+        echo json_encode([
+            'error' => 'Clave incorrecta.'
+        ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+        exit;
+    }
+}
+
+function secop_get_local(array $params, array $cfg): array
+{
+    $endpoint = (string)($cfg['secop']['endpoint'] ?? 'https://www.datos.gov.co/resource/p6dx-8zbt.json');
+    $url = $endpoint . '?' . http_build_query($params, '', '&', PHP_QUERY_RFC3986);
+
+    $headers = [
+        'Accept: application/json',
+        'User-Agent: RadarBMCSECOP/1.0 (revelco.com.co)'
+    ];
+
+    if (!empty($cfg['secop']['app_token'])) {
+        $headers[] = 'X-App-Token: ' . $cfg['secop']['app_token'];
+    }
+
+    $ch = curl_init($url);
+
+    curl_setopt_array($ch, [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_FOLLOWLOCATION => true,
+        CURLOPT_CONNECTTIMEOUT => 15,
+        CURLOPT_TIMEOUT => 60,
+        CURLOPT_HTTPHEADER => $headers,
+        CURLOPT_SSL_VERIFYPEER => true,
+        CURLOPT_SSL_VERIFYHOST => 2,
+    ]);
+
+    $body = curl_exec($ch);
+    $status = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    $err = curl_error($ch);
+    curl_close($ch);
+
+    if ($body === false) {
+        throw new RuntimeException('Error de conexión con SECOP: ' . $err);
+    }
+
+    if ($status !== 200) {
+        throw new RuntimeException('SECOP respondió HTTP ' . $status . ': ' . substr($body, 0, 500));
+    }
+
+    $data = json_decode($body, true);
+
+    if (!is_array($data)) {
+        throw new RuntimeException('SECOP devolvió JSON inválido.');
+    }
+
+    return $data;
+}
+
+function clean_value($value): ?string
+{
+    if ($value === null) {
+        return null;
+    }
+
+    $v = trim((string)$value);
+
+    if ($v === '' || strcasecmp($v, 'No Definido') === 0) {
+        return null;
+    }
+
+    return $v;
+}
+
+function norm_value(?string $value): string
+{
+    $value = trim((string)$value);
+    $value = preg_replace('/\s+/u', ' ', $value) ?? $value;
+    return mb_strtolower($value, 'UTF-8');
+}
+
+try {
+    $cfg = radar_config_local();
+    radar_auth_local($cfg);
+
+    $need = trim((string)($_GET['necesidad'] ?? $_GET['need'] ?? $_GET['q'] ?? ''));
+    $unspsc = trim((string)($_GET['unspsc'] ?? ''));
+
+    if ($need === '' && $unspsc === '') {
+        http_response_code(400);
+        echo json_encode([
+            'error' => 'Debe indicar necesidad=... o unspsc=...'
+        ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+        exit;
+    }
+
+    /*
+     * Campos que ya comprobamos que funcionan en SECOP.
+     * Mantenemos nombre_del_proveedor para evitar el error anterior
+     * producido por nombres de campo incompatibles.
+     */
+    $select = implode(',', [
+        'id_del_proceso',
+        'referencia_del_proceso',
+        'entidad',
+        'nit_entidad',
+        'nombre_del_procedimiento',
+        'descripci_n_del_procedimiento',
+        'codigo_principal_de_categoria',
+        'modalidad_de_contratacion',
+        'fecha_de_publicacion_del',
+        'fecha_adjudicacion',
+        'valor_total_adjudicacion',
+        'adjudicado',
+        'codigoproveedor',
+        'nombre_del_proveedor',
+        'nit_del_proveedor_adjudicado',
+        'departamento_proveedor',
+        'ciudad_proveedor',
+        'urlproceso'
+    ]);
+
+    $where = [
+        "adjudicado = 'Si'",
+        "nombre_del_proveedor IS NOT NULL",
+        "nombre_del_proveedor != 'No Definido'",
+        "nombre_del_proveedor != ''"
+    ];
+
+    if ($unspsc !== '') {
+        $u = preg_replace('/[^0-9]/', '', $unspsc);
+
+        if ($u !== '') {
+            $where[] = "codigo_principal_de_categoria = '" .
+                str_replace("'", "''", $u) . "'";
+        }
+    }
+
+    $params = [
+        '$select' => $select,
+        '$where' => implode(' AND ', $where),
+        '$order' => 'fecha_adjudicacion DESC',
+        '$limit' => '500'
+    ];
+
+    if ($need !== '') {
+        $params['$q'] = $need;
+    }
+
+    $rows = secop_get_local($params, $cfg);
+
+    $companies = [];
+
+    foreach ($rows as $row) {
+        if (!is_array($row)) {
+            continue;
+        }
+
+        $name = clean_value($row['nombre_del_proveedor'] ?? null);
+        $nit = clean_value($row['nit_del_proveedor_adjudicado'] ?? null);
+        $code = clean_value($row['codigoproveedor'] ?? null);
+
+        if ($name === null) {
+            continue;
+        }
+
+        $processId = clean_value($row['id_del_proceso'] ?? null);
+        $awardDate = clean_value($row['fecha_adjudicacion'] ?? null);
+        $awardValue = $row['valor_total_adjudicacion'] ?? null;
+
+        $companyKey = $nit !== null
+            ? 'nit:' . norm_value($nit)
+            : ($code !== null
+                ? 'code:' . norm_value($code)
+                : 'name:' . norm_value($name));
+
+        if (!isset($companies[$companyKey])) {
+            $companies[$companyKey] = [
+                'nit' => $nit,
+                'nit_disponible' => $nit !== null,
+                'codigo_proveedor' => $code,
+                'empresa' => $name,
+                'procesos_unicos' => 0,
+                'adjudicaciones' => 0,
+                'valor_total' => 0.0,
+                'ultima_adjudicacion' => null,
+                'contratos' => [],
+                '_seen_processes' => [],
+                '_seen_awards' => []
+            ];
+        }
+
+        $company =& $companies[$companyKey];
+
+        /*
+         * El dataset que estamos usando no siempre expone ID de adjudicación.
+         * Por eso usamos una identidad conservadora para no duplicar exactamente
+         * la misma fila de proceso/proveedor/valor/fecha.
+         */
+        $awardKey = implode('|', [
+            (string)$processId,
+            (string)$code,
+            (string)$awardValue,
+            (string)$awardDate
+        ]);
+
+        if (isset($company['_seen_awards'][$awardKey])) {
+            continue;
+        }
+
+        $company['_seen_awards'][$awardKey] = true;
+        $company['adjudicaciones']++;
+
+        if ($processId !== null && !isset($company['_seen_processes'][$processId])) {
+            $company['_seen_processes'][$processId] = true;
+            $company['procesos_unicos']++;
+        }
+
+        if ($awardDate !== null &&
+            ($company['ultima_adjudicacion'] === null ||
+             strcmp($awardDate, (string)$company['ultima_adjudicacion']) > 0)) {
+            $company['ultima_adjudicacion'] = $awardDate;
+        }
+
+        if (is_numeric($awardValue)) {
+            $company['valor_total'] += (float)$awardValue;
+        }
+
+        $company['contratos'][] = [
+            'id_proceso' => $processId,
+            'referencia' => clean_value($row['referencia_del_proceso'] ?? null),
+            'entidad' => clean_value($row['entidad'] ?? null),
+            'nit_entidad' => clean_value($row['nit_entidad'] ?? null),
+            'procedimiento' => clean_value($row['nombre_del_procedimiento'] ?? null),
+            'objeto' => clean_value($row['descripci_n_del_procedimiento'] ?? null),
+            'categoria_unspsc' => clean_value($row['codigo_principal_de_categoria'] ?? null),
+            'modalidad' => clean_value($row['modalidad_de_contratacion'] ?? null),
+            'fecha_publicacion' => clean_value($row['fecha_de_publicacion_del'] ?? null),
+            'fecha_adjudicacion' => $awardDate,
+            'valor_adjudicacion' => $awardValue,
+            'adjudicado' => $row['adjudicado'] ?? null,
+            'codigo_proveedor' => $code,
+            'nombre_proveedor' => $name,
+            'nit_proveedor' => $nit,
+            'departamento_proveedor' => clean_value($row['departamento_proveedor'] ?? null),
+            'ciudad_proveedor' => clean_value($row['ciudad_proveedor'] ?? null),
+            'url' => clean_value($row['urlproceso'] ?? null)
+        ];
+    }
+
+    foreach ($companies as &$company) {
+        unset($company['_seen_processes'], $company['_seen_awards']);
+
+        usort($company['contratos'], static function ($a, $b) {
+            return strcmp(
+                (string)($b['fecha_adjudicacion'] ?? ''),
+                (string)($a['fecha_adjudicacion'] ?? '')
+            );
+        });
+    }
+    unset($company);
+
+    $companies = array_values($companies);
+
+    usort($companies, static function ($a, $b) {
+        $cmp = ($b['adjudicaciones'] <=> $a['adjudicaciones']);
+
+        if ($cmp !== 0) {
+            return $cmp;
+        }
+
+        return ($b['valor_total'] <=> $a['valor_total']);
+    });
+
+    $allProcesses = [];
+    $missingNit = 0;
+    $missingDate = 0;
+    $totalAwards = 0;
+
+    foreach ($companies as $company) {
+        $totalAwards += (int)$company['adjudicaciones'];
+
+        if (!$company['nit_disponible']) {
+            $missingNit++;
+        }
+
+        foreach ($company['contratos'] as $contract) {
+            if (($contract['id_proceso'] ?? null) !== null) {
+                $allProcesses[(string)$contract['id_proceso']] = true;
+            }
+
+            if (($contract['fecha_adjudicacion'] ?? null) === null) {
+                $missingDate++;
+            }
+        }
+    }
+
+    echo json_encode([
+        'fuente' => 'SECOP II',
+        'necesidad_consultada' => $need,
+        'unspsc' => $unspsc,
+        'solo_adjudicados' => true,
+        'registros_secop_consultados' => count($rows),
+        'empresas_encontradas' => count($companies),
+        'adjudicaciones_unicas' => $totalAwards,
+        'procesos_unicos' => count($allProcesses),
+        'calidad_datos' => [
+            'empresas_sin_nit' => $missingNit,
+            'adjudicaciones_sin_fecha' => $missingDate
+        ],
+        'empresas' => $companies
+    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+
+} catch (Throwable $e) {
+    http_response_code(502);
+
+    echo json_encode([
+        'error' => 'No fue posible consultar el histórico SECOP.',
+        'detalle_tecnico' => $e->getMessage()
+    ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+}
+?>

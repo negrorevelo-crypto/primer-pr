@@ -1,11 +1,12 @@
 # Radar BMC–SECOP
 
-Sitio: https://radar.revelco.com.co (privado; iniciativa de Alejandro Acuña).
+Sitio: https://radar.revelco.com.co (privado; iniciativa de Alejandro Acuña). Detalles técnicos y pendientes en `CLAUDE.md`.
 
-## Cómo traer el código que está publicado
-1. Plesk → Archivos → carpeta `radar.revelco.com.co`.
-2. Selecciona la carpeta `public` (y `config` si existe) → **Archivar** → descarga el zip.
-3. Envíaselo a Claude en la sesión; lo pone en esta carpeta sin las claves.
+## Carpetas en el servidor
+- `radar.revelco.com.co\` → la página (en este repo: `public/`).
+- `radar-robots\` → configuración privada y robots (no está en el repo; nunca subir `config.php`).
 
 ## Subir una actualización
-Descomprime el zip de `entregas/` en la carpeta del dominio (el zip trae `public/...`). Acepta reemplazar.
+1. Plesk → Archivos → carpeta `radar.revelco.com.co`.
+2. Sube el zip de `entregas/` y descomprímelo **ahí mismo** (el zip trae `index.php` y `api\` en su raíz). Acepta reemplazar.
+3. Nunca toques `radar-robots\config.php` con un zip.

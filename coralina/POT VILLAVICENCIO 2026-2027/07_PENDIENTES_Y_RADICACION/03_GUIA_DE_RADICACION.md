@@ -1,6 +1,6 @@
 # Guía de radicación, paso a paso (para el proponente)
 
-> La radicación la hace el propietario o su apoderado. El equipo consultor no firma, no envía y no radica.
+> La radicación la hace el proponente (un propietario en nombre propio o el representante de una organización). El equipo consultor no firma, no envía y no radica.
 
 ## Antes de radicar
 
@@ -14,18 +14,11 @@
 
 | Orden | Documento | Archivo de trabajo |
 |---|---|---|
-| 01 | Carta de presentación, firmada | 04/02_Carta_de_Presentacion… |
+| 01 | A1. Carta de presentación, firmada | 04/02_Carta_de_Presentacion… |
 | 02 | Anexo 1 «Formato Propuesta Comunidad», diligenciado y firmado | 04/01_Formato_Oficial… |
-| 03 | A1. Poder o autorización de los propietarios | Lo entregan los propietarios |
-| 04 | A2. Planos topográficos (julio de 2026) | Los entrega el topógrafo |
-| 05 | A3. Concepto de norma urbanística de los predios (17-nov-2026, arq. Javier Ruiz) y oficio CU2-26-2388 de la Curaduría 2 | Archivo del proyecto |
-| 06 | A4. Documento técnico de soporte | 03/Documento_Tecnico_Soporte… |
-| 07 | A5. Planos de los predios sobre la cartografía del POT | Por elaborar |
-| 08 | A6. Certificados de tradición, escrituras y fichas catastrales | Los entregan los propietarios |
-| 09 | A7. Información ambiental | Si se consigue |
-| 10 | A8. Información de la ANI | Si se consigue |
-| 11 | A9. Matriz de propuestas | 04/03_Matriz… |
-| 12 | Lista de anexos con folios | 05/00_Lista_de_Anexos… |
+| 03 | A2. Documento técnico de soporte | 03/Documento_Tecnico_Soporte_A2… |
+| 04 | A3. Matriz de propuestas | 04/03_Matriz… |
+| 05 | Lista de anexos con folios | 05/00_Lista_de_Anexos… |
 
 ## Opción 1 · Radicación física (recomendada, porque deja sello)
 
@@ -37,7 +30,7 @@
 
 1. Poner los PDF en una carpeta con el orden de la tabla (prefijos 01_, 02_…).
 2. Comprimirla en **un solo archivo .zip** (lo exige el numeral 3.1 de la convocatoria).
-3. Enviar el .zip a **pot@villavicencio.gov.co** con el asunto: *Propuesta de revisión y modificación del POT – propuestas o aportes – Predios La Coralina, vereda El Cairo*.
+3. Enviar el .zip a **pot@villavicencio.gov.co** con el asunto: *Propuesta de revisión y modificación del POT – propuestas o aportes – Normas generales del suelo suburbano*.
 4. Pedir en el mismo correo el acuse de recibo y el número de radicado.
 5. Revisar el tamaño del .zip: si es muy grande, preguntar a la Alcaldía cuál es el límite o radicar en físico.
 

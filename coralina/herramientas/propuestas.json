@@ -1,210 +1,80 @@
 {
-  "poligono": "Predios La Coralina 1 / Los Patios (24,75 ha), Parte San Carlos (21,49 ha) y El Desquite (12,65 ha), vereda El Cairo, suelo suburbano de Villavicencio; área bruta preliminar 58,884 ha (topografía de julio de 2026, por confirmar con corrección de áreas). Matrículas inmobiliarias (según el concepto de norma urbanística del 17-nov-2026; verificar con los certificados de tradición): 230-38893 (El Desquite), 230-20601 (Los Patios / La Coralina) y 230-42278 (Parte San Carlos). Cédulas catastrales: [PENDIENTE DE CONFIRMACIÓN].",
+  "poligono": "Todas las Áreas de Actividad Vivienda y Turismo (AAVT/AAV1) y las Centralidades Suburbanas (AAV2) del suelo rural suburbano del municipio de Villavicencio, delimitadas en el Plano 11 «Áreas de Actividad Suelo Rural» y en el Anexo 1 «Cartera de Coordenadas» del Acuerdo 287 de 2015. Las propuestas son de carácter general: no se refieren a un predio en particular.",
   "propuestas": [
     {
       "id": "P1",
-      "titulo": "Delimitar la Centralidad Suburbana de El Cairo y reconocer el corredor Villavicencio–Restrepo como área estratégica",
-      "tema": "Corredor Villavicencio–Restrepo como área estratégica",
-      "alcance": "Modificación excepcional de norma urbanística (norma general de usos en suelo suburbano)",
-      "situacion": "El artículo 387 del Acuerdo 287 de 2015 crea las Centralidades Suburbanas para el abastecimiento y los servicios de las zonas suburbanas con fuerte parcelación de vivienda campestre, y su parágrafo nombra solo dos: El Cairo y Apiay. En el Plano 11 «Áreas de Actividad Suelo Rural» la convención AAV2 «Centralidad Suburbana» existe, pero a la escala del plano no se distingue en el sector de El Cairo un polígono con coordenadas. El concepto de norma urbanística de los predios (17-nov-2026) ubica la totalidad del polígono en AAV1 «Vivienda Rural», dentro del Área de Actividad de Vivienda y Turismo (art. 385). Según el seguimiento del POT (MEPOT 2023, Tomo I cap. 3), en El Cairo y Cairo Alto se han expedido licencias de parcelación desde 2016. El sector colinda con el Aeropuerto Vanguardia (art. 137) y con la intersección del ingreso a El Cairo con la vía a Restrepo, donde el art. 416 prevé un intercambiador.",
-      "problema": "Sin un polígono delimitado no se sabe con certeza dónde rige el régimen de la centralidad, que tiene un uso principal comercial grupos I y II y normas propias de retiros. Esto deja a los propietarios y a la Curaduría sin un criterio claro, y la población campestre que ya habita El Cairo sigue dependiendo del casco urbano para abastecerse y usar servicios.",
-      "norma": [
-        "Acuerdo 287/2015 arts. 384, 385, 387, 388, 396, 416 y Plano 11",
-        "Ley 388/1997 art. 34 (suelo suburbano)",
-        "Decreto 1077/2015 (suelo rural suburbano; verificar texto vigente)",
-        "Resolución Cormacarena 0580/2010 (umbral y densidades)"
-      ],
-      "justificacion": "El propio POT reconoce a El Cairo como centralidad suburbana; la propuesta solo pide precisar su delimitación, sin cambiar la clasificación del suelo. La localización frente a la vía nacional proyectada que colinda con el polígono, con acceso por vía paralela y calzada de desaceleración (arts. 388 y 396; Decreto 1077/2015 art. 2.2.2.2.2.3), concentra el comercio y los servicios en un punto con acceso vial y evita dispersarlos. La delimitación se apoyaría en el levantamiento topográfico a escala 1:2.500 y en un estudio de tráfico (art. 387).",
-      "modificacion": "Que la revisión: (i) delimite en el Plano 11 y en el Anexo 1 «Cartera de Coordenadas» el polígono de la Centralidad Suburbana de El Cairo; (ii) evalúe incluir en él el frente de los predios (El Desquite, según el esquema del proyecto) sobre la vía nacional proyectada, con un área a precisar en el estudio técnico, sujeto al estudio de tráfico, al autoabastecimiento de servicios y a las restricciones ambientales y aeroportuarias; (iii) reconozca el corredor Villavicencio–Restrepo en El Cairo como área estratégica de articulación suburbana dentro del programa de ejecución.",
-      "beneficio": "Comercio y servicios cerca de la población de El Cairo, menos viajes al casco urbano, empleo local y certeza jurídica para Curaduría, propietarios y vecinos.",
-      "riesgos": "La Administración puede considerar que la delimitación de áreas de actividad requiere una concertación ambiental. También hay que verificar que no se superponga con restricciones aeroportuarias ni con la faja de la vía nacional.",
-      "anexos": [
-        "A3",
-        "A4",
-        "A5",
-        "A9"
-      ]
+      "titulo": "Modificación del régimen de usos del Área de Actividad Vivienda y Turismo (AAV1)",
+      "tema": "Régimen de usos del AAV1",
+      "alcance": "Modificación excepcional de norma urbanística general (régimen de usos del suelo suburbano, art. 385, Tabla 67)",
+      "situacion": "El art. 385 (Tabla 67) fija para el Área de Actividad Vivienda y Turismo: uso principal, vivienda abierta o en condominio; usos compatibles, comercio de primera necesidad, equipamientos básicos de bienestar social categoría 1, forestal protector y «servicios ecoturísticos, agroturísticos, etnoturísticos, acuaturísticos y demás tipologías turísticas»; uso condicionado, equipamientos categoría 2; uso prohibido, cualquier uso no mencionado. A su vez, el art. 286 clasifica como comercio del Grupo II los «servicios alimentarios» (0202), los «servicios de alojamiento» (0203) y los «servicios de recreación» (0204), que no aparecen nombrados en la Tabla 67.",
+      "problema": "La vocación del área es «vivienda y turismo», pero la tabla no dice qué actividades turísticas concretas caben. Como todo uso no mencionado está prohibido, la expresión «demás tipologías turísticas» no basta para saber si se permiten el alojamiento campestre, los restaurantes campestres o la recreación de bajo impacto. Tampoco se dice cómo se cuentan las unidades de alojamiento frente a la densidad de 5 viviendas por hectárea (art. 386). Cada solicitud se resuelve con interpretaciones distintas.",
+      "norma": ["Acuerdo 287/2015 arts. 285, 286 (actividades 0202, 0203 y 0204), 385 (Tabla 67), 386 y 409", "Ley 388/1997 art. 34 (suelo suburbano)", "Ley 99/1993 art. 31 num. 31 (densidades suburbanas fijadas por la CAR)", "Resolución Cormacarena PS-GJ 1.2.6.18.2053/2018 arts. 36 y 37"],
+      "justificacion": "Nombrar las actividades turísticas que ya están implícitas en la vocación del área no aumenta la densidad ni la ocupación: el índice de ocupación del 30 %, la densidad de 5 viviendas por hectárea y el autoabastecimiento de servicios siguen iguales. Lo que cambia es que la norma deja de depender de interpretaciones. Como la densidad es un determinante ambiental, la regla para contar el alojamiento frente a ella se propone concertarla con Cormacarena.",
+      "modificacion": "Que la revisión modifique la Tabla 67 del art. 385 así: (i) usos compatibles: agregar de forma expresa los servicios de alojamiento rural de bajo impacto (hotel campestre, ecohotel, cabañas y alojamiento rural), los servicios alimentarios asociados al turismo (restaurantes campestres) y los servicios de recreación de bajo impacto (senderos, deportes al aire libre y clubes campestres); (ii) usos condicionados: agregar el alojamiento turístico de mayor escala, incluido el apartahotel, sujeto a Plan de Implantación a partir del umbral de área construida o de unidades que fije la Administración; (iii) definir en concertación con Cormacarena la regla de equivalencia entre unidades de alojamiento turístico y viviendas para aplicar la densidad del art. 386; (iv) mantener sin cambio el índice de ocupación, la densidad y la exigencia de autoabastecimiento de servicios.",
+      "beneficio": "Una sola lectura de la norma para la Curaduría, Planeación y los ciudadanos; turismo de bajo impacto acorde con la vocación del área; empleo rural y control de la ocupación y la densidad.",
+      "riesgos": "Cormacarena puede considerar que toda unidad habitable cuenta como vivienda dentro de la densidad. El numeral (iii) requiere concertación ambiental.",
+      "anexos": ["A2", "A3"]
     },
     {
       "id": "P2",
-      "titulo": "Aclarar la compatibilidad de los usos turísticos, residenciales y recreativos en el Área de Vivienda y Turismo",
-      "tema": "Compatibilidad de usos turísticos, residenciales y recreativos",
-      "alcance": "Modificación excepcional de norma urbanística (régimen de usos, Tabla 67)",
-      "situacion": "El art. 385 (Tabla 67) fija como uso principal del AAVT la vivienda abierta o en condominio, y como compatibles «servicios ecoturísticos, agroturísticos, etnoturísticos, acuaturísticos y demás tipologías turísticas». El art. 286 clasifica los «Servicios de alojamiento» (actividad 0203: apartahoteles y hoteles) y los «Servicios de Recreación» (0204) como comercio del Grupo II, que no está entre los usos compatibles del AAVT; en cambio, el Grupo II sí es uso principal de la Centralidad Suburbana (art. 387). El concepto de norma de los predios transcribe la Tabla 67 y no se pronuncia sobre el alojamiento turístico ni sobre cómo cuenta frente a la densidad.",
-      "problema": "No está claro si la expresión «demás tipologías turísticas» cubre el alojamiento turístico (apartahotel, hotel campestre o ecohotel) y los servicios recreativos en el AAVT. Tampoco se dice si una unidad de alojamiento turístico cuenta dentro de la densidad de 5 viviendas por hectárea. El vacío lleva a interpretaciones distintas entre la Curaduría, Planeación y los promotores, y desincentiva proyectos turísticos de bajo impacto, que son la vocación que el propio POT le asigna a la zona.",
-      "norma": [
-        "Acuerdo 287/2015 arts. 285, 286 (actividades 0203 y 0204), 385, 386 y 387",
-        "Ley 99/1993 art. 31 num. 31 (densidades suburbanas fijadas por la CAR)",
-        "Resolución Cormacarena PS-GJ 1.2.6.18.2053/2018 arts. 36 y 37"
-      ],
-      "justificacion": "El nombre del área («Vivienda y Turismo») y el art. 137, que habla de «áreas suburbanas y agroturísticas de El Cairo», muestran que el turismo es parte de su vocación. Aclarar qué tipologías caben y con qué condiciones (capacidad, ocupación máxima del 30 %, autoabastecimiento, Plan de Implantación por tamaño) da certeza sin aumentar la ocupación. La forma de contar el alojamiento frente a la densidad es un asunto ambiental, por lo que se propone resolverlo concertándolo con Cormacarena y no por decisión unilateral del municipio.",
-      "modificacion": "Que la revisión: (i) precise en la Tabla 67 del art. 385 qué tipologías de alojamiento turístico son compatibles en el AAVT (por ejemplo, alojamiento rural o campestre, ecohotel y apartahotel campestre) y cuáles se reservan a la Centralidad Suburbana, con umbrales de tamaño a partir de los cuales se exija Plan de Implantación; (ii) defina expresamente, en concertación con Cormacarena, la regla de equivalencia entre unidades de alojamiento turístico y viviendas para aplicar la densidad del art. 386; (iii) incluya los servicios recreativos de bajo impacto (senderos, deportes al aire libre, clubes campestres) como uso compatible o condicionado del AAVT.",
-      "beneficio": "Una sola interpretación para la Curaduría y los ciudadanos, inversión turística de bajo impacto en El Cairo, empleo local y control de la ocupación y la densidad.",
-      "riesgos": "Cormacarena puede considerar que toda unidad habitable cuenta como vivienda. Mientras se aclara, **no se puede afirmar que el apartahotel esté permitido en AAV1**.",
-      "anexos": [
-        "A3",
-        "A4",
-        "A9"
-      ]
+      "titulo": "Localización estratégica de las Centralidades Suburbanas",
+      "tema": "Localización de la centralidad",
+      "alcance": "Modificación excepcional de norma urbanística general (Centralidad Suburbana, arts. 387 y 388, y cartografía del Plano 11)",
+      "situacion": "El art. 387 crea las Centralidades Suburbanas como áreas dentro del AAVT para el abastecimiento y los servicios cotidianos de las zonas con fuerte parcelación de vivienda campestre, con uso principal comercial de los grupos I y II y grandes superficies de hasta 1.600 m². Su parágrafo dice que se ubican en El Cairo y Apiay, pero no fija criterios de localización. El art. 384 remite la delimitación de los polígonos suburbanos al Plano 11 y al Anexo 1 «Cartera de Coordenadas». En el Plano 11 la convención AAV2 «Centralidad Suburbana» existe, pero a su escala no se distinguen polígonos con coordenadas para esas dos centralidades. El art. 388 exige acceso por vía de servicio.",
+      "problema": "Sin polígono ni criterios, no se sabe dónde rige el régimen de la centralidad. Los servicios terminan dispersos a lo largo de las vías o no llegan, y la población campestre sigue dependiendo del casco urbano. Además, una centralidad mal ubicada genera accesos directos sobre las vías nacionales, que la norma prohíbe.",
+      "norma": ["Acuerdo 287/2015 arts. 384, 387, 388, 396, 416 y Plano 11; Anexo 1 «Cartera de Coordenadas»", "Ley 388/1997 art. 34", "Decreto 1077/2015 art. 2.2.2.2.2.3 (corredores viales suburbanos)"],
+      "justificacion": "El propio POT ya reconoce la necesidad de las centralidades; la propuesta solo pide ubicarlas con criterio y delimitarlas. Localizarlas en los puntos de mayor accesibilidad (intersecciones de corredores, como la que prevé el art. 416 en el ingreso a El Cairo) concentra el comercio y los servicios, reduce viajes al casco urbano y permite resolver el acceso por vía de servicio, como exige el art. 388. Así lo planteó también el proyecto de modificación del POT de 2023, que proponía ubicar las centralidades según el Plano 11.",
+      "modificacion": "Que la revisión: (i) delimite en el Plano 11 y en el Anexo 1 «Cartera de Coordenadas» los polígonos de las Centralidades Suburbanas de El Cairo y Apiay; (ii) adopte en el art. 387 criterios de localización: sobre corredores viales nacionales o de primer y segundo orden o en sus intersecciones, con acceso únicamente por vía de servicio o paralela, fuera de suelo de protección y de amenaza alta, y en concordancia con las superficies limitadoras de obstáculos de la Aerocivil; (iii) fije el tamaño de cada centralidad en proporción a la población suburbana que atiende; (iv) mantenga el Plan de Implantación y el estudio de tráfico que exige el art. 387.",
+      "beneficio": "Comercio y servicios cerca de la población suburbana, menos viajes al casco urbano, accesos seguros a las vías principales y certeza para la Curaduría y los ciudadanos.",
+      "riesgos": "La delimitación de áreas de actividad en suelo rural puede requerir concertación ambiental. Hay que verificar en cada caso las restricciones aeroportuarias y las fajas de las vías nacionales.",
+      "anexos": ["A2", "A3"]
     },
     {
       "id": "P3",
-      "titulo": "Reglas para proyectos integrales suburbanos de varios predios contiguos",
-      "tema": "Condiciones para proyectos integrales",
-      "alcance": "Modificación excepcional de norma urbanística (procedimiento de parcelación)",
-      "situacion": "Las normas de parcelación suburbana del Acuerdo 287 (arts. 395 a 403 y 408) están escritas predio a predio: unidad mínima de actuación de 2 ha, densidad, ocupación y cesiones. El art. 408 num. 3 exige resolver los servicios públicos «de forma integral para la totalidad de los predios que integren la unidad mínima de actuación o la licencia de parcelación». Las Unidades de Planificación Rural (arts. 407 y 457 a 459), que permitirían ordenar sectores completos, debían delimitarse en la primera vigencia, y el seguimiento del POT no registra que se hayan formulado. El concepto de norma de los predios señala como instrumentos la licencia de parcelación (art. 403) y la UPR, que según el Decreto 1077/2015 (antes Decreto 3600/2007, art. 8) puede formular la comunidad y se adopta por decreto del alcalde, previa concertación con Cormacarena.",
-      "problema": "Tres predios contiguos que quieren desarrollarse como un solo proyecto mixto, con vivienda, alojamiento, comercio y conservación, no tienen una regla clara para: repartir entre ellos la densidad y la ocupación calculadas sobre el total; concentrar las cesiones donde sirvan mejor; ubicar la vivienda lejos de las rondas y la conservación en las áreas ambientales; y aprobar un esquema básico único ejecutable por etapas. Aplicar la norma predio a predio fragmenta el suelo y dispersa la ocupación.",
-      "norma": [
-        "Acuerdo 287/2015 arts. 395, 397, 398, 399, 403, 407, 408 y 457–459",
-        "Decreto 1077/2015 art. 2.2.2.2.2.1 (unidad mínima de actuación ≥ 2 ha, una sola licencia de parcelación; verificar texto vigente) y art. 2.2.2.2.1.6 (UPR)"
-      ],
-      "justificacion": "Un esquema integral permite cumplir mejor el 30/70: la ocupación se concentra en las zonas aptas y las áreas verdes quedan conectadas con las rondas, en lugar de partirse en lotes. Además, facilita resolver los servicios con un solo sistema (pozo y PTAR), como pide el art. 408, y ejecutar la obra por etapas. No aumenta la densidad ni la ocupación totales.",
-      "modificacion": "Que la revisión incorpore un artículo sobre «proyectos integrales suburbanos» que permita, para dos o más predios contiguos que sumen al menos la unidad mínima de actuación: (i) calcular la densidad y la ocupación máxima sobre el área total y distribuirlas internamente entre los predios; (ii) localizar las cesiones de los arts. 398 y 399 de forma concentrada y conectada con la estructura ecológica; (iii) aprobar un esquema básico de parcelación único con ejecución por etapas y licencias por etapa; (iv) dejar constancia registral del reparto entre predios. De forma complementaria, que se priorice la formulación de la UPR del sector El Cairo.",
-      "beneficio": "Un desarrollo ordenado y no fragmentado, más área verde continua, servicios públicos integrales y certeza para propietarios y compradores.",
-      "riesgos": "Puede requerir que los propietarios constituyan una fiducia o un acuerdo de integración (art. 479, reajuste de tierras o integración inmobiliaria) antes de radicar la licencia.",
-      "anexos": [
-        "A2",
-        "A4",
-        "A6"
-      ]
+      "titulo": "Modificación de la altura de las edificaciones en suelo suburbano, de 4 a 5 o más pisos, sin variar la densidad",
+      "tema": "Altura de edificación en suelo suburbano",
+      "alcance": "Modificación excepcional de norma urbanística general (volumetría del suelo suburbano, art. 395, Tabla 73, y art. 388)",
+      "situacion": "La Tabla 73 del art. 395 fija para vivienda, comercio y equipamiento en suelo suburbano una altura máxima «hasta 4 pisos cumpliendo las densidades», y el art. 388 fija 4 pisos en las Centralidades Suburbanas. La densidad es de 5 viviendas por hectárea (art. 386) y la ocupación máxima es del 30 % del área (art. 388; Ley 99/1993 art. 31 num. 31).",
+      "problema": "Con el mismo número de viviendas, un límite de 4 pisos obliga a ocupar más suelo con edificaciones. Eso reduce el área libre, la vegetación y la conectividad ecológica que la misma norma busca proteger.",
+      "norma": ["Acuerdo 287/2015 arts. 386, 388, 395 (Tabla 73) y 409", "Ley 99/1993 art. 31 num. 31 (70 % del área para conservación de la vegetación nativa)", "Acuerdo 287/2015 arts. 136 y 137 (Aeropuerto Vanguardia)"],
+      "justificacion": "Si la densidad no cambia, subir un piso no agrega viviendas: las mismas viviendas se agrupan en menos edificios y queda más suelo libre. Por ejemplo, un bloque que en 4 pisos ocupa 1.000 m² de suelo ocupa unos 800 m² en 5 pisos con el mismo número de viviendas. Más área libre facilita cumplir y superar el 70 % de vegetación nativa que exige la Ley 99 y concentra las redes de servicios y las vías.",
+      "modificacion": "Que la revisión: (i) modifique la Tabla 73 del art. 395 y el numeral 2 del art. 388 para fijar la altura máxima en 5 pisos para vivienda, comercio y equipamiento en suelo suburbano, incluidas las Centralidades Suburbanas; (ii) permita alturas superiores a 5 pisos a cambio de reducir el índice de ocupación, de modo que el área construida total no supere la que resultaría con 5 pisos y la ocupación máxima del 30 %; (iii) mantenga sin cambio la densidad de 5 viviendas por hectárea (art. 386), el índice de ocupación máximo y los aislamientos; (iv) condicione toda altura a las superficies limitadoras de obstáculos de la Aerocivil cerca del Aeropuerto Vanguardia y a un análisis de impacto paisajístico.",
+      "beneficio": "Más área verde y menos suelo ocupado con el mismo número de viviendas, mejor conservación de la vegetación nativa y redes de servicios más cortas y eficientes.",
+      "riesgos": "Cerca del Aeropuerto Vanguardia la altura la limita la Aerocivil. Cormacarena puede pedir concertar el cambio si considera que afecta el carácter rural del suelo suburbano.",
+      "anexos": ["A2", "A3"]
     },
     {
       "id": "P4",
-      "titulo": "Protección y uso sostenible de las áreas ambientales dentro de los proyectos suburbanos",
-      "tema": "Protección y uso sostenible de áreas ambientales",
-      "alcance": "Revisión por vencimiento de vigencias, en el componente rural y los instrumentos de compensación",
-      "situacion": "Según el concepto de norma de los predios, todo el polígono está dentro del POMCA del río Guatiquía (Resolución 003 de 2010 de Cormacarena), en su mayor parte en la zona «ZASE-A-AGS, zonas para la agricultura y ganadería semi-intensiva», atravesada por las franjas de protección de los cauces. Hasta 17,30 ha de los predios (cifra preliminar) pueden tener alguna restricción ambiental: rondas de 30 m (art. 28), zonas POMCA del río Guatiquía (art. 347) y un área señalada como reserva forestal. El art. 352 ya admite en suelo de protección la recreación pasiva, los senderos ecológicos, el ecoturismo de bajo impacto y la restauración. El art. 398 prohíbe localizar las cesiones en zonas de protección. Los arts. 470 y 476 prevén compensaciones y estímulos tributarios por conservación; el art. 476 ordenaba presentar al Concejo su reglamentación en 12 meses.",
-      "problema": "El suelo protegido de los proyectos privados queda como un residuo sin manejo, sin quien lo restaure ni lo vigile. El propietario no recibe ningún reconocimiento por conservarlo, y no hay una regla que diga cómo integrar senderos y restauración en esas áreas dentro de una parcelación sin afectar su función.",
-      "norma": [
-        "Acuerdo 287/2015 arts. 25–28, 344, 345, 347, 352, 362, 398, 470 y 476",
-        "Decreto-Ley 2811/1974 art. 83",
-        "Ley 1450/2011 art. 206",
-        "Decreto 1076/2015 (POMCA y áreas protegidas)",
-        "Resolución Cormacarena 003 de 2010 (POMCA del río Guatiquía)"
-      ],
-      "justificacion": "Si la conservación de las rondas, la zona POMCA y la reserva forma parte de un plan de manejo del proyecto (restauración con especies nativas, senderos de bajo impacto y vigilancia), mejora la conectividad ecológica que buscan los arts. 31 y 398. El concepto de norma de los predios ya lee así el art. 31 de la Ley 99: del 100 % del polígono solo el 30 % es ocupable, y el 70 % restante puede estar conformado por rondas hídricas y zonas verdes. Los usos que se proponen ya están permitidos en el art. 352; lo que se pide es una regla de aplicación clara y un incentivo.",
-      "modificacion": "Que la revisión: (i) precise que en las áreas de protección dentro de parcelaciones suburbanas se pueden adelantar las actividades del art. 352 (restauración, senderos y recreación pasiva) con un plan de manejo aprobado por Cormacarena, sin cambiar su condición de suelo de protección; (ii) reconozca que las áreas de protección restauradas y conservadas por el proyecto cuentan dentro del 70 % de área libre con vegetación nativa; (iii) reglamente los estímulos del art. 476 y las compensaciones del art. 470 para propietarios que conserven y restauren; (iv) permita figuras de conservación voluntaria (servidumbres ecológicas o acuerdos de conservación) que aseguren su manejo a largo plazo.",
-      "beneficio": "Rondas y bosques restaurados y vigilados, conectividad ecológica, un incentivo real para conservar y menos presión de invasión y tala.",
-      "riesgos": "La delimitación de las áreas y su régimen dependen de Cormacarena. Falta verificar el régimen de usos de la zona ZASE-A-AGS del POMCA frente a la vivienda y el turismo suburbanos. El numeral (ii) puede considerarse un asunto ambiental y requerir concertación.",
-      "anexos": [
-        "A5",
-        "A6",
-        "A7"
-      ]
+      "titulo": "Proyección de un sistema vial para el Área de Actividad Vivienda y Turismo (AAV1)",
+      "tema": "Sistema vial del AAV1",
+      "alcance": "Revisión por vencimiento de vigencias (sistema de movilidad rural) y modificación excepcional de norma urbanística general (arts. 396, 399 y 413)",
+      "situacion": "En suelo suburbano el sistema vial lo resuelve cada parcelación por su cuenta: el art. 399 deja el porcentaje de vías al proyecto y solo exige vías VR1 públicas de enlace «como máximo distanciadas cada 1.000 metros» cuando no hay continuidad. La Tabla 73 exige el perfil VL1 para las vías de parcelación, que el art. 90 define para el suelo urbano (17 m, sin ciclorruta). Sobre los corredores de primer y segundo orden no hay acceso directo: se entra por calzada de desaceleración con una franja de aislamiento de 5 m y una calzada de 8 m (art. 396). La distancia mínima entre accesos es de 200 m según el art. 396 y de 300 m según la Nota 1 de la Tabla 78 (art. 413) y el Decreto 1077/2015 (art. 2.2.2.2.2.3), al que el art. 396 remite.",
+      "problema": "Sin una red vial proyectada para el AAV1, cada parcelación diseña sus vías sin conexión con las vecinas, las vías paralelas a los corredores nacionales quedan por tramos y los accesos se multiplican sobre las vías principales. El perfil exigido es urbano y no responde al carácter rural del suelo, y la norma da dos distancias distintas entre accesos.",
+      "norma": ["Acuerdo 287/2015 arts. 90, 385 parágrafo 1, 395 (Tabla 73), 396, 397, 399, 410 a 416 (Tabla 78) y Planos 13 y 13A", "Decreto 1077/2015 art. 2.2.2.2.2.3 (corredores viales suburbanos)", "Ley 1228/2008 arts. 2 y 5"],
+      "justificacion": "El parágrafo 1 del art. 385 exige que todo desarrollo en el Área de Vivienda y Turismo se ajuste al Plan Vial, pero ese plan no tiene una red para el suelo suburbano. Proyectar la red antes de que avancen las parcelaciones permite que cada proyecto construya su tramo como parte de un sistema continuo, ordena los accesos a las vías nacionales y evita congestión y accidentes.",
+      "modificacion": "Que la revisión: (i) incorpore al Plan Vial un plano del sistema vial del suelo suburbano (AAV1 y Centralidades) con vías paralelas o de servicio continuas a lo largo de los corredores nacionales y de primer y segundo orden, y con las vías VR1 públicas de enlace entre parcelaciones; (ii) fije en el art. 399 que las parcelaciones construyan y entreguen los tramos de esa red que crucen sus predios, como parte de sus cargas locales (art. 397); (iii) adopte un perfil vial propio para las vías de parcelación suburbana que reemplace el perfil urbano VL1 en la Tabla 73, con calzada, franja verde, andén y ciclorruta; (iv) armonice el art. 396 con la Nota 1 de la Tabla 78 y con el Decreto 1077/2015, fijando en 300 m la distancia mínima entre accesos; (v) incorpore los trazados de vías nacionales proyectadas cuando la entidad competente los adopte, con su Demarcación de Áreas de Reserva (art. 97).",
+      "beneficio": "Una red vial continua y segura en el suelo suburbano, menos accesos sobre las vías nacionales, un perfil vial acorde con lo rural y una sola regla para la distancia entre accesos.",
+      "riesgos": "Los trazados de las vías nacionales los define la ANI o el INVÍAS, no el POT. Las fajas de la Ley 1228 son de orden nacional y no se modifican.",
+      "anexos": ["A2", "A3"]
     },
     {
       "id": "P5",
-      "titulo": "Revisión y precisión de las afectaciones viales sobre los predios",
-      "tema": "Revisión de afectaciones viales",
-      "alcance": "Revisión por vencimiento de vigencias (sistema de movilidad y programa de ejecución)",
-      "situacion": "Sobre los predios se ha estimado una afectación vial preliminar de 1,2658 ha. El origen de esa cifra está POR CONFIRMAR. La vía nacional proyectada Catama–Puente Amarillo (ANI, APP 004/2015) no aparece en el texto del Acuerdo 287 de 2015 ni en sus tablas de vías nacionales, y no registra avance de obra según la información del proyecto. El concepto de norma de los predios reproduce un trazado de la Concesión Vial de los Llanos que corre por el costado occidental del polígono, y afirma que según el POT una parte del suelo está reservada para el sistema vial nacional; esa reserva no se encontró en el texto del Acuerdo y está POR CONFIRMAR en sus planos. El Acuerdo trata los trazados como información para que las entidades inicien la afectación (art. 96), exige la Demarcación de Áreas de Reserva mediante resolución motivada y notificada (art. 97) y regula los usos provisionales (art. 98). En suelo suburbano no hay acceso directo desde la vía nacional: se entra por una vía paralela, con una franja de aislamiento de 5 m y una calzada de desaceleración de 8 m que se entregan como cesión pública (art. 396; Decreto 1077/2015 art. 2.2.2.2.2.3). El decreto nacional exige accesos cada 300 m como mínimo y el art. 396 dice 200 m.",
-      "problema": "Un trazado sin precisar y sin demarcación inmoviliza el suelo: no se puede diseñar el acceso, no se sabe qué área queda afectada y no hay una regla de reconocimiento ni de compensación. Las cargas que el art. 397 asigna a la parcelación (franja, calzada y vías de acceso) dependen de un trazado que no existe oficialmente.",
-      "norma": [
-        "Acuerdo 287/2015 arts. 87, 93, 96–99, 396, 397, 410, 414 y 416; Plano 13",
-        "Ley 1228/2008 art. 2 (faja de 60 m en vías de primer orden, la mitad a cada lado del eje)",
-        "Decreto 1077/2015 art. 2.2.2.2.2.3 (corredores viales suburbanos)",
-        "Ley 1682/2013 (infraestructura de transporte)"
-      ],
-      "justificacion": "La seguridad jurídica exige que una afectación tenga un trazado oficial, escala de detalle y un acto de demarcación. Coordinar con la ANI (art. 93) permite resolver los accesos por una vía paralela o de servicio y fijar sobre un trazado real los puntos de acceso, separados al menos 300 m como exige el decreto nacional.",
-      "modificacion": "Que la revisión: (i) incorpore al Plan Vial (Plano 13) el trazado de la vía Catama–Puente Amarillo solo cuando la ANI lo defina oficialmente, y precise su faja a escala de detalle; (ii) establezca que, mientras no haya Demarcación de Áreas de Reserva (art. 97), no se oponga una afectación a las licencias de los predios; (iii) defina para el sector El Cairo el esquema de vía paralela o de servicio y los puntos de acceso; (iv) precise que el suelo que la parcelación entregue para la franja, la calzada o la vía paralela, cuando sirva a la red pública, se reconozca dentro de las cargas o pueda compensarse según la Ley 1682 de 2013 y los arts. 469 a 475.",
-      "beneficio": "Certeza sobre el suelo afectado y el diseño de los accesos, seguridad vial, coordinación con la obra nacional y reparto equitativo de las cargas.",
-      "riesgos": "La faja de la Ley 1228 es de orden nacional y no la cambia el POT. La decisión del trazado le corresponde a la ANI.",
-      "anexos": [
-        "A2",
-        "A8"
-      ]
-    },
-    {
-      "id": "P6",
-      "titulo": "Precisión cartográfica de los determinantes ambientales a escala de predio",
-      "tema": "Precisión cartográfica de determinantes ambientales",
-      "alcance": "Revisión por vencimiento de vigencias y procedimiento de ajuste cartográfico (arts. 501–504)",
-      "situacion": "La cartografía oficial del POT es de escala general (Planos 02, 03, 11 y 11A). Mientras Cormacarena no defina la cota máxima de inundación, las rondas se miden desde el «borde del barranco» incorporado mediante imagen de satélite (art. 28, parágrafo 1). El art. 501 ordena corregir las imprecisiones de escala con levantamientos a escala 1:10.000, 1:5.000 o 1:2.000 adoptados por decreto, concertando con Cormacarena cuando se trate del soporte ambiental. El art. 503 permite la solicitud de parte, con un levantamiento rural a escala 1:10.000, cauces avalados por la autoridad ambiental y amarre al IGAC. El proyecto tiene un levantamiento de julio de 2026 a escala 1:2.500.",
-      "problema": "Las cifras ambientales de los predios (rondas 4,91 ha, POMCA 6,69 ha, reserva 5,70 ha) salen de cruzar mapas de escalas distintas, y su diferencia con el terreno puede ser grande. El procedimiento de ajuste existe, pero no tiene plazos ni un trámite coordinado con Cormacarena, y en la práctica no se usa.",
-      "norma": [
-        "Acuerdo 287/2015 arts. 28 par. 1, 345 par. 2, 347 par. 1, 501, 502, 503 y 504",
-        "Ley 1450/2011 art. 206 (acotamiento de rondas por la CAR)",
-        "Decreto-Ley 2811/1974 art. 83"
-      ],
-      "justificacion": "La precisión cartográfica no reduce la protección: la ubica donde está realmente. Un levantamiento a escala 1:2.500, amarrado al IGAC y con los cauces y bosques avalados por Cormacarena, es más preciso que la cartografía general y que el mínimo de 1:10.000 que exige el art. 503 para el suelo rural.",
-      "modificacion": "Que la revisión: (i) fije en el art. 503 plazos máximos de respuesta y un trámite conjunto con Cormacarena para el ajuste cartográfico a solicitud de parte; (ii) acepte expresamente levantamientos rurales a escala de mayor detalle (1:2.000 a 1:5.000); (iii) incorpore la cartografía actualizada del POMCA del río Guatiquía y los acotamientos de ronda que defina Cormacarena; (iv) dé trámite al ajuste cartográfico de los predios de La Coralina con base en su levantamiento, una vez Cormacarena avale cauces y coberturas.",
-      "beneficio": "Áreas de protección ubicadas con exactitud, decisiones más justas sobre cada predio y menos conflictos entre los planos y el terreno.",
-      "riesgos": "Antes de pedir el ajuste se necesita el aval de Cormacarena sobre los cauces y las coberturas, que está PENDIENTE.",
-      "anexos": [
-        "A2",
-        "A5",
-        "A7"
-      ]
-    },
-    {
-      "id": "P7",
-      "titulo": "Seguridad jurídica: aclarar las normas del suelo suburbano que hoy admiten varias lecturas",
-      "tema": "Seguridad jurídica",
-      "alcance": "Modificación excepcional de norma urbanística (aclaraciones del componente rural)",
-      "situacion": "Hay varias diferencias entre el texto del Acuerdo 287 y sus planos o entre artículos. (a) El texto habla de «Área de Actividad Vivienda y Turismo (AAVT/AAV)», y el Plano 11 usa «AAV1 Vivienda Rural» y «AAV2 Centralidad Suburbana». (b) El art. 386 fija 5 viviendas por hectárea, pero no dice si se calculan sobre el área bruta o la neta; según el concepto de norma de los predios (17-nov-2026), la Resolución 1682 de 2022 de Cormacarena modificó la Resolución 0580 de 2010 y cambió la base de cálculo del «área neta parcelable» al área bruta. (c) El art. 387 habla de actividades «superiores a 5.000 m²» y a la vez de «grandes superficies de hasta 1.600 m²». (d) La Tabla 73 del art. 395 presenta la unidad mínima de actuación de 2 ha en una celda común, y no queda claro si aplica igual a vivienda, comercio y equipamiento. (e) El art. 396 fija los accesos sobre corredores de primer y segundo orden a una distancia mínima de 200 m, pero el Decreto 1077/2015 (art. 2.2.2.2.2.3), al que el mismo artículo remite, exige 300 m. (f) El art. 506 regula la transición solo para planes parciales y licencias en trámite al adoptarse el Plan de 2015.",
-      "problema": "Cada diferencia puede leerse de dos maneras, así que el mismo predio puede recibir conceptos distintos según quién lo estudie. Eso encarece los proyectos, retrasa las licencias y genera litigios.",
-      "norma": [
-        "Acuerdo 287/2015 arts. 384, 385, 386, 387, 395, 501, 506 y 508 (interpretación normativa); Plano 11",
-        "Decreto 1077/2015 art. 2.2.2.2.2.3",
-        "Ley 388/1997 arts. 15 y 28 (verificar texto vigente)",
-        "Ley 99/1993 art. 31 num. 31"
-      ],
-      "justificacion": "Las aclaraciones no aumentan derechos ni intensidades; ponen en el texto lo que hoy se resuelve caso a caso. Que la base de cálculo de la densidad quede escrita en el POT, en concordancia con el determinante de Cormacarena, protege tanto el ambiente como a los propietarios.",
-      "modificacion": "Que la revisión: (i) unifique la nomenclatura de las áreas de actividad suburbanas entre el texto y el Plano 11 (AAVT/AAV1/AAV2); (ii) indique en el art. 386 la base de cálculo de la densidad (área bruta o neta), con referencia expresa a la resolución de Cormacarena vigente; (iii) corrija la redacción del art. 387 sobre áreas de comercio; (iv) aclare la Tabla 73 por uso; (v) armonice el art. 396 con los 300 m del Decreto 1077/2015 entre accesos; (vi) adopte un régimen de transición para los conceptos de norma, de uso y las licencias que estén en trámite al adoptarse la revisión.",
-      "beneficio": "Reglas claras e iguales para todos, menos tiempo y costo en los trámites y menos riesgo de litigio para el municipio y los ciudadanos.",
-      "riesgos": "El punto (ii) depende de lo que fije Cormacarena. Si su resolución exige el área neta, el potencial de vivienda baja de unas 294 a un rango de 201 a 226 viviendas (ver el cuadro de áreas).",
-      "anexos": [
-        "A3",
-        "A4",
-        "A9"
-      ]
+      "titulo": "Inclusión de las ciclorrutas dentro de las obligaciones urbanísticas y de las áreas de cesión de las parcelaciones suburbanas",
+      "tema": "Ciclorrutas en las cesiones urbanísticas",
+      "alcance": "Modificación excepcional de norma urbanística general (cargas y cesiones del suelo suburbano, arts. 397 y 398)",
+      "situacion": "El art. 397 fija como cargas de la parcelación suburbana las franjas de aislamiento, las calzadas de desaceleración, las vías de acceso, los equipamientos, el espacio público dotado y las redes de servicios. El art. 398 (Tabla 74) fija las cesiones sobre el área parcelable para zonas verdes y equipamiento (vivienda: 8 % y 4 %). Ninguno de los dos menciona las ciclorrutas. El perfil VL1 que exige la Tabla 73 para las vías de parcelación «no contempla cicloruta» (art. 90). En cambio, el POT sí promueve la bicicleta: la red de ciclorrutas (art. 121 y Plano 13A), sus estándares (art. 109) y la exigencia de bicicorredores al concertar obras en vías nacionales (art. 413, parágrafo).",
+      "problema": "Las parcelaciones suburbanas no tienen ninguna obligación de construir ciclorrutas, y quien quiera hacerlas no puede reconocerlas dentro de sus cesiones. El resultado es que el suelo suburbano, donde vive cada vez más gente que viaja a diario a la ciudad, queda por fuera de la red de bicicletas que el POT quiere consolidar.",
+      "norma": ["Acuerdo 287/2015 arts. 90, 109, 121, 395 (Tabla 73), 397, 398 (Tabla 74), 413 parágrafo y Plano 13A", "Decreto 1077/2015 art. 2.2.6.2.4 (cesiones en parcelación, citado por el art. 398)"],
+      "justificacion": "Una ciclorruta pública es espacio público para la movilidad y la recreación, igual que una zona verde. Si se construye dotada y conectada a la red, cumple el fin de la cesión. Exigirla en las vías principales de las parcelaciones y permitir que su área cuente dentro de la cesión conecta las parcelaciones con los bicicorredores de las vías nacionales y con la red del Plano 13A, sin aumentar la ocupación del suelo.",
+      "modificacion": "Que la revisión: (i) agregue al numeral 1 del art. 397 las ciclorrutas como carga local de las parcelaciones suburbanas, en las vías de la red vial suburbana y en las vías principales de cada parcelación; (ii) modifique el art. 398 para que el área de ciclorruta pública construida, dotada y entregada, conectada a la red del Plano 13A o a los bicicorredores del art. 413, se contabilice dentro de la cesión para zonas verdes de la Tabla 74, hasta el porcentaje que fije la revisión (se sugiere hasta la mitad de esa cesión); (iii) incluya la ciclorruta en el perfil vial de parcelación suburbana, con las dimensiones del art. 109; (iv) mantenga la prohibición de ubicar cesiones en suelo de protección, zonas de riesgo o pendientes mayores al 25 % (art. 398, numeral 1).",
+      "beneficio": "Movilidad segura en bicicleta entre el suelo suburbano y la ciudad, menos viajes en carro, más espacio público útil y conexión con la red de ciclorrutas del municipio.",
+      "riesgos": "Si la ciclorruta se cuenta dentro de la cesión, disminuye el área de zona verde. Por eso se propone un tope y que solo cuenten las ciclorrutas conectadas a la red pública.",
+      "anexos": ["A2", "A3"]
     }
   ],
   "anexos": [
-    {
-      "id": "A1",
-      "nombre": "Oficio de presentación y poder o autorización de los propietarios",
-      "estado": "PENDIENTE DE FIRMA Y DE PODER"
-    },
-    {
-      "id": "A2",
-      "nombre": "Levantamiento topográfico de julio de 2026 (4 planos, escala 1:2.500), Oscar Hernán Alarcón O.",
-      "estado": "EXISTE (falta la versión digital con amarre IGAC)"
-    },
-    {
-      "id": "A3",
-      "nombre": "Concepto de norma urbanística de los predios El Desquite, La Coralina y San Carlos (17-nov-2026, elaborado por el arquitecto Javier Ruiz) y oficio CU2-26-2388 del 24-09-2026 de la Curaduría Urbana 2",
-      "estado": "EXISTE (falta la copia en PDF en el expediente)"
-    },
-    {
-      "id": "A4",
-      "nombre": "Documento técnico de soporte de la propuesta (marco normativo, metodología, análisis y soporte técnico)",
-      "estado": "ELABORADO, POR REVISAR"
-    },
-    {
-      "id": "A5",
-      "nombre": "Planos de localización sobre la cartografía oficial del POT (Planos 02, 03, 11 y 11A) con el polígono de los predios",
-      "estado": "PENDIENTE (requiere los archivos digitales de la topografía)"
-    },
-    {
-      "id": "A6",
-      "nombre": "Certificados de tradición y libertad, escrituras y fichas catastrales de los tres predios",
-      "estado": "PENDIENTE"
-    },
-    {
-      "id": "A7",
-      "nombre": "Información ambiental: delimitación de rondas, POMCA Guatiquía y reserva forestal (Cormacarena)",
-      "estado": "PENDIENTE"
-    },
-    {
-      "id": "A8",
-      "nombre": "Información de la ANI sobre la vía Catama–Puente Amarillo (APP 004/2015)",
-      "estado": "PENDIENTE"
-    },
-    {
-      "id": "A9",
-      "nombre": "Matriz de propuestas (cuadro resumen)",
-      "estado": "ELABORADO, POR REVISAR"
-    }
+    {"id": "A1", "nombre": "Oficio de presentación de la propuesta", "estado": "PENDIENTE DE FIRMA"},
+    {"id": "A2", "nombre": "Documento técnico de soporte de las propuestas (marco normativo, metodología, análisis y soporte técnico)", "estado": "ELABORADO, POR REVISAR"},
+    {"id": "A3", "nombre": "Matriz de propuestas (cuadro resumen)", "estado": "ELABORADO, POR REVISAR"}
   ]
 }

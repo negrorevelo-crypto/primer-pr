@@ -92,30 +92,30 @@ def formato_oficial():
     poner_texto(r[0], "[NOMBRE COMPLETO DEL PROPIETARIO O APODERADO: " + PEND + "]", pend=True)
     poner_texto(r[2], "[NÚMERO: " + PEND + "]", pend=True)
     poner_texto(r[3], ", actuando ")
-    poner_texto(r[4], "[" + PEND + ": «en nombre propio» o «en calidad de apoderado de los propietarios de los predios La Coralina 1 / Los Patios, Parte San Carlos y El Desquite, vereda El Cairo», según poder que se anexa]", pend=True)
+    poner_texto(r[4], "[" + PEND + ": «en nombre propio, como propietario de predio en suelo suburbano de la vereda El Cairo» o «en representación de» la organización o del grupo de propietarios que corresponda]", pend=True)
     for k in (5, 6, 7):
         poner_texto(r[k], "")
     base = r[9]._r.rPr
     # 1. Objeto
     p1 = ps[11]
     obj = ("Solicitar que, dentro de la revisión por vencimiento de vigencias de corto y mediano plazo y de la modificación "
-           "excepcional de norma urbanística del POT (Acuerdo 287 de 2015), se precisen y aclaren las normas del suelo suburbano "
-           "de la vereda El Cairo que aplican a los predios La Coralina 1 / Los Patios, Parte San Carlos y El Desquite (área bruta "
-           "preliminar 58,884 ha), para hacer viable un proyecto integral de vivienda campestre, alojamiento turístico, comercio de "
-           "servicio a la vereda, recreación y conservación ambiental («La Coralina – Ciudad Natural»), dentro de los límites de "
-           "densidad, ocupación y protección ambiental vigentes. La propuesta no pide cambiar la clasificación del suelo. Se presentan "
-           "siete propuestas, sustentadas en el documento técnico del Anexo A4.")
+           "excepcional de norma urbanística del POT (Acuerdo 287 de 2015), se ajusten cinco normas urbanísticas generales del "
+           "suelo rural suburbano, aplicables a todas las Áreas de Actividad Vivienda y Turismo (AAV1) y a las Centralidades "
+           "Suburbanas del municipio: (1) el régimen de usos del AAV1; (2) la localización de las Centralidades Suburbanas; "
+           "(3) la altura de las edificaciones, de 4 a 5 o más pisos, sin variar la densidad; (4) un sistema vial para el AAV1; y "
+           "(5) la inclusión de las ciclorrutas en las obligaciones urbanísticas y en las cesiones. Las propuestas no piden cambiar "
+           "la clasificación del suelo ni aumentar la densidad fijada por Cormacarena, y se sustentan en el documento técnico del Anexo A2.")
     poner_texto(p1.runs[1], " " + obj)
     # 2. Caracterización social
     p2 = ps[12]
-    poner_texto(p2.runs[2], " Vereda El Cairo, suelo rural suburbano del municipio de Villavicencio (Área de Actividad de Vivienda y Turismo, AAV1 Vivienda Rural, según el concepto de norma de los predios), en el sector del corredor hacia Restrepo y cerca del Aeropuerto Vanguardia.")
+    poner_texto(p2.runs[2], " Suelo rural suburbano del municipio de Villavicencio, Áreas de Actividad Vivienda y Turismo (AAV1) y Centralidades Suburbanas de El Cairo y Apiay. Los proponentes residen o tienen predios en la vereda El Cairo, que se toma como referencia.")
     base2 = p2.runs[2]._r.rPr
     items2 = [
-        [("Número aproximado de habitantes y hogares de la vereda: ", {}), ("[" + PEND + ": dato DANE o de la JAC]", {"pend": True}), (". En los tres predios del proyecto: ", {}), ("[" + PEND + ": indicar si hay viviendas o trabajadores residentes]", {"pend": True}), (".", {})],
-        [("Condiciones socioeconómicas: sector de vivienda campestre y fincas de recreo, con parcelaciones licenciadas desde 2016 en El Cairo y Cairo Alto (seguimiento del POT, MEPOT 2023, Tomo I cap. 3) y uso agropecuario. Estratificación: ", {}), ("[" + PEND + "]", {"pend": True}), (".", {})],
-        [("Servicios públicos: no hay red pública de acueducto ni de alcantarillado en los predios. El POT exige autoabastecimiento (arts. 382, 405 y 408); las alternativas son un pozo con concesión de Cormacarena y PTAR propia, o los acueductos veredales La Poyata y Vanguardia. Energía, gas y aseo: ", {}), ("[" + PEND + "]", {"pend": True}), (".", {})],
-        [("Vías y equipamientos: el polígono colinda al sur con la vía veredal de El Cairo y al occidente con una vía nacional proyectada (trazado de la Concesión Vial de los Llanos, que el proyecto identifica como Catama – Puente Amarillo, ANI) sin adoptar en el Acuerdo 287; la vía nacional a Restrepo (Marginal de la Selva, ruta 65, POT arts. 87 y 410) es el corredor del sector; equipamientos educativos campestres en Cairo Alto. Equipamientos de salud y comunitarios cercanos: ", {}), ("[" + PEND + "]", {"pend": True}), (".", {})],
-        [("Formas de organización comunitaria: ", {}), ("[" + PEND + ": Junta de Acción Comunal de la vereda El Cairo u otras organizaciones]", {"pend": True}), (".", {})],
+        [("Número aproximado de habitantes y hogares de las veredas suburbanas: ", {}), ("[" + PEND + ": dato DANE, del SISBÉN o de las JAC]", {"pend": True}), (".", {})],
+        [("Condiciones socioeconómicas: zonas de vivienda campestre, fincas de recreo y uso agropecuario, con parcelaciones licenciadas desde 2016 en El Cairo y Cairo Alto, entre otras (seguimiento del POT, MEPOT 2023, Tomo I cap. 3). La población campestre crece y depende del casco urbano para abastecerse y para sus servicios. Estratificación: ", {}), ("[" + PEND + "]", {"pend": True}), (".", {})],
+        [("Servicios públicos: en general no hay redes públicas de acueducto ni alcantarillado; el POT exige autoabastecimiento (arts. 382, 405 y 408), con concesiones de agua y permisos de vertimiento de Cormacarena o acueductos veredales. Energía, gas y aseo: ", {}), ("[" + PEND + "]", {"pend": True}), (".", {})],
+        [("Vías y movilidad: las zonas suburbanas se apoyan en los corredores nacionales (por ejemplo, la vía a Restrepo y la variante Vanguardia, POT arts. 87 y 410) y en vías veredales. No hay una red vial suburbana proyectada ni ciclorrutas que conecten las parcelaciones con la ciudad. Equipamientos de salud, educación y comunitarios cercanos: ", {}), ("[" + PEND + "]", {"pend": True}), (".", {})],
+        [("Formas de organización comunitaria: ", {}), ("[" + PEND + ": Juntas de Acción Comunal de las veredas u otras organizaciones]", {"pend": True}), (".", {})],
     ]
     ult = p2
     for it in items2:
@@ -124,7 +124,7 @@ def formato_oficial():
     p3 = ps[13]
     for k in range(7, len(p3.runs)):
         poner_texto(p3.runs[k], "")
-    poner_texto(p3.runs[7], " Se identifican siete problemáticas en el POT vigente que afectan a los predios y a la vereda. Cada una se desarrolla en el Anexo A4.")
+    poner_texto(p3.runs[7], " Se identifican cinco problemáticas de carácter general en las normas del suelo suburbano del POT vigente. Cada una se desarrolla en el Anexo A2.")
     base3 = p3.runs[2]._r.rPr
     ult = p3
     for p in P:
@@ -132,8 +132,8 @@ def formato_oficial():
         ult = parrafo_despues(ult, [(f"{p['id'][1]}. {p['tema']}. ", {"bold": True}), (p["problema"], {}), (f" (Norma: {normas}.)", {"italic": True})], base3, sangria=Cm(0.6))
     # 4. Propuestas
     p4 = ps[14]
-    poner_texto(p4.runs[3], " Área o polígono de aplicación: " + DATOS["poligono"].split(" Matrículas")[0] + " ")
-    agregar_tramos(p4, [("Matrículas inmobiliarias: 230-38893 (El Desquite), 230-20601 (Los Patios / La Coralina) y 230-42278 (Parte San Carlos) ", {}), ("[" + PEND + " con los certificados de tradición]", {"pend": True}), (". Cédulas catastrales: ", {}), ("[" + PEND + "]", {"pend": True}), (". Para cada problemática se propone:", {})], p4.runs[3]._r.rPr)
+    poner_texto(p4.runs[3], " Área o polígono de aplicación: " + DATOS["poligono"] + " ")
+    agregar_tramos(p4, [("Para cada problemática se propone:", {})], p4.runs[3]._r.rPr)
     poner_texto(p4.runs[4], "")
     base4 = p4.runs[3]._r.rPr
     ult = p4
@@ -157,7 +157,7 @@ def formato_oficial():
     for k, txt in ((4, "[" + PEND + "]"), (7, "[" + PEND + "]"), (9, "[" + PEND + "]")):
         poner_texto(r[k], txt, pend=True)
     poner_texto(r[3], "")
-    d.core_properties.title = "Propuesta revisión POT Villavicencio – La Coralina (borrador para firma)"
+    d.core_properties.title = "Propuesta revisión POT Villavicencio – normas generales del suelo suburbano (borrador para firma)"
     d.core_properties.author = "Equipo consultor RBR Estructuradores S.A.S. (borrador)"
     sal = EXP / "04_PROPUESTA_DILIGENCIADA" / "01_Formato_Oficial_Propuesta_POT_La_Coralina_BORRADOR_PARA_FIRMA.docx"
     d.save(sal)
@@ -182,7 +182,7 @@ def doc_base(titulo, subtitulo):
     if subtitulo:
         t2 = d.add_paragraph(); r = t2.add_run(subtitulo); r.font.size = Pt(10); r.italic = True
     pie = s.footer.paragraphs[0]
-    pie.text = "La Coralina – Ciudad Natural · Propuesta revisión POT Villavicencio · Borrador para revisión y firma, sin validez hasta que lo firme el proponente"
+    pie.text = "Propuesta de normas generales del suelo suburbano · Revisión POT Villavicencio · Borrador para revisión y firma, sin validez hasta que lo firme el proponente"
     pie.runs[0].font.size = Pt(7.5)
     return d
 
@@ -261,23 +261,20 @@ def agregar_md_inline(par, texto):
 # ---------- 2. Documento técnico de soporte ----------
 def documento_tecnico():
     d = doc_base("Documento técnico de soporte",
-                 "Propuesta de La Coralina – Ciudad Natural para la revisión del POT de Villavicencio (Acuerdo 287 de 2015) · Anexo A4 · Borrador del 10 de diciembre de 2026")
+                 "Propuestas de carácter general sobre las normas del suelo rural suburbano para la revisión del POT de Villavicencio (Acuerdo 287 de 2015) · Anexo A2 · Borrador del 11 de diciembre de 2026")
     d.add_heading("1. Objeto y alcance", level=1)
-    p_txt(d, "Este documento sustenta las siete propuestas que se presentan en el Anexo 1 «Formato Propuesta Comunidad» de la convocatoria pública de la Secretaría de Planeación (oficio 1100/1559 del 20 de noviembre de 2026). Sigue la estructura mínima que la convocatoria pide a gremios, organizaciones y academia: marco normativo, metodología, análisis y soporte técnico. También atiende lo que exige el Decreto 1077 de 2015, modificado por el Decreto 1232 de 2020: soporte técnico para las propuestas que modifican elementos del POT.")
-    p_txt(d, "Las propuestas se mantienen dentro del alcance de la revisión: no piden cambiar la clasificación del suelo ni aumentar la densidad fijada por Cormacarena. Piden precisar y aclarar normas urbanísticas generales del suelo suburbano y su cartografía.")
+    p_txt(d, "Este documento sustenta las cinco propuestas que se presentan en el Anexo 1 «Formato Propuesta Comunidad» de la convocatoria pública de la Secretaría de Planeación (oficio 1100/1559 del 20 de noviembre de 2026). Sigue la estructura mínima que la convocatoria pide: marco normativo, metodología, análisis y soporte técnico. También atiende lo que exige el Decreto 1077 de 2015, modificado por el Decreto 1232 de 2020: soporte técnico para las propuestas que modifican elementos del POT.")
+    p_txt(d, "Las propuestas son de carácter general: aplican a todas las Áreas de Actividad Vivienda y Turismo (AAV1) y a las Centralidades Suburbanas del municipio, y no a un predio en particular. No piden cambiar la clasificación del suelo ni aumentar la densidad fijada por Cormacarena.")
     d.add_heading("2. Metodología", level=1)
-    for t in ["Descarga de los documentos oficiales de la biblioteca pública de la Alcaldía, con su huella SHA-256 (carpetas 01 y 02 del expediente).",
-              "Lectura completa del Acuerdo 287 de 2015 y extracción de los artículos aplicables al suelo suburbano, el sistema de soporte ambiental, la gestión del riesgo, la movilidad, los instrumentos y la cartografía.",
-              "Revisión visual del Plano 11 «Áreas de Actividad Suelo Rural» en el sector de El Cairo y de sus convenciones.",
-              "Contraste con la norma nacional (Ley 388 de 1997, Ley 99 de 1993, Decretos 1076 y 1077 de 2015, Ley 1228 de 2008 y Decreto-Ley 2811 de 1974) y con la Resolución PS-GJ 1.2.6.18.2053 de 2018 de Cormacarena.",
-              "Revisión de los antecedentes del proyecto (topografía de julio de 2026 y concepto de norma urbanística de los predios del 17 de noviembre de 2026, contrastado artículo por artículo con el Acuerdo 287 y la norma nacional). Cada cifra se marca CONFIRMADO, PROBABLE, POR CONFIRMAR o PENDIENTE.",
+    for t in ["Descarga de los documentos oficiales de la biblioteca pública de la Alcaldía (Acuerdo 287 de 2015, planos oficiales del POT y Resolución PS-GJ 1.2.6.18.2053 de 2018 de Cormacarena).",
+              "Lectura completa del Acuerdo 287 de 2015 y extracción de los artículos del suelo suburbano: usos (arts. 384 a 388), volumetría (art. 395), accesibilidad, cargas, cesiones y vías (arts. 396 a 399), perfiles viales (arts. 90 y 413) y red de ciclorrutas (arts. 109 y 121).",
+              "Revisión del Plano 11 «Áreas de Actividad Suelo Rural» y de sus convenciones.",
+              "Contraste con la norma nacional: Ley 388 de 1997, Ley 99 de 1993, Decreto 1077 de 2015 y Ley 1228 de 2008.",
               "Formulación de cada propuesta con seis elementos: situación actual, problema, norma aplicable, justificación técnica, modificación solicitada y beneficio."]:
         d.add_paragraph(t, style="List Number")
     d.add_heading("3. Marco normativo", level=1)
-    md_a_doc(d, EXP / "03_ESTUDIOS_TECNICOS" / "01_MARCO_NORMATIVO.md", nivel_base=2)
-    d.add_heading("4. Antecedentes y cuadro de áreas", level=1)
-    md_a_doc(d, EXP / "03_ESTUDIOS_TECNICOS" / "02_ANTECEDENTES_Y_CUADRO_DE_AREAS.md", nivel_base=2)
-    d.add_heading("5. Análisis y propuestas", level=1)
+    md_a_doc(d, EXP / "03_ESTUDIOS_TECNICOS" / "01_MARCO_NORMATIVO_GENERAL.md", nivel_base=2)
+    d.add_heading("4. Análisis y propuestas", level=1)
     for p in P:
         d.add_heading(f"Propuesta {p['id'][1]}. {p['titulo']}", level=2)
         p_txt(d, p["tema"] + ". Alcance: " + p["alcance"] + ".", "Tema: ")
@@ -287,23 +284,21 @@ def documento_tecnico():
         d.add_heading("Norma aplicable", level=3)
         for n in p["norma"]:
             d.add_paragraph(n, style="List Bullet")
-        p_txt(d, ", ".join(p["anexos"]), "Soportes: ")
-    d.add_heading("6. Figuras", level=1)
-    for f, cap in (("Plano11_POT2015_sector_El_Cairo.png", "Plano 11 del POT 2015 (Áreas de Actividad Suelo Rural), sector El Cairo, entre la vía nacional a Restrepo (rojo) y el río Guatiquía. Recorte sin escala, solo de referencia. El concepto de norma de los predios (anexo A3) muestra el polígono sobre este plano, todo en AAV1 Vivienda Rural."),
-                   ("Plano11_POT2015_convenciones.png", "Convenciones del Plano 11: AAV1 Vivienda Rural, AAV2 Centralidad Suburbana y Zonificación POMCA, entre otras.")):
+    d.add_heading("5. Figuras", level=1)
+    for f, cap in (("Plano11_POT2015_sector_El_Cairo.png", "Plano 11 del POT 2015 (Áreas de Actividad Suelo Rural), sector El Cairo. Recorte sin escala, solo de referencia: a esta escala no se distingue un polígono con coordenadas para la Centralidad Suburbana (propuesta 2)."),
+                   ("Plano11_POT2015_convenciones.png", "Convenciones del Plano 11: AAV1 Vivienda Rural y AAV2 Centralidad Suburbana, entre otras.")):
         d.add_picture(str(EXP / "03_ESTUDIOS_TECNICOS" / "figuras" / f), width=Cm(16))
         c = d.add_paragraph(cap); c.runs[0].italic = True; c.runs[0].font.size = Pt(8.5)
-    d.add_heading("7. Advertencias", level=1)
-    for t in ["Las cifras de área son preliminares. Requieren corrección de áreas y linderos y la delimitación ambiental de Cormacarena.",
+    d.add_heading("6. Advertencias", level=1)
+    for t in ["Las propuestas son generales y no solicitan derechos para ningún predio en particular.",
               "Este documento no afirma que un uso esté permitido cuando la norma no lo dice expresamente. Señala los vacíos y propone aclararlos.",
-              "Los conceptos de la Curaduría orientan, pero no otorgan derechos. La delimitación ambiental le corresponde a Cormacarena.",
-              "Los datos del proponente y las firmas quedan PENDIENTES DE CONFIRMACIÓN. El equipo consultor no firma ni radica en nombre de los propietarios."]:
+              "Los asuntos ambientales (densidad y su forma de cálculo) requieren concertación con Cormacarena. Las alturas cerca del Aeropuerto Vanguardia dependen de la Aerocivil, y los trazados de vías nacionales, de la entidad nacional competente.",
+              "Los datos del proponente y las firmas quedan PENDIENTES DE CONFIRMACIÓN. El equipo consultor no firma ni radica en nombre de los proponentes."]:
         d.add_paragraph(t, style="List Bullet")
-    sal = EXP / "03_ESTUDIOS_TECNICOS" / "Documento_Tecnico_Soporte_La_Coralina_A4.docx"
+    sal = EXP / "03_ESTUDIOS_TECNICOS" / "Documento_Tecnico_Soporte_A2.docx"
     d.save(sal)
     return sal
 
-# ---------- 3. Carta remisoria ----------
 def carta():
     d = doc_base("", "")
     d.paragraphs[0].text = ""
@@ -312,11 +307,11 @@ def carta():
     for t, b in (("Señores", False), ("SECRETARÍA DE PLANEACIÓN MUNICIPAL", True), ("Dirección de Ordenamiento Territorial – Plan de Ordenamiento Territorial", True), ("Alcaldía de Villavicencio", False), ("Calle 40 No. 33-64, Centro · pot@villavicencio.gov.co", False), ("Villavicencio, Meta", False)):
         par = d.add_paragraph(); r = par.add_run(t); r.bold = b; par.paragraph_format.space_after = Pt(0)
     d.add_paragraph()
-    agregar_tramos(d.add_paragraph(), [("Asunto: ", {"bold": True}), ("Propuesta de revisión y modificación del POT – propuestas o aportes. Convocatoria pública (oficio 1100/1559 del 20 de noviembre de 2026). Proyecto La Coralina – Ciudad Natural, vereda El Cairo.", {})])
+    agregar_tramos(d.add_paragraph(), [("Asunto: ", {"bold": True}), ("Propuesta de revisión y modificación del POT – propuestas o aportes. Convocatoria pública (oficio 1100/1559 del 20 de noviembre de 2026). Normas generales del suelo rural suburbano.", {})])
     d.add_paragraph("Respetados señores:")
     agregar_tramos(d.add_paragraph(), [("[NOMBRE COMPLETO O RAZÓN SOCIAL DEL REMITENTE: " + PEND + "]", {"pend": True}), (", identificado(a) con ", {}), ("[C.C. o NIT No.: " + PEND + "]", {"pend": True}), (", ", {}), ("[en nombre propio / como apoderado de los propietarios: " + PEND + "]", {"pend": True}),
-                                         (", presento dentro del plazo de la convocatoria (23 de noviembre de 2026 a 25 de enero de 2027) la propuesta de los predios La Coralina 1 / Los Patios, Parte San Carlos y El Desquite, de la vereda El Cairo, para la revisión por vencimiento de vigencias de corto y mediano plazo y la modificación excepcional de norma urbanística del Plan de Ordenamiento Territorial (Acuerdo 287 de 2015), conforme a los artículos 4, 22 y 24 de la Ley 388 de 1997.", {})])
-    d.add_paragraph("La propuesta contiene siete aportes: (1) delimitar la Centralidad Suburbana de El Cairo; (2) aclarar la compatibilidad de los usos turísticos, residenciales y recreativos; (3) fijar reglas para proyectos integrales de varios predios; (4) proteger y dar uso sostenible a las áreas ambientales; (5) precisar las afectaciones viales; (6) precisar la cartografía de los determinantes ambientales; y (7) aclarar normas para dar seguridad jurídica. Ninguno pide cambiar la clasificación del suelo ni aumentar la densidad fijada por Cormacarena.")
+                                         (", presento dentro del plazo de la convocatoria (23 de noviembre de 2026 a 25 de enero de 2027) una propuesta de carácter general sobre las normas del suelo rural suburbano para la revisión por vencimiento de vigencias de corto y mediano plazo y la modificación excepcional de norma urbanística del Plan de Ordenamiento Territorial (Acuerdo 287 de 2015), conforme a los artículos 4, 22 y 24 de la Ley 388 de 1997.", {})])
+    d.add_paragraph("La propuesta contiene cinco aportes, aplicables a todas las Áreas de Actividad Vivienda y Turismo (AAV1) y a las Centralidades Suburbanas: (1) modificar el régimen de usos del AAV1; (2) fijar la localización estratégica de las Centralidades Suburbanas; (3) permitir 5 o más pisos de altura sin variar la densidad; (4) proyectar un sistema vial para el AAV1; y (5) incluir las ciclorrutas en las obligaciones urbanísticas y en las cesiones. Ninguno pide cambiar la clasificación del suelo ni aumentar la densidad fijada por Cormacarena.")
     d.add_paragraph("Adjunto el Anexo 1 «Formato Propuesta Comunidad» diligenciado, el documento técnico de soporte y los anexos que se relacionan en la lista adjunta, con sus folios. Solicito que la propuesta sea evaluada y respondida de manera motivada, como señala la convocatoria, y que se me informe el número de radicado.")
     d.add_paragraph("Cordialmente,")
     d.add_paragraph(); d.add_paragraph()
@@ -335,7 +330,7 @@ def matriz():
     wb = openpyxl.Workbook()
     ws = wb.active; ws.title = "Matriz de propuestas"
     enc = ["No.", "Tema", "Propuesta", "Alcance en la revisión", "Situación actual", "Problema", "Norma aplicable", "Justificación técnica", "Modificación solicitada", "Beneficio", "Riesgos y condiciones", "Soportes (anexos)"]
-    ws.append(["Matriz de propuestas · La Coralina – Ciudad Natural · Revisión del POT de Villavicencio (Acuerdo 287 de 2015) · Borrador del 10-dic-2026"])
+    ws.append(["Matriz de propuestas · Normas generales del suelo suburbano · Revisión del POT de Villavicencio (Acuerdo 287 de 2015) · Borrador del 10-dic-2026"])
     ws.append(enc)
     for p in P:
         ws.append([p["id"], p["tema"], p["titulo"], p["alcance"], p["situacion"], p["problema"], "\n".join(p["norma"]), p["justificacion"], p["modificacion"], p["beneficio"], p["riesgos"].replace("**", ""), ", ".join(p["anexos"])])
@@ -361,7 +356,7 @@ def matriz():
         hoja.page_margins.left = hoja.page_margins.right = 0.4
     ws.row_dimensions[2].height = 30
     wr = wb.create_sheet("Resumen para imprimir", 0)
-    wr.append(["Resumen de propuestas · La Coralina – Ciudad Natural · Revisión del POT de Villavicencio · Borrador del 10-dic-2026"])
+    wr.append(["Resumen de propuestas · Normas generales del suelo suburbano · Revisión del POT de Villavicencio · Borrador del 10-dic-2026"])
     wr.append(["No.", "Tema", "Problema", "Modificación solicitada", "Norma aplicable", "Beneficio"])
     for p in P:
         wr.append([p["id"], p["tema"], p["problema"], p["modificacion"], "\n".join(p["norma"]), p["beneficio"]])
@@ -387,40 +382,16 @@ def matriz():
     for row in ws2.iter_rows(min_row=2):
         for c in row:
             c.alignment = Alignment(wrap_text=True, vertical="top")
-    ws3 = wb.create_sheet("Cuadro de áreas")
-    filas = [["Concepto", "Encargo (ha)", "Concepto de norma (ha)", "Estado"],
-             ["Área bruta", 58.884, 58.88, "PROBABLE"],
-             ["Afectación vial", 1.2658, 0, "POR CONFIRMAR"],
-             ["Quebradas y caños (rondas)", 0, 4.91, "POR CONFIRMAR"],
-             ["Zona POMCA", 6.6903, 6.69, "PROBABLE"],
-             ["Reserva forestal", 5.6988, 5.70, "PROBABLE (el tipo de figura, POR CONFIRMAR)"],
-             ["Área restante", "=B2-B3-B4-B5-B6", "=C2-C3-C4-C5-C6", "POR CONFIRMAR"],
-             ["Viviendas a 5 viv/ha sobre el área bruta", "=ROUNDDOWN(B2*5,0)", "=ROUNDDOWN(C2*5,0)", "Depende de la Res. 1682/2022 (PENDIENTE)"],
-             ["Viviendas a 5 viv/ha sobre el área restante", "=ROUNDDOWN(B7*5,0)", "=ROUNDDOWN(C7*5,0)", "Alternativa si se exige el área neta"],
-             ["Ocupación máxima del 30 % sobre el área bruta", "=B2*0.3", "=C2*0.3", "Referencia"],
-             ["Ocupación máxima del 30 % sobre el área restante", "=B7*0.3", "=C7*0.3", "Referencia"]]
-    for f in filas:
-        ws3.append(f)
-    for i, w in enumerate([46, 16, 22, 44], start=1):
-        ws3.column_dimensions[openpyxl.utils.get_column_letter(i)].width = w
-    for c in ws3[1]:
-        c.font = Font(bold=True, color="FFFFFF"); c.fill = PatternFill("solid", fgColor="1F3A2E")
-    for row in ws3.iter_rows(min_row=2, min_col=2, max_col=3):
-        for c in row:
-            c.number_format = "#,##0.0000"
-    for r in (8, 9):
-        for col in (2, 3):
-            ws3.cell(row=r, column=col).number_format = "0"
     sal = EXP / "04_PROPUESTA_DILIGENCIADA" / "03_Matriz_de_Propuestas_La_Coralina.xlsx"
     wb.save(sal)
     return sal
 
 # ---------- 5. Lista de anexos ----------
 def lista_anexos():
-    d = doc_base("Lista de anexos", "Propuesta de La Coralina – Ciudad Natural · Revisión del POT de Villavicencio · El número de folios se completa al foliar el expediente definitivo")
+    d = doc_base("Lista de anexos", "Propuesta de normas generales del suelo suburbano · Revisión del POT de Villavicencio · El número de folios se completa al foliar el expediente definitivo")
     tabla(d, ["Código", "Documento", "Estado", "Folios"], [[a["id"], a["nombre"], a["estado"], "[" + PEND + "]"] for a in ANX], [1.6, 9, 4.2, 2.4])
     d.add_heading("Cómo foliar", level=2)
-    for t in ["Ordenar en este orden: carta de presentación, Anexo 1 diligenciado y firmado, y luego los anexos A1 a A9.",
+    for t in ["Ordenar en este orden: carta de presentación (A1), Anexo 1 diligenciado y firmado, documento técnico (A2) y matriz (A3).",
               "Numerar a mano o con sello cada hoja, de la primera a la última, en la esquina superior derecha. Una hoja es un folio aunque esté impresa por las dos caras.",
               "Para la radicación digital, cada PDF lleva el prefijo de su número (01_, 02_…) y todos van en un solo archivo comprimido (.zip), como pide el numeral 3.1 de la convocatoria."]:
         d.add_paragraph(t, style="List Number")

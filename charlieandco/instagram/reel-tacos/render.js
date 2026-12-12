@@ -13,6 +13,6 @@ const FPS=30, OUT=__dirname, TMP=process.env.REEL_TMP||'/tmp/reel-frames';
   for(const [i,t] of marcas.entries()){await p.evaluate(t=>setTime(t),t);
     await p.screenshot({path:path.join(OUT,'fotogramas',`${String(i+1).padStart(2,'0')}.jpg`),type:'jpeg',quality:93});}
   await b.close();
-  execSync(`ffmpeg -y -loglevel error -framerate ${FPS} -i ${TMP}/f%04d.jpg -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -movflags +faststart "${path.join(OUT,'reel.mp4')}"`);
+  execSync(`ffmpeg -y -loglevel error -framerate ${FPS} -i ${TMP}/f%04d.jpg -c:v libx264 -preset slow -crf 21 -pix_fmt yuv420p -movflags +faststart "${path.join(OUT,'reel.mp4')}"`);
   console.log('listo',n,'cuadros',total+'s');
 })();

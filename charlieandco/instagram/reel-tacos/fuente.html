@@ -1,0 +1,83 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>
+@font-face{font-family:'Playfair Display';src:url(../../public/fonts/playfair-display-latin.woff2)}
+@font-face{font-family:'Playfair Display';font-style:italic;src:url(../../public/fonts/playfair-display-italic-latin.woff2)}
+@font-face{font-family:'DM Sans';src:url(../../public/fonts/dm-sans-latin.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--pino:#173527;--oro:#e2b84f;--crema:#f8efe4;--rojo:#c2452f}
+body{width:1080px;height:1920px;background:#0f1d16;overflow:hidden;position:relative;font-family:'DM Sans';color:var(--crema)}
+.slide{position:absolute;inset:0;opacity:0;overflow:hidden}
+.fondo{position:absolute;inset:-80px;background-size:cover;background-position:center;filter:blur(38px) brightness(.42) saturate(1.15);transform:scale(1.15)}
+.velo{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(23,53,39,0) 30%,rgba(10,22,16,.72) 100%)}
+.marco{position:absolute;left:60px;width:960px;top:600px;height:780px;border-radius:28px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.55);outline:3px solid rgba(226,184,79,.55);outline-offset:-3px}
+.marco img{width:100%;height:100%;object-fit:cover;transform-origin:50% 50%;filter:contrast(1.04) saturate(1.06)}
+.texto{position:absolute;left:64px;width:790px;top:250px}
+.kick{font:700 26px/1 'DM Sans';letter-spacing:.3em;text-transform:uppercase;color:var(--oro);display:flex;align-items:center;gap:16px}
+.kick::before{content:"";width:54px;height:3px;background:var(--oro)}
+h1{font-family:'Playfair Display';font-weight:400;font-size:92px;line-height:1.02;margin-top:22px;text-shadow:0 4px 24px rgba(0,0,0,.45)}
+h1 em{color:var(--oro);font-style:italic}
+.paso{display:inline-grid;place-items:center;width:104px;height:104px;border-radius:50%;background:var(--oro);color:#173527;font:400 62px/1 'Playfair Display';margin-bottom:22px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.lista{margin-top:22px;font:400 40px/1.4 'DM Sans';color:#efe3cf}
+.marca{position:absolute;left:64px;top:1400px;font:400 30px/1 'Playfair Display';color:#efe3cf;opacity:.85}
+.marca em{color:var(--oro)}
+/* cierre */
+.cierre .marco{top:800px;height:540px}
+.cierre h1{font-size:78px}
+.logo{position:absolute;left:64px;top:250px;width:130px;height:130px;border-radius:50%;border:3px solid var(--oro);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.cierre .texto{top:410px}
+.paquete{position:absolute;left:84px;top:1030px;width:290px;height:290px;object-fit:cover;border-radius:22px;border:4px solid var(--oro);box-shadow:0 24px 50px rgba(0,0,0,.6)}
+.url{position:absolute;left:64px;top:1366px;font:700 30px/1 'DM Sans';letter-spacing:.04em;color:#173527;background:var(--oro);padding:16px 26px;border-radius:40px}
+</style></head><body>
+<script>
+const S = [
+ {d:3,  foto:'01', kick:'Noche de tacos mexicanos', h:'El secreto<br><em>no es la carne.</em>'},
+ {d:2,  foto:'02', kick:'Tacos caseros', h:'Es el<br><em>pico de gallo.</em>'},
+ {d:3,  foto:'03', kick:'Pico de gallo casero', h:'Seis <em>ingredientes.</em>', lista:'Tomate · cebolla · ajo<br>cilantro · limón · sal'},
+ {d:2,  foto:'04', paso:1, h:'Tomate <em>en cubitos.</em>'},
+ {d:2,  foto:'05', paso:2, h:'Cebolla <em>bien picada.</em>'},
+ {d:2,  foto:'06', paso:3, h:'Un toque <em>de ajo.</em>'},
+ {d:2,  foto:'07', paso:4, h:'Cilantro <em>fresco.</em>'},
+ {d:3,  foto:'08', paso:5, h:'Limón, sal <em>y mezcla.</em>'},
+ {d:2,  foto:'09', kick:'Listo', h:'¡Pico de gallo <em>listo!</em>'},
+ {d:2.2,foto:'10', kick:'Arma tu taco', h:'Tortilla <em>y cerdo.</em>'},
+ {d:2.2,foto:'11', kick:'Arma tu taco', h:'Pico <em>de gallo.</em>'},
+ {d:2.2,foto:'12', kick:'Arma tu taco', h:'Crema agria <em>y queso.</em>'},
+ {d:3,foto:'02', cierre:true, kick:'Tortillas de maíz nixtamalizado', h:'Charlie &amp; Co.<br><em>El sabor comienza aquí.</em>'},
+];
+const FADE = 0.45;
+let t0 = 0;
+for (const [i,s] of S.entries()) {
+  s.ini = t0; t0 += s.d;
+  const el = document.createElement('div');
+  el.className = 'slide' + (s.cierre ? ' cierre' : '');
+  const src = `fotos/${s.foto}.png`;
+  el.innerHTML = `<div class="fondo" style="background-image:url(${src})"></div><div class="velo"></div>
+    <div class="marco"><img src="${src}"></div>
+    ${s.cierre ? '<img class="logo" src="../../public/Images/logo-negativo.png"><img class="paquete" src="fotos/01.png">' : ''}
+    <div class="texto">${s.paso ? `<div class="paso">${s.paso}</div>` : ''}${s.kick ? `<p class="kick">${s.kick}</p>` : ''}<h1>${s.h}</h1>${s.lista ? `<p class="lista">${s.lista}</p>` : ''}</div>
+    ${s.cierre ? '<div class="url">charlieandco.revelco.com.co</div>' : '<div class="marca">Charlie <em>&amp;</em> Co.</div>'}`;
+  document.body.appendChild(el); s.el = el; s.img = el.querySelector('.marco img'); s.txt = el.querySelector('.texto'); s.n = i;
+}
+window.TOTAL = t0;
+window.MARCAS = S.map(s => s.ini + Math.min(1.1, s.d*.6));
+const ease = x => x<0?0:x>1?1:1-Math.pow(1-x,3);
+window.setTime = t => {
+  for (const s of S) {
+    const a = t - s.ini, fin = s.ini + s.d;
+    // entra con fundido sobre la anterior (que sigue debajo) y desaparece cuando la siguiente ya cubrió
+    let op = 0;
+    if (s.n === 0 ? t <= fin + FADE : (a >= -FADE && t <= fin + FADE)) op = s.n === 0 ? 1 : Math.min(1, 1 + a/FADE);
+    s.el.style.opacity = Math.max(0, Math.min(1, op));
+    s.el.style.zIndex = s.n;
+    const p = Math.max(0, Math.min(1, (a + FADE) / (s.d + 2*FADE)));
+    const lento = s.n >= 9 ? .05 : .09;            // montaje del taco: movimiento más suave
+    const dir = s.n % 2 ? -1 : 1;
+    s.img.style.transform = `scale(${1.04 + lento*p}) translate(${dir*18*(p-.5)}px, ${-10*(p-.5)}px)`;
+    const k = ease((a - .05) / .5);
+    s.txt.style.opacity = k;
+    s.txt.style.transform = `translateY(${(1-k)*34}px)`;
+  }
+  if (t < 0.5) { S[0].txt.style.opacity = 1; S[0].txt.style.transform = 'none'; } // el gancho está desde el primer cuadro
+};
+setTime(0);
+</script>
+</body></html>

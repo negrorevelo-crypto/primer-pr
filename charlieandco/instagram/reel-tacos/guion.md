@@ -4,7 +4,7 @@ Reel de fotos (sin grabar video), 1080×1920, 30,6 s, 13 láminas. Hecho el 12-d
 
 ## Cómo se arma
 
-- `fotos/01.png` … `12.png`: las fotos. **Hoy son recortes del boceto (baja resolución).** Para la versión final, reemplázalas por fotos reales del mismo número (mínimo 1080 px de ancho, horizontales o cuadradas) y vuelve a correr el render.
+- `fotos/01.jpg` … `13.jpg`: las fotos definitivas (12-dic-2026, 1448×1086; la 13 panorámica 1672×941). Para cambiar una, reemplázala con el mismo número y vuelve a correr el render. `fotos/boceto/`: los recortes del boceto original (solo como referencia del kit).
 - `fuente.html`: el diseño y los tiempos (lista `S` arriba del script).
 - `node render.js`: genera `reel.mp4` (sin música) y `fotogramas/01.jpg` … `13.jpg` (una imagen por lámina, para la plantilla de fotos de Instagram).
 
@@ -24,7 +24,7 @@ Reel de fotos (sin grabar video), 1080×1920, 30,6 s, 13 láminas. Hecho el 12-d
 | 10 | 21,0–23,2 | Tortilla con cerdo | ARMA TU TACO · Tortilla *y cerdo.* | Transición más lenta |
 | 11 | 23,2–25,4 | Pico sobre el taco | Pico *de gallo.* | |
 | 12 | 25,4–27,6 | Crema y queso | Crema agria *y queso.* | |
-| 13 | 27,6–30,6 | Taco + paquete + logo | Charlie & Co. *El sabor comienza aquí.* · charlieandco.revelco.com.co | Cierre |
+| 13 | 27,6–30,6 | Bodegón (foto 13) + paquete (foto 01) + logo | Charlie & Co. *El sabor comienza aquí.* · charlieandco.revelco.com.co | Cierre |
 
 Fundido de 0,45 s entre láminas; zoom lento en cada foto (más suave en el armado del taco). Todo el texto va dentro de la zona segura (entre y=230 y y=1440, sin tocar los 230 px de la derecha).
 
@@ -38,6 +38,6 @@ Se cambió «¿Qué tal unos tacos mexicanos hoy?» (puntaje 30, débil) por «E
 
 ## Antes de publicar
 
-- Reemplazar las fotos del boceto por fotos reales: el paquete del boceto es generado por IA (la etiqueta dice «Meelcanas»).
-- Los tacos del boceto son de tortilla dura doblada; nuestras tortillas son suaves. Mejor fotos de tacos suaves.
+- Las fotos son generadas con IA a partir del kit. Revisar que el paquete de la foto 01 coincida con el empaque real antes de publicar.
+- Las fotos 02 y 13 todavía muestran tacos de tortilla dura doblada; las 10–12 ya muestran tortilla suave.
 - Portada: lámina 13 (`fotogramas/13.jpg`). Ubicación: Villavicencio, Meta. Compartir también en Historias.

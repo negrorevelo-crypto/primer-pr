@@ -24,7 +24,7 @@ h1 em{color:var(--oro);font-style:italic}
 .cierre h1{font-size:78px}
 .logo{position:absolute;left:64px;top:250px;width:130px;height:130px;border-radius:50%;border:3px solid var(--oro);box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .cierre .texto{top:410px}
-.paquete{position:absolute;left:84px;top:1030px;width:290px;height:290px;object-fit:cover;border-radius:22px;border:4px solid var(--oro);box-shadow:0 24px 50px rgba(0,0,0,.6)}
+.paquete{position:absolute;left:84px;top:1030px;width:290px;height:290px;object-fit:cover;border-radius:22px;border:4px solid var(--oro);box-shadow:0 24px 50px rgba(0,0,0,.6);object-position:36% 50%}
 .url{position:absolute;left:64px;top:1366px;font:700 30px/1 'DM Sans';letter-spacing:.04em;color:#173527;background:var(--oro);padding:16px 26px;border-radius:40px}
 </style></head><body>
 <script>
@@ -41,7 +41,7 @@ const S = [
  {d:2.2,foto:'10', kick:'Arma tu taco', h:'Tortilla <em>y cerdo.</em>'},
  {d:2.2,foto:'11', kick:'Arma tu taco', h:'Pico <em>de gallo.</em>'},
  {d:2.2,foto:'12', kick:'Arma tu taco', h:'Crema agria <em>y queso.</em>'},
- {d:3,foto:'02', cierre:true, kick:'Tortillas de maíz nixtamalizado', h:'Charlie &amp; Co.<br><em>El sabor comienza aquí.</em>'},
+ {d:3,foto:'13', cierre:true, kick:'Tortillas de maíz nixtamalizado', h:'Charlie &amp; Co.<br><em>El sabor comienza aquí.</em>'},
 ];
 const FADE = 0.45;
 let t0 = 0;
@@ -49,10 +49,10 @@ for (const [i,s] of S.entries()) {
   s.ini = t0; t0 += s.d;
   const el = document.createElement('div');
   el.className = 'slide' + (s.cierre ? ' cierre' : '');
-  const src = `fotos/${s.foto}.png`;
+  const src = `fotos/${s.foto}.jpg`;
   el.innerHTML = `<div class="fondo" style="background-image:url(${src})"></div><div class="velo"></div>
     <div class="marco"><img src="${src}"></div>
-    ${s.cierre ? '<img class="logo" src="../../public/Images/logo-negativo.png"><img class="paquete" src="fotos/01.png">' : ''}
+    ${s.cierre ? '<img class="logo" src="../../public/Images/logo-negativo.png"><img class="paquete" src="fotos/01.jpg">' : ''}
     <div class="texto">${s.paso ? `<div class="paso">${s.paso}</div>` : ''}${s.kick ? `<p class="kick">${s.kick}</p>` : ''}<h1>${s.h}</h1>${s.lista ? `<p class="lista">${s.lista}</p>` : ''}</div>
     ${s.cierre ? '<div class="url">charlieandco.revelco.com.co</div>' : '<div class="marca">Charlie <em>&amp;</em> Co.</div>'}`;
   document.body.appendChild(el); s.el = el; s.img = el.querySelector('.marco img'); s.txt = el.querySelector('.texto'); s.n = i;

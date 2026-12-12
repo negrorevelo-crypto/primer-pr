@@ -40,7 +40,7 @@ def main():
     # 1. referencias: boceto con guías
     for f in FOTOS:
         if not f.get('boceto'): continue
-        im = cubrir(Image.open(REEL/'fotos'/f['boceto']).convert('RGB'), 960, 750)
+        im = cubrir(Image.open(REEL/'fotos'/'boceto'/f['boceto']).convert('RGB'), 960, 750)
         guias(im, f, 5).save(OUT/'referencias'/f"{f['n']}_{f['archivo']}_REFERENCIA.jpg", quality=90)
     # 2. plantilla de encuadre 2400x1875
     p = Image.new('RGB', (W, H), (30, 26, 21)); guias(p, {'cierre': None}, 10)

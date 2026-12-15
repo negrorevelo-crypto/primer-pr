@@ -28,7 +28,7 @@ MariaDB con base `charlie` (usuario `charlie`), `conexion.php` local apuntando a
 
 ## Lista de precios para distribuidores (15-dic-2026)
 - Carpeta `listas-precios/`: `python3 generar.py` arma `lista-precios.html` (1 página) y `lista-precios-fotos.html` (2 páginas) y sus PDF en `pdf/` (usa Playwright de Node, `pdf.js`).
-- Precios = venta al público sugerida de la tienda. Los productos por peso muestran 250, 500 y 750 g según su precio por gramo (jamón y costilla $100/g, queso $60/g). Para cambiar precios, editar `CATALOGO`/`POR_PESO` en `generar.py`.
+- Precios = venta al público sugerida de la tienda. Los productos por peso muestran 250, 500 y 750 g según su precio por gramo (jamón y costilla $100/g, queso $60/g). Para cambiar precios, editar `CATEGORIAS`, `POR_PESO` y `SET_REGALO` en `generar.py`.
 
 ## Pendientes
 - Precio del set de regalo. Pesos de los paquetes de queso de cabeza (los carga el usuario).

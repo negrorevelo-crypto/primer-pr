@@ -261,6 +261,40 @@ def construir(prs):
         "explica el porqué y los efectos. Y seis, los estudios de soporte. Es un trabajo técnico completo, no un formulario."
     )
 
+    # ---------------------------------------------------------------- Antecedente: San Benito 2018
+    a.nueva(11)
+    a.copiar(11, "Text 0", texto="UN ANTECEDENTE EN VILLAVICENCIO · SAN BENITO, 2018")
+    a.copiar(11, "Text 1", texto="San Benito lo hizo en 2018, con menos exigencias")
+    antecedente = [
+        (False, "1 · Seguimiento y evaluación", "No lo traía"),
+        (True, "2 · Sustento legal", "Sí: Constitución, Ley 388 y Decretos 4002 y 1077"),
+        (True, "3 · Sustento técnico", "Sí: encuesta, mapa de ruido, riñas y delitos"),
+        (True, "4 · Articulado y planos", "Sí: art. 236 y Plano 11D, sin las reglas de 2020"),
+        (False, "5 · Memoria justificativa", "Solo una justificación corta"),
+        (True, "6 · Estudios de soporte", "Sí: encuesta en 673 predios, como anexo"),
+    ]
+    for i, (tenia, tit, txt) in enumerate(antecedente):
+        x, y = xs[i % 3], 2.08 + (i // 3) * 1.30
+        caja, t1, t2 = ("Shape 2", "Text 3", "Text 4") if tenia else ("Shape 14", "Text 15", "Text 16")
+        a.copiar(11, caja, x=x, y=y, h=1.15)
+        a.copiar(11, t1, x=x + 0.20, y=y + 0.18, texto=tit)
+        a.copiar(11, t2, x=x + 0.20, y=y + 0.52, h=0.5, texto=txt)
+    a.copiar(10, "Text 27", y=4.85, h=0.3, texto="Verde: lo traía. Blanco: le faltaba o venía incompleto.")
+    a.copiar(4, "Text 0", y=5.35, w=11.55, texto="LO QUE NOS ENSEÑA")
+    a.copiar(10, "Text 5", x=0.89, y=5.7, w=11.55, h=0.8, texto="La presentaron la Junta de Acción Comunal del barrio y una corporación urbana, con el respaldo de los vecinos (Ley 388, art. 22). Pedía un cambio para un solo barrio; hoy solo se reciben propuestas generales.")
+    a.pie(11, next(num))
+    a.notas(
+        "Esto ya se ha hecho en Villavicencio. En 2018, la Junta de Acción Comunal del barrio San Benito, con la "
+        "Corporación Observatorio Urbano Orinoquia Tres, presentó una propuesta para cambiar la zona de bares y "
+        "discotecas del barrio. Traía sustento legal, sustento técnico con una encuesta en 673 predios, el texto del "
+        "artículo 236 y el plano 11D modificado. Pero no traía el documento de seguimiento y evaluación ni una memoria "
+        "justificativa completa, y sus planos no seguían reglas de cartografía, porque el Decreto 1232 llegó en 2020. "
+        "Hoy se exige más. Dos lecciones: la propuesta tuvo el respaldo de la comunidad, a través de la Junta de Acción "
+        "Comunal, que la Ley 388 en su artículo 22 reconoce también para las veredas; y se apoyó en datos propios. "
+        "Una diferencia: San Benito pedía algo para un solo barrio, y la convocatoria de ahora solo recibe propuestas "
+        "generales. No sabemos si se la aprobaron, así que la usamos como ejemplo de cómo se arma, no de resultado."
+    )
+
     # ---------------------------------------------------------------- Cartografía + levantamiento
     a.nueva(8)
     a.copiar(8, "Text 0", texto="LOS PLANOS · DECRETO 1232 DE 2020")
@@ -320,12 +354,13 @@ def construir(prs):
     a.velo(0, 0, 13.333, 3.4, opacidad=30)
     a.copiar(15, "Text 0", texto="PARA DECIDIR HOY")
     a.copiar(15, "Text 1", texto="¿Preparamos juntos una propuesta para la revisión del POT?")
-    a.copiar(15, "Text 2", texto="Si la respuesta es sí: acordamos alcance y honorarios · definimos quién la presenta · trabajamos para radicar a más tardar el 22 de enero de 2027")
+    a.copiar(15, "Text 2", y=5.45, w=11.55, h=0.95, texto="Si la respuesta es sí: acordamos alcance y honorarios · definimos quién la presenta (un propietario o la Junta de Acción Comunal de El Cairo) · trabajamos para radicar a más tardar el 22 de enero de 2027")
     a.copiar(6, "Text 7", y=6.86, w=8.0, texto="Imagen: esquema conceptual del equipo sobre foto aérea; no es un diseño definitivo")
     a.notas(
         "Esta es la decisión que les pedimos. Si les interesa, los siguientes pasos son tres: acordar el alcance y los "
-        "honorarios, definir quién presenta la propuesta, que puede ser uno de ustedes en nombre propio o un representante, "
-        "y trabajar para radicarla a más tardar el 22 de enero, con margen antes del cierre. Gracias. Abrimos el espacio "
+        "honorarios, definir quién presenta la propuesta, que puede ser uno de ustedes en nombre propio, un representante "
+        "o, como en San Benito, la Junta de Acción Comunal de El Cairo, lo que le da el respaldo de la comunidad y facilita "
+        "los datos sociales que pide el formato oficial (habitantes, hogares, organización comunitaria); y trabajar para radicarla a más tardar el 22 de enero, con margen antes del cierre. Gracias. Abrimos el espacio "
         "para preguntas."
     )
 

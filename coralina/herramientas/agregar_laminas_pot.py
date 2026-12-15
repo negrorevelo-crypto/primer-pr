@@ -18,7 +18,7 @@ from PIL import Image
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_SHAPE
-from pptx.util import Inches
+from pptx.util import Inches, Pt
 
 IMG = Path(__file__).resolve().parent.parent / "presentaciones" / "img"
 A = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
@@ -330,9 +330,30 @@ def construir(prs):
     )
 
 
+def zonificacion_en_lamina_12(prs):
+    """Lámina 12 (casas, edificios y urbanismo): angosta la tabla y pone al lado
+    el borrador de zonificación del equipo."""
+    a = Armador(prs)
+    a.s = prs.slides[11]
+    a.sig_id = 200
+    tabla = next(sh for sh in a.s.shapes if sh.has_table)
+    tabla.width = Inches(7.05)
+    for col, ancho in zip(tabla.table.columns, (1.55, 3.05, 2.45)):
+        col.width = Inches(ancho)
+    for f, fila in enumerate(tabla.table.rows):
+        for celda in fila.cells:
+            for p in celda.text_frame.paragraphs:
+                for r in p.runs:
+                    if f > 0:
+                        r.font.size = Pt(12)
+    a.foto("zonificacion-borrador.jpg", 8.2, 2.51, 4.25, 3.42, redondo=True)
+    a.copiar(10, "Text 27", x=8.2, y=6.05, w=4.25, h=0.5, texto="Borrador de zonificación del equipo: muestra zonas, no es un diseño definitivo.")
+
+
 if __name__ == "__main__":
     origen, salida = sys.argv[1], sys.argv[2]
     prs = Presentation(origen)
     construir(prs)
+    zonificacion_en_lamina_12(prs)
     prs.save(salida)
     print("Guardado:", salida)

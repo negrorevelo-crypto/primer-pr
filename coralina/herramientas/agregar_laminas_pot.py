@@ -254,7 +254,8 @@ def construir(prs):
     a.notas(
         "Una propuesta no basta con escribirla: hay que sustentarla ante la Secretaría de Planeación. Son seis piezas. "
         "Uno, un documento de seguimiento y evaluación que muestre cómo se han aplicado las normas que queremos cambiar; "
-        "se hace con la metodología que expidió el Ministerio de Vivienda. Dos, el sustento legal: las normas que permiten "
+        "se hace con la metodología que expidió el Ministerio de Vivienda. En San Benito, en 2018, este documento lo aportó "
+        "el Municipio como punto de partida; hay que confirmar con Planeación si esta vez también lo entrega. Dos, el sustento legal: las normas que permiten "
         "el cambio. Tres, el sustento técnico: los análisis que demuestran que el cambio es necesario y viable. Cuatro, "
         "la propuesta de modificación del articulado, es decir, cómo quedaría el texto de cada artículo, con el ajuste "
         "de la cartografía donde sea necesario, por ejemplo en el sistema vial. Cinco, la memoria justificativa, que "
@@ -264,9 +265,9 @@ def construir(prs):
     # ---------------------------------------------------------------- Antecedente: San Benito 2018
     a.nueva(11)
     a.copiar(11, "Text 0", texto="UN ANTECEDENTE EN VILLAVICENCIO · SAN BENITO, 2018")
-    a.copiar(11, "Text 1", texto="San Benito lo hizo en 2018, con menos exigencias")
+    a.copiar(11, "Text 1", texto="San Benito armó una propuesta así en 2018")
     antecedente = [
-        (False, "1 · Seguimiento y evaluación", "No lo traía"),
+        (None, "1 · Seguimiento y evaluación", "Lo aportó el Municipio como punto de partida"),
         (True, "2 · Sustento legal", "Sí: Constitución, Ley 388 y Decretos 4002 y 1077"),
         (True, "3 · Sustento técnico", "Sí: encuesta, mapa de ruido, riñas y delitos"),
         (True, "4 · Articulado y planos", "Sí: art. 236 y Plano 11D, sin las reglas de 2020"),
@@ -275,11 +276,11 @@ def construir(prs):
     ]
     for i, (tenia, tit, txt) in enumerate(antecedente):
         x, y = xs[i % 3], 2.08 + (i // 3) * 1.30
-        caja, t1, t2 = ("Shape 2", "Text 3", "Text 4") if tenia else ("Shape 14", "Text 15", "Text 16")
+        caja, t1, t2 = ("Shape 2", "Text 3", "Text 4") if tenia is not False else ("Shape 14", "Text 15", "Text 16")
         a.copiar(11, caja, x=x, y=y, h=1.15)
         a.copiar(11, t1, x=x + 0.20, y=y + 0.18, texto=tit)
         a.copiar(11, t2, x=x + 0.20, y=y + 0.52, h=0.5, texto=txt)
-    a.copiar(10, "Text 27", y=4.85, h=0.3, texto="Verde: lo traía. Blanco: le faltaba o venía incompleto.")
+    a.copiar(10, "Text 27", y=4.85, h=0.3, texto="Verde: lo traía o lo aportó el Municipio. Blanco: venía incompleto.")
     a.copiar(4, "Text 0", y=5.35, w=11.55, texto="LO QUE NOS ENSEÑA")
     a.copiar(10, "Text 5", x=0.89, y=5.7, w=11.55, h=0.8, texto="La presentaron la Junta de Acción Comunal del barrio y una corporación urbana, con el respaldo de los vecinos (Ley 388, art. 22). Pedía un cambio para un solo barrio; hoy solo se reciben propuestas generales.")
     a.pie(11, next(num))
@@ -287,9 +288,11 @@ def construir(prs):
         "Esto ya se ha hecho en Villavicencio. En 2018, la Junta de Acción Comunal del barrio San Benito, con la "
         "Corporación Observatorio Urbano Orinoquia Tres, presentó una propuesta para cambiar la zona de bares y "
         "discotecas del barrio. Traía sustento legal, sustento técnico con una encuesta en 673 predios, el texto del "
-        "artículo 236 y el plano 11D modificado. Pero no traía el documento de seguimiento y evaluación ni una memoria "
-        "justificativa completa, y sus planos no seguían reglas de cartografía, porque el Decreto 1232 llegó en 2020. "
-        "Hoy se exige más. Dos lecciones: la propuesta tuvo el respaldo de la comunidad, a través de la Junta de Acción "
+        "artículo 236 y el plano 11D modificado. El documento de seguimiento y evaluación no lo hicieron ellos: lo aportó "
+        "el Municipio como insumo y punto de partida. Lo que sí le faltó fue una memoria justificativa completa, y sus "
+        "planos no seguían reglas de cartografía, porque el Decreto 1232 llegó en 2020. Para nosotros eso deja una "
+        "pregunta para Planeación: si en esta convocatoria el Municipio también entrega el seguimiento como insumo. Ya "
+        "existe uno, el del MEPOT de 2023; si lo entregan, el trabajo se reduce. Dos lecciones más: la propuesta tuvo el respaldo de la comunidad, a través de la Junta de Acción "
         "Comunal, que la Ley 388 en su artículo 22 reconoce también para las veredas; y se apoyó en datos propios. "
         "Una diferencia: San Benito pedía algo para un solo barrio, y la convocatoria de ahora solo recibe propuestas "
         "generales. No sabemos si se la aprobaron, así que la usamos como ejemplo de cómo se arma, no de resultado."

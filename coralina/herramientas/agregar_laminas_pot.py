@@ -10,9 +10,18 @@ cuadros numerados, fondo verde), así que se ven iguales al resto del informe.
 """
 import copy
 import sys
+import tempfile
+from pathlib import Path
 
+from lxml import etree
+from PIL import Image
 from pptx import Presentation
+from pptx.dml.color import RGBColor
+from pptx.enum.shapes import MSO_SHAPE
 from pptx.util import Inches
+
+IMG = Path(__file__).resolve().parent.parent / "presentaciones" / "img"
+A = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
 
 PIE = "LA CORALINA · Revisión del POT"
 
@@ -74,6 +83,43 @@ class Armador:
         nombres = [sh.name for sh in self.fuente[n - 1].shapes if sh.name.startswith("Text ")]
         return int(nombres[k].split()[1])
 
+    def foto(self, nombre, x, y, w, h, foco=(0.5, 0.5), redondo=False):
+        """Pone una imagen recortada a la proporción del cuadro (sin deformarla)."""
+        im = Image.open(IMG / nombre).convert("RGB")
+        W, H = im.size
+        meta = w / h
+        if W / H > meta:
+            nw = int(H * meta)
+            x0 = int(min(max((W - nw) * foco[0], 0), W - nw))
+            im = im.crop((x0, 0, x0 + nw, H))
+        else:
+            nh = int(W / meta)
+            y0 = int(min(max((H - nh) * foco[1], 0), H - nh))
+            im = im.crop((0, y0, W, y0 + nh))
+        tmp = Path(tempfile.mkdtemp()) / (Path(nombre).stem + ".jpg")
+        im.save(tmp, quality=88)
+        pic = self.s.shapes.add_picture(str(tmp), Inches(x), Inches(y), Inches(w), Inches(h))
+        if redondo:
+            pic.auto_shape_type = MSO_SHAPE.ROUNDED_RECTANGLE
+            geo = pic._element.spPr.find(A + "prstGeom")
+            av = geo.find(A + "avLst")
+            gd = etree.SubElement(av, A + "gd")
+            gd.set("name", "adj")
+            gd.set("fmla", "val 3000")
+        return pic
+
+    def velo(self, x, y, w, h, color="1E3B26", opacidad=60):
+        """Rectángulo de color con transparencia, para leer texto sobre una foto."""
+        r = self.s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h))
+        r.fill.solid()
+        r.fill.fore_color.rgb = RGBColor.from_string(color)
+        r.line.fill.background()
+        r.shadow.inherit = False
+        clr = r._element.spPr.find(A + "solidFill").find(A + "srgbClr")
+        alpha = etree.SubElement(clr, A + "alpha")
+        alpha.set("val", str(opacidad * 1000))
+        return r
+
     def notas(self, texto):
         self.s.notes_slide.notes_text_frame.text = texto
 
@@ -93,28 +139,43 @@ def poner_texto(sh, texto):
 def construir(prs):
     a = Armador(prs)
     n = len(a.fuente)
+    num = iter(range(n + 1, n + 50))
 
-    # ---------------------------------------------------------------- 16 · La oportunidad
-    a.nueva(6)
-    a.copiar(6, "Text 0", texto="UNA OPORTUNIDAD · REVISIÓN DEL POT 2026–2027")
-    a.copiar(6, "Text 1", h=1.2, texto="Villavicencio está revisando su POT y la comunidad puede proponer")
-    a.copiar(6, "Text 2", texto="25 ene")
-    a.copiar(6, "Text 3", w=5.6, h=0.62, texto="de 2027, 11:59 p. m.: cierre de la convocatoria de Planeación (oficio 1100/1559 del 20-nov-2026)")
-    a.copiar(6, "Text 4", texto="5")
-    a.copiar(6, "Text 5", texto="temas generales del suelo suburbano que nos convendría proponer")
-    a.copiar(6, "Text 6", texto="Solo se reciben propuestas de carácter general, con soporte técnico (Decreto 1077 de 2015, modificado por el Decreto 1232 de 2020). Por eso no se piden cosas para un predio en particular.")
-    a.pie(6, n + 1)
+    # ---------------------------------------------------------------- Apertura con foto del predio
+    a.nueva(15)
+    a.foto("predio-paisaje.jpg", 0, 0, 13.333, 7.5, foco=(0.5, 0.6))
+    a.velo(0, 0, 13.333, 7.5, opacidad=66)
+    a.copiar(15, "Text 0", texto="UNA OPORTUNIDAD PARA EL SECTOR")
+    a.copiar(15, "Text 1", w=10.5, texto="La revisión del POT puede mejorar las reglas de El Cairo")
+    a.copiar(15, "Text 2", w=9.5, texto="Una introducción: qué se podría proponer y qué exige sustentarlo ante Planeación")
+    a.copiar(6, "Text 7", y=6.86, w=6.0, texto="Foto: paisaje del predio, quebradas y bosque")
+    next(num)
     a.notas(
-        "Antes de terminar, queremos contarles de una oportunidad. La Alcaldía abrió la revisión del POT: el plan "
-        "que fija las reglas que acabamos de ver. Por un tiempo limitado, la comunidad puede proponer cambios. "
-        "La convocatoria la abrió la Secretaría de Planeación con el oficio 1100/1559 del 20 de noviembre de 2026 "
-        "y cierra el 25 de enero de 2027 a las 11:59 de la noche; lo prudente es radicar a más tardar el 22 de enero. "
-        "Hay una condición importante: solo se aceptan propuestas generales, es decir, que sirvan para todo el suelo "
-        "suburbano y no para un predio en particular. Y toda propuesta que cambie el POT necesita soporte técnico. "
-        "Hoy no vamos a presentar la propuesta: les vamos a explicar qué exige y cómo podríamos hacerla."
+        "Hasta aquí, lo que ya sabemos de la tierra y de la norma. Ahora queremos hablarles de una oportunidad que "
+        "abrió la Alcaldía y que puede mejorar las reglas de todo el sector de El Cairo, incluidos estos predios. "
+        "No la vamos a presentar hoy: queremos que la conozcan y decidan."
     )
 
-    # ---------------------------------------------------------------- 17 · Qué se podría proponer
+    # ---------------------------------------------------------------- La convocatoria + Plano 11
+    a.nueva(6)
+    a.copiar(6, "Text 0", texto="LA CONVOCATORIA · REVISIÓN DEL POT 2026–2027")
+    a.copiar(6, "Text 1", w=11.6, h=1.2, texto="Villavicencio está revisando su POT y la comunidad puede proponer")
+    a.copiar(6, "Text 2", y=2.55, texto="25 ene")
+    a.copiar(6, "Text 3", y=3.95, w=5.4, h=0.62, texto="de 2027, 11:59 p. m.: cierre de la convocatoria de Planeación (oficio 1100/1559 del 20-nov-2026)")
+    a.copiar(6, "Text 6", y=4.85, w=5.4, h=0.9, texto="Solo se reciben propuestas de carácter general, con soporte técnico (Decreto 1077 de 2015, modificado por el Decreto 1232 de 2020). No se piden cosas para un predio en particular.")
+    a.foto("plano-11-pot.jpg", 7.0, 2.45, 5.45, 3.9, redondo=True)
+    a.copiar(6, "Text 6", x=7.0, y=6.5, w=5.45, h=0.5, texto="Plano 11 del POT: el sector es Vivienda Rural (AAV1)")
+    a.pie(6, next(num))
+    a.notas(
+        "La Alcaldía abrió la revisión del POT: el plan que fija las reglas que acabamos de ver. Por un tiempo limitado, "
+        "la comunidad puede proponer cambios. La convocatoria la abrió la Secretaría de Planeación con el oficio 1100/1559 "
+        "del 20 de noviembre de 2026 y cierra el 25 de enero de 2027 a las 11:59 de la noche; lo prudente es radicar a más "
+        "tardar el 22 de enero. Solo se aceptan propuestas generales, que sirvan para todo el suelo suburbano, y toda "
+        "propuesta que cambie el POT necesita soporte técnico. En el mapa ven el Plano 11 del POT con los predios "
+        "dibujados: todo el sector aparece como vivienda rural, AAV1."
+    )
+
+    # ---------------------------------------------------------------- Qué se podría proponer
     a.nueva(11)
     a.copiar(11, "Text 0", texto="QUÉ SE PODRÍA PROPONER · ACUERDO 287 DE 2015")
     a.copiar(11, "Text 1", texto="Cinco ajustes que mejorarían las reglas del sector")
@@ -136,7 +197,7 @@ def construir(prs):
     a.copiar(11, "Text 12", x=x + 0.20, y=y + 0.18, texto="Reglas para todos")
     a.copiar(11, "Text 13", x=x + 0.20, y=y + 0.52, h=0.75, texto="Ninguna pide cambiar la clasificación del suelo, subir la densidad ni construir en zonas protegidas")
     a.copiar(10, "Text 27", y=5.45, texto="Son temas POR PROPONER: la Alcaldía decide si los incluye en la revisión.")
-    a.pie(11, n + 2)
+    a.pie(11, next(num))
     a.notas(
         "Estos son los cinco temas que identificamos al leer completo el Acuerdo 287. Primero, que el área de vivienda "
         "y turismo nombre con claridad usos como el alojamiento rural, los restaurantes campestres y la recreación de "
@@ -147,7 +208,31 @@ def construir(prs):
         "cesiones. Son temas generales: benefician a todo el sector, y también a estos predios."
     )
 
-    # ---------------------------------------------------------------- 18 · Las seis piezas
+    # ---------------------------------------------------------------- Imágenes de referencia
+    a.nueva(2)
+    a.copiar(11, "Text 0", texto="IMÁGENES DE REFERENCIA · OTROS PROYECTOS")
+    a.copiar(11, "Text 1", texto="Así se ven usos que la revisión podría ordenar")
+    refs = [
+        ("ref-comercio-arboles.jpg", (0.5, 0.45), "Comercio entre árboles", "Locales bajo cubiertas livianas, con sombra y zonas verdes (temas 1 y 2)"),
+        ("ref-comercio-abierto.jpg", (0.5, 0.5), "Centro comercial abierto", "Comercio al aire libre, con jardines y recorridos peatonales (tema 2)"),
+        ("ref-edificio-bajo.jpg", (0.5, 0.5), "Edificio bajo con comercio", "Pocos pisos, terrazas con plantas y locales en el primer piso (tema 3)"),
+    ]
+    for k, (img, foco, tit, txt) in enumerate(refs):
+        x = xs[k]
+        a.foto(img, x, 2.08, 3.76, 2.75, foco=foco, redondo=True)
+        a.copiar(11, "Text 3", x=x, y=5.0, w=3.76, texto=tit)
+        a.copiar(11, "Text 4", x=x, y=5.34, w=3.76, h=0.5, texto=txt)
+    a.copiar(10, "Text 27", y=6.15, texto="Son imágenes de otros proyectos: no son el diseño de La Coralina ni algo que el POT permita hoy.")
+    a.pie(2, next(num))
+    a.notas(
+        "Para que nos imaginemos de qué hablamos, tres imágenes de otros proyectos. Ojo: no son el diseño de La Coralina "
+        "ni algo que hoy esté permitido; son ejemplos del tipo de lugar que las propuestas buscarían ordenar. Comercio y "
+        "servicios entre árboles, con sombra y zonas verdes; un centro comercial abierto, como el que imaginamos para la "
+        "centralidad; y un edificio bajo, de pocos pisos, con locales en el primer piso, que es lo que la propuesta de "
+        "altura permitiría sin aumentar el número de viviendas."
+    )
+
+    # ---------------------------------------------------------------- Las seis piezas
     a.nueva(2)
     a.copiar(10, "Text 0", texto="CÓMO SE SUSTENTA ANTE PLANEACIÓN")
     a.copiar(10, "Text 1", texto="Cada propuesta se sustenta con seis piezas")
@@ -159,14 +244,13 @@ def construir(prs):
         ("Memoria justificativa", "El documento que explica por qué se propone el cambio, para qué y con qué efectos"),
         ("Estudios de soporte", "Los estudios técnicos que respaldan cada punto: ambiente, riesgo, movilidad"),
     ]
-    xs = [0.90, 4.78, 8.67]
     for i, (tit, txt) in enumerate(piezas):
         x, y = xs[i % 3], 2.02 + (i // 3) * 2.13
         a.copiar(10, "Shape 2", x=x, y=y, w=3.76, h=1.98)
         a.copiar(10, "Text 3", x=x + 0.22, y=y + 0.20, w=0.6, texto=str(i + 1))
         a.copiar(10, "Text 4", x=x + 0.22, y=y + 0.66, w=3.3, h=0.32, texto=tit)
         a.copiar(10, "Text 5", x=x + 0.22, y=y + 1.04, w=3.3, h=0.85, texto=txt)
-    a.pie(10, n + 3)
+    a.pie(10, next(num))
     a.notas(
         "Una propuesta no basta con escribirla: hay que sustentarla ante la Secretaría de Planeación. Son seis piezas. "
         "Uno, un documento de seguimiento y evaluación que muestre cómo se han aplicado las normas que queremos cambiar; "
@@ -177,35 +261,35 @@ def construir(prs):
         "explica el porqué y los efectos. Y seis, los estudios de soporte. Es un trabajo técnico completo, no un formulario."
     )
 
-    # ---------------------------------------------------------------- 19 · Cartografía
+    # ---------------------------------------------------------------- Cartografía + levantamiento
     a.nueva(8)
     a.copiar(8, "Text 0", texto="LOS PLANOS · DECRETO 1232 DE 2020")
     a.copiar(8, "Text 1", texto="Los planos de la propuesta siguen reglas nacionales")
-    tarjetas = [
-        ("Base oficial", "Se dibujan sobre la cartografía oficial y el sistema de coordenadas oficial del país"),
-        ("Escala según el suelo", "Cada tipo de suelo tiene un nivel de detalle mínimo; el suburbano se trata como suelo rural"),
-        ("Formato digital", "Se entregan como información geográfica digital, con sus datos descriptivos, no solo como dibujo"),
+    reglas = [
+        ("Base oficial", "Sobre la cartografía oficial y el sistema de coordenadas oficial del país"),
+        ("Escala según el suelo", "Cada tipo de suelo tiene un nivel de detalle mínimo; el suburbano es suelo rural"),
+        ("Formato digital", "Información geográfica digital, con sus datos descriptivos, no solo un dibujo"),
     ]
-    # Las tres tarjetas con el estilo verde de la lámina 3 (misma etiqueta, mismo color).
-    for k, (tit, txt) in enumerate(tarjetas):
-        dx = 0.89 + k * 3.925
-        a.copiar(3, "Shape 2", x=dx)
-        a.copiar(3, "Shape 3", x=dx)
-        a.copiar(3, "Text 4", x=dx + 0.28, texto="REQUISITO")
-        a.copiar(3, "Text 5", x=dx + 0.28, h=0.60, texto=tit)
-        a.copiar(3, "Text 6", x=dx + 0.28, y=3.57, h=0.95, texto=txt)
-    a.copiar(10, "Text 27", y=4.95, h=0.55, texto="Ejemplo: la propuesta del sistema vial necesita un plano vial ajustado a estas reglas, no solo un texto.")
-    a.pie(8, n + 4)
+    for k, (tit, txt) in enumerate(reglas):
+        y = 2.08 + k * 1.30
+        a.copiar(11, "Shape 14", x=0.90, y=y, w=5.85, h=1.15)
+        a.copiar(11, "Text 15", x=1.10, y=y + 0.17, w=5.4, texto=tit)
+        a.copiar(11, "Text 16", x=1.10, y=y + 0.50, w=5.4, h=0.5, texto=txt)
+    a.foto("plano-topografico-1.jpg", 7.05, 2.08, 5.4, 3.81, redondo=True)
+    a.copiar(10, "Text 27", x=7.05, y=6.0, w=5.4, h=0.55, texto="Nuestro levantamiento de julio de 2026 ya usa el sistema oficial (MAGNA-SIRGAS, Origen Nacional CTM12).")
+    a.copiar(10, "Text 27", x=0.89, y=6.0, w=5.85, h=0.55, texto="Ejemplo: la propuesta vial necesita un plano vial ajustado a estas reglas.")
+    a.pie(8, next(num))
     a.notas(
         "Un detalle técnico que pesa: los planos. El Decreto 1232 de 2020 fija los lineamientos de la cartografía de los "
         "POT. En sencillo: los planos se elaboran sobre la cartografía oficial y en el sistema de coordenadas oficial del país, "
         "con el nivel de detalle que corresponde a cada tipo de suelo, y se entregan como información geográfica digital, "
-        "no como un dibujo suelto. Por ejemplo, si proponemos un sistema de vías paralelas para el suelo suburbano, "
-        "tenemos que entregar el plano vial ajustado bajo esas reglas. Las escalas exactas y el formato de entrega los "
-        "verificamos en el texto del decreto al preparar el alcance del trabajo."
+        "no como un dibujo suelto. La buena noticia es que el levantamiento topográfico que hicimos en julio ya está en el "
+        "sistema oficial, Origen Nacional CTM12. Por ejemplo, si proponemos un sistema de vías paralelas para el suelo "
+        "suburbano, tenemos que entregar el plano vial ajustado bajo esas reglas. Las escalas exactas y el formato de "
+        "entrega los verificamos en el texto del decreto al preparar el alcance del trabajo."
     )
 
-    # ---------------------------------------------------------------- 20 · Trabajo aparte
+    # ---------------------------------------------------------------- Trabajo aparte
     a.nueva(4)
     a.copiar(4, "Text 0", texto="ALCANCE Y HONORARIOS")
     a.copiar(4, "Text 1", texto="La propuesta al POT es un trabajo aparte")
@@ -220,7 +304,7 @@ def construir(prs):
     a.copiar(3, "Text 15", x=7.17, y=2.87, w=5.0, h=0.34, texto="Propuesta para la revisión del POT")
     a.copiar(3, "Text 16", x=7.17, y=3.32, w=5.0, h=1.3, texto="Las seis piezas, los planos ajustados y el acompañamiento hasta radicar. Necesita su propio alcance y unos honorarios que acordemos con ustedes.")
     a.copiar(10, "Text 27", y=5.20, h=0.55, texto="Valor y plazos: [por acordar con los propietarios]. Para llegar al cierre del 25 de enero hay que arrancar en diciembre.")
-    a.pie(4, n + 5)
+    a.pie(4, next(num))
     a.notas(
         "Queremos ser transparentes. Preparar esta propuesta no está dentro del estudio que ustedes contrataron: es un "
         "trabajo técnico distinto, con documentos, estudios y planos propios, y con un plazo muy corto. Por eso merece "
@@ -229,11 +313,15 @@ def construir(prs):
         "hay que empezar en diciembre."
     )
 
-    # ---------------------------------------------------------------- 21 · Decisión
+    # ---------------------------------------------------------------- Decisión, sobre el esquema aéreo
     a.nueva(15)
+    a.foto("esquema-aereo.jpg", 0, 0, 13.333, 7.5, foco=(0.55, 0.5))
+    a.velo(0, 0, 13.333, 7.5, opacidad=62)
+    a.velo(0, 0, 13.333, 3.4, opacidad=30)
     a.copiar(15, "Text 0", texto="PARA DECIDIR HOY")
     a.copiar(15, "Text 1", texto="¿Preparamos juntos una propuesta para la revisión del POT?")
     a.copiar(15, "Text 2", texto="Si la respuesta es sí: acordamos alcance y honorarios · definimos quién la presenta · trabajamos para radicar a más tardar el 22 de enero de 2027")
+    a.copiar(6, "Text 7", y=6.86, w=8.0, texto="Imagen: esquema conceptual del equipo sobre foto aérea; no es un diseño definitivo")
     a.notas(
         "Esta es la decisión que les pedimos. Si les interesa, los siguientes pasos son tres: acordar el alcance y los "
         "honorarios, definir quién presenta la propuesta, que puede ser uno de ustedes en nombre propio o un representante, "

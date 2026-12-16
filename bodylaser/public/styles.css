@@ -314,7 +314,7 @@ svg { width: 1em; height: 1em; flex: none; }
 .doctora-cargo { color: var(--petroleo); font-weight: 600; margin: 10px 0 18px; }
 .doctora-texto > p:not(.doctora-cargo) { max-width: 62ch; }
 .doctora h3 { font-size: 1.35rem; margin: 30px 0 8px; }
-.formacion li { display: grid; grid-template-columns: 52px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(47, 44, 49, .1); }
+.formacion li { display: grid; grid-template-columns: 60px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(47, 44, 49, .1); }
 .formacion span { font-family: var(--serif); color: var(--oro-texto); font-size: 1.05rem; font-variant-numeric: tabular-nums; padding-top: 1px; }
 .formacion strong { color: var(--tinta); font-weight: 700; }
 
@@ -356,6 +356,8 @@ svg { width: 1em; height: 1em; flex: none; }
 .agenda-texto > p { margin: 14px 0 26px; font-size: 1.08rem; max-width: 36ch; }
 .datos li { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; }
 .datos svg { width: 22px; height: 22px; color: var(--oro-claro); margin-top: 1px; }
+.datos a { color: #fff; text-decoration-color: rgba(231, 207, 156, .6); }
+.datos a:hover { text-decoration-color: var(--oro-claro); }
 .formulario { display: grid; gap: 16px; align-content: start; }
 .formulario label { display: grid; gap: 7px; font-weight: 600; font-size: .92rem; color: #fff; }
 .opcional { font-weight: 400; color: #a9c3c7; }
@@ -380,6 +382,10 @@ svg { width: 1em; height: 1em; flex: none; }
 }
 .pie-marca img { height: 48px; width: auto; margin-bottom: 10px; }
 .pie-marca p { color: var(--suave); font-size: .95rem; }
+.pie-redes { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 14px; }
+.pie-redes a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; color: var(--tinta); text-decoration: none; font-weight: 600; font-size: .95rem; }
+.pie-redes a:hover { color: var(--petroleo); }
+.pie-redes svg { width: 20px; height: 20px; color: var(--petroleo); }
 .pie nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .pie nav a { color: var(--tinta); text-decoration: none; font-weight: 500; }
 .pie nav a:hover { color: var(--petroleo); text-decoration: underline; }

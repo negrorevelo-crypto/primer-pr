@@ -3,7 +3,7 @@
 // ── Datos de contacto: cámbialos aquí cuando estén confirmados ──
 // Número de WhatsApp con indicativo de país y sin espacios ni «+» (ej.: 573001234567).
 // Mientras esté vacío, los botones llevan al formulario de la sección «Agenda».
-const WHATSAPP = "";
+const WHATSAPP = "573102224422";
 
 document.documentElement.classList.add("js");
 

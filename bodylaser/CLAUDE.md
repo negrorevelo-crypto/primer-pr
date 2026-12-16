@@ -1,13 +1,18 @@
 # BodyLaser · ficha del proyecto
 
-**Qué es:** sitio web de BodyLaser, centro de estética facial y corporal de la **Dra. Sandra Milena Buitrago Acosta** (depilación láser, antienvejecimiento, papada, marcas de acné, rejuvenecimiento con láser, bótox, despigmentación de zonas íntimas, moldeamiento corporal con LipoZero).
+**Qué es:** sitio web de BodyLaser, centro de estética facial y corporal de la **Dra. Sandra Milena Buitrago Acosta**, odontóloga de la Pontificia Universidad Javeriana (depilación láser, antienvejecimiento, papada, marcas de acné, rejuvenecimiento con láser, bótox, despigmentación de zonas íntimas, moldeamiento corporal con LipoZero).
 **Dirección:** https://bodylaser.revelco.com.co · **Document root:** `bodylaser/public`. Arrancó el 16-dic-2026.
 
 ## Técnica
 - Página estática de una sola hoja: `public/index.html`, `styles.css`, `app.js`, `web.config` (IIS: tipos webp/woff2 y caché). Sin PHP ni base de datos.
-- **WhatsApp:** el número va en la constante `WHATSAPP` al inicio de `app.js` (formato `573001234567`). Vacía, el formulario de «Agenda» avisa que se está configurando y el botón flotante lleva a la sección. Con número, el formulario abre WhatsApp con el mensaje armado (nombre, tratamiento, horario).
+- **WhatsApp +57 310 222 4422** (16-dic-2026). En `app.js` va en la constante `WHATSAPP` (`573102224422`): el formulario de «Agenda» abre WhatsApp con el mensaje armado (nombre, tratamiento, horario). El número también está escrito en `index.html` (agenda, pie, botón flotante) y en la tarjeta: si cambia, buscar `3102224422` en todo `bodylaser/`.
+- **Instagram:** @drasandrabuitrago y @bodylaser.co (agenda, pie y tarjeta).
 - Dirección y horario: textos con `data-dato="direccion"` y `data-dato="horario"` en `index.html`.
 - Si se cambia CSS o JS, sube `?v=` en `index.html`.
+
+## Tarjeta digital (16-dic-2026)
+- Página `public/tarjeta/` → https://bodylaser.revelco.com.co/tarjeta/ : Guardar contacto (`contacto.vcf`), WhatsApp y los dos Instagram. `tarjeta/web.config` registra `.vcf` en IIS. `vista-previa.jpg` es la imagen que muestra WhatsApp al pegar el enlace.
+- Carpeta `tarjeta-qr/` (no se publica): `qr.png`/`qr.svg` (llevan a la tarjeta), `qr-celular.png` (para guardar en el celular), `celular.html`, `vista-previa.html` y `node render.js`, que regenera la imagen del QR, la vista previa y las capturas. El QR se hizo con `segno` (Python).
 
 ## Imágenes
 - `dev/preparar-imagenes.py` arma todo `public/img/` desde `dev/originales/` (Pillow, numpy, opencv-python-headless).
@@ -23,7 +28,7 @@
 - Salen del brochure viejo (`dev/originales/brochure-*.webp`), reescritos en tú y en lenguaje sencillo. Se suavizaron frases que el brochure afirmaba sin respaldo («cero riesgo de quemaduras», «la tecnología más avanzada del mercado»).
 
 ## Pendientes
-- Número de WhatsApp, dirección, horario, Instagram/Facebook.
+Listado completo en el documento «BodyLaser · Pendientes del sitio web» (https://claude.ai/artifact/7rAKGpus7Stf49Lg3ghj7u). En corto:
+- Dirección y horario del consultorio.
 - Fotos definitivas para héroe, tarjetas, doctora y resultados (y permiso de los pacientes de antes/después).
-- Confirmar profesión de base de la doctora (los diplomas dicen «para odontólogos»): hoy no se menciona.
 - En Plesk: crear el subdominio `bodylaser.revelco.com.co` con Document root en la carpeta `public` y activar SSL.

@@ -7,7 +7,7 @@
 - Página estática de una sola hoja: `public/index.html`, `styles.css`, `app.js`, `web.config` (IIS: tipos webp/woff2 y caché). Sin PHP ni base de datos.
 - **WhatsApp +57 310 222 4422** (16-dic-2026). En `app.js` va en la constante `WHATSAPP` (`573102224422`): el formulario de «Agenda» abre WhatsApp con el mensaje armado (nombre, tratamiento, horario). El número también está escrito en `index.html` (agenda, pie, botón flotante) y en la tarjeta: si cambia, buscar `3102224422` en todo `bodylaser/`.
 - **Instagram:** @drasandrabuitrago y @bodylaser.co (agenda, pie y tarjeta).
-- Dirección y horario: textos con `data-dato="direccion"` y `data-dato="horario"` en `index.html`.
+- **Dirección:** Cra. 30 # 47-38, barrio El Caudal, Villavicencio (16-dic-2026): en la agenda (`data-dato="direccion"`, enlace a Google Maps), en los datos para Google (`ld+json` del `<head>`) y en `tarjeta/contacto.vcf`. Horario: `data-dato="horario"` (pendiente).
 - Si se cambia CSS o JS, sube `?v=` en `index.html`.
 
 ## Tarjeta digital (16-dic-2026)
@@ -29,6 +29,6 @@
 
 ## Pendientes
 Listado completo en el documento «BodyLaser · Pendientes del sitio web» (https://claude.ai/artifact/7rAKGpus7Stf49Lg3ghj7u). En corto:
-- Dirección y horario del consultorio.
+- Horario de atención.
 - Fotos definitivas para héroe, tarjetas, doctora y resultados (y permiso de los pacientes de antes/después).
 - En Plesk: crear el subdominio `bodylaser.revelco.com.co` con Document root en la carpeta `public` y activar SSL.

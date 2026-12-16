@@ -188,6 +188,15 @@
         ],
         "createdAt": "2026-12-16T22:24:32.308Z",
         "reason": "Falso positivo: .doctora y .agenda tienen padding de 32-112px con max()/clamp(), verificado en capturas"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "bodylaser/public/tarjeta/index.html"
+        ],
+        "createdAt": "2026-12-16T22:36:34.130Z",
+        "reason": "Fondo marfil del mockup de BodyLaser, igual que el sitio"
       }
     ]
   }

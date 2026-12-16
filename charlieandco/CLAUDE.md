@@ -30,6 +30,10 @@ MariaDB con base `charlie` (usuario `charlie`), `conexion.php` local apuntando a
 - Carpeta `listas-precios/`: `python3 generar.py` arma `lista-precios.html` (1 página) y `lista-precios-fotos.html` (2 páginas) y sus PDF en `pdf/` (usa Playwright de Node, `pdf.js`).
 - Precios = venta al público sugerida de la tienda. Los productos por peso muestran 250, 500 y 750 g según su precio por gramo (jamón y costilla $100/g, queso $60/g). Para cambiar precios, editar `CATEGORIAS`, `POR_PESO` y `SET_REGALO` en `generar.py`.
 
+## Tarjeta digital (16-dic-2026)
+- Página `public/tarjeta/` → https://charlieandco.revelco.com.co/tarjeta/ (Carlos Eduardo Revelo, Gerente): botones Guardar contacto (`contacto.vcf`), WhatsApp, tienda, Instagram @charliechurry y correo. `tarjeta/web.config` registra el tipo `.vcf` en IIS. `vista-previa.jpg` es la imagen que muestra WhatsApp al pegar el enlace.
+- Carpeta `tarjeta-qr/` (no se publica): `qr.png`/`qr.svg` (llevan a la tarjeta), `qr-celular.png` (imagen para guardar en el celular) y `node render.js`, que regenera esa imagen, la vista previa y las capturas. Si cambian los datos, editar `index.html`, `contacto.vcf` y los dos HTML de `tarjeta-qr/`.
+
 ## Pendientes
 - Precio del set de regalo. Pesos de los paquetes de queso de cabeza (los carga el usuario).
 - Ingredientes de jamón Sellano y costilla ahumada (pedidos al usuario el 8-dic-2026).

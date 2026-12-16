@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8efe4">
+  <title>Carlos Eduardo Revelo · Charlie &amp; Co.</title>
+  <meta name="description" content="Gerente de Charlie & Co. Mermeladas naturales, Charlie Churry, salsas y caldos. Escríbeme por WhatsApp o pide en la tienda.">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Carlos Eduardo Revelo · Charlie & Co.">
+  <meta property="og:description" content="Mermeladas naturales, Charlie Churry, salsas y caldos. Guarda mi contacto o escríbeme por WhatsApp.">
+  <meta property="og:url" content="https://charlieandco.revelco.com.co/tarjeta/">
+  <meta property="og:image" content="https://charlieandco.revelco.com.co/tarjeta/vista-previa.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="../Images/favicon.png" type="image/png">
+  <style>
+    @font-face{font-family:"Playfair Display";src:url(../fonts/playfair-display-latin.woff2) format("woff2");font-display:swap}
+    @font-face{font-family:"Playfair Display";font-style:italic;src:url(../fonts/playfair-display-italic-latin.woff2) format("woff2");font-display:swap}
+    @font-face{font-family:"DM Sans";src:url(../fonts/dm-sans-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+    :root{--crema:#f8efe4;--papel:#fffaf3;--tinta:#1e1a15;--suave:#5a4f45;--rojo:#a63826;--pino:#1f4634;--linea:rgba(30,26,21,.14)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{-webkit-text-size-adjust:100%;background:var(--crema)}
+    body{min-height:100svh;font-family:"DM Sans",system-ui,sans-serif;color:var(--tinta);background:var(--crema);
+      display:flex;justify-content:center;padding:max(20px,env(safe-area-inset-top)) 18px max(28px,env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
+    ::selection{background:var(--rojo);color:#fff8ef}
+    .tarjeta{width:100%;max-width:430px;display:flex;flex-direction:column}
+    .foto{height:230px;margin:calc(-1 * max(20px,env(safe-area-inset-top))) -18px 0;background:url(../Images/desayuno-mermeladas.webp) 50% 45%/cover;
+      -webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent)}
+    @media (min-width:520px){.foto{margin-left:-60px;margin-right:-60px;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent),linear-gradient(to right,transparent,#000 18%,#000 82%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,#000 55%,transparent),linear-gradient(to right,transparent,#000 18%,#000 82%,transparent);mask-composite:intersect}}
+    .marca{font-family:"Playfair Display",Georgia,serif;font-size:22px;margin-top:4px}
+    .marca em{color:var(--rojo)}
+    h1{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:40px;line-height:1.05;letter-spacing:-.01em;margin-top:18px;text-wrap:balance}
+    .cargo{font-size:17px;color:var(--suave);margin-top:8px}
+    .que{font-size:16px;line-height:1.5;color:var(--suave);margin-top:16px;max-width:36ch}
+    .acciones{list-style:none;margin-top:28px;display:flex;flex-direction:column;gap:10px}
+    .acciones a{display:flex;align-items:center;gap:14px;min-height:60px;padding:0 18px;border-radius:14px;text-decoration:none;color:var(--tinta);
+      background:var(--papel);border:1px solid var(--linea);font-size:17px;font-weight:500;user-select:none;-webkit-user-select:none;
+      transition:transform .16s cubic-bezier(.2,.8,.2,1),background-color .16s}
+    .acciones a:active{transform:scale(.98)}
+    @media (hover:hover){.acciones a:hover{background:#fff}.acciones a.principal:hover{background:#2c2620}}
+    .acciones a:focus-visible{outline:3px solid var(--rojo);outline-offset:3px}
+    .acciones a.principal{background:var(--tinta);color:#fff8ef;border-color:var(--tinta)}
+    .acciones svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .acciones .wa svg{color:var(--pino)}
+    .acciones span{flex:1}
+    .acciones .dos{display:flex;flex-direction:column;gap:2px}.acciones .dos small{font-size:14px;overflow-wrap:anywhere}
+    .acciones small{font-size:14px;font-weight:400;color:var(--suave)}
+    .acciones .principal small{color:rgba(255,248,239,.72)}
+    .pie{margin-top:auto;padding-top:32px;font-size:13px;color:var(--suave);text-align:center}
+    @media (prefers-reduced-motion:reduce){.acciones a{transition:none}}
+  </style>
+</head>
+<body>
+  <main class="tarjeta">
+    <div class="foto" role="img" aria-label="Mermeladas Charlie & Co. en la mesa del desayuno"></div>
+    <p class="marca">Charlie <em>&amp;</em> Co.</p>
+    <h1>Carlos Eduardo Revelo</h1>
+    <p class="cargo">Gerente</p>
+    <p class="que">Mermeladas naturales, Charlie Churry, salsas y caldos hechos en casa. Hacemos pedidos y entregas.</p>
+    <ul class="acciones">
+      <li><a class="principal" href="contacto.vcf" download="Carlos Revelo - Charlie & Co.vcf">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 19.5c.8-3.3 3.4-5 6.5-5 1.3 0 2.5.3 3.5.9"/><path d="M18 14v6M15 17h6"/></svg>
+        <span>Guardar contacto</span></a></li>
+      <li><a class="wa" href="https://wa.me/573167029243?text=Hola%20Carlos%2C%20quiero%20informaci%C3%B3n%20de%20Charlie%20%26%20Co." rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.1-3.6A8 8 0 1 1 8.4 18.6z"/><path d="M9.3 9.2c.2 2.2 2.6 4.6 4.8 4.9l1.1-1.2 1.6.8c-.2 1-1.1 1.7-2.2 1.6-3.3-.4-6.2-3.3-6.6-6.6-.1-1.1.6-2 1.6-2.2l.8 1.6z"/></svg>
+        <span>WhatsApp</span><small>316 702 9243</small></a></li>
+      <li><a href="https://charlieandco.revelco.com.co/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 5.5 5h13L20 9.5"/><path d="M4 9.5h16c0 1.7-1.3 2.8-2.7 2.8S14.7 11.2 14.7 9.5c0 1.7-1.2 2.8-2.7 2.8S9.3 11.2 9.3 9.5c0 1.7-1.2 2.8-2.6 2.8S4 11.2 4 9.5z"/><path d="M5.5 12.3V19h13v-6.7M10 19v-4h4v4"/></svg>
+        <span>Tienda en línea</span><small>Ver productos</small></a></li>
+      <li><a href="https://www.instagram.com/charliechurry/" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r=".6" fill="currentColor"/></svg>
+        <span>Instagram</span><small>@charliechurry</small></a></li>
+      <li><a href="mailto:carlos.revelo@revelco.com.co">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+        <span class="dos">Correo<small>carlos.revelo@revelco.com.co</small></span></a></li>
+    </ul>
+    <p class="pie">charlieandco.revelco.com.co</p>
+  </main>
+</body>
+</html>

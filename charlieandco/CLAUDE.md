@@ -26,6 +26,14 @@ MariaDB con base `charlie` (usuario `charlie`), `conexion.php` local apuntando a
 - Foto de la portada de Navidad (desde el 9-dic-2026): `Images/navidad-caja-regalo-hero.webp` (1536×1024) y `-760.webp`: la caja de regalo con los 4 frascos, como se entrega el set. En computador se ancla a la izquierda (`object-position: 8% 50%`) para que no se corte la caja y el desvanecido es corto (12%); en celular se ve completa (3:2). La foto del set en el catálogo (`RESPONSIVE/*/set-mermeladas-charlie-co.webp`) es el recorte de la caja. **Si se reemplaza una foto de `Images/` con el mismo nombre, sube `IMAGES_VERSION` en `app.js`** (y la versión de `app.js` en `index.html`); si no, los navegadores siguen mostrando la vieja.
 - Fotos de las secciones (desayuno, Charlie Churry, Charlie Mignon): bordes desvanecidos con `mask-image` (`--fx`/`--fy` en `.feature-media img`), sin esquinas cuadradas.
 
+## Lista de precios para distribuidores (15-dic-2026)
+- Carpeta `listas-precios/`: `python3 generar.py` arma `lista-precios.html` (1 página) y `lista-precios-fotos.html` (2 páginas) y sus PDF en `pdf/` (usa Playwright de Node, `pdf.js`).
+- Precios = venta al público sugerida de la tienda. Los productos por peso muestran 250, 500 y 750 g según su precio por gramo (jamón y costilla $100/g, queso $60/g). Para cambiar precios, editar `CATEGORIAS`, `POR_PESO` y `SET_REGALO` en `generar.py`.
+
+## Tarjeta digital (16-dic-2026)
+- Página `public/tarjeta/` → https://charlieandco.revelco.com.co/tarjeta/ (Carlos Eduardo Revelo, Gerente): botones Guardar contacto (`contacto.vcf`), WhatsApp, tienda, Instagram @charliechurry y correo. `tarjeta/web.config` registra el tipo `.vcf` en IIS. `vista-previa.jpg` es la imagen que muestra WhatsApp al pegar el enlace.
+- Carpeta `tarjeta-qr/` (no se publica): `qr.png`/`qr.svg` (llevan a la tarjeta), `qr-celular.png` (imagen para guardar en el celular) y `node render.js`, que regenera esa imagen, la vista previa y las capturas. Si cambian los datos, editar `index.html`, `contacto.vcf` y los dos HTML de `tarjeta-qr/`.
+
 ## Pendientes
 - Precio del set de regalo. Pesos de los paquetes de queso de cabeza (los carga el usuario).
 - Ingredientes de jamón Sellano y costilla ahumada (pedidos al usuario el 8-dic-2026).

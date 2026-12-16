@@ -337,7 +337,7 @@ svg { width: 1em; height: 1em; flex: none; }
 .resultados { padding: clamp(80px, 9vw, 128px) var(--margen) 0; }
 .antes-despues { max-width: 1130px; margin: clamp(28px, 3.4vw, 44px) auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2vw, 28px); align-items: start; }
 .antes-despues figure { margin: 0; background: var(--blanco); border-radius: 24px; overflow: hidden; box-shadow: var(--sombra); }
-.antes-despues img { width: 100%; aspect-ratio: 656 / 360; object-fit: cover; }
+.antes-despues img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .antes-despues figcaption { padding: 16px 22px 20px; color: var(--texto); }
 .antes-despues strong { font-family: var(--serif); font-weight: 400; font-size: 1.25rem; color: var(--tinta); display: block; }
 .nota { text-align: center; color: var(--suave); font-size: .95rem; margin: 22px auto 0; max-width: 60ch; }

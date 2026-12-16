@@ -121,6 +121,7 @@ doc = folleto.crop((0, 270, 630, 1120))
 doc = borrar(doc, [(286, 0, 650, 262)], radio=21)
 guardar(doc, "ref-doctora.webp")
 
-antes = abrir("brochure-facial.webp")
-guardar(antes.crop((0, 640, 656, 1000)), "ref-resultado-papada.webp")
-guardar(antes.crop((0, 1206, 656, 1520)), "ref-resultado-acne.webp")
+
+# --- Resultados (fotos definitivas, con autorización de los pacientes, 16-dic-2026) ---
+guardar(abrir("resultado-papada.jpg"), "resultado-papada.webp", calidad=84)
+guardar(abrir("resultado-acne.jpg"), "resultado-acne.webp", calidad=84)

@@ -1,0 +1,19 @@
+@font-face{font-family:PF;src:url(../../public/fonts/playfair-display-latin.woff2)}
+@font-face{font-family:PF;font-style:italic;src:url(../../public/fonts/playfair-display-italic-latin.woff2)}
+@font-face{font-family:DM;src:url(../../public/fonts/dm-sans-latin.woff2)}
+@font-face{font-family:SS;src:url(../../public/fonts/source-serif-4-latin.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;background:#f7efe6;font-family:DM;color:#1e1a15;overflow:hidden;position:relative}
+.foto{position:absolute;background:url(../../public/Images/productos-navidad/RESPONSIVE/1254/set-mermeladas-charlie-co.webp) 50% 50%/cover;
+ -webkit-mask-image:linear-gradient(to bottom,transparent,#000 9%,#000 74%,transparent),linear-gradient(to right,transparent,#000 9%,#000 91%,transparent);
+ -webkit-mask-composite:source-in;mask-composite:intersect}
+h1{font-family:PF;font-weight:400;line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+h1 em{color:#a63826}
+.que{font-family:SS;color:#4a4037;line-height:1.42}
+.oferta{display:flex;align-items:baseline;gap:22px;color:#1f4634}
+.oferta b{font-family:PF;font-weight:400;color:#1e1a15}
+.oferta span{letter-spacing:.04em}
+.pie{position:absolute;left:84px;right:84px;display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(30,26,21,.16);padding-top:26px;font-size:25px;color:#4a4037}
+.pie strong{font-family:PF;font-weight:400;font-size:32px;color:#1e1a15}
+.pie strong em{color:#a63826}
+.pie .web{color:#1f4634}

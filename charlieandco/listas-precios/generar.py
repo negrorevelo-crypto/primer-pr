@@ -24,7 +24,7 @@ POR_PESO = [
          desc="Cerdo criollo de pastoreo, curado con especias y finas hierbas."),
 ]
 SET_REGALO = dict(nombre="Set de regalo", precio=50000, img="set",
-                  desc="Mermeladas de mora, fresa y maracuyá con Charlie Churry, en bolsa con moño.")
+                  desc="Mermeladas de mora, fresa y maracuyá con Charlie Churry, en caja de regalo con moño.")
 
 # Categorías con presentaciones fijas: (nombre, descripción, [(presentación, precio)], imagen)
 CATEGORIAS = [

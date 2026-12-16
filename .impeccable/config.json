@@ -170,6 +170,24 @@
         "value": "nunito sans",
         "createdAt": "2026-12-16T22:21:10.332Z",
         "reason": "Fuente de texto de BodyLaser; documentada en la sección BodyLaser de DESIGN.md"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "bodylaser/public/index.html"
+        ],
+        "createdAt": "2026-12-16T22:24:32.301Z",
+        "reason": "Fondo marfil tomado del mockup del cliente"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "bodylaser/public/index.html"
+        ],
+        "createdAt": "2026-12-16T22:24:32.308Z",
+        "reason": "Falso positivo: .doctora y .agenda tienen padding de 32-112px con max()/clamp(), verificado en capturas"
       }
     ]
   }

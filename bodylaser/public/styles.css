@@ -35,12 +35,14 @@
   --blanco: #fdfbfa;
   --tinta: #2f2c31;          /* títulos */
   --texto: #4d4a50;          /* párrafos */
-  --suave: #6f6a70;          /* textos secundarios */
+  --suave: #5f5a60;          /* textos secundarios */
   --petroleo: #02656c;       /* botones (verde azulado del logo, hondo) */
   --petroleo-hondo: #024e54;
   --abismo: #0b4152;         /* títulos de sección */
   --oro: #c4902a;            /* filetes y flechas */
   --oro-claro: #e7cf9c;
+  --oro-texto: #84601a;      /* oro para texto sobre marfil (AA) */
+  --whatsapp: #1a7f6f;
   --linea: rgba(47, 44, 49, .1);
   --sombra: 0 18px 40px -22px rgba(60, 40, 30, .35), 0 2px 6px rgba(60, 40, 30, .05);
 
@@ -313,7 +315,7 @@ svg { width: 1em; height: 1em; flex: none; }
 .doctora-texto > p:not(.doctora-cargo) { max-width: 62ch; }
 .doctora h3 { font-size: 1.35rem; margin: 30px 0 8px; }
 .formacion li { display: grid; grid-template-columns: 52px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(47, 44, 49, .1); }
-.formacion span { font-family: var(--serif); color: var(--oro); font-size: 1.05rem; font-variant-numeric: tabular-nums; padding-top: 1px; }
+.formacion span { font-family: var(--serif); color: var(--oro-texto); font-size: 1.05rem; font-variant-numeric: tabular-nums; padding-top: 1px; }
 .formacion strong { color: var(--tinta); font-weight: 700; }
 
 /* ---------- Consultorio ---------- */
@@ -363,12 +365,12 @@ svg { width: 1em; height: 1em; flex: none; }
   padding: 13px 16px; width: 100%; min-height: 50px; caret-color: var(--petroleo);
 }
 .formulario select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5' fill='none' stroke='%2302656c' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 20px; padding-right: 44px; }
-.formulario input::placeholder { color: #8b858c; }
+.formulario input::placeholder { color: #6f6970; }
 .formulario input:focus, .formulario select:focus { outline: none; border-color: var(--oro); box-shadow: 0 0 0 3px rgba(196, 144, 42, .35); }
 .formulario input[aria-invalid="true"] { border-color: #e6a38c; }
 .error { color: #ffd2c2; font-size: .92rem; }
-.formulario .boton { justify-self: start; margin-top: 4px; background: #25a18e; border-color: #25a18e; box-shadow: 0 12px 26px -14px rgba(0, 0, 0, .6); }
-.formulario .boton:hover { background: #1d8a79; border-color: #1d8a79; }
+.formulario .boton { justify-self: start; margin-top: 4px; background: var(--whatsapp); border-color: var(--whatsapp); box-shadow: 0 12px 26px -14px rgba(0, 0, 0, .6); }
+.formulario .boton:hover { background: #146b5d; border-color: #146b5d; }
 
 /* ---------- Pie ---------- */
 .pie { border-top: 1px solid var(--linea); background: var(--blanco); }
@@ -386,7 +388,7 @@ svg { width: 1em; height: 1em; flex: none; }
 .flotante {
   position: fixed; right: 18px; bottom: 18px; z-index: 30;
   width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
-  background: #25a18e; color: #fff; box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .5);
+  background: var(--whatsapp); color: #fff; box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .5);
   transition: transform .3s var(--curva);
 }
 .flotante svg { width: 30px; height: 30px; }

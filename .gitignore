@@ -53,3 +53,6 @@ radar-bmc-secop/config/*-secrets.php
 radar-bmc-secop/config/config.php
 radar-bmc-secop/.env
 __pycache__/
+
+# BodyLaser: los diplomas llevan la cédula de la doctora; no van al repositorio
+bodylaser/dev/originales/certificados/

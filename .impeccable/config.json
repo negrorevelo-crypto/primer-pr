@@ -158,6 +158,18 @@
         "value": "playfair display",
         "createdAt": "2026-12-07T19:12:17.195Z",
         "reason": "Charlie & Co. ya usa Playfair Display autoalojada en su tienda (styles.css del 5-dic); DESIGN.md no tiene sección de Charlie"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "marcellus",
+        "createdAt": "2026-12-16T22:21:10.325Z",
+        "reason": "Fuente de títulos de BodyLaser elegida para igualar el mockup del cliente; documentada en la sección BodyLaser de DESIGN.md"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "nunito sans",
+        "createdAt": "2026-12-16T22:21:10.332Z",
+        "reason": "Fuente de texto de BodyLaser; documentada en la sección BodyLaser de DESIGN.md"
       }
     ]
   }

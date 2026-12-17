@@ -42,13 +42,14 @@ Un estudio de prefactibilidad para socios e inversionistas: mercado mundial, com
 ## Pendientes
 1. Verificar que «Vértigo Studios» esté libre (SIC en Colombia, USPTO en EE. UU., dominio .com y redes).
 2. Todo el estudio es borrador 1. Para pasar a factibilidad: confirmar en las fuentes primarias las cifras «por leer» y POR VERIFICAR; entrevistas a productoras colombianas y a 1–2 compradores (precio real por serie); concepto de abogado y contador (ver capítulo 9); piloto de 10 episodios para medir costo.
-3. Al terminar el estudio: generar el tráiler vertical (9:16) con `trailer/generar_trailer.py` y agregarle 2 o 3 cifras clave verificadas del estudio.
+3. Tráiler generado (17-dic-2026). Si se confirman en la fuente las cifras de Omdia (F1, F11), quitar la palabra «estimaciones» de la escena de cifras; si cambian, corregirlas y volver a generar.
 
 ## Nombre: Vértigo Studios (elegido el 17-dic-2026, sin verificar marca ni dominio)
 Opciones que se propusieron: Vértigo Studios (elegido: sirve en español, inglés y portugués; evoca el formato vertical y el suspenso) · Cliffhanger Lab · Episodio Cero · Trama Corta · Gancho Studios · Nueve Dieciséis (9:16).
 
-## Tráiler (base lista, sin generar)
+## Tráiler (generado el 17-dic-2026)
 - `trailer/generar_trailer.py`: arma un MP4 vertical de unos 36 s (1080x1920, 30 cuadros/s) solo con Python, Pillow, numpy y ffmpeg: textos animados, transiciones de deslizar como en TikTok, barra de episodios arriba y sonido sintetizado (latidos, golpes, barridos). No usa servicios pagos.
 - Uso: `python3 trailer/generar_trailer.py <carpeta_fuentes> entregas/vertigo-trailer.mp4`. Las fuentes (Playfair Display Bold Italic y Bebas Neue, de Google Fonts) se descargan a esa carpeta y no van a Git. El MP4 va en `entregas/`.
-- Guion actual: «Un episodio. Un minuto. Un final que no te deja ir.» → «El mundo ya ve historias en vertical» → «Romance. Venganza. Secretos.» → «Producidas con IA. Sin grandes rodajes ni costos» → «Talento creativo por historia. Tecnología para todo lo demás» → «Desde Colombia para el mundo (ES/EN/PT)» → marca Vértigo Studios → «Continuará…». No tiene cifras todavía: se agregan del estudio.
+- **Video:** `entregas/vertigo-trailer.mp4` (42 s, 1080x1920, ≈ 13 MB, no va a Git). Las fuentes tipográficas se guardaron en la carpeta temporal de la sesión; en otra sesión hay que bajarlas otra vez de Google Fonts.
+- Guion actual: «Un episodio. Un minuto. Un final que no te deja ir.» → «El mundo ya ve historias en vertical» → **cifras: USD 11.000 millones al año en el mundo y 35,7 minutos al día por usuario de ReelShort en EE. UU., más que Netflix (24,8); fuente: Omdia, estimaciones** → «Romance. Venganza. Secretos.» → «Producidas con IA. Sin grandes rodajes ni costos» → «Talento creativo por historia. Tecnología para todo lo demás» → «Desde Colombia para el mundo (ES/EN/PT)» → marca Vértigo Studios → «Continuará…».
 - Si se quiere voz o escenas generadas con IA, hacen falta complementos (Video Creation Skills, Abracadabrax) o servicios pagos.

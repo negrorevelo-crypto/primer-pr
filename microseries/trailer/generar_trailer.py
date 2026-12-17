@@ -4,7 +4,8 @@
 Uso: python3 generar_trailer.py <carpeta_fuentes> <salida.mp4>
 La carpeta de fuentes debe tener PlayfairDisplay-BoldItalic.ttf y BebasNeue.ttf
 (Google Fonts). Inter Display viene del sistema.
-No lleva cifras del mercado: el estudio todavía no las ha verificado.
+Cifras (escena 3): las dos son ESTIMACIÓN de Omdia citadas en el estudio
+(capítulo 2, fuentes F1 y F11); la pantalla lo dice. No usar cifras HIPÓTESIS.
 """
 import math, os, subprocess, sys, wave
 import numpy as np
@@ -136,6 +137,27 @@ def escena_2(t):  # El mundo ya ve historias en vertical
         c.alpha_composite(capa)
     return c
 
+def escena_cifras(t):  # Dos cifras del estudio (Omdia, estimaciones)
+    c = lienzo()
+    resplandor(c, W // 2, 700, 360, ROJO, int(40 * ease_out(t / 1.0)))
+    p = ease_out((t - 0.3) / 1.4)
+    if p > 0:
+        valor = int(round(11000 * p, -2)) if p < 1 else 11000
+        cad = 'USD ' + f'{valor:,}'.replace(',', '.')
+        texto(c, t, 0.3, cad, F['bebas'](210), 500, BLANCO, dur=0.3, sube=0)
+    texto(c, t, 0.9, 'millones al año', F['serif'](84), 750, ROJO)
+    texto(c, t, 1.2, 'mueven los microdramas en el mundo', F['medium'](50), 870, GRIS)
+    d = ImageDraw.Draw(c)
+    q = ease_out((t - 2.1) / 0.5)
+    if q > 0:
+        d.line((W / 2 - 180 * q, 1010, W / 2 + 180 * q, 1010), fill=(80, 76, 94, 255), width=4)
+    texto(c, t, 2.4, '35,7 MINUTOS', F['bebas'](190), 1080, BLANCO, dur=0.25, sube=0, escala_desde=1.5)
+    texto(c, t, 2.9, 'al día ve cada usuario', F['serif'](80), 1310)
+    texto(c, t, 3.1, 'de ReelShort en EE. UU.', F['serif'](80), 1405)
+    texto(c, t, 3.6, 'Más que Netflix (24,8 min).', F['medium'](58), 1540, ROJO)
+    texto(c, t, 4.0, 'Fuente: Omdia, 2025–2026 · estimaciones', F['medium'](38), 1740, GRIS, sube=10)
+    return c
+
 def escena_3(t):  # Romance. Venganza. Secretos.
     c = lienzo()
     palabras = [('ROMANCE.', 0.15), ('VENGANZA.', 0.75), ('SECRETOS.', 1.35)]
@@ -265,7 +287,7 @@ def escena_8(t):  # Continuará…
     texto(c, t, 0.3, 'Continuará…', F['serif'](120), 860, ROJO, dur=0.8, sube=0)
     return c
 
-ESCENAS = [(escena_1, 5.2), (escena_2, 4.6), (escena_3, 4.6), (escena_4, 4.4), (escena_5, 4.2), (escena_6, 4.6), (escena_7, 6.2), (escena_8, 2.6)]
+ESCENAS = [(escena_1, 5.2), (escena_2, 4.6), (escena_cifras, 6.0), (escena_3, 4.6), (escena_4, 4.4), (escena_5, 4.2), (escena_6, 4.6), (escena_7, 6.2), (escena_8, 2.6)]
 TRANS = 0.38  # deslizar hacia arriba entre escenas
 INICIOS = []
 acc = 0.0
@@ -324,10 +346,10 @@ def sonido(ruta):
     tt = np.arange(n) / sr
     out = np.zeros(n, np.float32)
     # dron grave que crece hacia la marca
-    crec = np.clip(tt / INICIOS[6], 0, 1) ** 1.5
+    crec = np.clip(tt / INICIOS[7], 0, 1) ** 1.5
     dron = (np.sin(2 * np.pi * 55 * tt) + 0.6 * np.sin(2 * np.pi * 82.4 * tt) + 0.3 * np.sin(2 * np.pi * 110.3 * tt))
     dron *= (0.5 + 0.5 * np.sin(2 * np.pi * 0.25 * tt)) * 0.06 * (0.4 + 0.6 * crec)
-    dron[tt >= INICIOS[6]] *= np.exp(-(tt[tt >= INICIOS[6]] - INICIOS[6]) * 0.25)
+    dron[tt >= INICIOS[7]] *= np.exp(-(tt[tt >= INICIOS[7]] - INICIOS[7]) * 0.25)
     out += dron
     rng = np.random.default_rng(3)
 
@@ -360,13 +382,16 @@ def sonido(ruta):
         barrido(INICIOS[k] - TRANS - 0.05)
     # golpes de ROMANCE / VENGANZA / SECRETOS
     for d in (0.15, 0.75, 1.35):
-        golpe(INICIOS[2] + d, 70, 0.6, 0.7)
+        golpe(INICIOS[3] + d, 70, 0.6, 0.7)
+    # cifras: golpe al cerrar el contador y al aparecer los minutos
+    golpe(INICIOS[2] + 1.7, 62, 0.6, 0.6)
+    golpe(INICIOS[2] + 2.4, 66, 0.6, 0.7)
     # marca
-    golpe(INICIOS[6] + 0.5, 40, 2.5, 0.9)
-    golpe(INICIOS[7] + 0.3, 36, 2.0, 0.5)
+    golpe(INICIOS[7] + 0.5, 40, 2.5, 0.9)
+    golpe(INICIOS[8] + 0.3, 36, 2.0, 0.5)
     # nota alta sostenida en la marca
-    m0 = tt >= INICIOS[6] + 0.5
-    out[m0] += 0.035 * np.sin(2 * np.pi * 440 * tt[m0]) * np.exp(-(tt[m0] - INICIOS[6] - 0.5) * 0.6)
+    m0 = tt >= INICIOS[7] + 0.5
+    out[m0] += 0.035 * np.sin(2 * np.pi * 440 * tt[m0]) * np.exp(-(tt[m0] - INICIOS[7] - 0.5) * 0.6)
     # fundidos
     out *= np.clip(tt / 0.5, 0, 1) * np.clip((TOTAL - tt) / 1.0, 0, 1)
     out /= max(1e-6, np.abs(out).max()) / 0.85
@@ -380,7 +405,7 @@ if __name__ == '__main__':
     sonido(wav)
     total = int(TOTAL * FPS)
     proc = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                             '-i', wav, '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p',
+                             '-i', wav, '-c:v', 'libx264', '-preset', 'slow', '-crf', '28', '-tune', 'grain', '-maxrate', '6M', '-bufsize', '12M', '-pix_fmt', 'yuv420p',
                              '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', SALIDA], stdin=subprocess.PIPE)
     solo = os.environ.get('SOLO_CUADROS')
     for n in range(total):

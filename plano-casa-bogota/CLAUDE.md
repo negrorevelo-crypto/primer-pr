@@ -21,6 +21,11 @@
 - Patios interiores (jardines) sin techo. La «Terraza» al lado de la sala es el rayado de tablas del plano.
 - La escalera de «Ropas» lleva a otro piso que no está en este plano.
 
+## Plano acotado para imprimir (17-dic-2026)
+- `dev/plano-impreso/`: redibujo limpio del plano original, en metros, escala 1:75 en A3 horizontal. `plano.py` genera `plano-acotado.svg`; el PDF y el PNG se sacan del SVG con Chromium (Playwright, `page.pdf` a 420×297 mm).
+- Origen: X = 0 en la cara de afuera del muro oeste de la Alcoba 1, Y = 0 en la cara de afuera del muro norte. Cadenas exteriores copiadas del original (20,30 arriba, 19,10 abajo, 18,00 a los lados). Puertas, aparatos y muebles fijos se midieron sobre el escaneo y se revisaron superponiendo el redibujo sobre `dev/originales/plano.jpg`.
+- Lecturas corregidas respecto a `casa.js` (el 3D todavía no se ha corregido): la puerta principal va del porche a la Entrada (muro en X ≈ 15,0); el baño social (al lado del estadero) tiene su entrada por el sur, desde la Entrada; la cocina se comunica con el descanso de la escalera; la galería tiene puerta al descanso de la escalera; el Ropas se abre al descanso.
+
 ## Capturas
 `dev/capturas/` (computador y celular, 17-dic-2026, con los muebles nuevos).
 

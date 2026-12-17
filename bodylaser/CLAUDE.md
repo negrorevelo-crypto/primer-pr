@@ -16,8 +16,9 @@
 
 ## Imágenes
 - `dev/preparar-imagenes.py` arma todo `public/img/` desde `dev/originales/` (Pillow, numpy, opencv-python-headless).
-- **`ref-*` son de referencia** (recortes del mockup y del brochure escaneado) mientras llegan las fotos definitivas. Al cambiarlas, guardar con el mismo nombre o actualizar `index.html`; conservar proporciones (héroe 3:2 horizontal, tarjetas 275:160, doctora 4:5).
+- **`ref-*` son de referencia** (recortes del mockup y del brochure escaneado) mientras llegan las fotos definitivas. Al cambiarlas, guardar con el mismo nombre o actualizar `index.html`; conservar proporciones (héroe 3:2 horizontal, tarjetas 275:160).
 - `resultado-papada.webp` y `resultado-acne.webp` (16:9, 1344×756): antes y después definitivos, editados y **con autorización de los pacientes** (16-dic-2026); originales en `dev/originales/resultado-*.jpg`.
+- `doctora.webp` (3:4, 864×1152): foto definitiva de la doctora (17-dic-2026); original en `dev/originales/doctora.jpg`.
 - `consultorio-*` son fotos reales del consultorio. `bodylaser-marca.webp` es el logo sin «Depilación láser» (va como texto debajo, como en el mockup). `firma-sb.png` es la firma SB dorada sacada del mockup.
 - `dev/originales/certificados/` tiene los diplomas con la **cédula** de la doctora: no se suben a Git (están en `.gitignore`) ni se publican; la formación va escrita en la sección «La Doctora».
 
@@ -31,5 +32,5 @@
 ## Pendientes
 Listado completo en el documento «BodyLaser · Pendientes del sitio web» (https://claude.ai/artifact/7rAKGpus7Stf49Lg3ghj7u). En corto:
 - Horario de atención.
-- Fotos definitivas para héroe, tarjetas y doctora.
+- Fotos definitivas para el héroe y las 4 tarjetas de tratamientos.
 - En Plesk: crear el subdominio `bodylaser.revelco.com.co` con Document root en la carpeta `public` y activar SSL.

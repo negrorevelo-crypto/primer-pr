@@ -68,7 +68,6 @@ marca = marca.crop(marca.getbbox())
 marca.save(OUT / "bodylaser-marca.webp", "WEBP", quality=90)
 print("bodylaser-marca", marca.size)
 
-folleto = abrir("brochure-portada.webp")
 
 
 def dorado_a_alfa(im, escala=3, color=(192, 142, 46)):
@@ -117,9 +116,8 @@ guardar(col.crop((708, 0, 1672, 510)), "consultorio-recepcion.webp")
 guardar(col.crop((708, 522, 1672, 941)), "consultorio-cabina.webp")
 
 # --- Brochure (referencias) -------------------------------------------
-doc = folleto.crop((0, 270, 630, 1120))
-doc = borrar(doc, [(286, 0, 650, 262)], radio=21)
-guardar(doc, "ref-doctora.webp")
+# Foto definitiva de la doctora (17-dic-2026)
+guardar(abrir("doctora.jpg"), "doctora.webp", calidad=86)
 
 
 # --- Resultados (fotos definitivas, con autorización de los pacientes, 16-dic-2026) ---

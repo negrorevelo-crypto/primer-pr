@@ -210,6 +210,7 @@ svg { width: 1em; height: 1em; flex: none; }
   font-size: clamp(2.3rem, 3.72vw, 3.15rem); line-height: 1.06; letter-spacing: -.005em;
   max-width: 11.2em;
 }
+.tarjeta p br { display: none; }
 .heroe h1 em, .tarjeta h3 { font-style: normal; -webkit-text-stroke: .022em currentColor; }
 .heroe h1::after {
   content: ""; display: block; width: 2.6rem; height: 3px; border-radius: 2px;
@@ -232,8 +233,8 @@ svg { width: 1em; height: 1em; flex: none; }
 /* ---------- Tratamientos ---------- */
 .tratamientos { padding: clamp(16px, 2vw, 28px) var(--margen) clamp(36px, 3.4vw, 48px); }
 .tarjetas {
-  max-width: 1130px; margin: clamp(22px, 2.6vw, 36px) auto 0;
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 1.6vw, 20px);
+  max-width: 1260px; margin: clamp(22px, 2.6vw, 36px) auto 0;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(14px, 1.6vw, 20px);
 }
 .tarjeta {
   position: relative; display: flex; flex-direction: column;
@@ -250,7 +251,7 @@ svg { width: 1em; height: 1em; flex: none; }
   margin-bottom: -26px;
 }
 .tarjeta h3 {
-  position: relative; font-size: clamp(1.15rem, 1.78vw, 1.52rem); line-height: 1.12; letter-spacing: -.01em;
+  position: relative; font-size: clamp(1.12rem, 1.62vw, 1.4rem); line-height: 1.12; letter-spacing: -.01em;
   padding: 0 clamp(16px, 1.8vw, 22px); color: var(--tinta);
 }
 .tarjeta p {
@@ -299,6 +300,11 @@ svg { width: 1em; height: 1em; flex: none; }
 .zonas-titulo { font-weight: 700; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); margin-top: 16px; }
 .zonas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .zonas li { padding: 6px 14px; border-radius: 999px; background: var(--blanco); border: 1px solid #e6dad2; font-size: .9rem; color: var(--tinta); }
+.incluye { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; max-width: 640px; }
+.incluye li { padding: 14px 18px; border-radius: 16px; background: var(--blanco); border: 1px solid #e6dad2; }
+.incluye b { display: block; color: var(--tinta); font-weight: 700; margin-bottom: 3px; }
+.incluye span { display: block; font-size: .93rem; line-height: 1.45; }
+.detalle-lista .aclaracion { margin-top: 14px; font-size: .9rem; color: var(--suave); }
 .detalle-lista article:target h3 { color: var(--petroleo); }
 
 /* ---------- La Doctora ---------- */
@@ -428,10 +434,11 @@ body:has(.menu.abierto) .flotante { display: none; }
     flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 24px;
     background: var(--blanco); padding: 88px 28px 32px; overflow-y: auto;
     box-shadow: -30px 0 60px -30px rgba(0, 0, 0, .35);
-    transform: translateX(105%); visibility: hidden;
-    transition: transform .45s var(--curva), visibility 0s .45s;
+    /* Se oculta con clip-path y no corriéndolo a la derecha: así no ensancha la página en el celular. */
+    clip-path: inset(0 0 0 100%); visibility: hidden;
+    transition: clip-path .45s var(--curva), visibility 0s .45s;
   }
-  .menu.abierto { transform: none; visibility: visible; transition: transform .45s var(--curva); }
+  .menu.abierto { clip-path: inset(0 0 0 -80px); visibility: visible; transition: clip-path .45s var(--curva); }
   .menu > ul { flex-direction: column; align-items: stretch; gap: 0; }
   .menu > ul > li { border-bottom: 1px solid var(--linea); }
   .menu > ul > li > a, .sub-boton { font-size: 1.12rem; padding: 16px 0; width: 100%; justify-content: space-between; }
@@ -444,6 +451,10 @@ body:has(.menu.abierto) .flotante { display: none; }
   .velo { position: fixed; inset: 0; z-index: 15; background: rgba(20, 30, 35, .35); }
 
   .tarjetas { grid-template-columns: repeat(2, 1fr); }
+  .tarjetas > :first-child { grid-column: 1 / -1; display: grid; grid-template-columns: 46% 1fr; align-content: center; padding: 0; }
+  .tarjetas > :first-child img { grid-row: span 2; height: 100%; aspect-ratio: auto; margin: 0; -webkit-mask-image: linear-gradient(90deg, #000 62%, transparent); mask-image: linear-gradient(90deg, #000 62%, transparent); }
+  .tarjetas > :first-child h3 { align-self: end; padding-top: 24px; }
+  .tarjetas > :first-child p { padding-bottom: 28px; }
   .detalle { grid-template-columns: 1fr; }
   .detalle-cabeza { position: static; }
   .doctora { grid-template-columns: 1fr 1.3fr; }
@@ -466,6 +477,7 @@ body:has(.menu.abierto) .flotante { display: none; }
   .heroe h1 { font-size: clamp(2rem, 9vw, 2.5rem); }
   .heroe-linea { letter-spacing: .26em; }
   .tarjetas { grid-template-columns: 1fr; }
+  .incluye { grid-template-columns: 1fr; }
   .tarjeta { display: grid; grid-template-columns: 40% 1fr; padding: 0; min-height: 150px; }
   .tarjeta img { grid-row: span 2; height: 100%; aspect-ratio: auto; margin: 0; -webkit-mask-image: linear-gradient(90deg, #000 60%, transparent); mask-image: linear-gradient(90deg, #000 60%, transparent); }
   .tarjeta h3 { align-self: end; padding: 16px 16px 0 6px; font-size: 1.22rem; }

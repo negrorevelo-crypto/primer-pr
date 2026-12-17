@@ -123,3 +123,7 @@ guardar(abrir("doctora.jpg"), "doctora.webp", calidad=86)
 # --- Resultados (fotos definitivas, con autorización de los pacientes, 16-dic-2026) ---
 guardar(abrir("resultado-papada.jpg"), "resultado-papada.webp", calidad=84)
 guardar(abrir("resultado-acne.jpg"), "resultado-acne.webp", calidad=84)
+
+# Referencia para la tarjeta de armonización orofacial (17-dic-2026): recorte del
+# rostro de la doctora (labios, pómulos, mentón) mientras llega una foto propia.
+guardar(abrir("doctora.jpg").crop((10, 150, 560, 470)), "ref-armonizacion.webp", ancho=546, calidad=84)

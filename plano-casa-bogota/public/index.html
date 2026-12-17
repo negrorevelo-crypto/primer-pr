@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plano Casa Bogotá · recorrido 3D</title>
+<meta name="description" content="Recorre en 3D la casa del plano original: sala, comedor, estadero, tres alcobas, estudio, patios interiores y zona de servicio.">
+<meta name="theme-color" content="#10263f">
+<style>
+  :root { --tinta: #10263f; --papel: #f4f1ea; --acento: #e0572a; --sombra: 0 6px 22px rgba(10, 25, 45, .22); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #cddfe9; font: 15px/1.4 "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--tinta); }
+  #escena { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  button, select { font: inherit; color: inherit; }
+
+  .barra { position: fixed; top: max(12px, env(safe-area-inset-top)); left: 12px; right: 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; pointer-events: none; }
+  .barra > * { pointer-events: auto; }
+  .titulo { background: var(--tinta); color: #fff; padding: 8px 14px; border-radius: 12px; box-shadow: var(--sombra); line-height: 1.15; }
+  .titulo b { display: block; font-size: 15px; letter-spacing: .02em; }
+  .titulo span { font-size: 12.5px; color: #d6e0ec; }
+  .boton { background: var(--papel); border: 0; border-radius: 12px; padding: 10px 14px; box-shadow: var(--sombra); cursor: pointer; min-height: 44px; font-weight: 600; }
+  .boton:hover { background: #fff; }
+  .boton.principal { background: var(--acento); color: #fff; }
+  .boton.principal:hover { background: #c94a20; }
+  select.boton { appearance: none; padding-right: 32px; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 17px) 19px, calc(100% - 12px) 19px; background-size: 5px 5px; background-repeat: no-repeat; }
+  .empuje { flex: 1; }
+
+  #lugar { position: fixed; top: max(74px, calc(env(safe-area-inset-top) + 62px)); left: 50%; transform: translateX(-50%); background: rgba(16, 38, 63, .78); color: #fff; padding: 5px 14px; border-radius: 99px; font-weight: 600; pointer-events: none; }
+  body[data-modo="maqueta"] #lugar { display: none; }
+
+  #mini { position: fixed; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); width: 260px; aspect-ratio: 1640 / 1180; border-radius: 12px; box-shadow: var(--sombra); background: #ece6d8; cursor: crosshair; border: 3px solid #fff; }
+
+  #mira { position: fixed; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: rgba(255, 255, 255, .85); box-shadow: 0 0 0 1.5px rgba(16, 38, 63, .5); pointer-events: none; display: none; }
+  body.bloqueado #mira { display: block; }
+
+  #pista { position: fixed; left: 12px; bottom: max(12px, env(safe-area-inset-bottom)); background: rgba(16, 38, 63, .78); color: #fff; padding: 8px 12px; border-radius: 10px; font-size: 13px; max-width: 330px; pointer-events: none; }
+  body.tactil #pista, body[data-modo="maqueta"] #pista, body.bloqueado #pista { display: none; }
+
+  #palanca { position: fixed; left: max(20px, env(safe-area-inset-left)); bottom: max(24px, calc(env(safe-area-inset-bottom) + 12px)); width: 130px; height: 130px; border-radius: 50%; background: rgba(16, 38, 63, .28); border: 2px solid rgba(255, 255, 255, .6); display: none; touch-action: none; }
+  #perilla { position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; margin: -29px; border-radius: 50%; background: rgba(255, 255, 255, .9); box-shadow: var(--sombra); pointer-events: none; }
+  body.tactil #palanca { display: block; }
+  body[data-modo="maqueta"] #palanca { display: none; }
+
+  #bienvenida { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(16, 38, 63, .45); padding: 16px; }
+  #bienvenida[hidden] { display: none; }
+  .tarjeta { background: var(--papel); border-radius: 16px; padding: 22px; max-width: 440px; box-shadow: var(--sombra); }
+  .tarjeta h1 { margin: 0 0 6px; font-size: 22px; }
+  .tarjeta p { margin: 0 0 10px; }
+  .tarjeta ul { margin: 0 0 16px; padding-left: 20px; }
+  .tarjeta li { margin-bottom: 4px; }
+  .solo-tactil { display: none; }
+  body.tactil .solo-tactil { display: list-item; }
+  body.tactil .solo-pc { display: none; }
+  dialog { border: 0; border-radius: 16px; padding: 0; background: transparent; }
+  dialog::backdrop { background: rgba(16, 38, 63, .45); }
+  .nota { font-size: 12.5px; color: #44546a; }
+
+  @media (max-width: 640px) {
+    .titulo { display: none; }
+    .barra { flex-wrap: nowrap; }
+    .barra select { flex: 1; min-width: 0; }
+    .empuje { display: none; }
+    .boton { padding: 9px 11px; font-size: 14px; }
+    #mini { width: 42vw; border-width: 2px; }
+    #lugar { top: max(66px, calc(env(safe-area-inset-top) + 56px)); }
+  }
+</style>
+</head>
+<body data-modo="recorrido">
+<canvas id="escena" aria-label="Casa en 3D"></canvas>
+
+<div class="barra">
+  <div class="titulo"><b>Plano Casa Bogotá</b><span>Recorrido en 3D del plano original</span></div>
+  <div class="empuje"></div>
+  <select id="ir-a" class="boton" aria-label="Ir a un espacio"><option value="">Ir a…</option></select>
+  <button id="btn-modo" class="boton principal" type="button">Ver maqueta</button>
+  <button id="btn-ayuda" class="boton" type="button" aria-label="Ayuda">?</button>
+</div>
+
+<div id="lugar">Entrada</div>
+<div id="mira"></div>
+<div id="pista">Clic en la casa para mirar con el ratón · W A S D o flechas para caminar · Mayús para ir rápido · M: maqueta · Esc: soltar el ratón</div>
+<div id="palanca" aria-hidden="true"><div id="perilla"></div></div>
+<canvas id="mini" title="Toca el plano para ir a ese lugar"></canvas>
+
+<div id="bienvenida">
+  <div class="tarjeta">
+    <h1>Recorre la casa</h1>
+    <p>Estás en la entrada. La casa está armada en 3D con las medidas del plano original.</p>
+    <ul>
+      <li class="solo-tactil">Mueve el círculo de abajo a la izquierda para caminar.</li>
+      <li class="solo-tactil">Arrastra el dedo en la pantalla para mirar alrededor.</li>
+      <li class="solo-pc">Haz clic en la casa y mueve el ratón para mirar.</li>
+      <li class="solo-pc">Camina con W A S D o con las flechas.</li>
+      <li>Toca el plano pequeño para saltar a ese sitio, o usa «Ir a…».</li>
+      <li>«Ver maqueta» muestra la casa desde arriba, sin techo.</li>
+    </ul>
+    <button id="empezar" class="boton principal" type="button">Empezar el recorrido</button>
+  </div>
+</div>
+
+<dialog id="ayuda">
+  <div class="tarjeta">
+    <h1>Cómo moverse</h1>
+    <ul>
+      <li><b>Celular:</b> el círculo de abajo a la izquierda sirve para caminar; arrastra el dedo en el resto de la pantalla para mirar.</li>
+      <li><b>Computador:</b> clic en la casa y mueve el ratón para mirar; W A S D o flechas para caminar; Mayús para ir rápido; Esc suelta el ratón.</li>
+      <li><b>Plano pequeño:</b> tócalo para saltar a ese lugar.</li>
+      <li><b>Maqueta:</b> gira con un dedo o el ratón, acerca con dos dedos o la rueda.</li>
+    </ul>
+    <p class="nota">Las medidas salen de las cotas del plano (19,10 m × 18,00 m de construcción). Los muebles son ilustrativos; las puertas y ventanas se interpretaron del dibujo.</p>
+    <button id="cerrar-ayuda" class="boton principal" type="button">Entendido</button>
+  </div>
+</dialog>
+
+<script type="module" src="app.js?v=1"></script>
+</body>
+</html>

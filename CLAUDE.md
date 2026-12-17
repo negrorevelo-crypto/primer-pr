@@ -22,6 +22,7 @@ Este repositorio reúne varios proyectos independientes, cada uno en su carpeta.
 | Radar BMC–SECOP (radar.revelco.com.co) | `radar-bmc-secop/` | `radar-bmc-secop/CLAUDE.md` |
 | La Coralina – El Desquite (POT Villavicencio) | `coralina/` | `coralina/CLAUDE.md` |
 | BodyLaser · Dra. Sandra Buitrago (bodylaser.revelco.com.co) | `bodylaser/` | `bodylaser/CLAUDE.md` |
+| Plano Casa Bogotá (recorrido 3D del plano) | `plano-casa-bogota/` | `plano-casa-bogota/CLAUDE.md` |
 
 Proyectos publicados que **no** están en este repositorio: Akkos Arquitectura (akkos.revelco.com.co). Radar BMC–SECOP tiene carpeta desde el 10-dic-2026 (código de la página traído de Plesk; falta `radar-robots`).
 

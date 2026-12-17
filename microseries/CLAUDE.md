@@ -30,11 +30,18 @@ Un estudio de prefactibilidad para socios e inversionistas: mercado mundial, com
 
 ## Estado
 - 17-dic-2026: carpeta creada y prompt guardado. El estudio todavía no ha empezado.
+- 17-dic-2026: el usuario eligió el nombre **Vértigo Studios** y el **tráiler** como pieza audiovisual. El tráiler se genera **al final, cuando el estudio esté listo**, para que lleve cifras verificadas.
 
 ## Pendientes
-1. Elegir el nombre entre las opciones propuestas y verificar que esté libre (SIC en Colombia, USPTO en EE. UU., dominio .com y redes).
+1. Verificar que «Vértigo Studios» esté libre (SIC en Colombia, USPTO en EE. UU., dominio .com y redes).
 2. Arrancar la investigación por el capítulo 2 (mercado) y el 3 (competidores), que alimentan todo lo demás.
-3. Definir qué piezas audiovisuales acompañan el documento y qué herramientas se usan para hacerlas.
+3. Al terminar el estudio: generar el tráiler vertical (9:16) con `trailer/generar_trailer.py` y agregarle 2 o 3 cifras clave verificadas del estudio.
 
-## Nombre (propuestas del 17-dic-2026, sin verificar marca ni dominio)
-Vértigo Studios (recomendado: sirve en español, inglés y portugués; evoca el formato vertical y el suspenso) · Cliffhanger Lab · Episodio Cero · Trama Corta · Gancho Studios · Nueve Dieciséis (9:16).
+## Nombre: Vértigo Studios (elegido el 17-dic-2026, sin verificar marca ni dominio)
+Opciones que se propusieron: Vértigo Studios (elegido: sirve en español, inglés y portugués; evoca el formato vertical y el suspenso) · Cliffhanger Lab · Episodio Cero · Trama Corta · Gancho Studios · Nueve Dieciséis (9:16).
+
+## Tráiler (base lista, sin generar)
+- `trailer/generar_trailer.py`: arma un MP4 vertical de unos 36 s (1080x1920, 30 cuadros/s) solo con Python, Pillow, numpy y ffmpeg: textos animados, transiciones de deslizar como en TikTok, barra de episodios arriba y sonido sintetizado (latidos, golpes, barridos). No usa servicios pagos.
+- Uso: `python3 trailer/generar_trailer.py <carpeta_fuentes> entregas/vertigo-trailer.mp4`. Las fuentes (Playfair Display Bold Italic y Bebas Neue, de Google Fonts) se descargan a esa carpeta y no van a Git. El MP4 va en `entregas/`.
+- Guion actual: «Un episodio. Un minuto. Un final que no te deja ir.» → «El mundo ya ve historias en vertical» → «Romance. Venganza. Secretos.» → «Producidas con IA. Sin grandes rodajes ni costos» → «Talento creativo por historia. Tecnología para todo lo demás» → «Desde Colombia para el mundo (ES/EN/PT)» → marca Vértigo Studios → «Continuará…». No tiene cifras todavía: se agregan del estudio.
+- Si se quiere voz o escenas generadas con IA, hacen falta complementos (Video Creation Skills, Abracadabrax) o servicios pagos.

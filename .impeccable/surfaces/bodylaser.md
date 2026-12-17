@@ -19,4 +19,4 @@ COMP: `bodylaser/dev/originales/mockup-inicio.webp` (entregado por el usuario el
 
 FIRST VIEWPORT: cabecera blanca con logo BodyLaser apilado, raya, firma SB; menú y «Agenda tu cita». Héroe marfil con la mujer a la derecha, firma SB dorada grande arriba a la derecha, título Marcellus con «piel» y «radiante» resaltadas, filete dorado, subtítulo y «Agenda tu valoración».
 
-Unresolved: fotos definitivas (las `ref-*` son referencias), dirección y horario.
+Unresolved: fotos definitivas del héroe y las tarjetas (las `ref-*` son referencias).

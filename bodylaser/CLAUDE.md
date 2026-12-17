@@ -7,11 +7,12 @@
 - Página estática de una sola hoja: `public/index.html`, `styles.css`, `app.js`, `web.config` (IIS: tipos webp/woff2 y caché). Sin PHP ni base de datos.
 - **WhatsApp +57 310 222 4422** (16-dic-2026). En `app.js` va en la constante `WHATSAPP` (`573102224422`): el formulario de «Agenda» abre WhatsApp con el mensaje armado (nombre, tratamiento, horario). El número también está escrito en `index.html` (agenda, pie, botón flotante) y en la tarjeta: si cambia, buscar `3102224422` en todo `bodylaser/`.
 - **Instagram:** @drasandrabuitrago y @bodylaser.co (agenda, pie y tarjeta).
-- **Dirección:** Cra. 30 # 47-38, barrio El Caudal, Villavicencio (16-dic-2026): en la agenda (`data-dato="direccion"`, enlace a Google Maps), en los datos para Google (`ld+json` del `<head>`) y en `tarjeta/contacto.vcf`. Horario: `data-dato="horario"` (pendiente).
+- **Dirección:** Cra. 30 # 47-38, barrio El Caudal, Villavicencio (16-dic-2026): en la agenda (`data-dato="direccion"`, enlace a Google Maps), en los datos para Google (`ld+json` del `<head>`) y en `tarjeta/contacto.vcf`. 
+- **Horario** (17-dic-2026): lunes a viernes 8–12 y 2–6 p. m.; sábados 8–12; domingos cerrado. Está en la agenda (`data-dato="horario"`), en `openingHoursSpecification` del `ld+json` y en la nota de `tarjeta/contacto.vcf`.
 - Si se cambia CSS o JS, sube `?v=` en `index.html`.
 
 ## Tarjeta digital (16-dic-2026)
-- Página `public/tarjeta/` → https://bodylaser.revelco.com.co/tarjeta/ : Guardar contacto (`contacto.vcf`), WhatsApp y los dos Instagram. `tarjeta/web.config` registra `.vcf` en IIS. `vista-previa.jpg` es la imagen que muestra WhatsApp al pegar el enlace.
+- Página `public/tarjeta/` → https://bodylaser.revelco.com.co/tarjeta/ : Guardar contacto (`contacto.vcf`), WhatsApp, los dos Instagram y «Visita la página web» (botón sin la dirección escrita; el logo del pie también lleva a la página, 17-dic-2026). `tarjeta/web.config` registra `.vcf` en IIS. `vista-previa.jpg` es la imagen que muestra WhatsApp al pegar el enlace.
 - Carpeta `tarjeta-qr/` (no se publica): `qr.png`/`qr.svg` (llevan a la tarjeta), `qr-celular.png` (para guardar en el celular), `celular.html`, `vista-previa.html` y `node render.js`, que regenera la imagen del QR, la vista previa y las capturas. El QR se hizo con `segno` (Python).
 
 ## Imágenes
@@ -31,6 +32,5 @@
 
 ## Pendientes
 Listado completo en el documento «BodyLaser · Pendientes del sitio web» (https://claude.ai/artifact/7rAKGpus7Stf49Lg3ghj7u). En corto:
-- Horario de atención.
 - Fotos definitivas para el héroe y las 4 tarjetas de tratamientos.
 - En Plesk: crear el subdominio `bodylaser.revelco.com.co` con Document root en la carpeta `public` y activar SSL.

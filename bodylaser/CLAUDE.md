@@ -16,6 +16,9 @@
 - Página `public/tarjeta/` → https://bodylaser.revelco.com.co/tarjeta/ : Guardar contacto (`contacto.vcf`), WhatsApp, los dos Instagram y «Visita la página web» (botón sin la dirección escrita; el logo del pie también lleva a la página, 17-dic-2026). `tarjeta/web.config` registra `.vcf` en IIS. `vista-previa.jpg` es la imagen que muestra WhatsApp al pegar el enlace.
 - Carpeta `tarjeta-qr/` (no se publica): `qr.png`/`qr.svg` (llevan a la tarjeta), `qr-celular.png` (para guardar en el celular), `celular.html`, `vista-previa.html` y `node render.js`, que regenera la imagen del QR, la vista previa y las capturas. El QR se hizo con `segno` (Python).
 
+## Redes (17-dic-2026)
+- `redes/` (no se publica): post de Instagram que anuncia la página. `post-pagina-web.html` arma la imagen 1080×1350 con `pantalla-inicio.png` (captura del sitio en celular, 390×880 a 3x) y `post-pagina-web.txt` es el texto. La imagen final se genera con Playwright a `entregas/bodylaser-post-pagina-web.png`.
+
 ## Imágenes
 - `dev/preparar-imagenes.py` arma todo `public/img/` desde `dev/originales/` (Pillow, numpy, opencv-python-headless).
 - **`ref-*` son de referencia** (recortes del mockup y del brochure escaneado) mientras llegan las fotos definitivas. Al cambiarlas, guardar con el mismo nombre o actualizar `index.html`; conservar proporciones (héroe 3:2 horizontal, tarjetas 275:160).

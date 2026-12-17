@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Marcellus;src:url(../public/fonts/marcellus-400-latin.woff2) format("woff2")}
+@font-face{font-family:"Nunito Sans";src:url(../public/fonts/nunito-sans-latin.woff2) format("woff2");font-weight:200 1000}
+*{margin:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px}
+body{background:radial-gradient(120% 80% at 80% 20%,#fff 0%,#f8f4f1 45%,#efe5df 100%);font-family:"Nunito Sans",sans-serif;color:#2f2c31;position:relative;overflow:hidden}
+.firma{position:absolute;left:84px;top:86px;width:200px}
+.kicker{position:absolute;left:88px;top:236px;font-size:22px;letter-spacing:.22em;text-transform:uppercase;color:#84601a;font-weight:700}
+h1{position:absolute;left:84px;top:280px;width:520px;font-family:Marcellus,serif;font-weight:400;font-size:86px;line-height:1.02;color:#0b4152}
+.texto{position:absolute;left:88px;top:600px;width:440px;font-size:30px;line-height:1.4;color:#4d4a50}
+.filete{position:absolute;left:88px;top:570px;width:56px;height:5px;border-radius:3px;background:#c4902a}
+.cta{position:absolute;left:88px;top:790px;display:flex;align-items:center;gap:16px;background:#02656c;color:#fff;font-size:30px;font-weight:700;padding:22px 34px;border-radius:999px;box-shadow:0 18px 40px -16px rgba(2,101,108,.6)}
+.cta span{display:grid;place-items:center;width:44px;height:44px;border:2px solid #c4902a;border-radius:50%;color:#c4902a;font-size:26px}
+.telefono{position:absolute;right:70px;top:150px;width:390px;height:845px;border-radius:58px;background:#1d1b1f;padding:14px;box-shadow:0 60px 90px -40px rgba(40,25,20,.55),0 0 0 2px #3a363c inset;transform:rotate(4deg)}
+.telefono img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:46px;display:block}
+.isla{position:absolute;top:28px;left:50%;transform:translateX(-50%);width:110px;height:32px;border-radius:20px;background:#1d1b1f}
+.pie{position:absolute;left:0;right:0;bottom:0;height:230px;background:#0b4152;display:flex;align-items:center;justify-content:space-between;padding:0 88px;color:#fff}
+.pie img{height:92px;filter:brightness(0) invert(1)}
+.pie p{font-size:26px;text-align:right;line-height:1.35}
+.pie b{color:#e2b866;font-weight:700}
+</style></head><body>
+<img class="firma" src="../public/img/firma-sb.png" alt="">
+<p class="kicker">BodyLaser · Villavicencio</p>
+<h1>Estrenamos página web</h1>
+<span class="filete"></span>
+<p class="texto">Conoce cada tratamiento, el consultorio y agenda tu valoración por WhatsApp.</p>
+<p class="cta">Visítala <span>→</span></p>
+<div class="telefono"><img src="pantalla-inicio.png" alt=""><span class="isla"></span></div>
+<div class="pie"><img src="../public/img/bodylaser-logo.png" alt=""><p>Enlace en la biografía<br><b>@drasandrabuitrago · @bodylaser.co</b></p></div>
+</body></html>

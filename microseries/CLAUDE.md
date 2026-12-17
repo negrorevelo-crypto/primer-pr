@@ -37,10 +37,11 @@ Un estudio de prefactibilidad para socios e inversionistas: mercado mundial, com
 - 17-dic-2026: borrador 1 de los capítulos 11 (equipo: 2 internos, COP 12 M/mes; resto por serie o episodio), 12 (lanzamiento de 180 días con 4 decisiones de seguir o parar; ≈ USD 43.000–46.000) y 13 (14 riesgos con manejo).
 - 17-dic-2026: borrador 1 de los capítulos 4 (redes: vitrina; YouTube cobra episodios; TikTok no paga en Colombia), 5 (formatos: telenovela en un minuto; géneros para probar) y 7 (idiomas: producir en español y doblar con IA; ≈ USD 1.000–1.800 por idioma).
 - 17-dic-2026: el usuario eligió el nombre **Vértigo Studios** y el **tráiler** como pieza audiovisual. El tráiler se genera **al final, cuando el estudio esté listo**, para que lleve cifras verificadas.
+- 17-dic-2026: cierre del borrador 1. Capítulo 14 (`estudio/14-conclusiones.md`: las 10 respuestas, condiciones para invertir y hoja de ruta) y resumen ejecutivo (`estudio/00-resumen-ejecutivo.md`), calificados 5/5 tras 2 y 3 rondas. **Documento compartible** en Claude Docs: «Vértigo Studios · Estudio de prefactibilidad de microseries», https://claude.ai/artifact/XAzWLYKtbqoBCUhFAt54cg (resumen, cap. 14, cap. 2–13, fuentes; con gráfico de caja de E1 y diagrama de los 180 días). Los `.md` de `estudio/` son la copia de trabajo; si se corrige algo, corregir en los dos lados.
 
 ## Pendientes
 1. Verificar que «Vértigo Studios» esté libre (SIC en Colombia, USPTO en EE. UU., dominio .com y redes).
-2. Capítulos 2 y 3: confirmar en las fuentes primarias las cifras «por leer». Capítulos 6, 8 y 9 en borrador. Capítulos 2 a 13 en borrador. Siguiente: 14 (conclusiones y hoja de ruta) y el resumen ejecutivo; después, armar el documento compartible. Pendientes externos: entrevistas a productoras colombianas, abogado y contador (ver final del capítulo 9).
+2. Todo el estudio es borrador 1. Para pasar a factibilidad: confirmar en las fuentes primarias las cifras «por leer» y POR VERIFICAR; entrevistas a productoras colombianas y a 1–2 compradores (precio real por serie); concepto de abogado y contador (ver capítulo 9); piloto de 10 episodios para medir costo.
 3. Al terminar el estudio: generar el tráiler vertical (9:16) con `trailer/generar_trailer.py` y agregarle 2 o 3 cifras clave verificadas del estudio.
 
 ## Nombre: Vértigo Studios (elegido el 17-dic-2026, sin verificar marca ni dominio)

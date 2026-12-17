@@ -9,7 +9,7 @@
 - Altura de muros 2,50 m; dinteles a 2,10 m; antepecho de ventanas a 0,90 m. Muros exteriores 20 cm (cara de afuera en ladrillo), interiores 12 cm.
 - Si cambias `app.js`, `casa.js` o `muebles.js`, sube el `?v=` en `index.html` y en los `import` de `app.js` (van en `v=3`).
 
-## Muebles y luz (18-dic-2026)
+## Muebles y luz (17-dic-2026)
 - Muebles en `casa.js` (`MUEBLES`): `[tipo, x1, y1, x2, y2, alto, { o: 'n'|'s'|'e'|'o', … }]`; `o` dice hacia dónde queda la espalda del mueble. Tipos: cama (`sencilla`, `cobija`), sofa, sillon (`color`), mesa, mesaRedonda, mesita, closet, meson (`lavaplatos`, `estufa`, `alacenas`, `isla`), nevera, lavadora (`secadora`), escritorio, biblioteca, maquina, consola, bifet, sanitario, lavamanos, ducha, chimenea, escalera, tapete, cuadro; y de un solo punto: mata, lampara, arbol.
 - Todo se arma con código (sin modelos descargados): bordes redondeados, cojines, texturas de tela, madera y granito dibujadas en el navegador, sombras suaves bajo cada mueble, zócalos. Las piezas se juntan por material para que el celular dibuje rápido.
 - Luz: reflejos de cuarto (RoomEnvironment), lámparas de techo con luz cálida (`LUCES` en `casa.js`), luz del fuego en la chimenea y lámparas de pie. En computador además van sombras de contacto en esquinas (GTAO); en celular no, para que no se pegue. `?liviano` las apaga en computador.
@@ -22,7 +22,7 @@
 - La escalera de «Ropas» lleva a otro piso que no está en este plano.
 
 ## Capturas
-`dev/capturas/` (computador y celular, 18-dic-2026, con los muebles nuevos).
+`dev/capturas/` (computador y celular, 17-dic-2026, con los muebles nuevos).
 
 ## Pendientes
 - Definir dominio y crear el sitio en Plesk.

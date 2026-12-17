@@ -1,7 +1,8 @@
 // Plano Casa Bogotá · recorrido 3D
 import * as THREE from './vendor/three.min.js';
-import { OrbitControls } from './vendor/three.min.js';
-import { ESCALA, CENTRO, ALTO, MUROS, PISOS, ESPACIOS, ETIQUETAS, MUEBLES, LOTE } from './casa.js?v=1';
+import { OrbitControls, RoomEnvironment, EffectComposer, RenderPass, GTAOPass, OutputPass } from './vendor/three.min.js';
+import { ESCALA, CENTRO, ALTO, MUROS, PISOS, ESPACIOS, ETIQUETAS, MUEBLES, LUCES, LOTE } from './casa.js?v=3';
+import { crearMuebles } from './muebles.js?v=3';
 
 const $ = s => document.querySelector(s);
 const W = (px, py) => new THREE.Vector2((px - CENTRO.x) * ESCALA.x, (py - CENTRO.y) * ESCALA.y);
@@ -13,7 +14,7 @@ const render = new THREE.WebGLRenderer({ canvas: lienzo, antialias: true });
 render.setPixelRatio(Math.min(devicePixelRatio, 2));
 render.outputColorSpace = THREE.SRGBColorSpace;
 render.toneMapping = THREE.ACESFilmicToneMapping;
-render.toneMappingExposure = 1.05;
+render.toneMappingExposure = .95;
 render.shadowMap.enabled = true;
 render.shadowMap.type = THREE.PCFShadowMap;
 
@@ -24,12 +25,22 @@ escena.fog = new THREE.Fog('#cddfe9', 45, 110);
 const camara = new THREE.PerspectiveCamera(70, 1, 0.05, 300);
 camara.rotation.order = 'YXZ';
 
-escena.add(new THREE.HemisphereLight('#eef4fa', '#b8ab92', 1.5));
-escena.add(new THREE.AmbientLight('#ffffff', .35));
+// Calidad alta (sombras de contacto en esquinas) solo en computador; el celular va liviano
+const esTactil = matchMedia('(pointer: coarse)').matches;
+const alta = !esTactil && !location.search.includes('liviano');
+
+escena.add(new THREE.HemisphereLight('#eef4fa', '#b8ab92', .7));
+// Reflejos suaves de un cuarto iluminado (vidrios, porcelana, mesones)
+{
+  const pmrem = new THREE.PMREMGenerator(render);
+  escena.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
+  escena.environmentIntensity = .55;
+  pmrem.dispose();
+}
 const sol = new THREE.DirectionalLight('#fff3df', 2.2);
 sol.position.set(-14, 26, -10);
 sol.castShadow = true;
-sol.shadow.mapSize.set(2048, 2048);
+sol.shadow.mapSize.set(alta ? 4096 : 2048, alta ? 4096 : 2048);
 Object.assign(sol.shadow.camera, { left: -24, right: 24, top: 24, bottom: -24, near: 1, far: 70 });
 sol.shadow.bias = -0.0004;
 sol.shadow.normalBias = 0.03;
@@ -122,7 +133,9 @@ function conRepeticion(geo, ancho, largo, rep) {
 const M = {
   muro: new THREE.MeshStandardMaterial({ color: '#f2ede4', roughness: .95 }),
   techo: new THREE.MeshStandardMaterial({ color: '#f7f4ee', emissive: '#8c877d', roughness: 1, side: THREE.DoubleSide }),
-  vidrio: new THREE.MeshStandardMaterial({ color: '#bcd7e4', transparent: true, opacity: .28, roughness: .05, metalness: .1, depthWrite: false }),
+  vidrio: new THREE.MeshStandardMaterial({ color: '#bcd7e4', transparent: true, opacity: .22, roughness: .03, metalness: .3, depthWrite: false }),
+  zocalo: new THREE.MeshStandardMaterial({ color: '#6e4e34', roughness: .6 }),
+  lampara: new THREE.MeshStandardMaterial({ color: '#fff8ea', emissive: '#ffe2b0', emissiveIntensity: 1.2 }),
   marco: new THREE.MeshStandardMaterial({ color: '#5b4632', roughness: .7 }),
   madera: new THREE.MeshStandardMaterial({ color: '#7a5233', roughness: .7 }),
   maderaClara: new THREE.MeshStandardMaterial({ color: '#b48a5e', roughness: .7 }),
@@ -171,6 +184,9 @@ for (const [x1, y1, x2, y2, material, techo] of PISOS) {
     c.rotation.x = Math.PI / 2;
     c.position.set(a.x + w / 2, ALTO, a.y + d / 2);
     techos.add(c);
+    const l = new THREE.Mesh(new THREE.CylinderGeometry(.2, .24, .05, 24), M.lampara);
+    l.position.set(a.x + w / 2, ALTO - .025, a.y + d / 2);
+    techos.add(l);
   }
 }
 // Lote con pasto y seto alrededor
@@ -202,18 +218,23 @@ function muro([x1, y1, x2, y2, tipo, aberturas]) {
 
   // Lado exterior (para ponerle ladrillo)
   const normal = new THREE.Vector2(-dir.y, dir.x);
-  const medio = a.clone().add(b).multiplyScalar(.5);
-  const ladoA = cubierto(medio.clone().addScaledVector(normal, .4));
-  const ladoB = cubierto(medio.clone().addScaledVector(normal, -.4));
-  let mats = M.muro;
-  if (tipo === 'ext' && ladoA !== ladoB) {
+  // Se revisa en la mitad de cada tramo, porque un mismo muro puede dar a un cuarto y luego a un patio
+  const matsEn = (s0, s1) => {
+    if (tipo !== 'ext') return M.muro;
+    const medio = a.clone().addScaledVector(dir, (s0 + s1) / 2);
+    const ladoA = cubierto(medio.clone().addScaledVector(normal, .4));
+    const ladoB = cubierto(medio.clone().addScaledVector(normal, -.4));
+    if (ladoA && ladoB) return M.muro;
+    if (!ladoA && !ladoB) return muroLadrillo;
     // caras de BoxGeometry: +x, -x, +y, -y, +z, -z ; +z local = +normal tras la rotación
-    mats = [M.muro, M.muro, M.muro, M.muro, ladoA ? M.muro : muroLadrillo, ladoB ? M.muro : muroLadrillo];
-    if (!ladoA && !ladoB) mats = muroLadrillo;
-  } else if (tipo === 'ext' && !ladoA && !ladoB) mats = muroLadrillo;
+    return [M.muro, M.muro, M.muro, M.muro, ladoA ? M.muro : muroLadrillo, ladoB ? M.muro : muroLadrillo];
+  };
+  const mats = 'muro';
 
   const tramo = (s0, s1, y0, y1, material = mats, choca = y0 < .5, g = grosor) => {
     if (s1 - s0 < 0.01 || y1 - y0 < 0.01) return;
+    const esMuro = material === 'muro';
+    if (esMuro) material = matsEn(s0, s1);
     const ext = (s0 <= 0.001 ? g / 2 : 0) + (s1 >= largo - .001 ? g / 2 : 0);
     const ini = s0 - (s0 <= 0.001 ? g / 2 : 0);
     const l = s1 - s0 + ext, c = a.clone().addScaledVector(dir, ini + l / 2);
@@ -221,6 +242,10 @@ function muro([x1, y1, x2, y2, tipo, aberturas]) {
     m.rotation.y = ang;
     if (material === M.vidrio) { m.receiveShadow = false; m.renderOrder = 2; }
     if (choca) solidos.push({ a: a.clone().addScaledVector(dir, s0), b: a.clone().addScaledVector(dir, s1), r: g / 2 });
+    if (y0 === 0 && esMuro && material !== muroLadrillo) {
+      const z = caja(l, .09, g + .024, M.zocalo, c.x, .045, c.y, false);
+      z.rotation.y = ang;
+    }
   };
 
   let s = 0;
@@ -248,87 +273,19 @@ function muro([x1, y1, x2, y2, tipo, aberturas]) {
 MUROS.forEach(muro);
 
 // ---------- Muebles ----------
-function rect(x1, y1, x2, y2) {
-  const a = W(x1, y1), b = W(x2, y2);
-  return { x: (a.x + b.x) / 2, z: (a.y + b.y) / 2, w: b.x - a.x, d: b.y - a.y, a, b };
+const muebles = crearMuebles({ W, MUEBLES, cajas, solidos });
+escena.add(muebles.grupo);
+
+// ---------- Luces de adentro (cálidas) ----------
+for (const [px, py, k] of LUCES) {
+  const p = W(px, py), l = new THREE.PointLight('#ffd7a3', 2.6 * k, 7, 1.6);
+  l.position.set(p.x, ALTO - .6, p.y);
+  escena.add(l);
 }
-function patas(r, alto, material) {
-  const t = .05;
-  caja(r.w, .04, r.d, material, r.x, alto - .02, r.z);
-  for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]])
-    caja(t, alto - .04, t, material, r.x + sx * (r.w / 2 - .08), (alto - .04) / 2, r.z + sz * (r.d / 2 - .08));
-}
-function arbol(x, z, alto) {
-  const t = new THREE.Mesh(new THREE.CylinderGeometry(.08, .14, alto * .45, 8), M.tronco);
-  t.position.set(x, alto * .225, z); t.castShadow = true; escena.add(t);
-  for (let i = 0; i < 4; i++) {
-    const r = alto * (.22 + Math.random() * .1);
-    const h = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 1), M.hoja);
-    h.position.set(x + (Math.random() - .5) * alto * .3, alto * (.55 + Math.random() * .3), z + (Math.random() - .5) * alto * .3);
-    h.castShadow = true; escena.add(h);
-  }
-  solidos.push({ a: new THREE.Vector2(x, z), b: new THREE.Vector2(x, z + .001), r: .15 });
-}
-for (const [tipo, x1, y1, x2, y2, alto] of MUEBLES) {
-  if (tipo === 'arbol') { const p = W(x1, y1); arbol(p.x, p.y, alto); continue; }
-  const r = rect(x1, y1, x2, y2);
-  let choca = true;
-  switch (tipo) {
-    case 'cama':
-      caja(r.w, .3, r.d, M.madera, r.x, .15, r.z);
-      caja(r.w - .06, .2, r.d - .06, M.cama, r.x, .4, r.z);
-      caja(r.w - .04, .06, r.d * .6, M.cobija, r.x, .52, r.z + r.d * .2);
-      caja(r.w, 1.0, .06, M.madera, r.x, .5, r.a.y + .03);
-      caja(r.w * .8, .12, .3, M.blanco, r.x, .56, r.a.y + .25);
-      break;
-    case 'closet':
-      caja(r.w, alto, r.d, M.maderaClara, r.x, alto / 2, r.z);
-      break;
-    case 'sofa':
-      caja(r.w, .42, r.d, M.tela, r.x, .21, r.z);
-      if (r.w > r.d) caja(r.w, .4, .18, M.tela, r.x, .6, r.a.y + .09);
-      else caja(.18, .4, r.d, M.tela, r.b.x - .09, .6, r.z);
-      break;
-    case 'mesita': patas(r, alto, M.madera); break;
-    case 'mesa':
-    case 'escritorio':
-      patas(r, alto, M.madera);
-      if (tipo === 'mesa') {
-        const n = r.d > 1.6 ? 3 : 2;
-        for (let i = 0; i < n; i++) {
-          const z = r.a.y + r.d * (i + .5) / n;
-          caja(.42, .45, .42, M.maderaClara, r.a.x - .3, .225, z);
-          caja(.42, .45, .42, M.maderaClara, r.b.x + .3, .225, z);
-        }
-      }
-      break;
-    case 'meson':
-      caja(r.w, alto - .04, r.d, M.blanco, r.x, (alto - .04) / 2, r.z);
-      caja(r.w + .02, .04, r.d + .02, M.meson, r.x, alto - .02, r.z);
-      break;
-    case 'chimenea':
-      caja(r.w, alto, r.d, M.piedra, r.x, alto / 2, r.z);
-      caja(r.w * .5, .7, .1, M.hollin, r.x, .45, r.a.y - .01, false);
-      caja(r.w * .4, ALTO - alto, r.d * .7, M.piedra, r.x, alto + (ALTO - alto) / 2, r.z + r.d * .1);
-      break;
-    case 'sanitario':
-    case 'lavamanos':
-      caja(r.w, alto, r.d, M.blanco, r.x, alto / 2, r.z);
-      break;
-    case 'ducha':
-      caja(r.w, .05, r.d, M.blanco, r.x, .025, r.z, false);
-      choca = false;
-      break;
-    case 'escalera': {
-      const pasos = 13;
-      for (let i = 0; i < pasos; i++) {
-        const h = (i + 1) * (ALTO - .2) / pasos, z = r.b.y - (i + .5) * r.d / pasos;
-        caja(r.w, h, r.d / pasos, M.maderaClara, r.x, h / 2, z);
-      }
-      break;
-    }
-  }
-  if (choca) cajas.push({ x1: Math.min(r.a.x, r.b.x), z1: Math.min(r.a.y, r.b.y), x2: Math.max(r.a.x, r.b.x), z2: Math.max(r.a.y, r.b.y) });
+for (const l of muebles.luces) {
+  const luz = new THREE.PointLight(l.color, l.intensidad, l.distancia, 1.6);
+  luz.position.set(l.x, l.y, l.z);
+  escena.add(luz);
 }
 
 // ---------- Etiquetas de la maqueta ----------
@@ -428,7 +385,6 @@ addEventListener('keydown', e => {
 addEventListener('keyup', e => teclas.delete(e.code));
 addEventListener('blur', () => teclas.clear());
 
-const esTactil = matchMedia('(pointer: coarse)').matches;
 lienzo.addEventListener('click', () => {
   if (modo === 'recorrido' && !esTactil && !document.pointerLockElement) lienzo.requestPointerLock?.();
 });
@@ -528,6 +484,19 @@ function ajustar() {
   camara.aspect = w / h;
   camara.fov = w < h ? 80 : 70;
   camara.updateProjectionMatrix();
+  if (compositor) { compositor.setSize(w, h); ao.setSize(w, h); }
+}
+// Sombras de contacto (GTAO): oscurece esquinas y la base de los muebles
+let compositor = null, ao = null;
+if (alta) {
+  const rt = new THREE.WebGLRenderTarget(innerWidth, innerHeight, { type: THREE.HalfFloatType, samples: 4 });
+  compositor = new EffectComposer(render, rt);
+  compositor.addPass(new RenderPass(escena, camara));
+  ao = new GTAOPass(escena, camara, innerWidth, innerHeight);
+  ao.updateGtaoMaterial({ radius: .45, distanceExponent: 1.5, thickness: 1, scale: 1.1, samples: 16 });
+  ao.blendIntensity = .9;
+  compositor.addPass(ao);
+  compositor.addPass(new OutputPass());
 }
 addEventListener('resize', ajustar);
 ajustar();
@@ -570,7 +539,7 @@ function cuadro() {
   const nombre = modo === 'maqueta' ? 'Maqueta' : (f ? f[6] : 'Jardín');
   if (nombre !== ultimoLugar) { lugar.textContent = nombre; ultimoLugar = nombre; }
   dibujarMini();
-  render.render(escena, camara);
+  if (compositor && modo === 'recorrido') compositor.render(dt); else render.render(escena, camara);
   requestAnimationFrame(cuadro);
 }
 

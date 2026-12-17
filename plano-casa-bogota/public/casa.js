@@ -93,13 +93,13 @@ export const PISOS = [
 export const ESPACIOS = [
   { nombre: 'Sala', x: 560, y: 775, mira: 40 },
   { nombre: 'Comedor', x: 600, y: 1120, mira: 340 },
-  { nombre: 'Estadero', x: 950, y: 420, mira: 0 },
+  { nombre: 'Estadero', x: 950, y: 255, mira: 180 },
   { nombre: 'Alcoba 1', x: 470, y: 300, mira: 0 },
-  { nombre: 'Alcoba 2', x: 1420, y: 200, mira: 0 },
-  { nombre: 'Alcoba 3', x: 1430, y: 440, mira: 180 },
+  { nombre: 'Alcoba 2', x: 1450, y: 268, mira: 0 },
+  { nombre: 'Alcoba 3', x: 1440, y: 318, mira: 180 },
   { nombre: 'Costura', x: 1110, y: 160, mira: 0 },
-  { nombre: 'Estudio', x: 1290, y: 740, mira: 90 },
-  { nombre: 'Desayunos', x: 775, y: 1000, mira: 180 },
+  { nombre: 'Estudio', x: 1415, y: 735, mira: 275 },
+  { nombre: 'Desayunos', x: 780, y: 1085, mira: 0 },
   { nombre: 'Cocina', x: 985, y: 920, mira: 180 },
   { nombre: 'Ropas', x: 1270, y: 900, mira: 180 },
   { nombre: 'Servicio', x: 1500, y: 960, mira: 180 },
@@ -113,39 +113,98 @@ export const ETIQUETAS = [
   ['Baño', 695, 160], ['Baño', 1200, 440], ['Patio', 895, 140], ['Patio', 920, 640], ['Vestier', 715, 400],
 ];
 
-// Muebles: [tipo, x1, y1, x2, y2, alto (m)]
+// Muebles: [tipo, x1, y1, x2, y2, alto (m), opciones]
+// Opciones: o = hacia dónde queda la espalda del mueble ('n' arriba del plano, 's' abajo, 'e' derecha, 'o' izquierda)
+//           y otras propias de cada mueble (lavaplatos, estufa, sencilla…). Para 'mata', 'lampara' y 'arbol' solo cuentan x1, y1.
 export const MUEBLES = [
-  ['cama', 430, 120, 560, 230, 0.55],
-  ['cama', 1380, 110, 1520, 220, 0.55],
-  ['cama', 1380, 360, 1510, 470, 0.55],
-  ['closet', 625, 335, 805, 465, 2.2],
-  ['closet', 1220, 70, 1305, 210, 2.2],
-  ['closet', 1545, 330, 1585, 445, 2.2],
-  ['closet', 1270, 1100, 1410, 1163, 0.9],
-  ['sofa', 560, 500, 760, 545, 0.8],
-  ['sofa', 720, 560, 765, 720, 0.8],
-  ['mesita', 600, 590, 690, 660, 0.4],
-  ['mesa', 510, 920, 630, 1060, 0.75],
-  ['mesa', 735, 960, 820, 1050, 0.75],
-  ['meson', 865, 1125, 1105, 1163, 0.9],
-  ['meson', 1050, 880, 1105, 1100, 0.9],
-  ['meson', 905, 985, 1000, 1060, 0.9],
-  ['escritorio', 1300, 700, 1420, 735, 0.75],
-  ['chimenea', 830, 505, 1025, 545, 1.2],
-  ['sanitario', 720, 120, 760, 150, 0.45],
-  ['lavamanos', 720, 170, 760, 200, 0.85],
-  ['ducha', 630, 70, 765, 110, 0.05],
-  ['sanitario', 1250, 500, 1295, 535, 0.45],
-  ['lavamanos', 1105, 370, 1150, 410, 0.85],
-  ['ducha', 1175, 340, 1240, 420, 0.05],
-  ['sanitario', 1530, 1120, 1580, 1160, 0.45],
-  ['cama', 1430, 960, 1520, 1080, 0.5],
+  // Alcoba 1
+  ['cama', 430, 72, 527, 200, 0, { o: 'n' }],
+  ['tapete', 410, 185, 550, 260],
+  ['closet', 625, 335, 805, 465, 2.2, { o: 's' }],
+  ['mata', 380, 445],
+  // Alcoba 2
+  ['cama', 1400, 72, 1497, 200, 0, { o: 'n', cobija: '#6f8a9c' }],
+  ['tapete', 1385, 185, 1520, 255],
+  ['closet', 1220, 70, 1305, 210, 2.2, { o: 's' }],
+  ['mata', 1565, 270],
+  // Alcoba 3
+  ['cama', 1390, 415, 1487, 543, 0, { o: 's', cobija: '#8a6f9c' }],
+  ['closet', 1545, 330, 1585, 445, 2.2, { o: 'e' }],
+  ['tapete', 1370, 350, 1505, 425],
+  // Costura
+  ['maquina', 1060, 70, 1160, 105, 0.75, { o: 'n' }],
+  ['mata', 1035, 195],
+  // Sala
+  ['tapete', 560, 535, 775, 705],
+  ['sofa', 560, 478, 760, 530, 0, { o: 'n' }],
+  ['sofa', 755, 560, 805, 720, 0, { o: 'e', color: '#b8ad9c' }],
+  ['mesita', 610, 570, 700, 625, 0.42],
+  ['sillon', 575, 640, 625, 690, 0, { o: 's' }],
+  ['lampara', 778, 500],
+  ['mata', 525, 490],
+  ['mata', 528, 790],
+  ['cuadro', 600, 471, 720, 473, 0.7, { o: 'n' }],
+  // Estadero (frente a la chimenea)
+  ['tapete', 860, 400, 1040, 520],
+  ['sofa', 870, 385, 1010, 430, 0, { o: 'n', color: '#7a5a46' }],
+  ['sillon', 825, 450, 870, 500, 0, { o: 'o', color: '#7a5a46' }],
+  ['mesita', 905, 445, 975, 480, 0.42],
+  ['lampara', 1080, 395],
+  ['mata', 827, 228],
+  ['cuadro', 811, 360, 813, 450, 0.8, { o: 'o' }],
+  // Hall de entrada y galería
+  ['mata', 1412, 560],
+  ['mata', 1045, 790],
+  ['consola', 1110, 552, 1200, 575, 0.8, { o: 'n' }],
+  ['cuadro', 1125, 546, 1185, 548, 0.6, { o: 'n' }],
+  // Estudio
+  ['escritorio', 1290, 775, 1400, 812, 0.75, { o: 's' }],
+  ['biblioteca', 1195, 653, 1330, 675, 2.0, { o: 'n' }],
+  ['sillon', 1205, 770, 1250, 812, 0, { o: 's', color: '#7a5a46' }],
+  // Comedor
+  ['tapete', 505, 900, 635, 1085],
+  ['mesa', 540, 930, 600, 1053, 0.76],
+  ['bifet', 652, 900, 692, 1050, 0.85, { o: 'e' }],
+  ['cuadro', 690, 940, 693, 1010, 0.6, { o: 'e' }],
+  ['mata', 465, 1145],
+  // Desayunos
+  ['mesaRedonda', 750, 960, 812, 1022, 0.75],
+  ['mata', 845, 830],
+  // Cocina
+  ['meson', 865, 1128, 1105, 1163, 0.9, { o: 's', lavaplatos: true }],
+  ['meson', 1065, 880, 1105, 1120, 0.9, { o: 'e', estufa: true, alacenas: true }],
+  ['meson', 905, 985, 1000, 1050, 0.9, { o: 'n', isla: true }],
+  ['nevera', 865, 1080, 905, 1125, 1.8, { o: 'o' }],
+  // Ropas
+  ['meson', 1270, 1128, 1410, 1163, 0.9, { o: 's', lavaplatos: true }],
+  ['lavadora', 1215, 1125, 1255, 1163, 0.9, { o: 's' }],
+  ['lavadora', 1215, 1082, 1255, 1120, 0.9, { o: 's', secadora: true }],
   ['escalera', 1115, 935, 1180, 1165, 0],
+  // Servicio
+  ['cama', 1530, 830, 1586, 953, 0, { o: 'n', sencilla: true, cobija: '#a37b4f' }],
+  ['closet', 1420, 1040, 1500, 1085, 2.0, { o: 's' }],
+  // Baños
+  ['ducha', 630, 70, 765, 110, 0, { o: 'n' }],
+  ['sanitario', 728, 120, 766, 150, 0, { o: 'e' }],
+  ['lavamanos', 728, 165, 766, 205, 0, { o: 'e' }],
+  ['ducha', 1175, 340, 1240, 420, 0, { o: 'n' }],
+  ['sanitario', 1262, 495, 1305, 530, 0, { o: 'e' }],
+  ['lavamanos', 1100, 365, 1140, 415, 0, { o: 'o' }],
+  ['sanitario', 1540, 1125, 1580, 1164, 0, { o: 's' }],
+  ['lavamanos', 1500, 1130, 1532, 1164, 0, { o: 's' }],
+  // Chimenea y jardines
+  ['chimenea', 830, 505, 1025, 545, 1.2, { o: 's' }],
   ['arbol', 880, 140, 0, 0, 3.2],
   ['arbol', 920, 640, 0, 0, 2.6],
   ['arbol', 1720, 740, 0, 0, 3.5],
   ['arbol', 200, 300, 0, 0, 4.2],
   ['arbol', 180, 900, 0, 0, 3.8],
+];
+
+// Lámparas de techo que alumbran de verdad (las demás piezas del techo solo brillan): [x, y, intensidad]
+export const LUCES = [
+  [650, 620, 1], [570, 990, 1], [950, 350, 1], [985, 990, 1], [480, 200, .8],
+  [1450, 180, .8], [1440, 420, .8], [1310, 730, .8], [1250, 600, .8], [1270, 960, .7], [777, 1000, .7],
 ];
 
 // Lote: [x1, y1, x2, y2]

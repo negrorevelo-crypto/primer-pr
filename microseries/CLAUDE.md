@@ -35,11 +35,12 @@ Un estudio de prefactibilidad para socios e inversionistas: mercado mundial, com
 - 17-dic-2026: borrador 1 de los capítulos 8 (modelos de negocio: empezar por producir para terceros + redes como vitrina + licencias por idioma; app propia al final) y 9 (Colombia: IVA exento en exportación de servicios, contratos a riesgo, servicio vs. regalía con EE. UU.).
 - 17-dic-2026: borrador 1 del capítulo 10 y modelo financiero `estudio/vertigo-modelo-financiero.xlsx` (generado con `estudio/generar_modelo.py`). Caso base: solo E1 se sostiene (capital ≈ USD 38.000, EBITDA positivo mes 13, recupera mes 34). Precio mínimo por serie ≈ USD 17.800.
 - 17-dic-2026: borrador 1 de los capítulos 11 (equipo: 2 internos, COP 12 M/mes; resto por serie o episodio), 12 (lanzamiento de 180 días con 4 decisiones de seguir o parar; ≈ USD 43.000–46.000) y 13 (14 riesgos con manejo).
+- 17-dic-2026: borrador 1 de los capítulos 4 (redes: vitrina; YouTube cobra episodios; TikTok no paga en Colombia), 5 (formatos: telenovela en un minuto; géneros para probar) y 7 (idiomas: producir en español y doblar con IA; ≈ USD 1.000–1.800 por idioma).
 - 17-dic-2026: el usuario eligió el nombre **Vértigo Studios** y el **tráiler** como pieza audiovisual. El tráiler se genera **al final, cuando el estudio esté listo**, para que lleve cifras verificadas.
 
 ## Pendientes
 1. Verificar que «Vértigo Studios» esté libre (SIC en Colombia, USPTO en EE. UU., dominio .com y redes).
-2. Capítulos 2 y 3: confirmar en las fuentes primarias las cifras «por leer». Capítulos 6, 8 y 9 en borrador. Capítulos 10 a 13 en borrador. Siguientes: 4, 5 y 7 (redes, formatos, idiomas), luego 14 (conclusiones y hoja de ruta) y el resumen ejecutivo; después, armar el documento compartible. Pendientes externos: entrevistas a productoras colombianas, abogado y contador (ver final del capítulo 9).
+2. Capítulos 2 y 3: confirmar en las fuentes primarias las cifras «por leer». Capítulos 6, 8 y 9 en borrador. Capítulos 2 a 13 en borrador. Siguiente: 14 (conclusiones y hoja de ruta) y el resumen ejecutivo; después, armar el documento compartible. Pendientes externos: entrevistas a productoras colombianas, abogado y contador (ver final del capítulo 9).
 3. Al terminar el estudio: generar el tráiler vertical (9:16) con `trailer/generar_trailer.py` y agregarle 2 o 3 cifras clave verificadas del estudio.
 
 ## Nombre: Vértigo Studios (elegido el 17-dic-2026, sin verificar marca ni dominio)

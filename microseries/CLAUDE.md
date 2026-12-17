@@ -7,6 +7,13 @@
 ## Qué se va a entregar
 Un estudio de prefactibilidad para socios e inversionistas: mercado mundial, competidores (ReelShort, DramaBox, ShortMax, FlexTV, GoodShort, NetShort, My Drama…), redes sociales, formatos, herramientas de IA, idiomas, modelos de negocio, oportunidad desde Colombia, plan de negocios con 3 escenarios (productora, productora-distribuidora, plataforma propia) y modelo financiero en COP y USD, equipo, lanzamiento de 180 días, riesgos y recomendación.
 
+## Ajustes del usuario al encargo (17-dic-2026)
+- **Objetivo central: costos de producción bajos.** La mayor parte de la producción se hace con tecnología existente (IA de video, voz, edición automática). La producción tradicional con actores y rodaje es la excepción y se justifica caso por caso.
+- **Creativos sin nómina fija:** guionistas, editores y directores creativos se contratan **por historia y a riesgo** (pago por resultados o participación en ingresos) o se reemplazan con IA. El estudio debe comparar estas dos vías y proponer contratos tipo (cesión de derechos, porcentaje, pago mínimo).
+- Esto cambia el énfasis de los capítulos 6 (herramientas de IA, ahora el centro), 9 (contratación a riesgo y cesión de derechos), 10 (costos fijos mínimos) y 11 (equipo interno muy pequeño).
+- **Nombre:** la empresa no tiene nombre; Claude propuso opciones el 17-dic-2026 (ver «Nombre» abajo).
+- **Formato final:** un **documento compartible**, acompañado de piezas **audiovisuales** (el proyecto es de video).
+
 ## Reglas del estudio (del encargo)
 - Priorizar datos de 2025 y 2026, con enlace y fecha de cada fuente.
 - Cada cifra con su estado: **VERIFICADO / ESTIMACIÓN / PROYECCIÓN / HIPÓTESIS**. No inventar estadísticas ni rentabilidad de competidores.
@@ -25,6 +32,9 @@ Un estudio de prefactibilidad para socios e inversionistas: mercado mundial, com
 - 17-dic-2026: carpeta creada y prompt guardado. El estudio todavía no ha empezado.
 
 ## Pendientes
-1. Definir con el usuario el nombre de la empresa o del proyecto, y si hay socios ya identificados.
+1. Elegir el nombre entre las opciones propuestas y verificar que esté libre (SIC en Colombia, USPTO en EE. UU., dominio .com y redes).
 2. Arrancar la investigación por el capítulo 2 (mercado) y el 3 (competidores), que alimentan todo lo demás.
-3. Decidir el formato final: documento compartible, presentación para inversionistas, hoja de cálculo del modelo financiero, o los tres.
+3. Definir qué piezas audiovisuales acompañan el documento y qué herramientas se usan para hacerlas.
+
+## Nombre (propuestas del 17-dic-2026, sin verificar marca ni dominio)
+Vértigo Studios (recomendado: sirve en español, inglés y portugués; evoca el formato vertical y el suspenso) · Cliffhanger Lab · Episodio Cero · Trama Corta · Gancho Studios · Nueve Dieciséis (9:16).

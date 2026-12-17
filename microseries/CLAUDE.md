@@ -30,11 +30,12 @@ Un estudio de prefactibilidad para socios e inversionistas: mercado mundial, com
 
 ## Estado
 - 17-dic-2026: carpeta creada y prompt guardado. El estudio todavía no ha empezado.
+- 17-dic-2026: borrador 1 de los capítulos 2 (mercado) y 3 (competidores) en `estudio/`, con 39 fuentes en `estudio/fuentes.md`. Las cifras vienen de búsquedas web: falta abrir las fuentes primarias y confirmarlas.
 - 17-dic-2026: el usuario eligió el nombre **Vértigo Studios** y el **tráiler** como pieza audiovisual. El tráiler se genera **al final, cuando el estudio esté listo**, para que lleve cifras verificadas.
 
 ## Pendientes
 1. Verificar que «Vértigo Studios» esté libre (SIC en Colombia, USPTO en EE. UU., dominio .com y redes).
-2. Arrancar la investigación por el capítulo 2 (mercado) y el 3 (competidores), que alimentan todo lo demás.
+2. Capítulos 2 y 3: confirmar en las fuentes primarias las cifras «por leer». Luego seguir con el capítulo 6 (herramientas de IA y costos), que es el centro del negocio según el usuario.
 3. Al terminar el estudio: generar el tráiler vertical (9:16) con `trailer/generar_trailer.py` y agregarle 2 o 3 cifras clave verificadas del estudio.
 
 ## Nombre: Vértigo Studios (elegido el 17-dic-2026, sin verificar marca ni dominio)

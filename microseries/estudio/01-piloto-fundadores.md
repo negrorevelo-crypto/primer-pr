@@ -2,7 +2,7 @@
 
 > Vértigo Studios · Estudio de prefactibilidad · 17-dic-2026. Va en el documento compartible justo después del resumen ejecutivo.
 
-Sí se puede. Marcela, Angélica (Gilla) y Carlos Revelo pueden producir con IA una miniserie de 3 episodios cortos por **unos USD 300–600 (COP 1,1–2,1 M) en herramientas**, publicarla en TikTok y llevarla a una productora con resultados en la mano. Cuesta alrededor del 1 % del capital del plan y responde, antes de invertir, las dos preguntas que deciden el negocio: si alguien paga y cuánto cuesta de verdad un episodio.
+Sí se puede. Marcela, Angélica (Yiya) y Carlos Revelo pueden producir con IA una miniserie de 3 episodios cortos por **unos USD 300–600 (COP 1,1–2,1 M) en herramientas**, publicarla en TikTok y llevarla a una productora con resultados en la mano. Cuesta alrededor del 1 % del capital del plan y responde, antes de invertir, las dos preguntas que deciden el negocio: si alguien paga y cuánto cuesta de verdad un episodio.
 
 ## Por qué encaja con el estudio
 - Las productoras y las apps compran con un paquete de propuesta que lleva 2–3 episodios de muestra (cap. 3.3): el piloto es ese paquete.

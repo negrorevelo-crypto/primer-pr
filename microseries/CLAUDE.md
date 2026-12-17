@@ -33,11 +33,12 @@ Un estudio de prefactibilidad para socios e inversionistas: mercado mundial, com
 - 17-dic-2026: borrador 1 de los capítulos 2 (mercado) y 3 (competidores) en `estudio/`, con 39 fuentes en `estudio/fuentes.md`. Las cifras vienen de búsquedas web: falta abrir las fuentes primarias y confirmarlas.
 - 17-dic-2026: borrador 1 del capítulo 6 (producción con IA): Sora cerró, Veo pasó a Gemini Omni; temporada de 60 episodios con IA ≈ USD 7.700–15.200 (HIPÓTESIS, confirmar con piloto).
 - 17-dic-2026: borrador 1 de los capítulos 8 (modelos de negocio: empezar por producir para terceros + redes como vitrina + licencias por idioma; app propia al final) y 9 (Colombia: IVA exento en exportación de servicios, contratos a riesgo, servicio vs. regalía con EE. UU.).
+- 17-dic-2026: borrador 1 del capítulo 10 y modelo financiero `estudio/vertigo-modelo-financiero.xlsx` (generado con `estudio/generar_modelo.py`). Caso base: solo E1 se sostiene (capital ≈ USD 38.000, EBITDA positivo mes 13, recupera mes 34). Precio mínimo por serie ≈ USD 17.800.
 - 17-dic-2026: el usuario eligió el nombre **Vértigo Studios** y el **tráiler** como pieza audiovisual. El tráiler se genera **al final, cuando el estudio esté listo**, para que lleve cifras verificadas.
 
 ## Pendientes
 1. Verificar que «Vértigo Studios» esté libre (SIC en Colombia, USPTO en EE. UU., dominio .com y redes).
-2. Capítulos 2 y 3: confirmar en las fuentes primarias las cifras «por leer». Capítulos 6, 8 y 9 en borrador. Siguientes: 10 (plan de negocios y modelo financiero), 11 (equipo) y 4, 5, 7 (redes, formatos, idiomas). Pendientes externos: entrevistas a productoras colombianas, abogado y contador (ver final del capítulo 9).
+2. Capítulos 2 y 3: confirmar en las fuentes primarias las cifras «por leer». Capítulos 6, 8 y 9 en borrador. Capítulo 10 en borrador. Siguientes: 11 (equipo), 12 (lanzamiento de 180 días), 13 (riesgos) y 4, 5, 7 (redes, formatos, idiomas). Pendientes externos: entrevistas a productoras colombianas, abogado y contador (ver final del capítulo 9).
 3. Al terminar el estudio: generar el tráiler vertical (9:16) con `trailer/generar_trailer.py` y agregarle 2 o 3 cifras clave verificadas del estudio.
 
 ## Nombre: Vértigo Studios (elegido el 17-dic-2026, sin verificar marca ni dominio)

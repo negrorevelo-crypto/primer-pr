@@ -23,7 +23,7 @@
 - `armonizacion.webp` (1092×635): foto definitiva de la tarjeta de armonización orofacial (17-dic-2026), recortada sin el logo de abajo desde `dev/originales/armonizacion-orofacial.webp`; en `index.html` lleva `object-position: 68% 40%` para que en celular se vea la cara.
 - `doctora.webp` (3:4, 864×1152): foto definitiva de la doctora (17-dic-2026); original en `dev/originales/doctora.jpg`.
 - `consultorio-*` son fotos reales del consultorio. `bodylaser-marca.webp` es el logo sin «Depilación láser» (va como texto debajo, como en el mockup). `firma-sb.png` es la firma SB dorada sacada del mockup.
-- `dev/originales/certificados/` tiene los diplomas con la **cédula** de la doctora: no se suben a Git (están en `.gitignore`) ni se publican; la formación va escrita en la sección «La Doctora».
+- `dev/originales/certificados/` tiene los diplomas con la **cédula** de la doctora: no se suben a Git (están en `.gitignore`) ni se publican; la formación va escrita en la sección «La Doctora» (17-dic-2026 se agregó la Especialización en Administración en Salud, 2004; falta la universidad).
 
 ## Diseño
 - Mockup: `dev/originales/mockup-inicio.webp`. Sistema en `DESIGN.md` (sección BodyLaser) y `.impeccable/surfaces/bodylaser.md`.

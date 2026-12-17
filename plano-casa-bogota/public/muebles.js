@@ -394,6 +394,13 @@ export function crearMuebles({ W, MUEBLES, cajas, solidos }) {
       pon(cil(.09, .07, .03, 20), MAT.acero, 0, 2.02, -d / 2 + .3);
       return 'sinChoque';
     },
+    tina(w, d, op, h) {
+      const e = .07, alto = h || .55;
+      pon(rb(w, .06, d, .01), MAT.porcelana, 0, .03, 0);
+      for (const sx of [-1, 1]) pon(rb(e, alto, d, .02), MAT.porcelana, sx * (w / 2 - e / 2), alto / 2, 0);
+      for (const sz of [-1, 1]) pon(rb(w, alto, e, .02), MAT.porcelana, 0, alto / 2, sz * (d / 2 - e / 2));
+      pon(cil(.012, .012, .18, 8), MAT.acero, -w / 2 + .2, alto + .09, -d / 2 + .05);
+    },
     chimenea(w, d, op, h, ALTO) {
       pon(rb(w, h, d, .02), MAT.piedra, 0, h / 2, 0);
       pon(bx(w * .45, .6, .1), MAT.hollin, 0, .42, d / 2 - .04);

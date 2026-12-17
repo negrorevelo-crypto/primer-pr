@@ -1,8 +1,8 @@
 // Plano Casa Bogotá · recorrido 3D
 import * as THREE from './vendor/three.min.js';
 import { OrbitControls, RoomEnvironment, EffectComposer, RenderPass, GTAOPass, OutputPass } from './vendor/three.min.js';
-import { ESCALA, CENTRO, ALTO, MUROS, PISOS, ESPACIOS, ETIQUETAS, MUEBLES, LUCES, LOTE } from './casa.js?v=3';
-import { crearMuebles } from './muebles.js?v=3';
+import { ESCALA, CENTRO, ALTO, MUROS, PISOS, LOSA, ESPACIOS, ETIQUETAS, MUEBLES, LUCES, LOTE } from './casa.js?v=4';
+import { crearMuebles } from './muebles.js?v=4';
 
 const $ = s => document.querySelector(s);
 const W = (px, py) => new THREE.Vector2((px - CENTRO.x) * ESCALA.x, (py - CENTRO.y) * ESCALA.y);
@@ -168,7 +168,12 @@ function caja(w, h, d, material, x, y, z, sombra = true) {
 }
 const piso = (x1, y1, x2, y2) => PISOS.find(p => x1 >= p[0] && x1 <= p[2] && y1 >= p[1] && y1 <= p[3]);
 const pxDe = v => ({ x: v.x / ESCALA.x + CENTRO.x, y: v.y / ESCALA.y + CENTRO.y });
-const cubierto = v => { const p = pxDe(v); const f = piso(p.x, p.y); return !!(f && f[5]); };
+// ¿Hay techo en ese punto? Entre dos cuartos (donde se cruzan los muros) cuenta como adentro si está sobre la losa
+const cubierto = v => {
+  const p = pxDe(v), f = piso(p.x, p.y);
+  if (f) return !!f[5];
+  return LOSA.some(([x1, y1, x2, y2]) => p.x > x1 + .05 && p.x < x2 - .05 && p.y > y1 + .05 && p.y < y2 - .05);
+};
 
 // ---------- Pisos y techos ----------
 for (const [x1, y1, x2, y2, material, techo] of PISOS) {
@@ -189,6 +194,15 @@ for (const [x1, y1, x2, y2, material, techo] of PISOS) {
     techos.add(l);
   }
 }
+// Losa de piedra bajo muros y vanos de puertas
+for (const [x1, y1, x2, y2] of LOSA) {
+  const a = W(x1, y1), b = W(x2, y2), w = b.x - a.x, d = b.y - a.y;
+  const m = new THREE.Mesh(conRepeticion(new THREE.PlaneGeometry(w, d), w, d, TEX.piedra.userData.rep), mat('piedra'));
+  m.rotation.x = -Math.PI / 2;
+  m.position.set(a.x + w / 2, 0.003, a.y + d / 2);
+  m.receiveShadow = true;
+  escena.add(m);
+}
 // Lote con pasto y seto alrededor
 {
   const a = W(LOTE[0], LOTE[1]), b = W(LOTE[2], LOTE[3]);
@@ -207,10 +221,10 @@ for (const [x1, y1, x2, y2, material, techo] of PISOS) {
 }
 
 // ---------- Muros ----------
-function muro([x1, y1, x2, y2, tipo, aberturas]) {
+function muro([x1, y1, x2, y2, tipo, aberturas, grosorPlano]) {
   const a = W(x1, y1), b = W(x2, y2);
   const dir = b.clone().sub(a), largo = dir.length(); dir.normalize();
-  const grosor = tipo === 'ext' ? 0.2 : 0.12;
+  const grosor = grosorPlano || (tipo === 'ext' ? 0.2 : 0.12);
   const horizontal = y1 === y2;
   const ang = -Math.atan2(dir.y, dir.x);
   const aMetros = v => (horizontal ? (v - x1) * ESCALA.x : (v - y1) * ESCALA.y);
@@ -234,6 +248,18 @@ function muro([x1, y1, x2, y2, tipo, aberturas]) {
   const tramo = (s0, s1, y0, y1, material = mats, choca = y0 < .5, g = grosor) => {
     if (s1 - s0 < 0.01 || y1 - y0 < 0.01) return;
     const esMuro = material === 'muro';
+    if (esMuro && tipo === 'ext') {
+      // parte el tramo donde cambia lo que hay a cada lado (cuarto, patio o afuera)
+      const lado = t => { const m = a.clone().addScaledVector(dir, t); return cubierto(m.clone().addScaledVector(normal, .4)) + '' + cubierto(m.clone().addScaledVector(normal, -.4)); };
+      const cortes = [s0];
+      let antes = lado(Math.min(s1, s0 + .05));
+      for (let t = s0 + .2; t < s1 - .05; t += .2) { const k = lado(t); if (k !== antes) { cortes.push(t - .1); antes = k; } }
+      if (cortes.length > 1) {
+        cortes.push(s1);
+        for (let i = 0; i < cortes.length - 1; i++) tramo(cortes[i], cortes[i + 1], y0, y1, 'muro', choca, g);
+        return;
+      }
+    }
     if (esMuro) material = matsEn(s0, s1);
     const ext = (s0 <= 0.001 ? g / 2 : 0) + (s1 >= largo - .001 ? g / 2 : 0);
     const ini = s0 - (s0 <= 0.001 ? g / 2 : 0);
@@ -453,13 +479,14 @@ $('#empezar').addEventListener('click', () => { $('#bienvenida').hidden = true; 
 const mini = $('#mini'), gm = mini.getContext('2d');
 const imgPlano = new Image();
 imgPlano.src = 'plano.webp';
-const RECORTE = { x: 300, y: 30, w: 1640, h: 1180 };
+// plano.webp es el plano acotado (dev/plano-impreso) recortado a este rectángulo, en metros
+const RECORTE = { x: -.8, y: -.45, w: 21.4, h: 18.8 };
 function dibujarMini() {
   const w = mini.clientWidth, h = mini.clientHeight, k = devicePixelRatio || 1;
   if (mini.width !== Math.round(w * k)) { mini.width = Math.round(w * k); mini.height = Math.round(h * k); }
   gm.setTransform(k, 0, 0, k, 0, 0);
   gm.clearRect(0, 0, w, h);
-  if (imgPlano.complete) gm.drawImage(imgPlano, RECORTE.x, RECORTE.y, RECORTE.w, RECORTE.h, 0, 0, w, h);
+  if (imgPlano.complete) gm.drawImage(imgPlano, 0, 0, w, h);
   const p = pxDe(yo.pos), x = (p.x - RECORTE.x) / RECORTE.w * w, y = (p.y - RECORTE.y) / RECORTE.h * h;
   gm.save(); gm.translate(x, y); gm.rotate(-yo.giro);
   gm.fillStyle = 'rgba(224,87,42,.28)';

@@ -20,7 +20,7 @@
 - `dev/preparar-imagenes.py` arma todo `public/img/` desde `dev/originales/` (Pillow, numpy, opencv-python-headless).
 - **`ref-*` son de referencia** (recortes del mockup y del brochure escaneado) mientras llegan las fotos definitivas. Al cambiarlas, guardar con el mismo nombre o actualizar `index.html`; conservar proporciones (héroe 3:2 horizontal, tarjetas 275:160).
 - `resultado-papada.webp` y `resultado-acne.webp` (16:9, 1344×756): antes y después definitivos, editados y **con autorización de los pacientes** (16-dic-2026); originales en `dev/originales/resultado-*.jpg`.
-- `ref-armonizacion.webp`: recorte del rostro de la doctora, de referencia para la tarjeta de armonización orofacial mientras llega una foto propia (17-dic-2026).
+- `armonizacion.webp` (1092×635): foto definitiva de la tarjeta de armonización orofacial (17-dic-2026), recortada sin el logo de abajo desde `dev/originales/armonizacion-orofacial.webp`; en `index.html` lleva `object-position: 68% 40%` para que en celular se vea la cara.
 - `doctora.webp` (3:4, 864×1152): foto definitiva de la doctora (17-dic-2026); original en `dev/originales/doctora.jpg`.
 - `consultorio-*` son fotos reales del consultorio. `bodylaser-marca.webp` es el logo sin «Depilación láser» (va como texto debajo, como en el mockup). `firma-sb.png` es la firma SB dorada sacada del mockup.
 - `dev/originales/certificados/` tiene los diplomas con la **cédula** de la doctora: no se suben a Git (están en `.gitignore`) ni se publican; la formación va escrita en la sección «La Doctora».
@@ -35,5 +35,5 @@
 
 ## Pendientes
 Listado completo en el documento «BodyLaser · Pendientes del sitio web» (https://claude.ai/artifact/7rAKGpus7Stf49Lg3ghj7u). En corto:
-- Fotos definitivas para el héroe y las 5 tarjetas de tratamientos.
+- Fotos definitivas para el héroe y las tarjetas de depilación, antienvejecimiento, papada y acné.
 - En Plesk: crear el subdominio `bodylaser.revelco.com.co` con Document root en la carpeta `public` y activar SSL.

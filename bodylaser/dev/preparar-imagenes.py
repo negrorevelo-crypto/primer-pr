@@ -124,6 +124,6 @@ guardar(abrir("doctora.jpg"), "doctora.webp", calidad=86)
 guardar(abrir("resultado-papada.jpg"), "resultado-papada.webp", calidad=84)
 guardar(abrir("resultado-acne.jpg"), "resultado-acne.webp", calidad=84)
 
-# Referencia para la tarjeta de armonización orofacial (17-dic-2026): recorte del
-# rostro de la doctora (labios, pómulos, mentón) mientras llega una foto propia.
-guardar(abrir("doctora.jpg").crop((10, 150, 560, 470)), "ref-armonizacion.webp", ancho=546, calidad=84)
+# Foto definitiva de la tarjeta de armonización orofacial (17-dic-2026): solo la parte
+# de la foto (sin el logo de abajo), recortada en franja horizontal.
+guardar(abrir("armonizacion-orofacial.webp").crop((0, 230, 1414, 1052)), "armonizacion.webp", ancho=1092, calidad=84)

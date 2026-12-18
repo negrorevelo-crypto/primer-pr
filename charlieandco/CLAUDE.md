@@ -4,7 +4,7 @@
 **Dirección:** https://charlieandco.revelco.com.co · **Document root:** la carpeta del dominio (equivale a `charlieandco/public`). Los zips llevan `index.html`, `admin/...` en su raíz.
 
 ## Técnica
-- HTML estático (`index.html`, `styles.css`, `app.js`) que pide el catálogo a `cargar-productos.php` (JSON). Pedidos en `guardar-pedido.php`.
+- HTML estático (`index.html`, `styles.css`, `app.js`) que pide el catálogo a `cargar-productos.php` (JSON). Pedidos en `guardar-pedido.php`; consulta pública del estado en `pedido/`.
 - PHP + MySQL por PDO. `catalogo-lib.php` es la librería común: agrega solas las columnas nuevas a `productos` (categoria, descripcion, ingredientes, tipo_precio, precio_gramo, peso_gramos, activo, vendido, orden) y crea la tabla `ajustes`.
 - **Productos por peso:** cada paquete es una fila con su peso. Precio = precio por gramo × gramos, redondeado según `ajustes.redondeo` (100 = a la centena). Al venderse se marca `vendido=1` y sale de la tienda (transacción con `FOR UPDATE`).
 - **Temporada:** `ajustes.navidad_hasta` (2027-01-06). Hasta esa fecha se ve la portada de Navidad (`.solo-navidad`) y la categoría «Navideño Gourmet»; después la categoría se muestra como «Gourmet» y vuelve la portada normal (`.sin-navidad`).
@@ -13,6 +13,14 @@
 - **Plantillas de piezas:** `PLANTILLAS_PIEZAS` en `admin/index.php` (hoy `queso`: Queso de cabeza artesanal, $500/g, orden 4). `?ver=piezas&plantilla=queso` abre el formulario lleno; el admin muestra una tarjeta «Nuevo: queso de cabeza» mientras no exista.
 - `admin-productos.php` y `admin-pedidos.php` (viejos) solo redirigen a `/admin/`.
 - `web.config` oculta archivos internos (conexión, logs, pruebas, .txt, .bak).
+
+## Estados de pedido y avisos por WhatsApp (etapa 1, 18-dic-2026)
+- Cada pedido tiene número `CH-0042` (sale del `id`: `ch_codigo_pedido`) y estado: recibido → confirmado → preparacion → en_camino → entregado, o cancelado (`CH_ESTADOS` en `catalogo-lib.php`). Columnas nuevas en `pedidos`: `estado`, `estado_fecha`, `nota_cliente`, `avisado_estado`; tablas `pedido_historial` (fecha de cada cambio) y `consulta_intentos`. `ch_asegurar_pedidos` las crea una sola vez (marca `ajustes.esquema_pedidos = 1`; súbelo si agregas otra columna). Al migrar, los pedidos de más de 5 días quedan «Entregado».
+- Admin → Pedidos: filtros Pendientes/Entregados/Cancelados/Todos, cambio de estado con nota para el cliente y botón «Avisar por WhatsApp» (acción `avisar`: anota `avisado_estado` y redirige a `wa.me` con el mensaje de `ch_mensaje_estado`). Sin API de WhatsApp: el usuario solo le da enviar.
+- Página pública `/pedido/` (`pedido/index.php` + `pedido.css`): número de pedido + WhatsApp con que se pidió (se comparan los últimos 10 dígitos). Muestra la línea de estados, la nota y lo pedido. 10 intentos fallidos por IP → 15 min de bloqueo. Enlace en el pie de la tienda, en la pantalla de «pedido registrado» y en cada aviso.
+- `guardar-pedido.php` devuelve `codigo` y `consultaUrl`; el número va en el correo y en el WhatsApp del cliente.
+- Etapas siguientes (propuestas, no hechas): 2) API oficial de WhatsApp de Meta con webhook en PHP: avisos automáticos al cambiar el estado y menú de respuestas («estado de mi pedido» busca por teléfono); necesita cuenta de Meta Business verificada y número. 3) Claude Haiku para preguntas libres con el catálogo y paso a una persona.
+- Capturas: `dev/capturas/pedidos-*.webp`.
 
 ## Secretos (nunca a Git)
 `conexion.php`, `enviar-correo-smtp.php`, `config-admin.php`, `PHPMailer/`, `uploads/` (salvo `uploads/web/`). Ya están en `.gitignore`. El `config-admin.php` de entrega se arma aparte y va solo en el zip.
@@ -38,4 +46,4 @@ MariaDB con base `charlie` (usuario `charlie`), `conexion.php` local apuntando a
 - Precio del set de regalo. Pesos de los paquetes de queso de cabeza (los carga el usuario).
 - Ingredientes de jamón Sellano y costilla ahumada (pedidos al usuario el 8-dic-2026).
 - Borrar del servidor archivos viejos de prueba (ver README).
-- Opcional: asistente con IA para pedidos (necesita clave de un servicio de IA y WhatsApp Business).
+- WhatsApp etapas 2 y 3 (ver arriba): cuenta de Meta Business, número para la API y clave de IA.

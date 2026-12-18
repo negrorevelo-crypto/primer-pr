@@ -135,8 +135,12 @@ try {
     }
     $total = $totalCentavos / 100;
     $totalDecimal = number_format($total, 2, '.', '');
-    $stmt = $conexion->prepare('INSERT INTO pedidos (nombre, telefono, detalle, total, fecha) VALUES (?, ?, ?, ?, NOW())');
+    $stmt = $conexion->prepare("INSERT INTO pedidos (nombre, telefono, detalle, total, fecha, estado, estado_fecha) VALUES (?, ?, ?, ?, NOW(), 'recibido', NOW())");
     $stmt->execute([$nombre, $telefono, $detalle, $totalDecimal]);
+    $pedidoId = (int)$conexion->lastInsertId();
+    $conexion->prepare("INSERT INTO pedido_historial (pedido_id, estado, fecha) VALUES (?, 'recibido', NOW())")->execute([$pedidoId]);
+    $codigo = ch_codigo_pedido($pedidoId);
+    $consultaUrl = ch_url_consulta($pedidoId);
     if ($piezasVendidas) {
         $marcar = $conexion->prepare('UPDATE productos SET vendido = 1 WHERE id = ?');
         foreach ($piezasVendidas as $idPieza) {
@@ -145,7 +149,7 @@ try {
     }
     $conexion->commit();
 
-    $mensajeCorreo = "Nuevo pedido desde el sitio web:\n\n";
+    $mensajeCorreo = "Nuevo pedido $codigo desde el sitio web:\n\n";
     $mensajeCorreo .= "Nombre: $nombre\nTeléfono (WhatsApp): $telefono\nZona: $zona\nDirección de entrega: $direccion\n";
     if ($indicaciones !== '') {
         $mensajeCorreo .= "Indicaciones: $indicaciones\n";
@@ -154,14 +158,14 @@ try {
     $mensajeCorreo .= implode("\n", $resumen) . "\n\nSubtotal: " . precioFormateado($totalCentavos) . "\nEl valor del envío se confirma según destino.";
     try {
         require_once __DIR__ . '/enviar-correo-smtp.php';
-        if (!enviarCorreoSMTP('Nuevo pedido desde el sitio web', $mensajeCorreo)) {
+        if (!enviarCorreoSMTP("Nuevo pedido $codigo desde el sitio web", $mensajeCorreo)) {
             error_log('El pedido quedó registrado, pero no fue posible enviar el correo de notificación.');
         }
     } catch (Throwable $mailError) {
         error_log('El pedido quedó registrado, pero falló el correo de notificación: ' . $mailError->getMessage());
     }
 
-    $mensajeWhatsApp = "Hola, soy $nombre. Acabo de hacer un pedido en la web:\n";
+    $mensajeWhatsApp = "Hola, soy $nombre. Acabo de hacer el pedido $codigo en la web:\n";
     $mensajeWhatsApp .= "Zona: $zona\nDirección: $direccion\n";
     if ($indicaciones !== '') {
         $mensajeWhatsApp .= "Indicaciones: $indicaciones\n";
@@ -175,6 +179,8 @@ try {
         'success' => true,
         'nombre' => $nombre,
         'whatsappUrl' => $whatsappUrl,
+        'codigo' => $codigo,
+        'consultaUrl' => $consultaUrl,
         'message' => 'Tu pedido quedó registrado correctamente.',
     ], $esJson);
 } catch (Throwable $e) {

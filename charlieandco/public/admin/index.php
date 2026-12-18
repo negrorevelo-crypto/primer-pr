@@ -429,6 +429,31 @@ if ($metodoPost) {
                 aviso($campo === 'vendido' ? ($valor ? 'Pieza marcada como vendida.' : 'La pieza volvió a la tienda.') : ($valor ? 'El producto se ve en la tienda.' : 'El producto quedó oculto.'));
                 ir('productos');
 
+            case 'pedido_estado':
+                $id = (int)($_POST['id'] ?? 0);
+                $estado = (string)($_POST['estado'] ?? '');
+                if (!isset(CH_ESTADOS[$estado])) {
+                    throw new RuntimeException('Elige un estado válido.');
+                }
+                if (!ch_cambiar_estado($pdo, $id, $estado, texto_post('nota_cliente', 300))) {
+                    throw new RuntimeException('Ese pedido ya no existe.');
+                }
+                aviso(ch_codigo_pedido($id) . ': ' . CH_ESTADOS[$estado] . '. Ahora toca «Avisar por WhatsApp» para contarle al cliente.');
+                header('Location: ?' . http_build_query(['ver' => 'pedidos', 'filtro' => (string)($_POST['filtro'] ?? 'pendientes')]) . '#p' . $id, true, 303);
+                exit;
+
+            case 'avisar':
+                // Abre WhatsApp (en otra pestaña) con el mensaje del estado ya escrito y anota que se avisó.
+                $q = $pdo->prepare('SELECT * FROM pedidos WHERE id = ?');
+                $q->execute([(int)($_POST['id'] ?? 0)]);
+                $pedido = $q->fetch();
+                if (!$pedido) {
+                    throw new RuntimeException('Ese pedido ya no existe.');
+                }
+                $pdo->prepare('UPDATE pedidos SET avisado_estado = estado WHERE id = ?')->execute([(int)$pedido['id']]);
+                header('Location: ' . ch_enlace_aviso($pedido), true, 303);
+                exit;
+
             case 'eliminar':
                 $pdo->prepare('DELETE FROM productos WHERE id = ?')->execute([(int)($_POST['id'] ?? 0)]);
                 aviso('Producto eliminado.');
@@ -480,7 +505,7 @@ if ($metodoPost) {
     } catch (RuntimeException $e) {
         aviso($e->getMessage(), 'error');
         $volver = in_array($accion, ['guardar'], true) && !empty($_POST['id']) ? ['id' => (int)$_POST['id']] : [];
-        ir(match ($accion) { 'piezas' => 'piezas', 'guardar' => (empty($_POST['id']) ? 'nuevo' : 'editar'), 'ajustes' => 'ajustes', 'cambiar_clave' => 'clave', default => 'productos' }, $volver);
+        ir(match ($accion) { 'pedido_estado', 'avisar' => 'pedidos', 'piezas' => 'piezas', 'guardar' => (empty($_POST['id']) ? 'nuevo' : 'editar'), 'ajustes' => 'ajustes', 'cambiar_clave' => 'clave', default => 'productos' }, $volver);
     } catch (Throwable $e) {
         error_log('Administración: ' . $e->getMessage());
         aviso('No fue posible guardar los cambios. Inténtalo de nuevo.', 'error');
@@ -503,7 +528,7 @@ function pagina_inicio(string $titulo): void
   <meta name="robots" content="noindex, nofollow">
   <title><?= h($titulo) ?> · Administración Charlie &amp; Co.</title>
   <link rel="icon" href="../Images/favicon.png" type="image/png">
-  <link rel="stylesheet" href="admin.css?v=20261207">
+  <link rel="stylesheet" href="admin.css?v=20261218">
 </head>
 <body>
 <?php
@@ -511,7 +536,7 @@ function pagina_inicio(string $titulo): void
 
 function pagina_fin(): void
 {
-    echo '<script src="admin.js?v=20261207" defer></script></body></html>';
+    echo '<script src="admin.js?v=20261218" defer></script></body></html>';
 }
 
 function menu(string $vista): void
@@ -674,19 +699,63 @@ elseif ($vista === 'piezas'):
     <?php
 
 elseif ($vista === 'pedidos'):
-    $pedidos = $pdo->query('SELECT * FROM pedidos ORDER BY fecha DESC LIMIT 200')->fetchAll();
+    $filtros = [
+        'pendientes' => ['Pendientes', "estado NOT IN ('entregado', 'cancelado')"],
+        'entregados' => ['Entregados', "estado = 'entregado'"],
+        'cancelados' => ['Cancelados', "estado = 'cancelado'"],
+        'todos' => ['Todos', '1 = 1'],
+    ];
+    $filtro = isset($filtros[$_GET['filtro'] ?? '']) ? (string)$_GET['filtro'] : 'pendientes';
+    $conteo = [];
+    foreach ($filtros as $clave => [, $condicion]) {
+        $conteo[$clave] = (int)$pdo->query("SELECT COUNT(*) FROM pedidos WHERE $condicion")->fetchColumn();
+    }
+    $pedidos = $pdo->query('SELECT * FROM pedidos WHERE ' . $filtros[$filtro][1] . ' ORDER BY fecha DESC, id DESC LIMIT 200')->fetchAll();
     ?>
-    <h1>Pedidos</h1>
-    <p class="suave">Los últimos <?= count($pedidos) ?> pedidos recibidos desde la tienda.</p>
-    <?php if (!$pedidos): ?><p class="tarjeta">Todavía no hay pedidos.</p><?php endif; ?>
+    <div class="cabeza"><h1>Pedidos</h1><a class="enlace" href="../pedido/" target="_blank" rel="noopener">Ver la página «Consulta tu pedido»</a></div>
+    <p class="suave">Cambia el estado de cada pedido y luego toca «Avisar por WhatsApp»: se abre el chat del cliente con el mensaje ya escrito, solo le das enviar. El cliente también puede ver cómo va en la página «Consulta tu pedido» con su número y su WhatsApp.</p>
+    <nav class="filtros" aria-label="Filtrar pedidos">
+      <?php foreach ($filtros as $clave => [$texto]): ?>
+        <a href="?ver=pedidos&amp;filtro=<?= h($clave) ?>"<?= $clave === $filtro ? ' aria-current="page"' : '' ?>><?= h($texto) ?> <span><?= $conteo[$clave] ?></span></a>
+      <?php endforeach; ?>
+    </nav>
+    <?php if (!$pedidos): ?><p class="tarjeta"><?= $filtro === 'pendientes' ? 'No hay pedidos pendientes. ¡Todo al día!' : 'No hay pedidos aquí.' ?></p><?php endif; ?>
     <div class="pedidos">
       <?php foreach ($pedidos as $pedido):
-          $numero = preg_replace('/\D/', '', (string)$pedido['telefono']);
-          if (strlen($numero) === 10) { $numero = '57' . $numero; } ?>
-        <article class="tarjeta pedido">
-          <header><strong><?= h($pedido['nombre']) ?></strong><time><?= h(date('d/m/Y g:i a', strtotime((string)$pedido['fecha']))) ?></time></header>
+          $id = (int)$pedido['id'];
+          $estado = isset(CH_ESTADOS[$pedido['estado'] ?? '']) ? (string)$pedido['estado'] : 'recibido';
+          $pedido['estado'] = $estado;
+          $avisado = ($pedido['avisado_estado'] ?? '') === $estado;
+          $numero = ch_telefono_whatsapp((string)$pedido['telefono']); ?>
+        <article class="tarjeta pedido estado-<?= h($estado) ?>" id="p<?= $id ?>">
+          <header>
+            <div><span class="codigo"><?= h(ch_codigo_pedido($id)) ?></span> <strong><?= h($pedido['nombre']) ?></strong></div>
+            <time><?= h(date('d/m/Y g:i a', strtotime((string)$pedido['fecha']))) ?></time>
+          </header>
           <p class="detalle"><?= nl2br(h($pedido['detalle'])) ?></p>
-          <footer><span class="total"><?= h(ch_formato_pesos((float)$pedido['total'])) ?></span><?php if ($numero): ?><a class="boton boton-chico" href="https://wa.me/<?= h($numero) ?>" target="_blank" rel="noopener">WhatsApp · <?= h($pedido['telefono']) ?></a><?php endif; ?></footer>
+          <p class="pedido-total"><span class="total"><?= h(ch_formato_pesos((float)$pedido['total'])) ?></span><?php if ($numero): ?> <a class="enlace" href="https://wa.me/<?= h($numero) ?>" target="_blank" rel="noopener">Chat · <?= h($pedido['telefono']) ?></a><?php endif; ?></p>
+          <form method="post" class="cambio-estado">
+            <?= campo_csrf() ?><input type="hidden" name="accion" value="pedido_estado"><input type="hidden" name="id" value="<?= $id ?>"><input type="hidden" name="filtro" value="<?= h($filtro) ?>">
+            <label>Estado
+              <select name="estado">
+                <?php foreach (CH_ESTADOS as $clave => $texto): ?><option value="<?= h($clave) ?>"<?= $clave === $estado ? ' selected' : '' ?>><?= h($texto) ?></option><?php endforeach; ?>
+              </select>
+            </label>
+            <label>Nota para el cliente <span class="suave">(opcional; sale en el mensaje y en su página)</span>
+              <input name="nota_cliente" maxlength="300" value="<?= h($pedido['nota_cliente'] ?? '') ?>" placeholder="Ej. Llega hoy entre 2 y 4 p. m. Envío: $8.000">
+            </label>
+            <button class="boton boton-chico boton-claro">Guardar estado</button>
+          </form>
+          <footer>
+            <span class="estado-pedido"><?= h(CH_ESTADOS[$estado]) ?><?= $avisado ? ' · <span class="avisado">cliente avisado ✓</span>' : '' ?></span>
+            <?php if ($numero): ?>
+              <form method="post" target="_blank" data-avisar>
+                <?= campo_csrf() ?><input type="hidden" name="accion" value="avisar"><input type="hidden" name="id" value="<?= $id ?>">
+                <button class="boton boton-chico<?= $avisado ? ' boton-claro' : ' boton-whatsapp' ?>"><?= $avisado ? 'Avisar otra vez' : 'Avisar por WhatsApp' ?></button>
+              </form>
+            <?php endif; ?>
+          </footer>
+          <details class="mensaje"><summary>Ver el mensaje que se enviará</summary><p><?= nl2br(h(ch_mensaje_estado($pedido))) ?></p></details>
         </article>
       <?php endforeach; ?>
     </div>

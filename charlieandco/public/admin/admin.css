@@ -116,6 +116,32 @@ select { max-width: 100%; }
 .pedido time { color: var(--ink-3); font-size: 14px; }
 .pedido .detalle { margin: 10px 0; color: var(--ink-2); }
 .pedido .total { font: 700 20px var(--sans); }
+/* Estados de pedido (18-dic-2026) */
+.filtros { display: flex; gap: 6px; flex-wrap: wrap; }
+.filtros a { padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink-2); font-weight: 600; font-size: 15px; text-decoration: none; }
+.filtros a span { margin-left: 4px; color: var(--ink-3); font-weight: 400; }
+.filtros a[aria-current="page"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.filtros a[aria-current="page"] span { color: #d9ccbb; }
+.pedido { border-left: 5px solid #cdbba6; scroll-margin-top: 90px; }
+.pedido.estado-confirmado, .pedido.estado-preparacion { border-left-color: #c9952f; }
+.pedido.estado-en_camino { border-left-color: #2f6f9f; }
+.pedido.estado-entregado { border-left-color: var(--green); }
+.pedido.estado-cancelado { border-left-color: var(--red); opacity: .8; }
+.pedido .codigo { display: inline-block; margin-right: 6px; padding: 2px 8px; border-radius: 6px; background: var(--ink); color: #fff; font: 700 13px/1.4 var(--sans); letter-spacing: .03em; }
+.pedido-total { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.cambio-estado { display: grid; grid-template-columns: minmax(150px, 200px) 1fr auto; gap: 10px 12px; align-items: end; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+.cambio-estado label { font-size: 14px; }
+.estado-pedido { font-weight: 700; }
+.avisado { color: var(--green); font-weight: 600; }
+.boton-whatsapp { background: #1f7a4d; border-color: #1f7a4d; color: #fff; }
+.boton-whatsapp:hover { background: #17603c; border-color: #17603c; color: #fff; }
+.pedido .mensaje { margin-top: 10px; font-size: 14px; color: var(--ink-3); }
+.pedido .mensaje summary { cursor: pointer; width: fit-content; }
+.pedido .mensaje p { margin-top: 8px; padding: 10px 12px; border-radius: 10px; background: #e7f3ea; color: var(--ink-2); }
+@media (max-width: 640px) {
+  .cambio-estado { grid-template-columns: 1fr; }
+  .cambio-estado .boton { width: 100%; }
+}
 .estado-temporada { padding: 10px 14px; border-radius: 10px; font-weight: 600; }
 .estado-temporada.si { background: var(--ok-tint); color: #1d4a32; }
 .estado-temporada.no { background: #efe6da; color: var(--ink-2); }

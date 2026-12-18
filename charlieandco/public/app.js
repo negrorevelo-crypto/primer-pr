@@ -513,13 +513,25 @@
       title.textContent = 'Tu pedido quedó registrado';
       const message = document.createElement('p');
       message.textContent = `Gracias, ${result.nombre}. Puedes continuar por WhatsApp para confirmar los detalles de entrega.`;
+      const number = document.createElement('p');
+      number.className = 'order-number';
+      number.append('Tu número de pedido es ');
+      const code = document.createElement('strong');
+      code.textContent = result.codigo || '';
+      number.append(code, '. Guárdalo para consultar cómo va.');
       const link = document.createElement('a');
       link.className = 'button button-red';
       link.href = result.whatsappUrl;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       link.textContent = 'Continuar por WhatsApp';
-      success.append(title, message, link);
+      const track = document.createElement('a');
+      track.className = 'order-track';
+      track.href = result.consultaUrl || 'pedido/';
+      track.textContent = 'Consultar el estado de mi pedido';
+      success.append(title, message);
+      if (result.codigo) success.append(number);
+      success.append(link, track);
       if (panel) {
         panel.replaceChildren(success);
       } else {

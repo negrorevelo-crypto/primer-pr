@@ -1,0 +1,66 @@
+/* Charlie & Co. · Consulta tu pedido. Misma paleta y tipos que la tienda. */
+@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/dm-sans-latin.woff2") format("woff2"); }
+@font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/playfair-display-latin.woff2") format("woff2"); }
+
+:root {
+  --cream: #f8efe4; --paper: #fffaf4; --line: #e6d8c6; --ink: #1e1a15; --ink-2: #4f463d; --ink-3: #6d6155;
+  --red: #a63826; --red-dark: #8a2b1c; --green: #24543d; --green-tint: #e5f0e8;
+  --display: "Playfair Display", Georgia, serif; --sans: "DM Sans", "Segoe UI", system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 400 17px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: var(--red-dark); text-underline-offset: 3px; }
+h1, h2 { margin: 0; font-family: var(--display); font-weight: 700; line-height: 1.12; letter-spacing: -.01em; }
+h1 { font-size: clamp(32px, 6vw, 46px); }
+h2 { font-size: 22px; margin-bottom: 10px; }
+p { margin: 0; }
+.suave { color: var(--ink-3); }
+
+.barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px clamp(16px, 4vw, 40px); background: var(--ink); color: #f5ecdf; }
+.marca { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font: 700 20px/1 var(--display); }
+.marca img { width: 40px; height: 40px; border-radius: 50%; background: #fff; }
+.marca em { color: #e9a08f; font-style: italic; }
+.volver { color: #e9dccb; font-weight: 600; font-size: 15px; text-decoration: none; }
+.volver:hover { color: #fff; }
+
+.contenido { width: min(100% - 32px, 620px); margin: clamp(28px, 6vw, 56px) auto 80px; display: grid; gap: 20px; }
+.intro { margin-top: -8px; }
+.antetitulo { color: var(--red); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 14px; }
+.antetitulo + h1 { margin-top: -12px; }
+.estado-grande { display: block; color: var(--green); font-style: italic; }
+.estado-grande.es-cancelado { color: var(--red); }
+.nota { padding: 14px 16px; border-left: 4px solid var(--green); background: var(--green-tint); border-radius: 0 10px 10px 0; color: #1d4a32; font-weight: 500; }
+
+.tarjeta { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+.formulario { display: grid; gap: 16px; }
+label { display: grid; gap: 6px; font-weight: 600; font-size: 15px; }
+input { width: 100%; min-height: 50px; padding: 10px 14px; border: 1px solid #cdbba6; border-radius: 10px; background: #fff; color: var(--ink); font: 400 18px var(--sans); }
+input:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(166, 56, 38, .18); }
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 22px; border: 0; border-radius: 999px; background: var(--red); color: #fff; font: 700 16px var(--sans); text-decoration: none; cursor: pointer; }
+.boton:hover { background: var(--red-dark); }
+.error { padding: 12px 14px; border-radius: 10px; background: #f7e3de; color: var(--red-dark); font-weight: 500; }
+.ayuda { font-size: 15px; }
+.aviso-cancelado { color: var(--red-dark); font-weight: 500; }
+
+/* Línea de estados */
+.linea { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.linea li { position: relative; display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 12px; min-height: 52px; color: var(--ink-3); }
+.linea li::before { content: ""; position: absolute; left: 13px; top: 0; bottom: 0; width: 2px; background: var(--line); }
+.linea li:first-child::before { top: 50%; }
+.linea li:last-child::before { bottom: 50%; }
+.linea li.hecho::before { background: var(--green); }
+.linea li.actual::before { bottom: 50%; }
+.linea li.actual:first-child::before { display: none; }
+.punto { position: relative; z-index: 1; width: 16px; height: 16px; margin-left: 6px; border-radius: 50%; background: var(--cream); border: 2px solid #cdbba6; }
+.hecho .punto { background: var(--green); border-color: var(--green); }
+.actual .punto { width: 24px; height: 24px; margin-left: 2px; box-shadow: 0 0 0 5px rgba(36, 84, 61, .18); }
+.hecho .paso { color: var(--ink); font-weight: 600; }
+.actual .paso { font-size: 19px; font-weight: 700; }
+.linea time { color: var(--ink-3); font-size: 14px; white-space: nowrap; }
+
+.resumen ul { margin: 0 0 14px; padding-left: 20px; color: var(--ink-2); }
+.resumen .total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 12px; border-top: 1px solid var(--line); margin-bottom: 6px; }
+.resumen .total strong { font-size: 22px; }
+.resumen .suave { font-size: 15px; }
+.acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.enlace { font-weight: 600; }

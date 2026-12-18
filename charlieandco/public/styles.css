@@ -291,6 +291,9 @@ p { margin: 0; }
 .order-success { padding: 12px 0; }
 .order-success h3 { font-size: 2rem; }
 .order-success p { margin: 14px 0 24px; color: var(--ink-2); }
+.order-success .order-number { margin-top: -10px; color: var(--ink); }
+.order-success .order-number strong { font-size: 1.15em; letter-spacing: .02em; }
+.order-success .order-track { display: inline-block; margin: 16px 0 0 4px; color: var(--ink-2); font-weight: 600; text-underline-offset: 3px; }
 
 /* Pie de página */
 .site-footer { background: var(--ink); color: var(--on-dark); }

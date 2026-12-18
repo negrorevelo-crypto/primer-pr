@@ -14,6 +14,6 @@ Sitio: https://charlieandco.revelco.com.co · Administración: https://charliean
 - Primer ingreso: usuario `charlie` y la clave temporal que viene en `config-admin.php` del zip; el sistema pide una clave nueva.
 - **Productos**: lista por categoría. «+ Producto de precio fijo» o «+ Piezas por peso».
 - **Piezas por peso**: nombre, precio por gramo y los pesos (uno por línea). Cada peso es un paquete único.
-- **Temporada y ajustes**: fecha final de Navidad, nombres de categoría y redondeo de precios. Al final, **Aviso de pedidos nuevos a tu WhatsApp**: tu celular y la clave de CallMeBot (los pasos para sacarla están ahí mismo). Toca «Guardar y enviar prueba» para comprobar que te llega.
+- **Temporada y ajustes**: fecha final de Navidad, nombres de categoría y redondeo de precios. Al final, **Aviso de pedidos nuevos**: conecta tu bot de Telegram (los pasos están ahí mismo) y toca «Conectar y enviar prueba». También está la opción de WhatsApp con CallMeBot, para cuando tengan cupo.
 - **Pedidos**: cada pedido tiene un número (CH-0042) y un estado. Cambia el estado (y si quieres escribe una nota, por ejemplo la hora de llegada o el valor del envío) y toca **Guardar estado**. Luego toca **Avisar por WhatsApp**: se abre el chat del cliente con el mensaje listo; solo le das enviar. Arriba hay filtros: Pendientes, Entregados, Cancelados y Todos.
 - **Consulta tu pedido** (https://charlieandco.revelco.com.co/pedido/): el cliente escribe su número de pedido y su WhatsApp y ve en qué va.

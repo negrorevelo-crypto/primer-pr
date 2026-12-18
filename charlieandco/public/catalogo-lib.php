@@ -298,54 +298,135 @@ function ch_formato_gramos(int $gramos): string
     return number_format($gramos, 0, ',', '.') . ' g';
 }
 
-/* ---------- Aviso de pedido nuevo al WhatsApp del dueño (18-dic-2026) ---------- */
+/* ---------- Aviso de pedido nuevo al dueño: Telegram y WhatsApp (18-dic-2026) ---------- */
 /*
- * Usa CallMeBot (gratis, solo para avisos a tu propio número). El número y la clave (apikey) se guardan
- * en «ajustes» desde Admin → Temporada y ajustes; no van en el código. Si falla, el pedido igual queda guardado.
+ * Dos canales, cada uno se enciende aparte desde Admin → Temporada y ajustes:
+ *  - Telegram: un bot propio creado con @BotFather (token) y el chat del dueño (se detecta solo con getUpdates).
+ *  - WhatsApp: CallMeBot (gratis, solo a tu propio número; a veces no tiene cupo para registrar números nuevos).
+ * Claves y números se guardan en «ajustes», nunca en el código. Si un aviso falla, el pedido igual queda guardado.
  */
 const CH_CALLMEBOT_URL = 'https://api.callmebot.com/whatsapp.php';
+const CH_TELEGRAM_API = 'https://api.telegram.org';
 
-function ch_aviso_configurado(array $ajustes): bool
+/** GET con límite de tiempo corto. Devuelve [código HTTP, cuerpo]. */
+function ch_http_get(string $url): array
+{
+    if (function_exists('curl_init')) {
+        $ch = curl_init($url);
+        curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_CONNECTTIMEOUT => 4, CURLOPT_TIMEOUT => 8, CURLOPT_USERAGENT => 'CharlieCo-Pedidos/1.0']);
+        $cuerpo = (string)curl_exec($ch);
+        $codigo = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        if ($cuerpo === '' && curl_errno($ch)) {
+            $cuerpo = curl_error($ch);
+        }
+        curl_close($ch);
+        return [$codigo, $cuerpo];
+    }
+    $contexto = stream_context_create(['http' => ['timeout' => 8, 'ignore_errors' => true, 'header' => "User-Agent: CharlieCo-Pedidos/1.0\r\n"]]);
+    $cuerpo = (string)@file_get_contents($url, false, $contexto);
+    $codigo = isset($http_response_header[0]) && preg_match('/\s(\d{3})\s/', $http_response_header[0], $m) ? (int)$m[1] : 0;
+    return [$codigo, $cuerpo];
+}
+
+function ch_whatsapp_listo(array $ajustes): bool
 {
     return ($ajustes['aviso_activo'] ?? '') === '1' && ($ajustes['aviso_numero'] ?? '') !== '' && ($ajustes['aviso_clave'] ?? '') !== '';
 }
 
-/** Manda un WhatsApp al dueño. Devuelve [ok, detalle] para mostrar en el admin al probar. */
-function ch_avisar_dueno(array $ajustes, string $texto, bool $forzar = false): array
+function ch_telegram_listo(array $ajustes): bool
 {
-    if (!$forzar && !ch_aviso_configurado($ajustes)) {
-        return [false, 'El aviso está apagado o le falta el número o la clave.'];
-    }
+    return ($ajustes['telegram_activo'] ?? '') === '1' && ($ajustes['telegram_token'] ?? '') !== '' && ($ajustes['telegram_chat'] ?? '') !== '';
+}
+
+function ch_aviso_configurado(array $ajustes): bool
+{
+    return ch_whatsapp_listo($ajustes) || ch_telegram_listo($ajustes);
+}
+
+/** WhatsApp por CallMeBot. Devuelve [ok, detalle]. */
+function ch_aviso_whatsapp(array $ajustes, string $texto): array
+{
     $numero = ch_telefono_whatsapp((string)($ajustes['aviso_numero'] ?? ''));
     $clave = (string)($ajustes['aviso_clave'] ?? '');
     if ($numero === '' || $clave === '') {
-        return [false, 'Falta el número o la clave.'];
+        return [false, 'Falta el número o la clave de CallMeBot.'];
     }
-    $url = CH_CALLMEBOT_URL . '?' . http_build_query(['phone' => '+' . $numero, 'text' => $texto, 'apikey' => $clave], '', '&', PHP_QUERY_RFC3986);
-    $codigo = 0;
-    $respuesta = '';
-    if (function_exists('curl_init')) {
-        $ch = curl_init($url);
-        curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_CONNECTTIMEOUT => 4, CURLOPT_TIMEOUT => 8, CURLOPT_USERAGENT => 'CharlieCo-Pedidos/1.0']);
-        $respuesta = (string)curl_exec($ch);
-        $codigo = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        if ($respuesta === '' && curl_errno($ch)) {
-            $respuesta = curl_error($ch);
-        }
-        curl_close($ch);
-    } else {
-        $contexto = stream_context_create(['http' => ['timeout' => 8, 'ignore_errors' => true, 'header' => "User-Agent: CharlieCo-Pedidos/1.0\r\n"]]);
-        $respuesta = (string)@file_get_contents($url, false, $contexto);
-        if (isset($http_response_header[0]) && preg_match('/\s(\d{3})\s/', $http_response_header[0], $m)) {
-            $codigo = (int)$m[1];
-        }
-    }
-    $limpia = trim(preg_replace('/\s+/', ' ', strip_tags($respuesta)) ?? '');
+    [$codigo, $cuerpo] = ch_http_get(CH_CALLMEBOT_URL . '?' . http_build_query(['phone' => '+' . $numero, 'text' => $texto, 'apikey' => $clave], '', '&', PHP_QUERY_RFC3986));
+    $limpia = trim(preg_replace('/\s+/', ' ', strip_tags($cuerpo)) ?? '');
     $ok = $codigo >= 200 && $codigo < 300 && stripos($limpia, 'error') === false && stripos($limpia, 'invalid') === false;
     if (!$ok) {
-        error_log('Aviso de WhatsApp al dueño falló (HTTP ' . $codigo . '): ' . substr($limpia, 0, 200));
+        error_log('Aviso por WhatsApp (CallMeBot) falló (HTTP ' . $codigo . '): ' . substr($limpia, 0, 200));
     }
-    return [$ok, $ok ? 'Mensaje enviado.' : 'CallMeBot respondió: ' . ($limpia !== '' ? substr($limpia, 0, 160) : 'sin respuesta (HTTP ' . $codigo . ')')];
+    return [$ok, $ok ? 'WhatsApp enviado.' : 'CallMeBot respondió: ' . ($limpia !== '' ? substr($limpia, 0, 160) : 'sin respuesta (HTTP ' . $codigo . ')')];
+}
+
+/** Llama un método del bot de Telegram. Devuelve la respuesta decodificada (o ['ok' => false, 'description' => …]). */
+function ch_telegram(string $token, string $metodo, array $datos = []): array
+{
+    [$codigo, $cuerpo] = ch_http_get(CH_TELEGRAM_API . '/bot' . preg_replace('/[^0-9A-Za-z:_-]/', '', $token) . '/' . $metodo . ($datos ? '?' . http_build_query($datos, '', '&', PHP_QUERY_RFC3986) : ''));
+    $json = json_decode($cuerpo, true);
+    if (!is_array($json)) {
+        return ['ok' => false, 'description' => $codigo ? 'respuesta rara (HTTP ' . $codigo . ')' : 'no se pudo conectar (' . substr($cuerpo, 0, 80) . ')'];
+    }
+    return $json;
+}
+
+/** Busca el chat de la última persona que le escribió al bot. Devuelve [chat_id, nombre] o [null, motivo]. */
+function ch_telegram_buscar_chat(string $token): array
+{
+    $r = ch_telegram($token, 'getUpdates', ['limit' => 20]);
+    if (empty($r['ok'])) {
+        $motivo = (string)($r['description'] ?? '');
+        return [null, stripos($motivo, 'unauthorized') !== false || stripos($motivo, 'not found') !== false ? 'El token no es válido. Cópialo otra vez desde @BotFather.' : 'Telegram respondió: ' . $motivo];
+    }
+    foreach (array_reverse($r['result'] ?? []) as $u) {
+        $chat = $u['message']['chat'] ?? $u['my_chat_member']['chat'] ?? null;
+        if (is_array($chat) && isset($chat['id'])) {
+            return [(string)$chat['id'], trim((string)($chat['first_name'] ?? $chat['title'] ?? ''))];
+        }
+    }
+    return [null, 'Tu bot todavía no tiene mensajes. Ábrelo en Telegram, toca «Iniciar» (o escríbele «hola») y vuelve a intentar.'];
+}
+
+/** Telegram. Si el enlace es https, agrega el botón «Abrir pedido». Devuelve [ok, detalle]. */
+function ch_aviso_telegram(array $ajustes, string $texto, string $enlace = ''): array
+{
+    $token = (string)($ajustes['telegram_token'] ?? '');
+    $chat = (string)($ajustes['telegram_chat'] ?? '');
+    if ($token === '' || $chat === '') {
+        return [false, 'Falta conectar el bot de Telegram.'];
+    }
+    $datos = ['chat_id' => $chat, 'text' => $texto, 'disable_web_page_preview' => 'true'];
+    if (str_starts_with($enlace, 'https://')) {
+        $datos['reply_markup'] = json_encode(['inline_keyboard' => [[['text' => 'Abrir pedido', 'url' => $enlace]]]]);
+    }
+    $r = ch_telegram($token, 'sendMessage', $datos);
+    if (empty($r['ok'])) {
+        error_log('Aviso por Telegram falló: ' . substr((string)($r['description'] ?? ''), 0, 200));
+        return [false, 'Telegram respondió: ' . (string)($r['description'] ?? 'error desconocido')];
+    }
+    return [true, 'Telegram enviado.'];
+}
+
+/** Manda el aviso por cada canal encendido. Devuelve [algún ok, detalles]. */
+function ch_avisar_dueno(array $ajustes, string $texto, string $enlace = ''): array
+{
+    $ok = false;
+    $detalles = [];
+    if (ch_telegram_listo($ajustes)) {
+        [$bien, $detalles[]] = ch_aviso_telegram($ajustes, $texto, $enlace);
+        $ok = $ok || $bien;
+    }
+    if (ch_whatsapp_listo($ajustes)) {
+        [$bien, $detalles[]] = ch_aviso_whatsapp($ajustes, $texto);
+        $ok = $ok || $bien;
+    }
+    return [$ok, $detalles ? implode(' ', $detalles) : 'No hay ningún aviso encendido.'];
+}
+
+function ch_enlace_pedido_admin(int $id): string
+{
+    return ch_url_sitio() . '/admin/?ver=pedidos#p' . $id;
 }
 
 /** Texto corto del aviso de pedido nuevo, con el enlace al admin. */
@@ -360,6 +441,6 @@ function ch_texto_pedido_nuevo(int $id, string $nombre, string $zona, array $lin
         $texto .= '- y ' . (count($lineas) - 6) . " más\n";
     }
     $texto .= 'Productos: ' . ch_formato_pesos($total) . "\n";
-    $texto .= 'Ver: ' . ch_url_sitio() . '/admin/?ver=pedidos#p' . $id;
+    $texto .= 'Ver: ' . ch_enlace_pedido_admin($id);
     return $texto;
 }

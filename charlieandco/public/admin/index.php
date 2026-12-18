@@ -46,7 +46,9 @@ function aviso(string $texto, string $tipo = 'ok'): void
 
 function ir(string $vista = 'productos', array $extra = []): void
 {
-    header('Location: ?' . http_build_query(['ver' => $vista] + $extra), true, 303);
+    $ancla = isset($extra['#']) ? '#' . $extra['#'] : '';
+    unset($extra['#']);
+    header('Location: ?' . http_build_query(['ver' => $vista] + $extra) . $ancla, true, 303);
     exit;
 }
 
@@ -495,12 +497,54 @@ if ($metodoPost) {
                 }
                 ch_guardar_ajuste($pdo, 'aviso_activo', isset($_POST['aviso_activo']) ? '1' : '0');
                 if (isset($_POST['probar'])) {
-                    [$ok, $detalle] = ch_avisar_dueno(ch_ajustes($pdo), "Prueba de Charlie & Co.: así te llegará el aviso de cada pedido nuevo.\nVer: " . ch_url_sitio() . '/admin/?ver=pedidos', true);
+                    [$ok, $detalle] = ch_aviso_whatsapp(ch_ajustes($pdo), "Prueba de Charlie & Co.: así te llegará el aviso de cada pedido nuevo.\nVer: " . ch_url_sitio() . '/admin/?ver=pedidos');
                     aviso($ok ? 'Guardado. Te mandamos un mensaje de prueba: revisa tu WhatsApp (puede tardar un par de minutos).' : 'Guardado, pero la prueba no salió. ' . $detalle, $ok ? 'ok' : 'error');
                 } else {
-                    aviso('Aviso de pedidos guardado.');
+                    aviso('Aviso por WhatsApp guardado.');
                 }
-                ir('ajustes');
+                ir('ajustes', ['#' => 'aviso']);
+
+            case 'aviso_telegram':
+                $token = trim((string)($_POST['telegram_token'] ?? ''));
+                $guardado = ch_ajustes($pdo);
+                if ($token !== '') {
+                    if (!preg_match('/^\d{5,15}:[A-Za-z0-9_-]{30,60}$/', $token)) {
+                        throw new RuntimeException('Ese no parece un token de Telegram. Debe verse así: 123456789:AAH… (cópialo completo desde @BotFather).');
+                    }
+                    if ($token !== ($guardado['telegram_token'] ?? '')) {
+                        ch_guardar_ajuste($pdo, 'telegram_token', $token);
+                        ch_guardar_ajuste($pdo, 'telegram_chat', '');
+                        ch_guardar_ajuste($pdo, 'telegram_nombre', '');
+                    }
+                }
+                ch_guardar_ajuste($pdo, 'telegram_activo', isset($_POST['telegram_activo']) ? '1' : '0');
+                if (isset($_POST['quitar'])) {
+                    foreach (['telegram_token', 'telegram_chat', 'telegram_nombre', 'telegram_activo'] as $clave) {
+                        ch_guardar_ajuste($pdo, $clave, '');
+                    }
+                    aviso('Se desconectó Telegram.');
+                    ir('ajustes', ['#' => 'aviso']);
+                }
+                $ajustesTg = ch_ajustes($pdo);
+                if (($ajustesTg['telegram_token'] ?? '') === '') {
+                    throw new RuntimeException('Pega el token de tu bot (te lo da @BotFather).');
+                }
+                if (isset($_POST['probar'])) {
+                    if (($ajustesTg['telegram_chat'] ?? '') === '') {
+                        [$chat, $nombre] = ch_telegram_buscar_chat($ajustesTg['telegram_token']);
+                        if ($chat === null) {
+                            throw new RuntimeException(str_starts_with($nombre, 'El token') ? $nombre : 'Token guardado, pero falta un paso: ' . $nombre);
+                        }
+                        ch_guardar_ajuste($pdo, 'telegram_chat', $chat);
+                        ch_guardar_ajuste($pdo, 'telegram_nombre', $nombre);
+                        $ajustesTg = ch_ajustes($pdo);
+                    }
+                    [$ok, $detalle] = ch_aviso_telegram($ajustesTg, "Prueba de Charlie & Co.: así te llegará el aviso de cada pedido nuevo.", ch_url_sitio() . '/admin/?ver=pedidos');
+                    aviso($ok ? 'Conectado. Te mandamos un mensaje de prueba a Telegram.' . (($ajustesTg['telegram_activo'] ?? '') === '1' ? '' : ' Marca «Avisarme por Telegram» para que lleguen los pedidos.') : 'No salió la prueba. ' . $detalle, $ok ? 'ok' : 'error');
+                } else {
+                    aviso('Aviso por Telegram guardado.');
+                }
+                ir('ajustes', ['#' => 'aviso']);
 
             case 'cargar_navidad':
                 $existe = $pdo->prepare('SELECT COUNT(*) FROM productos WHERE categoria = ?');
@@ -524,7 +568,10 @@ if ($metodoPost) {
     } catch (RuntimeException $e) {
         aviso($e->getMessage(), 'error');
         $volver = in_array($accion, ['guardar'], true) && !empty($_POST['id']) ? ['id' => (int)$_POST['id']] : [];
-        ir(match ($accion) { 'pedido_estado', 'avisar' => 'pedidos', 'piezas' => 'piezas', 'guardar' => (empty($_POST['id']) ? 'nuevo' : 'editar'), 'ajustes', 'aviso_whatsapp' => 'ajustes', 'cambiar_clave' => 'clave', default => 'productos' }, $volver);
+        if (in_array($accion, ['aviso_whatsapp', 'aviso_telegram'], true)) {
+            $volver = ['#' => 'aviso'];
+        }
+        ir(match ($accion) { 'pedido_estado', 'avisar' => 'pedidos', 'piezas' => 'piezas', 'guardar' => (empty($_POST['id']) ? 'nuevo' : 'editar'), 'ajustes', 'aviso_whatsapp', 'aviso_telegram' => 'ajustes', 'cambiar_clave' => 'clave', default => 'productos' }, $volver);
     } catch (Throwable $e) {
         error_log('Administración: ' . $e->getMessage());
         aviso('No fue posible guardar los cambios. Inténtalo de nuevo.', 'error');
@@ -547,7 +594,7 @@ function pagina_inicio(string $titulo): void
   <meta name="robots" content="noindex, nofollow">
   <title><?= h($titulo) ?> · Administración Charlie &amp; Co.</title>
   <link rel="icon" href="../Images/favicon.png" type="image/png">
-  <link rel="stylesheet" href="admin.css?v=20261218b">
+  <link rel="stylesheet" href="admin.css?v=20261218c">
 </head>
 <body>
 <?php
@@ -805,26 +852,58 @@ elseif ($vista === 'ajustes'):
       <div class="acciones"><button class="boton">Guardar ajustes</button><a class="boton boton-claro" href="?ver=clave">Cambiar mi clave</a></div>
     </form>
 
-    <form method="post" class="tarjeta formulario estrecho" id="aviso">
-      <?= campo_csrf() ?><input type="hidden" name="accion" value="aviso_whatsapp">
-      <h2>Aviso de pedidos nuevos a tu WhatsApp</h2>
-      <p class="suave">Cada vez que entra un pedido en la tienda te llega un WhatsApp con el número del pedido, lo que pidieron y el enlace para abrirlo aquí. Funciona con CallMeBot, un servicio gratuito para recibir avisos en tu propio número.</p>
-      <p class="estado-temporada <?= ch_aviso_configurado($ajustes) ? 'si' : 'no' ?>"><?= ch_aviso_configurado($ajustes) ? 'El aviso está encendido.' : 'El aviso está apagado.' ?></p>
-      <details class="pasos-callmebot"<?= ($ajustes['aviso_clave'] ?? '') === '' ? ' open' : '' ?>>
-        <summary>Cómo sacar la clave (se hace una sola vez)</summary>
-        <ol>
-          <li>Abre <a href="https://www.callmebot.com/blog/free-api-whatsapp-messages/" target="_blank" rel="noopener">la página de CallMeBot para WhatsApp</a> y guarda en tus contactos el número que aparece ahí.</li>
-          <li>Desde tu WhatsApp mándale a ese contacto este mensaje: <strong>I allow callmebot to send me messages</strong></li>
-          <li>Te responde con tu clave (<em>apikey</em>), un número de unas 6 o 7 cifras. Escríbela abajo.</li>
-        </ol>
-      </details>
-      <div class="dos">
-        <label>Tu celular<input name="aviso_numero" inputmode="tel" maxlength="20" value="<?= h($ajustes['aviso_numero'] ?? '') ?>" placeholder="316 831 8098"></label>
-        <label>Clave de CallMeBot<input name="aviso_clave" maxlength="40" autocomplete="off" placeholder="<?= ($ajustes['aviso_clave'] ?? '') !== '' ? 'Guardada (escribe solo si cambia)' : 'Ej. 1234567' ?>"></label>
-      </div>
-      <label class="opcion"><input type="checkbox" name="aviso_activo" value="1"<?= ($ajustes['aviso_activo'] ?? '') === '1' ? ' checked' : '' ?>> Avisarme de cada pedido nuevo</label>
-      <div class="acciones"><button class="boton" name="probar" value="1">Guardar y enviar prueba</button><button class="boton boton-claro">Solo guardar</button></div>
-    </form>
+    <section class="tarjeta formulario estrecho" id="aviso">
+      <h2>Aviso de pedidos nuevos</h2>
+      <p class="suave">Cada vez que entra un pedido en la tienda te llega un mensaje con el número del pedido, lo que pidieron y el enlace para abrirlo aquí. Puedes recibirlo por Telegram, por WhatsApp o por los dos.</p>
+      <?php $tgListo = ch_telegram_listo($ajustes); $waListo = ch_whatsapp_listo($ajustes); ?>
+      <p class="estado-temporada <?= $tgListo || $waListo ? 'si' : 'no' ?>"><?= $tgListo && $waListo ? 'Encendido por Telegram y WhatsApp.' : ($tgListo ? 'Encendido por Telegram.' : ($waListo ? 'Encendido por WhatsApp.' : 'El aviso está apagado.')) ?></p>
+
+      <form method="post" class="canal">
+        <?= campo_csrf() ?><input type="hidden" name="accion" value="aviso_telegram">
+        <h3>Telegram <span class="suave">· gratis, recomendado</span></h3>
+        <?php $tgConectado = ($ajustes['telegram_chat'] ?? '') !== ''; ?>
+        <?php if ($tgConectado): ?>
+          <p class="conectado">Conectado<?= ($ajustes['telegram_nombre'] ?? '') !== '' ? ' con ' . h($ajustes['telegram_nombre']) : '' ?>.</p>
+        <?php endif; ?>
+        <details class="pasos-callmebot"<?= ($ajustes['telegram_token'] ?? '') === '' ? ' open' : '' ?>>
+          <summary>Cómo crear tu bot (se hace una sola vez)</summary>
+          <ol>
+            <li>En Telegram busca <strong>@BotFather</strong> (tiene la palomita azul) y mándale <strong>/newbot</strong>.</li>
+            <li>Te pide un nombre (por ejemplo <em>Pedidos Charlie</em>) y luego un usuario que termine en <em>bot</em> (por ejemplo <em>pedidos_charlie_bot</em>).</li>
+            <li>Te responde con un <strong>token</strong> largo, parecido a <em>123456789:AAH…</em>. Cópialo y pégalo abajo.</li>
+            <li>Toca el enlace <em>t.me/…</em> de tu bot nuevo y dale <strong>Iniciar</strong>.</li>
+            <li>Vuelve aquí y toca <strong>Conectar y enviar prueba</strong>.</li>
+          </ol>
+        </details>
+        <label>Token del bot<input name="telegram_token" maxlength="80" autocomplete="off" spellcheck="false" placeholder="<?= ($ajustes['telegram_token'] ?? '') !== '' ? 'Guardado (pega uno nuevo solo si cambia)' : '123456789:AAH…' ?>"></label>
+        <label class="opcion"><input type="checkbox" name="telegram_activo" value="1"<?= ($ajustes['telegram_activo'] ?? '') === '1' || ($ajustes['telegram_token'] ?? '') === '' ? ' checked' : '' ?>> Avisarme por Telegram</label>
+        <div class="acciones">
+          <button class="boton" name="probar" value="1"><?= $tgConectado ? 'Enviar prueba' : 'Conectar y enviar prueba' ?></button>
+          <button class="boton boton-claro">Solo guardar</button>
+          <?php if (($ajustes['telegram_token'] ?? '') !== ''): ?><button class="enlace" name="quitar" value="1">Desconectar</button><?php endif; ?>
+        </div>
+      </form>
+
+      <form method="post" class="canal">
+        <?= campo_csrf() ?><input type="hidden" name="accion" value="aviso_whatsapp">
+        <h3>WhatsApp <span class="suave">· con CallMeBot</span></h3>
+        <p class="ayuda">CallMeBot es gratis, pero a veces no recibe números nuevos («the bot is currently full»). Si te pasa, usa Telegram y vuelve a intentar aquí en unos días.</p>
+        <details class="pasos-callmebot"<?= ($ajustes['aviso_clave'] ?? '') === '' ? '' : '' ?>>
+          <summary>Cómo sacar la clave</summary>
+          <ol>
+            <li>Abre <a href="https://www.callmebot.com/blog/free-api-whatsapp-messages/" target="_blank" rel="noopener">la página de CallMeBot para WhatsApp</a> y guarda en tus contactos el número que aparece ahí.</li>
+            <li>Desde tu WhatsApp mándale a ese contacto este mensaje: <strong>I allow callmebot to send me messages</strong></li>
+            <li>Te responde con tu clave (<em>apikey</em>), un número de unas 6 o 7 cifras. Escríbela abajo.</li>
+          </ol>
+        </details>
+        <div class="dos">
+          <label>Tu celular<input name="aviso_numero" inputmode="tel" maxlength="20" value="<?= h($ajustes['aviso_numero'] ?? '') ?>" placeholder="316 831 8098"></label>
+          <label>Clave de CallMeBot<input name="aviso_clave" maxlength="40" autocomplete="off" placeholder="<?= ($ajustes['aviso_clave'] ?? '') !== '' ? 'Guardada (escribe solo si cambia)' : 'Ej. 1234567' ?>"></label>
+        </div>
+        <label class="opcion"><input type="checkbox" name="aviso_activo" value="1"<?= ($ajustes['aviso_activo'] ?? '') === '1' ? ' checked' : '' ?>> Avisarme por WhatsApp</label>
+        <div class="acciones"><button class="boton" name="probar" value="1">Guardar y enviar prueba</button><button class="boton boton-claro">Solo guardar</button></div>
+      </form>
+    </section>
     <?php
 
 else:

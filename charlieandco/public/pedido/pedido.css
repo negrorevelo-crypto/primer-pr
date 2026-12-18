@@ -29,7 +29,7 @@ p { margin: 0; }
 .antetitulo + h1 { margin-top: -12px; }
 .estado-grande { display: block; color: var(--green); font-style: italic; }
 .estado-grande.es-cancelado { color: var(--red); }
-.nota { padding: 14px 16px; border-left: 4px solid var(--green); background: var(--green-tint); border-radius: 0 10px 10px 0; color: #1d4a32; font-weight: 500; }
+.nota { padding: 14px 16px; border: 1px solid #bcd6c4; background: var(--green-tint); border-radius: 12px; color: #1d4a32; font-weight: 500; }
 
 .tarjeta { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
 .formulario { display: grid; gap: 16px; }

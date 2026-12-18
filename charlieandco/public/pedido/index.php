@@ -97,7 +97,7 @@ $whatsappAyuda = 'https://wa.me/573167029243?text=' . rawurlencode($pedido ? 'Ho
   <meta name="robots" content="noindex">
   <title>Consulta tu pedido | Charlie &amp; Co.</title>
   <link rel="icon" href="../Images/favicon.png">
-  <link rel="stylesheet" href="pedido.css?v=20261218">
+  <link rel="stylesheet" href="pedido.css?v=20261218b">
 </head>
 <body>
   <header class="barra">

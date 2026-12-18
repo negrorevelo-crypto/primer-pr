@@ -483,6 +483,25 @@ if ($metodoPost) {
                 aviso('Ajustes guardados.');
                 ir('ajustes');
 
+            case 'aviso_whatsapp':
+                $numero = preg_replace('/\D/', '', (string)($_POST['aviso_numero'] ?? '')) ?? '';
+                if ($numero !== '' && (strlen($numero) < 10 || strlen($numero) > 13)) {
+                    throw new RuntimeException('Escribe tu celular completo, por ejemplo 316 831 8098.');
+                }
+                ch_guardar_ajuste($pdo, 'aviso_numero', $numero);
+                $clave = trim((string)($_POST['aviso_clave'] ?? ''));
+                if ($clave !== '') {
+                    ch_guardar_ajuste($pdo, 'aviso_clave', substr(preg_replace('/[^A-Za-z0-9_-]/', '', $clave) ?? '', 0, 40));
+                }
+                ch_guardar_ajuste($pdo, 'aviso_activo', isset($_POST['aviso_activo']) ? '1' : '0');
+                if (isset($_POST['probar'])) {
+                    [$ok, $detalle] = ch_avisar_dueno(ch_ajustes($pdo), "Prueba de Charlie & Co.: así te llegará el aviso de cada pedido nuevo.\nVer: " . ch_url_sitio() . '/admin/?ver=pedidos', true);
+                    aviso($ok ? 'Guardado. Te mandamos un mensaje de prueba: revisa tu WhatsApp (puede tardar un par de minutos).' : 'Guardado, pero la prueba no salió. ' . $detalle, $ok ? 'ok' : 'error');
+                } else {
+                    aviso('Aviso de pedidos guardado.');
+                }
+                ir('ajustes');
+
             case 'cargar_navidad':
                 $existe = $pdo->prepare('SELECT COUNT(*) FROM productos WHERE categoria = ?');
                 $existe->execute([$ajustes['categoria_navidad']]);
@@ -505,7 +524,7 @@ if ($metodoPost) {
     } catch (RuntimeException $e) {
         aviso($e->getMessage(), 'error');
         $volver = in_array($accion, ['guardar'], true) && !empty($_POST['id']) ? ['id' => (int)$_POST['id']] : [];
-        ir(match ($accion) { 'pedido_estado', 'avisar' => 'pedidos', 'piezas' => 'piezas', 'guardar' => (empty($_POST['id']) ? 'nuevo' : 'editar'), 'ajustes' => 'ajustes', 'cambiar_clave' => 'clave', default => 'productos' }, $volver);
+        ir(match ($accion) { 'pedido_estado', 'avisar' => 'pedidos', 'piezas' => 'piezas', 'guardar' => (empty($_POST['id']) ? 'nuevo' : 'editar'), 'ajustes', 'aviso_whatsapp' => 'ajustes', 'cambiar_clave' => 'clave', default => 'productos' }, $volver);
     } catch (Throwable $e) {
         error_log('Administración: ' . $e->getMessage());
         aviso('No fue posible guardar los cambios. Inténtalo de nuevo.', 'error');
@@ -528,7 +547,7 @@ function pagina_inicio(string $titulo): void
   <meta name="robots" content="noindex, nofollow">
   <title><?= h($titulo) ?> · Administración Charlie &amp; Co.</title>
   <link rel="icon" href="../Images/favicon.png" type="image/png">
-  <link rel="stylesheet" href="admin.css?v=20261218">
+  <link rel="stylesheet" href="admin.css?v=20261218b">
 </head>
 <body>
 <?php
@@ -784,6 +803,27 @@ elseif ($vista === 'ajustes'):
       </label>
       <p class="ayuda">Si lo cambias, se recalculan los precios de todas las piezas que no se han vendido.</p>
       <div class="acciones"><button class="boton">Guardar ajustes</button><a class="boton boton-claro" href="?ver=clave">Cambiar mi clave</a></div>
+    </form>
+
+    <form method="post" class="tarjeta formulario estrecho" id="aviso">
+      <?= campo_csrf() ?><input type="hidden" name="accion" value="aviso_whatsapp">
+      <h2>Aviso de pedidos nuevos a tu WhatsApp</h2>
+      <p class="suave">Cada vez que entra un pedido en la tienda te llega un WhatsApp con el número del pedido, lo que pidieron y el enlace para abrirlo aquí. Funciona con CallMeBot, un servicio gratuito para recibir avisos en tu propio número.</p>
+      <p class="estado-temporada <?= ch_aviso_configurado($ajustes) ? 'si' : 'no' ?>"><?= ch_aviso_configurado($ajustes) ? 'El aviso está encendido.' : 'El aviso está apagado.' ?></p>
+      <details class="pasos-callmebot"<?= ($ajustes['aviso_clave'] ?? '') === '' ? ' open' : '' ?>>
+        <summary>Cómo sacar la clave (se hace una sola vez)</summary>
+        <ol>
+          <li>Abre <a href="https://www.callmebot.com/blog/free-api-whatsapp-messages/" target="_blank" rel="noopener">la página de CallMeBot para WhatsApp</a> y guarda en tus contactos el número que aparece ahí.</li>
+          <li>Desde tu WhatsApp mándale a ese contacto este mensaje: <strong>I allow callmebot to send me messages</strong></li>
+          <li>Te responde con tu clave (<em>apikey</em>), un número de unas 6 o 7 cifras. Escríbela abajo.</li>
+        </ol>
+      </details>
+      <div class="dos">
+        <label>Tu celular<input name="aviso_numero" inputmode="tel" maxlength="20" value="<?= h($ajustes['aviso_numero'] ?? '') ?>" placeholder="316 831 8098"></label>
+        <label>Clave de CallMeBot<input name="aviso_clave" maxlength="40" autocomplete="off" placeholder="<?= ($ajustes['aviso_clave'] ?? '') !== '' ? 'Guardada (escribe solo si cambia)' : 'Ej. 1234567' ?>"></label>
+      </div>
+      <label class="opcion"><input type="checkbox" name="aviso_activo" value="1"<?= ($ajustes['aviso_activo'] ?? '') === '1' ? ' checked' : '' ?>> Avisarme de cada pedido nuevo</label>
+      <div class="acciones"><button class="boton" name="probar" value="1">Guardar y enviar prueba</button><button class="boton boton-claro">Solo guardar</button></div>
     </form>
     <?php
 

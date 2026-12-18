@@ -165,6 +165,13 @@ try {
         error_log('El pedido quedó registrado, pero falló el correo de notificación: ' . $mailError->getMessage());
     }
 
+    // Aviso al WhatsApp del dueño (CallMeBot), aunque el cliente no siga la conversación.
+    try {
+        ch_avisar_dueno(ch_ajustes($conexion), ch_texto_pedido_nuevo($pedidoId, $nombre, $zona, $lineas, $total));
+    } catch (Throwable $avisoError) {
+        error_log('Falló el aviso de WhatsApp del pedido: ' . $avisoError->getMessage());
+    }
+
     $mensajeWhatsApp = "Hola, soy $nombre. Acabo de hacer el pedido $codigo en la web:\n";
     $mensajeWhatsApp .= "Zona: $zona\nDirección: $direccion\n";
     if ($indicaciones !== '') {

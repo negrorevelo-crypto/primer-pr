@@ -20,6 +20,7 @@
 - Página pública `/pedido/` (`pedido/index.php` + `pedido.css`): número de pedido + WhatsApp con que se pidió (se comparan los últimos 10 dígitos). Muestra la línea de estados, la nota y lo pedido. 10 intentos fallidos por IP → 15 min de bloqueo. Enlace en el pie de la tienda, en la pantalla de «pedido registrado» y en cada aviso.
 - `guardar-pedido.php` devuelve `codigo` y `consultaUrl`; el número va en el correo y en el WhatsApp del cliente.
 - Etapas siguientes (propuestas, no hechas): 2) API oficial de WhatsApp de Meta con webhook en PHP: avisos automáticos al cambiar el estado y menú de respuestas («estado de mi pedido» busca por teléfono); necesita cuenta de Meta Business verificada y número. 3) Claude Haiku para preguntas libres con el catálogo y paso a una persona.
+- **Aviso al WhatsApp del dueño (18-dic-2026):** al entrar un pedido, `guardar-pedido.php` llama `ch_avisar_dueno` (CallMeBot, gratis, `api.callmebot.com/whatsapp.php`) con número, lo pedido, total y enlace `admin/?ver=pedidos#pID`. Número, clave (apikey) y encendido se guardan en `ajustes` (`aviso_numero`, `aviso_clave`, `aviso_activo`) desde Admin → Temporada y ajustes, con botón «Guardar y enviar prueba». Nunca en el código. Si CallMeBot falla, el pedido igual queda y el error va al log. Probado aquí con un CallMeBot falso (la red de esta sesión no llega a callmebot.com).
 - Capturas: `dev/capturas/pedidos-*.webp`.
 
 ## Secretos (nunca a Git)

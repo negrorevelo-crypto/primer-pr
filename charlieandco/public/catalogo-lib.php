@@ -297,3 +297,69 @@ function ch_formato_gramos(int $gramos): string
 {
     return number_format($gramos, 0, ',', '.') . ' g';
 }
+
+/* ---------- Aviso de pedido nuevo al WhatsApp del dueño (18-dic-2026) ---------- */
+/*
+ * Usa CallMeBot (gratis, solo para avisos a tu propio número). El número y la clave (apikey) se guardan
+ * en «ajustes» desde Admin → Temporada y ajustes; no van en el código. Si falla, el pedido igual queda guardado.
+ */
+const CH_CALLMEBOT_URL = 'https://api.callmebot.com/whatsapp.php';
+
+function ch_aviso_configurado(array $ajustes): bool
+{
+    return ($ajustes['aviso_activo'] ?? '') === '1' && ($ajustes['aviso_numero'] ?? '') !== '' && ($ajustes['aviso_clave'] ?? '') !== '';
+}
+
+/** Manda un WhatsApp al dueño. Devuelve [ok, detalle] para mostrar en el admin al probar. */
+function ch_avisar_dueno(array $ajustes, string $texto, bool $forzar = false): array
+{
+    if (!$forzar && !ch_aviso_configurado($ajustes)) {
+        return [false, 'El aviso está apagado o le falta el número o la clave.'];
+    }
+    $numero = ch_telefono_whatsapp((string)($ajustes['aviso_numero'] ?? ''));
+    $clave = (string)($ajustes['aviso_clave'] ?? '');
+    if ($numero === '' || $clave === '') {
+        return [false, 'Falta el número o la clave.'];
+    }
+    $url = CH_CALLMEBOT_URL . '?' . http_build_query(['phone' => '+' . $numero, 'text' => $texto, 'apikey' => $clave], '', '&', PHP_QUERY_RFC3986);
+    $codigo = 0;
+    $respuesta = '';
+    if (function_exists('curl_init')) {
+        $ch = curl_init($url);
+        curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_CONNECTTIMEOUT => 4, CURLOPT_TIMEOUT => 8, CURLOPT_USERAGENT => 'CharlieCo-Pedidos/1.0']);
+        $respuesta = (string)curl_exec($ch);
+        $codigo = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        if ($respuesta === '' && curl_errno($ch)) {
+            $respuesta = curl_error($ch);
+        }
+        curl_close($ch);
+    } else {
+        $contexto = stream_context_create(['http' => ['timeout' => 8, 'ignore_errors' => true, 'header' => "User-Agent: CharlieCo-Pedidos/1.0\r\n"]]);
+        $respuesta = (string)@file_get_contents($url, false, $contexto);
+        if (isset($http_response_header[0]) && preg_match('/\s(\d{3})\s/', $http_response_header[0], $m)) {
+            $codigo = (int)$m[1];
+        }
+    }
+    $limpia = trim(preg_replace('/\s+/', ' ', strip_tags($respuesta)) ?? '');
+    $ok = $codigo >= 200 && $codigo < 300 && stripos($limpia, 'error') === false && stripos($limpia, 'invalid') === false;
+    if (!$ok) {
+        error_log('Aviso de WhatsApp al dueño falló (HTTP ' . $codigo . '): ' . substr($limpia, 0, 200));
+    }
+    return [$ok, $ok ? 'Mensaje enviado.' : 'CallMeBot respondió: ' . ($limpia !== '' ? substr($limpia, 0, 160) : 'sin respuesta (HTTP ' . $codigo . ')')];
+}
+
+/** Texto corto del aviso de pedido nuevo, con el enlace al admin. */
+function ch_texto_pedido_nuevo(int $id, string $nombre, string $zona, array $lineas, float $total): string
+{
+    $texto = 'Nuevo pedido ' . ch_codigo_pedido($id) . " en Charlie & Co.\n";
+    $texto .= $nombre . ($zona !== '' ? ' · ' . $zona : '') . "\n";
+    foreach (array_slice($lineas, 0, 6) as $linea) {
+        $texto .= '- ' . $linea . "\n";
+    }
+    if (count($lineas) > 6) {
+        $texto .= '- y ' . (count($lineas) - 6) . " más\n";
+    }
+    $texto .= 'Productos: ' . ch_formato_pesos($total) . "\n";
+    $texto .= 'Ver: ' . ch_url_sitio() . '/admin/?ver=pedidos#p' . $id;
+    return $texto;
+}

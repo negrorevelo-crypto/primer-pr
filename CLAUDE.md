@@ -23,6 +23,7 @@ Este repositorio reúne varios proyectos independientes, cada uno en su carpeta.
 | La Coralina – El Desquite (POT Villavicencio) | `coralina/` | `coralina/CLAUDE.md` |
 | BodyLaser · Dra. Sandra Buitrago (bodylaser.revelco.com.co) | `bodylaser/` | `bodylaser/CLAUDE.md` |
 | Plano Casa Bogotá (recorrido 3D del plano) | `plano-casa-bogota/` | `plano-casa-bogota/CLAUDE.md` |
+| Radar Amazon · productos virales (amazon.revelco.com.co, por publicar) | `amazon-radar/` | `amazon-radar/CLAUDE.md` |
 
 ### Ideas de negocio (en estudio, sin sitio publicado)
 

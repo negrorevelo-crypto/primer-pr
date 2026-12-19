@@ -1271,3 +1271,15 @@ Sitio de una sola página de un centro de estética (bodylaser.revelco.com.co). 
 - **Formas:** botones en píldora con flecha en círculo; tarjetas de 24 px de radio con sombra suave y la foto que se desvanece hacia el texto; títulos centrados con filete dorado a ambos lados; filete dorado corto (46×4 px) encima de los títulos alineados a la izquierda; ola marfil al pie del héroe; foto de «Un espacio pensado» con el borde derecho en media luna.
 - **Movimiento:** solo la entrada del héroe (foto que enfoca, firma que se dibuja de izquierda a derecha, textos que suben). Nada con `prefers-reduced-motion`.
 - **No:** morados del brochure viejo, mayúsculas condensadas del brochure, tarjetas grises, más de un acento por sección.
+
+## Radar Amazon · productos virales (scope: amazon-radar/public)
+
+Herramienta de trabajo (modo Operate) para creadores: radar, importación, guardados, comparación, publicaciones y perfil público (amazon.revelco.com.co). Mundo «etiqueta de envío»: cada producto es una etiqueta térmica pegada en una caja de bodega. Dirección en `.impeccable/surfaces/amazon-radar.md`; estilos en `amazon-radar/public/assets/app.css`.
+
+- **Colores:** tinta `#131518` (texto, bordes de etiqueta, botón principal), papel `#ffffff` (etiquetas y paneles), fondo bodega `#dfe2e6`, barra lateral kraft `#6f4a2b` con texto blanco, kraft claro `#f1e4d3` (productos guardados, avatar), sello magenta `#c0185a` solo para DEMO y la pestaña demo. Rojo `#a8241c` solo para errores. Nada de verdes de «éxito» en banners: los avisos son papel con borde de tinta.
+- **Tipos (en `amazon-radar/public/assets/fonts/`):** Archivo (variable) para texto e interfaz; Archivo Narrow para títulos, puesto `#N`, nombres de mercado y rótulos de campo (mayúsculas pequeñas espaciadas). El ASIN bajo el código de barras va en monoespaciada del sistema.
+- **Etiqueta de producto:** cabecera mercado + sello DEMO | casilla «Puesto #N»; línea de tipo de ranking · categoría; título; cuadrícula de datos con rótulo en mayúsculas y valor; «Sin dato» en cursiva gris cuando falta (nunca «—» ni un número inventado); pie separado por línea punteada de corte con código de barras Code 128 real del ASIN. Las etiquetas de una fila se estiran a la misma altura.
+- **Formas:** radio 4 px; sombras cortas y desplazadas hacia abajo (sin halo); etiquetas y avisos como rectángulos de tinta o sello, no píldoras redondeadas. Avisos de afiliado y bordes de la muestra demo con línea punteada.
+- **Movimiento:** casi nada: cambio de estado de «Guardar» y el menú lateral en celular. Respeta `prefers-reduced-motion`.
+- **Celular:** menú lateral como cajón bajo la barra superior; filtros plegados si no hay filtros activos; pestañas de importación en cuadrícula de 2 columnas; tablas de comparación con encabezado de fila fijo.
+- **No:** precios ni estrellas en la página pública (normas de Afiliados); colores de Amazon (naranja/azul marino) ni su logo; mezclar demo con datos reales; degradados o fondos decorativos.

@@ -239,8 +239,9 @@ input[type="checkbox"] { accent-color: var(--kraft-deep); }
 .cell-num { min-width: 80px; width: 90px; }
 .preview-table tr.st-error td, .preview-table tr.st-repetida td { background: #fbfbfc; color: var(--ink-2); }
 .row-msg { margin: 4px 0 0; font-size: .8rem; color: var(--ink-2); }
-.preview-table .col-status { min-width: 260px; }
-.preview-table .cell-input { min-width: 180px; }
+.preview-table .col-status { min-width: 12em; max-width: 18em; }
+.preview-table .cell-input { min-width: 9em; width: 100%; }
+.preview-table .cell-input.cell-num { min-width: 5.5em; width: 6.5em; }
 .row-error { color: var(--error); font-weight: 600; }
 .sticky-actions { position: sticky; bottom: 0; display: flex; justify-content: flex-end; gap: 10px; padding: 12px 0 calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(to bottom, rgba(223, 226, 230, 0), var(--ground) 30%); }
 

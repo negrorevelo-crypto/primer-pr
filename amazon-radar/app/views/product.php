@@ -24,7 +24,7 @@ $statuses = post_statuses();
   <section class="label label-detail<?= $demo ? ' is-demo' : '' ?>">
     <header class="label-head">
       <span class="label-market"><?= e($p['marketplace']) ?><?php if ($demo): ?><span class="stamp">DEMO</span><?php endif; ?></span>
-      <span class="label-rank"><small>Puesto</small><b><?= $p['rank_position'] ? '#' . e(numero($p['rank_position'])) : '—' ?></b></span>
+      <span class="label-rank"><small>Puesto</small><b><?= $p['rank_position'] ? '#' . e(numero($p['rank_position'])) : '<span class="missing">Sin dato</span>' ?></b></span>
     </header>
     <p class="label-list"><?= $p['rank_type'] ? e($rankTypes[$p['rank_type']]) . ($p['rank_category'] ? ' · ' . e($p['rank_category']) : '') : '<span class="missing">Sin ranking registrado</span>' ?></p>
     <?php if ($p['image_url']): ?><img class="detail-img" src="<?= e($p['image_url']) ?>" alt="" referrerpolicy="no-referrer"><?php endif; ?>

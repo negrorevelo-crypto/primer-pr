@@ -112,6 +112,17 @@ function fecha(?string $datetime, bool $withTime = false): string
     return $out;
 }
 
+/** Fecha corta sin año, para ejes de gráficas: «14 dic» / «Dec 14». */
+function fecha_corta(?string $datetime): string
+{
+    $ts = $datetime ? strtotime($datetime) : false;
+    if ($ts === false) {
+        return '';
+    }
+    $months = (array) lang_raw('fmt.months_short');
+    return fill_vars((string) lang_raw('fmt.date_short'), ['d' => (int) date('j', $ts), 'm' => $months[(int) date('n', $ts) - 1] ?? date('M', $ts)]);
+}
+
 /** Número con los separadores del idioma: 1.234,5 (es-CO) o 1,234.5 (en-US). */
 function numero($value, int $decimals = 0): string
 {

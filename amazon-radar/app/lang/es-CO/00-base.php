@@ -4,6 +4,7 @@ return [
     'meta.name' => 'Español',
     'fmt.months_short' => ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
     'fmt.date' => '{d} {m} {y}',
+    'fmt.date_short' => '{d} {m}',
     'fmt.time' => 'g:i a',
     'fmt.decimal' => ',',
     'fmt.thousands' => '.',

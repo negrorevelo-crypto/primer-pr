@@ -4,6 +4,7 @@ return [
     'meta.name' => 'English',
     'fmt.months_short' => ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
     'fmt.date' => '{m} {d}, {y}',
+    'fmt.date_short' => '{m} {d}',
     'fmt.time' => 'g:i A',
     'fmt.decimal' => '.',
     'fmt.thousands' => ',',

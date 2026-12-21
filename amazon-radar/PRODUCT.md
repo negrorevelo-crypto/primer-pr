@@ -25,7 +25,7 @@ Frente a las herramientas de pago que prometen «ventas estimadas», el radar es
 
 ## Brand Commitments
 
-Nombre «Radar Amazon» (herramienta independiente; no usa la marca ni el logo de Amazon). Español de Colombia. Mundo visual «etiqueta de envío» elegido por el usuario el 19-dic-2026.
+Nombre «Radar Amazon» (herramienta independiente; no usa la marca ni el logo de Amazon). Español de Colombia. Mundo visual de panel de control (barra lateral azul marino, tarjetas blancas, indicadores con tono propio), según la imagen de referencia que entregó el usuario el 21-dic-2026; reemplaza el mundo «etiqueta de envío» del 19-dic-2026.
 
 ## Product Principles
 

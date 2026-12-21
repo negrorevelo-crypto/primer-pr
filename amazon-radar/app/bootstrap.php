@@ -25,6 +25,7 @@ require __DIR__ . '/lib/auth.php';
 require __DIR__ . '/lib/marketplaces.php';
 require __DIR__ . '/lib/importer.php';
 require __DIR__ . '/lib/products.php';
+require __DIR__ . '/lib/dashboard.php';
 require __DIR__ . '/lib/posts.php';
 require __DIR__ . '/lib/uploads.php';
 require __DIR__ . '/lib/barcode.php';

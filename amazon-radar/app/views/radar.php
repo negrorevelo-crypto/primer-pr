@@ -6,7 +6,7 @@ $rankTypes = rank_types();
 ?>
 <header class="page-head">
   <div>
-    <h1><?= e($f['guardados'] ? t('nav.saved') : t('nav.radar')) ?></h1>
+    <h1><?= e($f['guardados'] ? t('nav.saved') : t('nav.products')) ?></h1>
     <p class="page-sub">
       <?= $demo ? t('radar.sub_demo') : e(tn('radar.sub_real', (int) $total)) ?>
     </p>

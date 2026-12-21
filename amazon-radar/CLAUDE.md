@@ -16,13 +16,15 @@ Radar de oportunidades de productos virales en Amazon para creadores: importar p
 - Página pública sin precios ni estrellas (normas de Afiliados). Enlaces de afiliado: `?tag=` del usuario o su enlace de SiteStripe tal cual.
 
 ## Diseño
-- Mundo «etiqueta de envío»: etiqueta térmica blanca y tinta negra, barra kraft, fondo gris bodega, sello DEMO magenta, Archivo / Archivo Narrow (alojadas en `public/assets/fonts`). Código de barras Code 128 real del ASIN.
+- Panel de control (desde el 21-dic-2026, según la imagen de referencia del usuario): barra lateral azul marino con el ítem activo en azul, barra superior con idioma y cuenta, tarjetas blancas de radio 14 px, cuatro indicadores con fondo pastel propio, sello DEMO magenta. Tipo Inter (alternativa de marca del manual de Revelco), alojado en `public/assets/fonts`.
+- La página de inicio es el **Panel de control** (`r=panel`): indicadores, evolución del puesto de un producto, productos por mercado y últimas capturas. Solo cifras reales: nada de variaciones que no salgan de dos capturas comparables. «Productos» (`r=radar`) es la cuadrícula con filtros, guardados y demo.
+- La política de seguridad del sitio (CSP) prohíbe estilos en línea (`style="…"`): las gráficas se dibujan en SVG desde el servidor.
 - Dirección en `.impeccable/surfaces/amazon-radar.md`; sistema en la sección del proyecto en `DESIGN.md`. Usar las skills instaladas (ver `PROMPT.md`).
 
 ## Idiomas y créditos
 - Español (es-CO, inicial) e inglés (en-US); textos en `app/lang/<idioma>/` con claves estables, nunca texto fijo en vistas ni mensajes. Reglas y cómo sumar portugués: `docs/IDIOMAS.md` (manual de imagen de Revelco Digital, sección 13).
 - Cada texto nuevo va en **todos** los idiomas; `tests/unit.php` falla si falta una clave. No se traducen ASIN, BSR, Tracking ID, Store ID ni los datos de producto; la moneda no se convierte.
-- Crédito discreto «Desarrollado por Revelco Digital» con el logo (`public/assets/revelco-digital*.png`) al pie del menú, de la entrada y de la página pública. La marca Revelco va solo en ese crédito: el radar conserva su propio mundo y su tipo Archivo.
+- Crédito discreto con el logo (`public/assets/revelco-digital*.png`): «Un producto de Revelco Digital» al pie del menú y «Desarrollado por» en la entrada y la página pública. La marca Revelco va solo en ese crédito.
 
 ## Pruebas y entrega
 - Lista fija: `php tests/unit.php` (también con MySQL) y `node tests/e2e.cjs` (ver `docs/PRUEBAS.md`).

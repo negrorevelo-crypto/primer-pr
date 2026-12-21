@@ -129,4 +129,4 @@ Sí. Abre la ficha del producto y pégalo en **Tu enlace de afiliado para este p
 Solo tú. Lo único público es tu página de recomendaciones, y solo con las publicaciones que marcaste.
 
 **¿Puedo usar el radar en inglés?**
-Sí. Al pie del menú toca **English** (o **Español** para volver). No pierdes lo que estabas escribiendo y el radar lo recuerda. Tu página pública tiene una dirección en cada idioma: las dos están en **Mi perfil**, listas para copiar.
+Sí. Arriba a la derecha toca **ES** y elige **English** (o **Español** para volver). No pierdes lo que estabas escribiendo y el radar lo recuerda. Tu página pública tiene una dirección en cada idioma: las dos están en **Mi perfil**, listas para copiar.

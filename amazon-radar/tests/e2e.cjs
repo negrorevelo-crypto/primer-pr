@@ -35,7 +35,7 @@ const u = (q) => BASE + (q ? '?' + q : '');
   await page.fill('input[name=password]', 'una-clave-muy-larga');
   await page.fill('input[name=password2]', 'una-clave-muy-larga');
   await page.click('button[type=submit]');
-  await page.waitForURL(/r=radar/);
+  await page.waitForURL(/r=panel/);
   check('instalación crea cuenta y entra al radar', (await page.textContent('h1')).includes('Radar'));
   check('radar vacío explica cómo empezar', (await page.content()).includes('Tu radar está vacío'));
   await page.screenshot({ path: path.join(SHOTS, 'escritorio-radar-vacio.png'), fullPage: true });
@@ -96,6 +96,15 @@ const u = (q) => BASE + (q ? '?' + q : '');
   await page.click('button:has-text("Guardar en el radar")');
   await page.waitForURL(/r=radar/);
   check('hoja: 2 capturas, 2 omitidas', (await page.textContent('.notice')).includes('2 capturas guardadas, 2 filas omitidas'));
+
+  // Panel de control con datos reales
+  await page.goto(u('r=panel'));
+  check('panel: 4 indicadores con cifras reales', (await page.locator('.kpi').count()) === 4 && (await page.locator('.kpi-blue .kpi-value').textContent()).trim() === '2', await page.locator('.kpi-blue .kpi-value').textContent());
+  check('panel: gráfica de evolución del puesto', (await page.locator('.chart-wide .chart-dot').count()) >= 2);
+  check('panel: dona por mercado y tabla de últimas capturas', (await page.locator('.donut .donut-slice').count()) >= 1 && (await page.locator('.capture-table tbody tr').count()) >= 3);
+  check('panel: sin datos demo mezclados', !(await page.content()).includes('DEMO000'));
+  await page.screenshot({ path: path.join(SHOTS, 'escritorio-panel.png'), fullPage: false });
+  await page.screenshot({ path: path.join(SHOTS, 'escritorio-panel-completo.png'), fullPage: true });
 
   // 6. CSV: la plantilla tal cual no importa nada
   const tpl = await page.request.get(u('r=plantilla'));
@@ -197,7 +206,7 @@ const u = (q) => BASE + (q ? '?' + q : '');
   await other.fill('input[name=password]', 'otra-clave-muy-larga');
   await other.fill('input[name=password2]', 'otra-clave-muy-larga');
   await other.click('button[type=submit]');
-  await other.waitForURL(/r=radar/);
+  await other.waitForURL(/r=panel/);
   check('registro con invitación', (await other.content()).includes('Tu radar está vacío'));
   const pid = new URL(productUrl).searchParams.get('id');
   const res = await other.goto(u('r=producto&id=' + pid));
@@ -234,6 +243,9 @@ const u = (q) => BASE + (q ? '?' + q : '');
   await phone.addCookies(await ctx.cookies());
   const m = await phone.newPage();
   m.on('pageerror', (e) => errors.push(e.message));
+  await m.goto(u('r=panel'));
+  check('celular: panel sin desborde', !(await m.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)));
+  await m.screenshot({ path: path.join(SHOTS, 'celular-panel.png'), fullPage: true });
   await m.goto(u('r=radar&datos=demo'));
   const overflow = await m.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
   check('celular: sin desbordes horizontales en el radar', !overflow);
@@ -258,28 +270,31 @@ const u = (q) => BASE + (q ? '?' + q : '');
   await pm.screenshot({ path: path.join(SHOTS, 'celular-perfil-publico.png'), fullPage: true });
 
   // 13. Inglés (manual de imagen, sección 13)
-  const ES_WORDS = /\b(Guardar|Guardados|Importar|Publicaciones|Comparar|Ayuda|Sin dato|Afiliación|Mi perfil|Salir|Borrador|Buscar|Filtrar|Mercado|Desarrollado por)\b/;
+  const ES_WORDS = /\b(Guardar|Guardados|Importar|Publicaciones|Comparar|Ayuda|Sin dato|Afiliación|Mi perfil|Salir|Borrador|Buscar|Filtrar|Mercado|Desarrollado por|Panel de control|Productos|Capturar|Un producto de|Últimas capturas)\b/;
   const leaks = async (pg) => {
     const txt = await pg.evaluate(() => {
       const c = document.body.cloneNode(true);
       // Los títulos, notas y fuentes de los productos se conservan como vinieron (no se traducen).
-      c.querySelectorAll('.label-title, .label h2, .label h3, .cmp-title, .prod-title, h1.product-name, .source, .notes, td.note, .pub-text p, script').forEach((n) => n.remove());
+      c.querySelectorAll('.cell-product, .chart-pick, .chart-product, .card-sub, .toolbar-select select, .label-title, .label h2, .label h3, .cmp-title, .prod-title, h1.product-name, .source, .notes, td.note, .pub-text p, script').forEach((n) => n.remove());
       return c.innerText;
     });
     const m = txt.match(ES_WORDS);
     return m ? m[0] : '';
   };
   await page.goto(u('r=radar&datos=demo&orden=puesto&q=a'));
-  await page.click('.rail .lang-switch a[hreflang="en-US"]');
+  await page.click('.lang-pop summary');
+  await page.click('.lang-pop a[hreflang="en-US"]');
   await page.waitForLoadState('load');
   const enUrl = new URL(page.url());
   check('inglés: el selector conserva página y filtros', enUrl.searchParams.get('r') === 'radar' && enUrl.searchParams.get('datos') === 'demo' && enUrl.searchParams.get('q') === 'a', page.url());
   check('inglés: idioma declarado en la página', (await page.getAttribute('html', 'lang')) === 'en-US');
-  check('inglés: el selector muestra el nombre, sin banderas', (await page.locator('.rail .lang-current').textContent()).trim() === 'English' && (await page.locator('.lang-switch img').count()) === 0);
+  check('inglés: el selector muestra el nombre, sin banderas', (await page.locator('.lang-pop .lang-current .lang-name').textContent()).trim() === 'English' && (await page.locator('.lang-switch img').count()) === 0);
   await page.goto(u('r=radar&datos=demo'));
   check('inglés: la preferencia queda guardada', (await page.getAttribute('html', 'lang')) === 'en-US');
   await page.screenshot({ path: path.join(SHOTS, 'en-escritorio-radar-demo.png'), fullPage: false });
-  for (const r of ['radar', 'radar&datos=demo', 'importar', 'importar&modo=enlaces', 'importar&modo=hoja', 'importar&modo=csv', 'importar&modo=manual', 'comparar', 'publicaciones', 'publicacion', 'mi_perfil', 'afiliacion', 'invitaciones', 'ayuda']) {
+  await page.goto(u('r=panel'));
+  await page.screenshot({ path: path.join(SHOTS, 'en-escritorio-panel.png'), fullPage: false });
+  for (const r of ['panel', 'radar', 'radar&datos=demo', 'importar', 'importar&modo=enlaces', 'importar&modo=hoja', 'importar&modo=csv', 'importar&modo=manual', 'comparar', 'publicaciones', 'publicacion', 'mi_perfil', 'afiliacion', 'invitaciones', 'ayuda']) {
     await page.goto(u('r=' + r));
     const leak = await leaks(page);
     check('inglés: sin textos en español en ' + r, leak === '', leak);
@@ -295,10 +310,15 @@ const u = (q) => BASE + (q ? '?' + q : '');
   // Lo escrito y sin guardar sobrevive al cambio de idioma.
   await page.goto(u('r=publicacion'));
   await page.fill('textarea[name=body]', 'Texto sin guardar 123');
-  await page.click('.rail .lang-switch a[hreflang="es-CO"]');
+  await page.click('.lang-pop summary');
+  await page.click('.lang-pop a[hreflang="es-CO"]');
   await page.waitForLoadState('load');
   check('cambiar de idioma conserva lo escrito', (await page.getAttribute('html', 'lang')) === 'es-CO' && (await page.inputValue('textarea[name=body]')) === 'Texto sin guardar 123');
-  await page.click('.rail .lang-switch a[hreflang="en-US"]');
+  await page.goto(u('r=panel'));
+  await page.screenshot({ path: path.join(SHOTS, 'escritorio-panel-final.png'), fullPage: false });
+  await page.screenshot({ path: path.join(SHOTS, 'escritorio-panel-final-completo.png'), fullPage: true });
+  await page.click('.lang-pop summary');
+  await page.click('.lang-pop a[hreflang="en-US"]');
   await page.waitForLoadState('load');
   check('crédito de Revelco Digital en la app', (await page.locator('.rail a.credit[href="https://digital.revelco.com.co/"] img[alt="Revelco Digital"]').count()) === 1);
 
@@ -326,7 +346,7 @@ const u = (q) => BASE + (q ? '?' + q : '');
   await phoneEn.addCookies(await ctx.cookies());
   const me = await phoneEn.newPage();
   me.on('pageerror', (e) => errors.push(e.message));
-  for (const [r, shot] of [['radar&datos=demo', 'en-celular-radar-demo'], ['importar&modo=enlaces', 'en-celular-importar'], ['publicaciones', ''], ['afiliacion', ''], ['mi_perfil', ''], ['ayuda', 'en-celular-ayuda']]) {
+  for (const [r, shot] of [['panel', 'en-celular-panel'], ['radar&datos=demo', 'en-celular-radar-demo'], ['importar&modo=enlaces', 'en-celular-importar'], ['publicaciones', ''], ['afiliacion', ''], ['mi_perfil', ''], ['ayuda', 'en-celular-ayuda']]) {
     await me.goto(u('r=' + r));
     check('celular en inglés sin desborde: ' + r, !(await me.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)));
     if (shot) await me.screenshot({ path: path.join(SHOTS, shot + '.png'), fullPage: false });

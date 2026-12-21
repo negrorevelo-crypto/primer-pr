@@ -19,7 +19,8 @@ function dispatch(string $route): never
         'idioma' => 'route_language',
     ];
     $private = [
-        '' => 'route_radar',
+        '' => 'route_dashboard',
+        'panel' => 'route_dashboard',
         'radar' => 'route_radar',
         'guardar' => 'route_toggle_save',
         'producto' => 'route_product',
@@ -82,7 +83,7 @@ function route_install(): never
                 app_log('info', 'Instalación completa; cuenta de administración creada (id ' . $id . ').');
                 remember_locale(locale());
                 flash('ok', t('inst.done'));
-                redirect(url('radar'));
+                redirect(url('panel'));
             }
         }
     }
@@ -94,7 +95,7 @@ function route_install(): never
 function route_login(): never
 {
     if (current_user()) {
-        redirect(url('radar'));
+        redirect(url('panel'));
     }
     $error = null;
     if (is_post()) {
@@ -104,7 +105,7 @@ function route_login(): never
             if (!saved_user_locale()) {
                 remember_locale(locale()); // primera vez: se guarda el idioma con el que entró
             }
-            redirect(url('radar'));
+            redirect(url('panel'));
         }
     }
     render('login', ['pageTitle' => t('auth.login'), 'error' => $error, 'email' => input('email')], 'plain');
@@ -129,7 +130,7 @@ function route_register(): never
                 $_SESSION['uid'] = $id;
                 remember_locale(locale());
                 flash('ok', t('auth.welcome'));
-                redirect(url('radar'));
+                redirect(url('panel'));
             }
         }
     }
@@ -147,6 +148,23 @@ function route_logout(): never
 
 /* ───────────── Radar ───────────── */
 
+function route_dashboard(array $user): never
+{
+    $stats = dashboard_stats($user['id']);
+    $chartable = chartable_products($user['id']);
+    $chosen = (int) input('p');
+    if (!isset($chartable[$chosen])) {
+        $chosen = (int) (array_key_first($chartable) ?? 0);
+    }
+    render('panel', [
+        'pageTitle' => t('nav.dashboard'), 'active' => 'panel', 'user' => $user, 'stats' => $stats,
+        'chartable' => $chartable, 'chosen' => $chosen, 'series' => $chosen ? rank_series($user['id'], $chosen) : [],
+        'markets' => market_split($user['id']), 'captures' => latest_captures($user['id']),
+        'categories' => user_categories($user['id'], false), 'marketList' => user_markets($user['id'], false),
+        'demoCount' => (int) q_value('SELECT COUNT(*) FROM products WHERE user_id = ? AND is_demo = 1', [$user['id']]),
+    ]);
+}
+
 function route_radar(array $user): never
 {
     $f = radar_filters();
@@ -163,7 +181,7 @@ function route_radar(array $user): never
     }
     unset($p);
     render('radar', [
-        'pageTitle' => $f['guardados'] ? t('nav.saved') : t('nav.radar'),
+        'pageTitle' => $f['guardados'] ? t('nav.saved') : t('nav.products'),
         'active' => $f['guardados'] ? 'guardados' : 'radar',
         'user' => $user, 'f' => $f, 'products' => $products, 'total' => $total, 'page' => $page, 'perPage' => $perPage,
         'categories' => user_categories($user['id'], $demo), 'markets' => user_markets($user['id'], $demo),

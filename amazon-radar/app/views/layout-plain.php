@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#7a5230">
+<meta name="theme-color" content="#0b1b3f">
 <meta name="robots" content="noindex">
 <title><?= e($pageTitle ?? t('nav.radar')) ?> · <?= e(t('brand.app')) ?></title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">

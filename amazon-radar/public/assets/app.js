@@ -34,6 +34,26 @@
     });
   }
 
+  // Menús desplegables de la barra superior (idioma y cuenta): se cierran al tocar fuera o con Escape.
+  var pops = document.querySelectorAll('details.pop');
+  document.addEventListener('click', function (e) {
+    pops.forEach(function (d) { if (d.open && !d.contains(e.target)) d.open = false; });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    pops.forEach(function (d) { if (d.open) { d.open = false; d.querySelector('summary').focus(); } });
+  });
+  pops.forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open) pops.forEach(function (o) { if (o !== d) o.open = false; });
+    });
+  });
+
+  // Listas que se aplican al elegir (gráfica del panel)
+  document.querySelectorAll('select[data-autosubmit]').forEach(function (s) {
+    s.addEventListener('change', function () { if (s.form) s.form.submit(); });
+  });
+
   // Guardar / quitar sin salir del radar
   document.addEventListener('submit', function (e) {
     var form = e.target;
@@ -78,9 +98,9 @@
     if (!el) return;
     var text = el.getAttribute('data-copy');
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { toast(tx('copied', '✓')); }, function () { window.prompt(tx('copyPrompt', ''), text); });
+      navigator.clipboard.writeText(text).then(function () { toast(el.getAttribute('data-copied') || tx('copied', '✓')); }, function () { window.prompt(tx('copyPrompt', ''), text); });
     } else {
-      window.prompt('Copia el enlace:', text);
+      window.prompt(tx('copyPrompt', ''), text);
     }
   });
 

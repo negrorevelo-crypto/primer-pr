@@ -3,7 +3,7 @@
 Sigue la sección 13 del *Manual de imagen corporativa de Revelco Digital* («Diseño multilingüe: español e inglés»).
 
 ## Qué ve la persona
-- **Selector por nombre**, nunca con banderas: «Español» · «English». Está al pie del menú (dentro de la app), arriba en la pantalla de entrada y arriba a la derecha en la página pública.
+- **Selector por nombre**, nunca con banderas: «Español» · «English». Dentro de la app es un menú arriba a la derecha (globo, «ES» o «EN», y la lista con los nombres), arriba en la pantalla de entrada y arriba a la derecha en la página pública.
 - **Cambiar de idioma no la saca de donde está:** conserva la página, los filtros y lo que haya escrito sin guardar.
 - **La preferencia se recuerda:** en la cuenta (columna `users.locale`) y, para quien no ha entrado, en una cookie (`radar_lang`, 1 año).
 - **Idioma inicial: español de Colombia (es-CO).** Es una decisión del producto (`default_locale` en `config.php`); no se adivina por el país ni por la IP.

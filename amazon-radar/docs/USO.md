@@ -2,6 +2,16 @@
 
 Guía para encontrar productos, revisarlos, guardarlos y preparar recomendaciones.
 
+## 0. Panel de control (la primera pantalla)
+
+Al entrar ves el **Panel de control**:
+- **Cuatro cifras:** productos registrados, capturas totales, cuántos **subieron de puesto** (comparando las dos últimas capturas reales de la misma lista) y cuántos guardaste. «+N esta semana» cuenta solo lo que importaste en los últimos 7 días.
+- **Evolución del puesto** de un producto que tenga al menos dos capturas de la misma lista; puedes elegir cuál. Más arriba es mejor puesto.
+- **Productos por mercado** (amazon.com, amazon.es…).
+- **Últimas capturas**, con búsqueda, filtros y el botón **Capturar producto**.
+
+Nada de esto incluye la muestra demo, y nada se estima: si una cifra no se puede calcular, no aparece.
+
 ## 1. Encontrar productos (en Amazon)
 
 El radar no busca solo: tú decides qué entra. Las mejores pistas, gratis y a la vista en Amazon:
@@ -31,7 +41,7 @@ Siempre verás una **vista previa** antes de guardar:
 
 En la vista previa puedes completar el título, la categoría y el puesto. Si un dato no lo tienes, **déjalo vacío**: el radar lo mostrará como «Sin dato» y nunca lo inventa.
 
-## 3. Revisar (menú «Radar»)
+## 3. Revisar (menú «Productos»)
 
 Cada producto es una **etiqueta** con:
 
@@ -46,7 +56,7 @@ La pestaña **Muestra demo** tiene productos inventados para practicar. Llevan e
 
 ## 4. Guardar y comparar
 
-- Toca **Guardar** en una etiqueta: queda marcada en color kraft sin recargar la página. Vuelve a tocar para quitarla.
+- Toca **Guardar** en una etiqueta: queda marcada en azul sin recargar la página. Vuelve a tocar para quitarla.
 - **Guardados** muestra solo esos productos.
 - **Comparar** pone hasta 4 guardados lado a lado, con la fecha de cada dato. Si mezclas reales y demo, el radar te avisa.
 
@@ -78,7 +88,7 @@ El menú **Ayuda** tiene esta misma guía paso a paso para el creador afiliado (
 
 ## 9. Idioma
 
-Al pie del menú está el selector **Español · English**. Cambia toda la interfaz sin sacarte de la página ni borrar lo que escribiste, y el radar lo recuerda en tu cuenta. Los títulos de los productos, la moneda y el mercado no cambian. Tu página pública tiene una dirección en cada idioma (en «Mi perfil»). Detalles: `docs/IDIOMAS.md`.
+Arriba a la derecha está el selector de idioma (**ES · Español / EN · English**, sin banderas). Cambia toda la interfaz sin sacarte de la página ni borrar lo que escribiste, y el radar lo recuerda en tu cuenta. Los títulos de los productos, la moneda y el mercado no cambian. Tu página pública tiene una dirección en cada idioma (en «Mi perfil»). Detalles: `docs/IDIOMAS.md`.
 
 ## 10. Invitar a otros creadores (solo administración)
 

@@ -359,3 +359,19 @@ input[type="checkbox"] { accent-color: var(--kraft-deep); }
   .rail, .topbar, .filters, .label-actions, .data-tabs { display: none !important; }
   .main { margin: 0; }
 }
+
+/* Ayuda */
+.help-toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+.help-toc a { padding: 6px 12px; border: 1.5px solid var(--ink); border-radius: var(--radius); background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; font-size: .95rem; }
+.help-toc a:hover { background: var(--kraft-tint); }
+.help { max-width: 78ch; scroll-margin-top: 72px; }
+.help h2 small { font-weight: 400; color: var(--ink-3); font-size: .8em; }
+.help h3 { font-size: 1.05rem; margin: 24px 0 8px; scroll-margin-top: 72px; }
+.help h2 + h3, .help h2 + .help-status { margin-top: 8px; }
+.help ul { padding-left: 1.3em; display: grid; gap: 8px; margin: 8px 0 12px; }
+.help p { margin: 8px 0; }
+.help .steps { margin: 8px 0 12px; }
+.help-tip { border: 1.5px dashed var(--kraft-deep); background: var(--kraft-tint); padding: 10px 14px; border-radius: var(--radius); }
+.help-status .badge { margin-right: 8px; vertical-align: 1px; }
+.help-faq dt { font-weight: 700; margin-top: 14px; }
+.help-faq dd { margin: 4px 0 0; color: var(--ink-2); }

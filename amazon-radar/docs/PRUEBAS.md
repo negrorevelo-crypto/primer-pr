@@ -25,7 +25,7 @@ La de recorrido necesita `config/config.php` local con SQLite y `setup_token` = 
 ## Resultado del 19-dic-2026
 
 - `tests/unit.php`: **60 de 60** con SQLite y **60 de 60** con MariaDB (misma base de las migraciones de Plesk).
-- `tests/e2e.cjs`: **42 de 42** en Chromium (computador 1366×900 e iPhone 13).
+- `tests/e2e.cjs`: **45 de 45** en Chromium (computador 1366×900 e iPhone 13).
 
 ## Qué cubren
 

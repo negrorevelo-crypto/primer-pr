@@ -31,6 +31,7 @@ function dispatch(string $route): never
         'mi_perfil' => 'route_profile_edit',
         'afiliacion' => 'route_affiliate',
         'invitaciones' => 'route_invites',
+        'ayuda' => 'route_help',
     ];
     if (isset($public[$route])) {
         ($public[$route])();
@@ -632,4 +633,18 @@ function route_invites(array $user): never
     $invites = q_all('SELECT i.*, u.display_name AS used_name FROM invites i LEFT JOIN users u ON u.id = i.used_by ORDER BY i.created_at DESC LIMIT 100');
     $users = q_all('SELECT id, display_name, email, slug, public_enabled, is_admin, created_at FROM users ORDER BY created_at');
     render('invites', ['pageTitle' => 'Invitaciones', 'active' => 'invitaciones', 'user' => $user, 'invites' => $invites, 'newCode' => $newCode, 'users' => $users]);
+}
+
+/* ───────────── Ayuda ───────────── */
+
+function route_help(array $user): never
+{
+    $tags = affiliate_tags_for((int) $user['id']);
+    render('help', [
+        'pageTitle' => 'Ayuda',
+        'active' => 'ayuda',
+        'user' => $user,
+        'hasTags' => (bool) $tags,
+        'publicUrl' => rtrim((string) cfg('base_url', ''), '/') . '/' . url('perfil', ['u' => $user['slug']]),
+    ]);
 }

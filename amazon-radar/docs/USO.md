@@ -72,6 +72,10 @@ Consejos que muestra el propio radar: no pongas precios ni estrellas en el texto
 - También puedes pegar en la ficha de un producto el enlace que te da SiteStripe (`amzn.to/…`); se usa sin cambiarle nada.
 - El radar no puede comprobar con Amazon que el identificador es válido: cópialo exacto.
 
-## 8. Invitar a otros creadores (solo administración)
+## 8. Ayuda dentro de la app
+
+El menú **Ayuda** tiene esta misma guía paso a paso para el creador afiliado (Instagram y TikTok), con el enlace de su página pública listo para copiar y avisos de lo que le falta (identificador de afiliado, página pública). La versión para imprimir o enviar está en `docs/MANUAL-AFILIADO.md`.
+
+## 9. Invitar a otros creadores (solo administración)
 
 Menú **Invitaciones** → «Crear código». Comparte el enlace; cada código sirve una vez y vence en los días que elijas.

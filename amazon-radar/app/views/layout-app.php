@@ -12,6 +12,7 @@ $nav = [
 if (!empty($user['is_admin'])) {
     $nav['invitaciones'] = ['Invitaciones', url('invitaciones'), 'users'];
 }
+$nav['ayuda'] = ['Ayuda', url('ayuda'), 'help'];
 $active = $active ?? '';
 ?><!DOCTYPE html>
 <html lang="es-CO">

@@ -8,6 +8,7 @@ Radar de oportunidades de productos virales en Amazon para creadores de contenid
 ## Documentos
 - `docs/PLESK.md`: instalación, despliegue, verificación y reversión en Plesk.
 - `docs/USO.md`: cómo encontrar, revisar, guardar y preparar recomendaciones.
+- `docs/MANUAL-AFILIADO.md`: manual sencillo para el creador afiliado (radar, guardados, Instagram y TikTok).
 - `docs/FUENTES.md`: fuentes investigadas, costos, condiciones, campos y límites; requisitos de afiliación.
 - `docs/PRUEBAS.md`: funciones verificadas y cómo probarlas.
 - `docs/plantilla-radar-amazon.csv`: plantilla de importación (también se descarga desde la app).

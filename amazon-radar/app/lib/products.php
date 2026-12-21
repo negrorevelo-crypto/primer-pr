@@ -157,16 +157,16 @@ function load_demo_sample(int $userId): array
 {
     $today = date('Y-m-d');
     $rows = [
-        ['DEMO000001', 'Botella térmica de acero 1 L (ejemplo ficticio)', 'Deportes', 'mas_vendidos', 'Botellas', 3, '24.99', '4.7', '18342', 'Más de 10 mil comprados el mes pasado'],
-        ['DEMO000002', 'Lámpara LED de escritorio plegable (ejemplo ficticio)', 'Hogar y oficina', 'movimientos', 'Iluminación', 7, '32.50', '4.4', '2210', ''],
-        ['DEMO000003', 'Organizador de cables magnético, pack de 6 (ejemplo ficticio)', 'Electrónica', 'mas_vendidos', 'Accesorios', 15, '', '4.2', '', ''],
-        ['DEMO000004', 'Freidora de aire compacta 4 L (ejemplo ficticio)', 'Cocina', 'novedades', 'Electrodomésticos pequeños', 1, '79.00', '', '', ''],
-        ['DEMO000005', 'Set de pinceles para maquillaje con estuche, un nombre deliberadamente largo para probar cómo se corta el texto en la tarjeta (ejemplo ficticio)', 'Belleza', 'mas_deseados', 'Brochas', 42, '15.90', '3.9', '512', ''],
+        ['DEMO000001', t('demo.p1'), t('demo.c1'), 'mas_vendidos', t('demo.l1'), 3, '24.99', '4.7', '18342', t('demo.badge1')],
+        ['DEMO000002', t('demo.p2'), t('demo.c2'), 'movimientos', t('demo.l2'), 7, '32.50', '4.4', '2210', ''],
+        ['DEMO000003', t('demo.p3'), t('demo.c3'), 'mas_vendidos', t('demo.l3'), 15, '', '4.2', '', ''],
+        ['DEMO000004', t('demo.p4'), t('demo.c4'), 'novedades', t('demo.l4'), 1, '79.00', '', '', ''],
+        ['DEMO000005', t('demo.p5'), t('demo.c5'), 'mas_deseados', t('demo.l5'), 42, '15.90', '3.9', '512', ''],
     ];
     $prepared = [];
     foreach ($rows as $i => $r) {
-        $base = ['_line' => $i + 1, 'marketplace' => 'amazon.com', 'asin' => $r[0], 'titulo' => $r[1], 'categoria' => $r[2], 'tipo_ranking' => $r[3], 'categoria_ranking' => $r[4], 'puesto' => (string) $r[5], 'precio' => $r[6], 'moneda' => $r[6] !== '' ? 'USD' : '', 'valoracion' => $r[7], 'num_resenas' => $r[8], 'compras_amazon' => $r[9], 'fuente' => 'Muestra demo (datos inventados para probar la interfaz)'];
-        $prepared[] = normalize_import_row($base + ['fecha_consulta' => $today], 'amazon.com', 'Muestra demo');
+        $base = ['_line' => $i + 1, 'marketplace' => 'amazon.com', 'asin' => $r[0], 'titulo' => $r[1], 'categoria' => $r[2], 'tipo_ranking' => $r[3], 'categoria_ranking' => $r[4], 'puesto' => (string) $r[5], 'precio' => $r[6], 'moneda' => $r[6] !== '' ? 'USD' : '', 'valoracion' => $r[7], 'num_resenas' => $r[8], 'compras_amazon' => $r[9], 'fuente' => t('demo.source_long')];
+        $prepared[] = normalize_import_row($base + ['fecha_consulta' => $today], 'amazon.com', t('src.demo'));
     }
     foreach ($prepared as &$p) {
         $p['status'] = 'nuevo';

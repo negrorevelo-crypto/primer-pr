@@ -67,9 +67,9 @@ function csrf_check(): void
     $sent = $_POST['_csrf'] ?? ($_SERVER['HTTP_X_CSRF_TOKEN'] ?? '');
     if (!is_string($sent) || empty($_SESSION['csrf']) || !hash_equals($_SESSION['csrf'], $sent)) {
         if (wants_json()) {
-            json_out(['ok' => false, 'error' => 'La sesión caducó. Recarga la página e intenta otra vez.'], 419);
+            json_out(['ok' => false, 'error' => t('err.session_json')], 419);
         }
-        render_error(419, 'La sesión caducó', 'Por seguridad, el formulario venció. Vuelve atrás, recarga la página e inténtalo de nuevo.');
+        render_error(419, t('err.session_title'), t('err.session_text'));
     }
 }
 
@@ -90,7 +90,7 @@ function client_ip(): string
     return (string) ($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0');
 }
 
-/** Fecha legible en español: 18 dic 2026. */
+/** Fecha legible según el idioma: «18 dic 2026» (es-CO) o «Dec 18, 2026» (en-US). */
 function fecha(?string $datetime, bool $withTime = false): string
 {
     if (!$datetime) {
@@ -100,15 +100,20 @@ function fecha(?string $datetime, bool $withTime = false): string
     if ($ts === false) {
         return '';
     }
-    $meses = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-    $out = (int) date('j', $ts) . ' ' . $meses[(int) date('n', $ts) - 1] . ' ' . date('Y', $ts);
+    $months = (array) lang_raw('fmt.months_short');
+    $out = fill_vars((string) lang_raw('fmt.date'), [
+        'd' => (int) date('j', $ts),
+        'm' => $months[(int) date('n', $ts) - 1] ?? date('M', $ts),
+        'y' => date('Y', $ts),
+    ]);
     if ($withTime && date('H:i', $ts) !== '00:00') {
-        $out .= ', ' . date('g:i a', $ts);
+        $out .= ', ' . date((string) lang_raw('fmt.time'), $ts);
     }
     return $out;
 }
 
+/** Número con los separadores del idioma: 1.234,5 (es-CO) o 1,234.5 (en-US). */
 function numero($value, int $decimals = 0): string
 {
-    return number_format((float) $value, $decimals, ',', '.');
+    return number_format((float) $value, $decimals, (string) lang_raw('fmt.decimal'), (string) lang_raw('fmt.thousands'));
 }

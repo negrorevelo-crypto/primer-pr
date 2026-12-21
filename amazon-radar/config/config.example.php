@@ -26,4 +26,11 @@ return [
 
     // Zona horaria para fechas mostradas.
     'timezone' => 'America/Bogota',
+
+    // Idiomas de la interfaz. El primero que ve quien llega es 'default_locale'
+    // (decisión del producto: no se adivina por el país ni por la IP).
+    // Para sumar portugués: copia la carpeta app/lang/en-US como app/lang/pt-BR,
+    // traduce los textos y agrega 'pt-BR' a esta lista.
+    'default_locale' => 'es-CO',
+    'locales' => ['es-CO', 'en-US'],
 ];

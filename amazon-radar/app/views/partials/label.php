@@ -9,22 +9,22 @@ $back = 'index.php' . (str_contains($back, '?') ? substr($back, strpos($back, '?
 ?>
 <article class="label<?= $demo ? ' is-demo' : '' ?><?= $saved ? ' is-saved' : '' ?>" data-product="<?= (int) $p['id'] ?>">
   <header class="label-head">
-    <span class="label-market"><?= e($p['marketplace']) ?><?php if ($demo): ?><span class="stamp" aria-label="Dato de demostración">DEMO</span><?php endif; ?></span>
+    <span class="label-market"><?= e($p['marketplace']) ?><?php if ($demo): ?><span class="stamp" aria-label="<?= e(t('common.demo_aria')) ?>">DEMO</span><?php endif; ?></span>
     <?php if ($p['rank_position']): ?>
-      <span class="label-rank" title="Posición relativa en la lista; no son unidades vendidas"><small>Puesto</small><b>#<?= e(numero($p['rank_position'])) ?></b></span>
+      <span class="label-rank" title="<?= e(t('label.rank_hint')) ?>"><small><?= e(t('common.rank')) ?></small><b>#<?= e(numero($p['rank_position'])) ?></b></span>
     <?php else: ?>
-      <span class="label-rank is-empty"><small>Puesto</small><b>—</b></span>
+      <span class="label-rank is-empty"><small><?= e(t('common.rank')) ?></small><b><?= missing() ?></b></span>
     <?php endif; ?>
   </header>
   <p class="label-list">
     <?php if ($p['rank_type']): ?>
       <?= e($rankTypes[$p['rank_type']] ?? $p['rank_type']) ?><?= $p['rank_category'] ? ' · ' . e($p['rank_category']) : '' ?>
     <?php else: ?>
-      <span class="missing">Sin ranking registrado</span>
+      <?= missing(t('label.no_rank')) ?>
     <?php endif; ?>
     <?php if (!empty($p['change'])): $c = $p['change']; $d = $c['from'] - $c['to']; ?>
-      <span class="rank-change <?= $d > 0 ? 'up' : ($d < 0 ? 'down' : 'same') ?>" title="Comparado con la captura real del <?= e(fecha($c['since'])) ?>">
-        <?= $d > 0 ? icon('up') . 'subió ' . e(numero($d)) : ($d < 0 ? icon('down') . 'bajó ' . e(numero(-$d)) : 'sin cambio') ?> desde <?= e(fecha($c['since'])) ?>
+      <span class="rank-change <?= $d > 0 ? 'up' : ($d < 0 ? 'down' : 'same') ?>" title="<?= e(t('label.change_hint', ['date' => fecha($c['since'])])) ?>">
+        <?= $d > 0 ? icon('up') . e(t('label.up', ['n' => numero($d), 'date' => fecha($c['since'])])) : ($d < 0 ? icon('down') . e(t('label.down', ['n' => numero(-$d), 'date' => fecha($c['since'])])) : e(t('label.same', ['date' => fecha($c['since'])]))) ?>
       </span>
     <?php endif; ?>
   </p>
@@ -32,15 +32,15 @@ $back = 'index.php' . (str_contains($back, '?') ? substr($back, strpos($back, '?
     <?php if ($p['image_url']): ?>
       <img class="label-img" src="<?= e($p['image_url']) ?>" alt="" loading="lazy" referrerpolicy="no-referrer" width="72" height="72">
     <?php endif; ?>
-    <h3 class="label-title"><a href="<?= e(url('producto', ['id' => $p['id']])) ?>"><?= $p['title'] ? e($p['title']) : '<span class="missing">Sin título · completa la ficha</span>' ?></a></h3>
+    <h3 class="label-title"><a href="<?= e(url('producto', ['id' => $p['id']])) ?>"><?= $p['title'] ? e($p['title']) : missing(t('label.no_title')) ?></a></h3>
   </div>
   <dl class="label-fields">
-    <div><dt>Precio visto</dt><dd><?= $price ? e($price) : '<span class="missing">Sin dato</span>' ?></dd></div>
-    <div><dt>Valoración</dt><dd><?= $p['rating'] !== null ? e(numero($p['rating'], 1)) . ' de 5' : '<span class="missing">Sin dato</span>' ?></dd></div>
-    <div><dt>Valoraciones</dt><dd><?= $p['review_count'] !== null ? e(numero($p['review_count'])) : '<span class="missing">Sin dato</span>' ?></dd></div>
-    <div><dt>Categoría</dt><dd><?= or_missing($p['category']) ?></dd></div>
+    <div><dt><?= e(t('label.price_seen')) ?></dt><dd><?= $price ? e($price) : missing() ?></dd></div>
+    <div><dt><?= e(t('label.rating')) ?></dt><dd><?= $p['rating'] !== null ? e(t('label.rating_value', ['n' => numero($p['rating'], 1)])) : missing() ?></dd></div>
+    <div><dt><?= e(t('label.reviews')) ?></dt><dd><?= $p['review_count'] !== null ? e(numero($p['review_count'])) : missing() ?></dd></div>
+    <div><dt><?= e(t('common.category')) ?></dt><dd><?= or_missing($p['category']) ?></dd></div>
     <?php if ($p['bought_badge']): ?>
-      <div class="wide"><dt>Indicador que muestra Amazon</dt><dd><?= e($p['bought_badge']) ?></dd></div>
+      <div class="wide"><dt><?= e(t('label.badge')) ?></dt><dd><?= e($p['bought_badge']) ?></dd></div>
     <?php endif; ?>
   </dl>
   <footer class="label-foot">
@@ -49,8 +49,8 @@ $back = 'index.php' . (str_contains($back, '?') ? substr($back, strpos($back, '?
       <span class="label-asin">ASIN <?= e($p['asin']) ?></span>
     </div>
     <p class="label-source">
-      <span><?= e($p['source_name'] ?: (source_types()[$p['source_type']] ?? 'Fuente sin nombre')) ?></span>
-      <span>Visto el <?= e(fecha($p['observed_at'])) ?><?= (int) $p['obs_count'] > 1 ? ' · ' . (int) $p['obs_count'] . ' capturas' : '' ?></span>
+      <span><?= e($p['source_name'] ?: (source_types()[$p['source_type']] ?? t('common.unnamed_source'))) ?></span>
+      <span><?= e(t('label.observed_on', ['date' => fecha($p['observed_at'])])) ?><?= (int) $p['obs_count'] > 1 ? ' · ' . e(tn('label.captures', (int) $p['obs_count'])) : '' ?></span>
     </p>
     <div class="label-actions">
       <form method="post" action="<?= e(url('guardar')) ?>" class="save-form">
@@ -58,9 +58,9 @@ $back = 'index.php' . (str_contains($back, '?') ? substr($back, strpos($back, '?
         <input type="hidden" name="id" value="<?= (int) $p['id'] ?>">
         <input type="hidden" name="volver" value="<?= e($back) ?>">
         <input type="hidden" name="accion" value="<?= $saved ? 'quitar' : 'guardar' ?>">
-        <button type="submit" class="btn-save" aria-pressed="<?= $saved ? 'true' : 'false' ?>"><?= icon('saved') ?><span><?= $saved ? 'Guardado' : 'Guardar' ?></span></button>
+        <button type="submit" class="btn-save" aria-pressed="<?= $saved ? 'true' : 'false' ?>"><?= icon('saved') ?><span><?= e($saved ? t('label.saved') : t('common.save')) ?></span></button>
       </form>
-      <a class="btn-quiet" href="<?= e(url('publicacion', ['producto' => $p['id']])) ?>"><?= icon('posts') ?><span>Publicar</span></a>
+      <a class="btn-quiet" href="<?= e(url('publicacion', ['producto' => $p['id']])) ?>"><?= icon('posts') ?><span><?= e(t('label.post')) ?></span></a>
       <?php if (!empty($p['link']['url'])): ?>
         <a class="btn-quiet" href="<?= e($p['link']['url']) ?>" target="_blank" rel="noopener noreferrer sponsored"><?= icon('external') ?><span>Amazon</span></a>
       <?php endif; ?>

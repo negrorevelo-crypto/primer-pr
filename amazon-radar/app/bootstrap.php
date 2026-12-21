@@ -20,6 +20,7 @@ mb_internal_encoding('UTF-8');
 
 require __DIR__ . '/lib/db.php';
 require __DIR__ . '/lib/http.php';
+require __DIR__ . '/lib/i18n.php';
 require __DIR__ . '/lib/auth.php';
 require __DIR__ . '/lib/marketplaces.php';
 require __DIR__ . '/lib/importer.php';
@@ -39,7 +40,7 @@ set_exception_handler(function (Throwable $e): void {
         exit(1);
     }
     $detail = cfg('debug', false) ? $e->getMessage() : null;
-    render_error(500, 'Algo falló de nuestro lado', 'El error quedó registrado. Vuelve a intentarlo; si se repite, revisa storage/logs/app.log.', $detail);
+    render_error(500, t('err.500_title'), t('err.500_text'), $detail);
 });
 
 function cfg(string $key, $default = null)

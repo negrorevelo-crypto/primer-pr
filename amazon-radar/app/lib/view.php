@@ -72,9 +72,15 @@ function asset(string $path): string
 }
 
 /** Valor de un campo o el rótulo de «sin dato». */
-function or_missing(?string $value, string $label = 'Sin dato'): string
+function or_missing(?string $value, ?string $label = null): string
 {
-    return ($value === null || $value === '') ? '<span class="missing">' . e($label) . '</span>' : e($value);
+    return ($value === null || $value === '') ? missing($label) : e($value);
+}
+
+/** Rótulo gris de dato ausente: «Sin dato» / «No data». */
+function missing(?string $label = null): string
+{
+    return '<span class="missing">' . e($label ?? t('common.no_data')) . '</span>';
 }
 
 function price_text(array $p): ?string

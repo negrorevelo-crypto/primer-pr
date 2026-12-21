@@ -50,5 +50,5 @@ function barcode_svg(string $text, int $height = 34): string
         }
     }
     $total = $x + 10;
-    return '<svg class="barcode" viewBox="0 0 ' . $total . ' ' . $height . '" preserveAspectRatio="none" role="img" aria-label="Código de barras del ASIN ' . e($text) . '"><path d="' . $bars . '"/></svg>';
+    return '<svg class="barcode" viewBox="0 0 ' . $total . ' ' . $height . '" preserveAspectRatio="none" role="img" aria-label="' . e(t('label.barcode_aria', ['asin' => $text])) . '"><path d="' . $bars . '"/></svg>';
 }

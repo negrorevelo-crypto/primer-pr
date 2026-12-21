@@ -257,7 +257,90 @@ const u = (q) => BASE + (q ? '?' + q : '');
   await pm.goto(u('r=perfil&u=' + slug));
   await pm.screenshot({ path: path.join(SHOTS, 'celular-perfil-publico.png'), fullPage: true });
 
-  // 13. El código de barras se puede leer
+  // 13. Inglés (manual de imagen, sección 13)
+  const ES_WORDS = /\b(Guardar|Guardados|Importar|Publicaciones|Comparar|Ayuda|Sin dato|Afiliación|Mi perfil|Salir|Borrador|Buscar|Filtrar|Mercado|Desarrollado por)\b/;
+  const leaks = async (pg) => {
+    const txt = await pg.evaluate(() => {
+      const c = document.body.cloneNode(true);
+      // Los títulos, notas y fuentes de los productos se conservan como vinieron (no se traducen).
+      c.querySelectorAll('.label-title, .label h2, .label h3, .cmp-title, .prod-title, h1.product-name, .source, .notes, td.note, .pub-text p, script').forEach((n) => n.remove());
+      return c.innerText;
+    });
+    const m = txt.match(ES_WORDS);
+    return m ? m[0] : '';
+  };
+  await page.goto(u('r=radar&datos=demo&orden=puesto&q=a'));
+  await page.click('.rail .lang-switch a[hreflang="en-US"]');
+  await page.waitForLoadState('load');
+  const enUrl = new URL(page.url());
+  check('inglés: el selector conserva página y filtros', enUrl.searchParams.get('r') === 'radar' && enUrl.searchParams.get('datos') === 'demo' && enUrl.searchParams.get('q') === 'a', page.url());
+  check('inglés: idioma declarado en la página', (await page.getAttribute('html', 'lang')) === 'en-US');
+  check('inglés: el selector muestra el nombre, sin banderas', (await page.locator('.rail .lang-current').textContent()).trim() === 'English' && (await page.locator('.lang-switch img').count()) === 0);
+  await page.goto(u('r=radar&datos=demo'));
+  check('inglés: la preferencia queda guardada', (await page.getAttribute('html', 'lang')) === 'en-US');
+  await page.screenshot({ path: path.join(SHOTS, 'en-escritorio-radar-demo.png'), fullPage: false });
+  for (const r of ['radar', 'radar&datos=demo', 'importar', 'importar&modo=enlaces', 'importar&modo=hoja', 'importar&modo=csv', 'importar&modo=manual', 'comparar', 'publicaciones', 'publicacion', 'mi_perfil', 'afiliacion', 'invitaciones', 'ayuda']) {
+    await page.goto(u('r=' + r));
+    const leak = await leaks(page);
+    check('inglés: sin textos en español en ' + r, leak === '', leak);
+  }
+  await page.goto(productUrl);
+  check('inglés: sin textos en español en la ficha', (await leaks(page)) === '', await leaks(page));
+  check('inglés: etiqueta OBSERVED en la ficha', /Observed/i.test(await page.content()));
+  await page.screenshot({ path: path.join(SHOTS, 'en-escritorio-ficha.png'), fullPage: false });
+  await page.goto(u('r=ayuda'));
+  await page.screenshot({ path: path.join(SHOTS, 'en-escritorio-ayuda.png'), fullPage: false });
+  const csvEn = await page.request.get(u('r=plantilla'));
+  check('inglés: plantilla CSV con columnas en inglés', (await csvEn.text()).replace(/^\uFEFF/, '').startsWith('marketplace'), (await csvEn.text()).slice(0, 40));
+  // Lo escrito y sin guardar sobrevive al cambio de idioma.
+  await page.goto(u('r=publicacion'));
+  await page.fill('textarea[name=body]', 'Texto sin guardar 123');
+  await page.click('.rail .lang-switch a[hreflang="es-CO"]');
+  await page.waitForLoadState('load');
+  check('cambiar de idioma conserva lo escrito', (await page.getAttribute('html', 'lang')) === 'es-CO' && (await page.inputValue('textarea[name=body]')) === 'Texto sin guardar 123');
+  await page.click('.rail .lang-switch a[hreflang="en-US"]');
+  await page.waitForLoadState('load');
+  check('crédito de Revelco Digital en la app', (await page.locator('.rail a.credit[href="https://digital.revelco.com.co/"] img[alt="Revelco Digital"]').count()) === 1);
+
+  // Página pública: una URL estable por idioma, hreflang y canónica.
+  const pubEn = await anon.newPage();
+  await pubEn.goto(u('r=perfil&u=' + slug + '&lang=en-US'));
+  check('público en inglés: idioma, aviso y título', (await pubEn.getAttribute('html', 'lang')) === 'en-US' && (await pubEn.content()).includes('qualifying purchases') && !(await pubEn.title()).includes('Recomendaciones'));
+  check('público en inglés: sin textos en español', (await leaks(pubEn)) === '', await leaks(pubEn));
+  check('público: canónica de su idioma', ((await pubEn.getAttribute('link[rel=canonical]', 'href')) || '').includes('lang=en-US'));
+  const alts = await pubEn.$$eval('link[rel=alternate][hreflang]', (ls) => ls.map((l) => l.hreflang + ' ' + l.href));
+  check('público: hreflang es-CO, en-US y x-default', ['es-CO', 'en-US', 'x-default'].every((h) => alts.some((a) => a.startsWith(h + ' '))), alts.join(' | '));
+  check('público: enlace visible a la versión en español', (await pubEn.locator('.pub-top .lang-switch a[hreflang="es-CO"]').count()) === 1);
+  check('crédito de Revelco Digital en la página pública', (await pubEn.locator('.pub-foot a.credit').count()) === 1);
+  await pubEn.screenshot({ path: path.join(SHOTS, 'en-escritorio-perfil-publico.png'), fullPage: true });
+  await anon.addCookies([{ name: 'radar_lang', value: 'en-US', url: BASE }]);
+  await pubEn.goto(u('r=perfil&u=' + slug));
+  check('público: la URL sin idioma no cambia por la cookie', (await pubEn.getAttribute('html', 'lang')) === 'es-CO');
+  const loginEn = await (await browser.newContext({ viewport: { width: 1366, height: 900 }, deviceScaleFactor: 2 })).newPage();
+  await loginEn.goto(u('r=entrar&lang=en-US'));
+  check('entrar en inglés con selector y crédito', (await loginEn.getAttribute('html', 'lang')) === 'en-US' && (await leaks(loginEn)) === '' && (await loginEn.locator('.plain-foot a.credit').count()) === 1);
+  await loginEn.screenshot({ path: path.join(SHOTS, 'en-escritorio-entrar.png'), fullPage: false });
+
+  // Celular en inglés: sin desbordes
+  const phoneEn = await browser.newContext({ ...devices['iPhone 13'], locale: 'en-US' });
+  await phoneEn.addCookies(await ctx.cookies());
+  const me = await phoneEn.newPage();
+  me.on('pageerror', (e) => errors.push(e.message));
+  for (const [r, shot] of [['radar&datos=demo', 'en-celular-radar-demo'], ['importar&modo=enlaces', 'en-celular-importar'], ['publicaciones', ''], ['afiliacion', ''], ['mi_perfil', ''], ['ayuda', 'en-celular-ayuda']]) {
+    await me.goto(u('r=' + r));
+    check('celular en inglés sin desborde: ' + r, !(await me.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)));
+    if (shot) await me.screenshot({ path: path.join(SHOTS, shot + '.png'), fullPage: false });
+  }
+  await me.goto(u('r=radar'));
+  await me.click('.menu-toggle');
+  await me.waitForTimeout(300);
+  await me.screenshot({ path: path.join(SHOTS, 'en-celular-menu.png') });
+  const pmEn = await (await browser.newContext({ ...devices['iPhone 13'] })).newPage();
+  await pmEn.goto(u('r=perfil&u=' + slug + '&lang=en-US'));
+  check('celular: perfil público en inglés sin desborde', !(await pmEn.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)));
+  await pmEn.screenshot({ path: path.join(SHOTS, 'en-celular-perfil-publico.png'), fullPage: true });
+
+  // 14. El código de barras se puede leer
   await page.goto(u('r=radar'));
   // Se copia el SVG tal como lo entrega el radar a una página limpia, a escala entera (la etiqueta lo recorta).
   const svgHtml = await page.locator('.label .barcode').first().evaluate((el) => el.outerHTML);

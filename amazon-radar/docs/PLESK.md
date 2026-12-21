@@ -83,7 +83,8 @@ Guía paso a paso para `amazon.revelco.com.co`. Todo se hace desde el panel de P
    - phpMyAdmin → base `amazon_radar` → **Exportar** (SQL) y descarga la carpeta `storage/uploads`.
    - Guarda también una copia de `config/config.php`.
 2. Sube el zip nuevo a la carpeta del dominio y **Extraer**, aceptando reemplazar. El zip **no** trae `config.php` ni nada de `storage/`, así que no borra tus claves, fotos ni registros.
-3. Si la versión trae cambios de base de datos, abre `index.php?r=instalar` y pulsa **Aplicar migraciones pendientes** con tu `setup_token`.
+3. Si la versión trae cambios de base de datos, abre `index.php?r=instalar` y pulsa **Aplicar migraciones pendientes** con tu `setup_token`. **La versión bilingüe (21-dic-2026) sí trae uno** (`002_idioma`: guarda el idioma de cada cuenta). Mientras no lo apliques el radar funciona, pero no recuerda el idioma en la cuenta, solo en el navegador.
+   - Opcional: en `config/config.php` puedes agregar `'default_locale' => 'es-CO'` y `'locales' => ['es-CO', 'en-US']` (ver `config.example.php`). Si no los pones, se usan esos mismos valores.
 4. Repite la lista de verificación.
 
 ## Volver atrás (reversión)

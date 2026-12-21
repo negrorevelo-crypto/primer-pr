@@ -22,10 +22,10 @@ cd amazon-radar && rm -f storage/data/radar.sqlite* && node tests/e2e.cjs
 
 La de recorrido necesita `config/config.php` local con SQLite y `setup_token` = `prueba-local-larga-123`, Playwright con Chromium y `zbarimg` (para leer el código de barras). Las capturas quedan en `.impeccable/review/amazon-radar/`.
 
-## Resultado del 19-dic-2026
+## Resultado del 21-dic-2026 (versión bilingüe)
 
-- `tests/unit.php`: **60 de 60** con SQLite y **60 de 60** con MariaDB (misma base de las migraciones de Plesk).
-- `tests/e2e.cjs`: **45 de 45** en Chromium (computador 1366×900 e iPhone 13).
+- `tests/unit.php`: **80 de 80** con SQLite y **80 de 80** con MariaDB (misma base de las migraciones de Plesk).
+- `tests/e2e.cjs`: **83 de 83** en Chromium (computador 1366×900 e iPhone 13), en español y en inglés.
 
 ## Qué cubren
 
@@ -53,6 +53,13 @@ La de recorrido necesita `config/config.php` local con SQLite y `setup_token` = 
 | Contraseñas con hash; contraseña corta rechazada; correo duplicado sin importar mayúsculas | unit |
 | Código de barras Code 128: tabla completa y **leído con un lector real** (zbarimg) como el ASIN | unit + e2e |
 | Celular: sin desborde horizontal, menú abre, campos a 16 px (sin zoom), comparar sin desborde | e2e |
+| Idiomas: todos tienen las mismas claves, variables y plurales; toda clave usada en el código tiene texto | unit |
+| Inglés: fechas, horas, números, mercados, plantilla CSV y errores de importación | unit + e2e |
+| Selector: conserva página, filtros y lo escrito sin guardar; la preferencia queda guardada; `lang` declarado | e2e |
+| Inglés sin textos en español en todas las pantallas (los datos de producto se dejan como vinieron) | e2e |
+| Página pública: URL por idioma, canónica, hreflang (es-CO, en-US, x-default); la URL sin idioma no cambia por la cookie | e2e |
+| Crédito de Revelco Digital en la app, la entrada y la página pública | e2e |
+| Celular en inglés: sin desborde en radar, importar, publicaciones, afiliación, perfil, ayuda y página pública | e2e |
 | Sin errores de JavaScript en todo el recorrido | e2e |
 
 ## Pasos para probar a mano en Plesk

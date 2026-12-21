@@ -1,138 +1,135 @@
 <?php
 /** @var array $user @var bool $hasTags @var string $publicUrl */
 $publicOn = !empty($user['public_enabled']);
+$a = fn (string $route, string $label, array $params = []) => raw('<a href="' . e(url($route, $params)) . '">' . e($label) . '</a>');
+$b = fn (string $text) => raw('<b>' . e($text) . '</b>');
 ?>
 <header class="page-head">
   <div>
-    <h1>Ayuda</h1>
-    <p class="page-sub">Cómo encontrar productos, guardar tus preferidos y publicarlos en Instagram y TikTok para ganar comisión.</p>
+    <h1><?= e(t('nav.help')) ?></h1>
+    <p class="page-sub"><?= e(t('help.sub')) ?></p>
   </div>
 </header>
 
-<nav class="help-toc" aria-label="En esta página">
-  <a href="#empezar">Antes de empezar</a>
-  <a href="#dia">Día a día</a>
+<nav class="help-toc" aria-label="<?= e(t('help.toc')) ?>">
+  <a href="#empezar"><?= e(t('help.start')) ?></a>
+  <a href="#dia"><?= e(t('help.daily')) ?></a>
   <a href="#instagram">Instagram</a>
   <a href="#tiktok">TikTok</a>
-  <a href="#reglas">Reglas de Afiliados</a>
-  <a href="#preguntas">Preguntas</a>
+  <a href="#reglas"><?= e(t('help.rules_short')) ?></a>
+  <a href="#preguntas"><?= e(t('help.faq_short')) ?></a>
 </nav>
 
 <section class="panel help" id="empezar">
-  <h2>Antes de empezar <small>(una sola vez)</small></h2>
+  <h2><?= e(t('help.start')) ?> <small><?= e(t('help.once')) ?></small></h2>
 
-  <h3>1. Pon tu identificador de afiliado</h3>
+  <h3><?= e(t('help.s1_title')) ?></h3>
   <?php if ($hasTags): ?>
-    <p class="help-status"><span class="badge">Listo</span> Ya tienes al menos un identificador guardado.</p>
+    <p class="help-status"><span class="badge"><?= e(t('help.ready')) ?></span> <?= e(t('help.s1_ready')) ?></p>
   <?php else: ?>
-    <p class="help-status"><span class="badge badge-pending">Afiliación pendiente</span> Todavía no tienes identificador: tus enlaces no generan comisión.</p>
+    <p class="help-status"><span class="badge badge-pending"><?= e(t('aff.pending')) ?></span> <?= e(t('help.s1_pending')) ?></p>
   <?php endif; ?>
   <ol class="steps">
-    <li>Entra a <a href="<?= e(url('afiliacion')) ?>">Afiliación</a>.</li>
-    <li>Elige el mercado (por ejemplo amazon.com) y escribe tu identificador tal cual aparece en tu cuenta de Afiliados de Amazon (algo como <code>tunombre-20</code>).</li>
-    <li>Toca <b>Guardar identificador</b>.</li>
+    <li><?= t_html('help.go_to', ['link' => $a('afiliacion', t('nav.affiliate'))]) ?></li>
+    <li><?= t('help.s1_step2') ?></li>
+    <li><?= t_html('help.tap', ['what' => $b(t('aff.save'))]) ?></li>
   </ol>
-  <p class="help-tip">En tu cuenta de Afiliados de Amazon, agrega tus perfiles de Instagram y TikTok en la lista de sitios donde compartes enlaces. Amazon lo pide.</p>
+  <p class="help-tip"><?= e(t('help.s1_tip')) ?></p>
 
-  <h3>2. Arma tu página pública</h3>
+  <h3><?= e(t('help.s2_title')) ?></h3>
   <?php if ($publicOn): ?>
-    <p class="help-status"><span class="badge">Activa</span> Esta es la dirección para tu biografía:</p>
-    <p class="linkline"><span><?= e($publicUrl) ?></span> <button type="button" class="btn-quiet copy" data-copy="<?= e($publicUrl) ?>">Copiar enlace</button></p>
+    <p class="help-status"><span class="badge"><?= e(t('help.active')) ?></span> <?= e(t('help.s2_active')) ?></p>
+    <p class="linkline"><span><?= e($publicUrl) ?></span> <button type="button" class="btn-quiet copy" data-copy="<?= e($publicUrl) ?>"><?= e(t('common.copy_link')) ?></button></p>
   <?php else: ?>
-    <p class="help-status"><span class="badge badge-pending">Sin activar</span> Tu página todavía no es pública.</p>
+    <p class="help-status"><span class="badge badge-pending"><?= e(t('help.inactive')) ?></span> <?= e(t('help.s2_inactive')) ?></p>
   <?php endif; ?>
   <ol class="steps">
-    <li>Entra a <a href="<?= e(url('mi_perfil')) ?>">Mi perfil</a>.</li>
-    <li>Sube tu foto o logo, tu nombre y una descripción corta (por ejemplo: «Pruebo productos de cocina y te cuento cuáles valen la pena»).</li>
-    <li>En <b>Dirección de tu página</b> elige una palabra sencilla, como <code>carla-cocina</code>.</li>
-    <li>Marca <b>Hacer pública mi página de recomendaciones</b> y toca <b>Guardar perfil</b>.</li>
+    <li><?= t_html('help.go_to', ['link' => $a('mi_perfil', t('nav.profile'))]) ?></li>
+    <li><?= e(t('help.s2_step2')) ?></li>
+    <li><?= t_html('help.s2_step3', ['field' => $b(t('prof.slug'))]) ?></li>
+    <li><?= t_html('help.s2_step4', ['check' => $b(t('help.public_check')), 'save' => $b(t('prof.save'))]) ?></li>
   </ol>
 </section>
 
 <section class="panel help" id="dia">
-  <h2>Día a día</h2>
+  <h2><?= e(t('help.daily')) ?></h2>
 
-  <h3>Paso 1. Busca productos en Amazon</h3>
-  <p>Abre Amazon y mira estas listas, que son gratis:</p>
+  <h3><?= e(t('help.d1_title')) ?></h3>
+  <p><?= e(t('help.d1_text')) ?></p>
   <ul>
-    <li><b>Más vendidos:</b> lo más comprado de cada categoría.</li>
-    <li><b>Productos del momento</b> (Movers &amp; Shakers): lo que más subió en el último día. Aquí está lo «viral».</li>
-    <li><b>Novedades más vendidas</b> y <b>Más deseados</b>.</li>
+    <li><?= t('help.d1_l1') ?></li>
+    <li><?= t('help.d1_l2') ?></li>
+    <li><?= t('help.d1_l3') ?></li>
   </ul>
-  <p>Cuando un producto te guste, toca <b>Compartir → Copiar enlace</b>.</p>
-  <p class="help-tip">Si el enlace es corto (<code>amzn.to/…</code>), ábrelo en el navegador y copia el enlace largo de la barra de direcciones. El radar lo necesita para leer el código del producto.</p>
+  <p><?= t('help.d1_copy') ?></p>
+  <p class="help-tip"><?= t('help.d1_tip') ?></p>
 
-  <h3>Paso 2. Pásalo al radar</h3>
+  <h3><?= e(t('help.d2_title')) ?></h3>
   <ol class="steps">
-    <li>Entra a <a href="<?= e(url('importar')) ?>">Importar</a> → <b>Pegar enlaces</b>.</li>
-    <li>Pega uno o varios enlaces, uno por línea.</li>
-    <li>Elige la <b>fecha en que los viste</b> y escribe <b>dónde los viste</b> (por ejemplo «Productos del momento · Cocina»).</li>
-    <li>Toca <b>Ver vista previa</b>. <b>Nuevo</b> entra al radar; <b>Ya está</b> agrega el dato nuevo con su fecha; <b>Con errores</b> no se guarda y te dice qué corregir.</li>
-    <li>Completa título, categoría y puesto si los tienes. Si no, déjalos vacíos: el radar dirá «Sin dato».</li>
-    <li>Toca <b>Guardar en el radar</b>.</li>
+    <li><?= t_html('help.d2_s1', ['link' => $a('importar', t('nav.import')), 'tab' => $b(t('impv.tab_links'))]) ?></li>
+    <li><?= e(t('help.d2_s2')) ?></li>
+    <li><?= t_html('help.d2_s3', ['date' => $b(t('impv.date_seen_pl')), 'where' => $b(t('help.where_short'))]) ?></li>
+    <li><?= t_html('help.d2_s4', ['btn' => $b(t('impv.preview_btn')), 'new' => $b(t('prev.st_new')), 'error' => $b(t('prev.st_error'))]) ?></li>
+    <li><?= e(t('help.d2_s5', ['missing' => t('common.no_data')])) ?></li>
+    <li><?= t_html('help.tap', ['what' => $b(t('prev.save_btn'))]) ?></li>
   </ol>
 
-  <h3>Paso 3. Revisa y guarda tus preferidos</h3>
+  <h3><?= e(t('help.d3_title')) ?></h3>
   <ul>
-    <li>En <a href="<?= e(url('radar')) ?>">Radar</a> cada producto es una etiqueta con su puesto, la fuente y la fecha. El <b>puesto</b> es la posición en la lista (#1 es el primero), no cuántos se vendieron.</li>
-    <li>Si importas el mismo producto otro día, la etiqueta dice si <b>subió</b> o <b>bajó</b>.</li>
-    <li>Toca <b>Guardar</b> en los que te gusten: quedan en <a href="<?= e(url('radar', ['guardados' => '1'])) ?>">Guardados</a>.</li>
-    <li>¿Dudas entre varios? <a href="<?= e(url('comparar')) ?>">Comparar</a> pone hasta 4 lado a lado.</li>
+    <li><?= t_html('help.d3_l1', ['link' => $a('radar', t('nav.radar'))]) ?></li>
+    <li><?= t('help.d3_l2') ?></li>
+    <li><?= t_html('help.d3_l3', ['save' => $b(t('common.save')), 'link' => $a('radar', t('nav.saved'), ['guardados' => '1'])]) ?></li>
+    <li><?= t_html('help.d3_l4', ['link' => $a('comparar', t('nav.compare'))]) ?></li>
   </ul>
 
-  <h3>Paso 4. Prepara la publicación</h3>
+  <h3><?= e(t('help.d4_title')) ?></h3>
   <ol class="steps">
-    <li>En la etiqueta del producto, toca <b>Publicar</b>.</li>
-    <li>Escribe el texto, elige el canal (Instagram o TikTok), la fecha y sube tus fotos.</li>
-    <li>Déjala en <b>Borrador</b> mientras la trabajas y pásala a <b>Listo para revisar</b> cuando esté terminada.</li>
-    <li>Toca <b>Copiar enlace</b> para llevarte tu enlace de Amazon con tu identificador.</li>
+    <li><?= t_html('help.d4_s1', ['btn' => $b(t('label.post'))]) ?></li>
+    <li><?= e(t('help.d4_s2')) ?></li>
+    <li><?= t_html('help.d4_s3', ['draft' => $b(t('status.borrador')), 'review' => $b(t('status.revision'))]) ?></li>
+    <li><?= t_html('help.d4_s4', ['btn' => $b(t('common.copy_link'))]) ?></li>
   </ol>
-  <p>El radar no publica por ti: tú publicas en tu red.</p>
+  <p><?= e(t('help.d4_note')) ?></p>
 
-  <h3 id="instagram">Paso 5. Publica en Instagram</h3>
+  <h3 id="instagram"><?= e(t('help.ig_title')) ?></h3>
   <ul>
-    <li><b>Publicación o reel:</b> sube tus fotos o video y pega el texto. En Instagram los enlaces del texto no se pueden tocar, así que escribe «Enlace en mi biografía» y pon tu página pública en tu biografía (Editar perfil → Enlaces).</li>
-    <li><b>Historia:</b> usa el sticker de <b>Enlace</b> con tu enlace de Amazon. Ahí sí se puede tocar.</li>
+    <li><?= t('help.ig_l1') ?></li>
+    <li><?= t('help.ig_l2') ?></li>
   </ul>
 
-  <h3 id="tiktok">Paso 6. Publica en TikTok</h3>
+  <h3 id="tiktok"><?= e(t('help.tt_title')) ?></h3>
   <ul>
-    <li>Sube tu video, pega el texto y escribe «Enlace en mi biografía».</li>
-    <li>Pon tu página pública en tu perfil, si TikTok ya te deja poner un enlace en la biografía. Si todavía no, compártela en comentarios o mensajes directos.</li>
+    <li><?= e(t('help.tt_l1')) ?></li>
+    <li><?= e(t('help.tt_l2')) ?></li>
   </ul>
 
-  <h3>Paso 7. Márcala como publicada</h3>
+  <h3><?= e(t('help.d7_title')) ?></h3>
   <ol class="steps">
-    <li>Vuelve a <a href="<?= e(url('publicaciones')) ?>">Publicaciones</a> y abre la que publicaste.</li>
-    <li>Cambia el estado a <b>Publicado</b> y pega el enlace de tu reel o video.</li>
-    <li>Marca <b>Mostrar en mi perfil público</b> y toca <b>Guardar</b>.</li>
+    <li><?= t_html('help.d7_s1', ['link' => $a('publicaciones', t('nav.posts'))]) ?></li>
+    <li><?= t_html('help.d7_s2', ['status' => $b(t('status.publicado'))]) ?></li>
+    <li><?= t_html('help.d7_s3', ['check' => $b(t('help.show_check')), 'save' => $b(t('common.save'))]) ?></li>
   </ol>
-  <p>Así aparece en tu página pública con el botón <b>Ver en Amazon</b>. Cuando alguien compra por ahí, Amazon te registra la comisión.</p>
+  <p><?= t_html('help.d7_note', ['btn' => $b(t('pub.view_amazon'))]) ?></p>
 </section>
 
 <section class="panel help" id="reglas">
-  <h2>Reglas para no perder tu cuenta de afiliado</h2>
+  <h2><?= e(t('help.rules_title')) ?></h2>
   <ul>
-    <li><b>Di siempre que es enlace de afiliado</b>, por ejemplo: «Como afiliado de Amazon, gano una comisión por las compras que cumplen los requisitos». Tu página pública ya lo dice sola; en tus publicaciones agrégalo tú (también sirve <code>#afiliado</code> o <code>#publicidad</code>).</li>
-    <li><b>No escribas precios ni estrellas.</b> Cambian todo el tiempo y Amazon no permite mostrarlos copiados a mano.</li>
-    <li><b>Usa tus propias fotos y videos.</b> No copies las de Amazon.</li>
-    <li><b>No inventes ventas.</b> Puedes decir «está en el #3 de los más vendidos de Cocina» si lo viste.</li>
-    <li><b>No publiques productos DEMO:</b> son inventados y no tienen enlace.</li>
+    <li><?= t('help.r1') ?></li>
+    <li><?= t('help.r2') ?></li>
+    <li><?= t('help.r3') ?></li>
+    <li><?= t('help.r4') ?></li>
+    <li><?= t('help.r5') ?></li>
   </ul>
 </section>
 
 <section class="panel help" id="preguntas">
-  <h2>Preguntas rápidas</h2>
+  <h2><?= e(t('help.faq_title')) ?></h2>
   <dl class="help-faq">
-    <dt>¿El radar trae los productos solo?</dt>
-    <dd>No. Tú pegas los enlaces de lo que ves en Amazon. Las condiciones de Amazon no permiten que un programa saque datos de sus páginas.</dd>
-    <dt>¿Por qué dice «Sin dato»?</dt>
-    <dd>Ese dato no se escribió al importar, y el radar nunca lo inventa. Puedes agregarlo en la ficha del producto con <b>Añadir una captura nueva</b>.</dd>
-    <dt>¿Por qué dice «Afiliación pendiente»?</dt>
-    <dd>Falta tu identificador para ese mercado. Agrégalo en <a href="<?= e(url('afiliacion')) ?>">Afiliación</a>.</dd>
-    <dt>Tengo un enlace de SiteStripe (<code>amzn.to/…</code>), ¿sirve?</dt>
-    <dd>Sí. Pégalo en la ficha del producto, en <b>Tu enlace de afiliado para este producto</b>. Se usa tal cual.</dd>
-    <dt>¿Quién ve mi radar?</dt>
-    <dd>Solo tú. Lo único público es tu página de recomendaciones, y solo con las publicaciones que marcaste.</dd>
+    <dt><?= e(t('help.q1')) ?></dt><dd><?= e(t('help.a1')) ?></dd>
+    <dt><?= e(t('help.q2', ['missing' => t('common.no_data')])) ?></dt><dd><?= t_html('help.a2', ['btn' => $b(t('prod.add_capture'))]) ?></dd>
+    <dt><?= e(t('help.q3', ['pending' => t('aff.pending')])) ?></dt><dd><?= t_html('help.a3', ['link' => $a('afiliacion', t('nav.affiliate'))]) ?></dd>
+    <dt><?= t('help.q4') ?></dt><dd><?= t_html('help.a4', ['field' => $b(t('prod.aff_url'))]) ?></dd>
+    <dt><?= e(t('help.q5')) ?></dt><dd><?= e(t('help.a5')) ?></dd>
   </dl>
 </section>

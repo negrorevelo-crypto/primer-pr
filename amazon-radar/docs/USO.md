@@ -76,6 +76,10 @@ Consejos que muestra el propio radar: no pongas precios ni estrellas en el texto
 
 El menú **Ayuda** tiene esta misma guía paso a paso para el creador afiliado (Instagram y TikTok), con el enlace de su página pública listo para copiar y avisos de lo que le falta (identificador de afiliado, página pública). La versión para imprimir o enviar está en `docs/MANUAL-AFILIADO.md`.
 
-## 9. Invitar a otros creadores (solo administración)
+## 9. Idioma
+
+Al pie del menú está el selector **Español · English**. Cambia toda la interfaz sin sacarte de la página ni borrar lo que escribiste, y el radar lo recuerda en tu cuenta. Los títulos de los productos, la moneda y el mercado no cambian. Tu página pública tiene una dirección en cada idioma (en «Mi perfil»). Detalles: `docs/IDIOMAS.md`.
+
+## 10. Invitar a otros creadores (solo administración)
 
 Menú **Invitaciones** → «Crear código». Comparte el enlace; cada código sirve una vez y vence en los días que elijas.

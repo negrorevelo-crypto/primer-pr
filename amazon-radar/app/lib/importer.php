@@ -12,23 +12,23 @@ const IMPORT_MAX_BYTES = 2_000_000;
 function import_columns(): array
 {
     return [
-        'marketplace'       => 'Mercado (amazon.com, amazon.es…)',
-        'asin'              => 'ASIN',
-        'url'               => 'Enlace de la ficha',
-        'titulo'            => 'Título',
-        'categoria'         => 'Categoría del producto',
-        'tipo_ranking'      => 'Tipo de ranking',
-        'categoria_ranking' => 'Lista o categoría del ranking',
-        'puesto'            => 'Puesto en esa lista',
-        'precio'            => 'Precio visto',
-        'moneda'            => 'Moneda (USD, EUR…)',
-        'valoracion'        => 'Valoración (0 a 5)',
-        'num_resenas'       => 'Número de valoraciones',
-        'compras_amazon'    => 'Indicador de compras que muestra Amazon',
-        'imagen_url'        => 'Enlace de imagen',
-        'fuente'            => 'Fuente (dónde lo viste)',
-        'fecha_consulta'    => 'Fecha en que lo viste (AAAA-MM-DD)',
-        'notas'             => 'Notas',
+        'marketplace'       => t('col.marketplace'),
+        'asin'              => t('col.asin'),
+        'url'               => t('col.url'),
+        'titulo'            => t('col.titulo'),
+        'categoria'         => t('col.categoria'),
+        'tipo_ranking'      => t('col.tipo_ranking'),
+        'categoria_ranking' => t('col.categoria_ranking'),
+        'puesto'            => t('col.puesto'),
+        'precio'            => t('col.precio'),
+        'moneda'            => t('col.moneda'),
+        'valoracion'        => t('col.valoracion'),
+        'num_resenas'       => t('col.num_resenas'),
+        'compras_amazon'    => t('col.compras_amazon'),
+        'imagen_url'        => t('col.imagen_url'),
+        'fuente'            => t('col.fuente'),
+        'fecha_consulta'    => t('col.fecha_consulta'),
+        'notas'             => t('col.notas'),
     ];
 }
 
@@ -74,7 +74,7 @@ function detect_delimiter(string $firstLine): string
 function parse_table_text(string $text): array
 {
     if (strlen($text) > IMPORT_MAX_BYTES) {
-        return [[], 'El contenido supera 2 MB. Divídelo en partes.'];
+        return [[], t('imp.too_big')];
     }
     if (!mb_check_encoding($text, 'UTF-8')) {
         $text = mb_convert_encoding($text, 'UTF-8', 'Windows-1252');
@@ -82,7 +82,7 @@ function parse_table_text(string $text): array
     $text = preg_replace('/^\xEF\xBB\xBF/', '', $text) ?? $text;
     $text = str_replace(["\r\n", "\r"], "\n", trim($text));
     if ($text === '') {
-        return [[], 'No hay contenido para importar.'];
+        return [[], t('imp.empty')];
     }
     $firstLine = strtok($text, "\n");
     $delimiter = detect_delimiter((string) $firstLine);
@@ -94,7 +94,7 @@ function parse_table_text(string $text): array
     $map = array_map(fn ($h) => normalize_header((string) $h), $header ?: []);
     if (!in_array('asin', $map, true) && !in_array('url', $map, true)) {
         fclose($handle);
-        return [[], 'La primera fila debe traer los nombres de columna, con al menos «asin» o «url». Copia también el encabezado de la plantilla.'];
+        return [[], t('imp.no_header')];
     }
     $rows = [];
     $line = 1;
@@ -105,7 +105,7 @@ function parse_table_text(string $text): array
         }
         if (count($rows) >= IMPORT_MAX_ROWS) {
             fclose($handle);
-            return [[], 'Hay más de ' . IMPORT_MAX_ROWS . ' filas. Divide la importación en partes.'];
+            return [[], t('imp.too_many', ['max' => numero(IMPORT_MAX_ROWS)])];
         }
         $row = ['_line' => $line];
         foreach ($map as $i => $key) {
@@ -117,7 +117,7 @@ function parse_table_text(string $text): array
     }
     fclose($handle);
     if (!$rows) {
-        return [[], 'Solo llegó el encabezado; no hay filas de productos.'];
+        return [[], t('imp.only_header')];
     }
     return [$rows, null];
 }
@@ -235,7 +235,7 @@ function normalize_import_row(array $raw, string $defaultMarket, string $default
     $market = strtolower(trim($raw['marketplace'] ?? ''));
     $market = preg_replace('#^(https?://)?(www\.)?#', '', $market);
     if ($market !== '' && !isset(marketplaces()[$market])) {
-        $errors[] = 'Mercado desconocido: ' . $market;
+        $errors[] = t('imp.unknown_market', ['market' => $market]);
     }
 
     $asin = strtoupper(trim($raw['asin'] ?? ''));
@@ -247,21 +247,21 @@ function normalize_import_row(array $raw, string $defaultMarket, string $default
         }
         if ($ref['asin']) {
             if ($asin !== '' && $asin !== $ref['asin']) {
-                $errors[] = 'El ASIN de la columna (' . $asin . ') no coincide con el del enlace (' . $ref['asin'] . ').';
+                $errors[] = t('imp.asin_mismatch', ['asin' => $asin, 'link' => $ref['asin']]);
             }
             $asin = $ref['asin'];
         }
         if ($ref['marketplace']) {
             if ($market !== '' && $market !== $ref['marketplace']) {
-                $errors[] = 'El mercado (' . $market . ') no coincide con el del enlace (' . $ref['marketplace'] . ').';
+                $errors[] = t('imp.market_mismatch', ['market' => $market, 'link' => $ref['marketplace']]);
             }
             $market = $ref['marketplace'];
         }
     }
     if ($asin === '' && !$errors) {
-        $errors[] = 'Falta el ASIN o un enlace que lo traiga.';
+        $errors[] = t('imp.no_asin');
     } elseif (!valid_asin($asin)) {
-        $errors[] = 'ASIN no válido: «' . $asin . '» (deben ser 10 letras o números).';
+        $errors[] = t('imp.bad_asin', ['value' => $asin]);
     }
     if ($market === '') {
         $market = $defaultMarket;
@@ -275,7 +275,7 @@ function normalize_import_row(array $raw, string $defaultMarket, string $default
             return null;
         }
         if (mb_strlen($v) > $max) {
-            $warnings[] = 'Se recortó «' . $key . '» a ' . $max . ' caracteres.';
+            $warnings[] = t('imp.trimmed', ['field' => $key, 'max' => $max]);
             $v = mb_substr($v, 0, $max);
         }
         return $v;
@@ -293,11 +293,11 @@ function normalize_import_row(array $raw, string $defaultMarket, string $default
     if (($v = trim($raw['puesto'] ?? '')) !== '') {
         $n = parse_whole_number($v);
         if ($n === null || $n < 1 || $n > 50_000_000) {
-            $errors[] = 'Puesto no válido: «' . $v . '».';
+            $errors[] = t('imp.bad_rank', ['value' => $v]);
         } else {
             $row['rank_position'] = $n;
             if ($row['rank_type'] === null) {
-                $warnings[] = 'Hay puesto pero no tipo de ranking: se guardará como «Otro».';
+                $warnings[] = t('imp.rank_no_type', ['other' => t('rank.otro')]);
                 $row['rank_type'] = 'otro';
             }
         }
@@ -305,16 +305,16 @@ function normalize_import_row(array $raw, string $defaultMarket, string $default
     if (($v = trim($raw['precio'] ?? '')) !== '') {
         $p = parse_decimal($v);
         if ($p === null || $p < 0 || $p > 9_999_999) {
-            $errors[] = 'Precio no válido: «' . $v . '».';
+            $errors[] = t('imp.bad_price', ['value' => $v]);
         } else {
             $row['price_amount'] = round($p, 2);
             $cur = strtoupper(trim($raw['moneda'] ?? ''));
             if ($cur !== '' && !preg_match('/^[A-Z]{3}$/', $cur)) {
-                $errors[] = 'Moneda no válida: «' . $cur . '» (usa el código de 3 letras, como USD).';
+                $errors[] = t('imp.bad_currency', ['value' => $cur]);
             }
             if ($cur === '' && $row['marketplace']) {
                 $cur = marketplaces()[$row['marketplace']]['currency'];
-                $warnings[] = 'Sin moneda: se asumió ' . $cur . ', la del mercado.';
+                $warnings[] = t('imp.currency_assumed', ['currency' => $cur]);
             }
             $row['price_currency'] = $cur ?: null;
         }
@@ -322,7 +322,7 @@ function normalize_import_row(array $raw, string $defaultMarket, string $default
     if (($v = trim($raw['valoracion'] ?? '')) !== '') {
         $r = parse_decimal(preg_replace('/\s*(de|out of|\/)\s*5.*$/iu', '', $v) ?? $v);
         if ($r === null || $r < 0 || $r > 5) {
-            $errors[] = 'Valoración no válida: «' . $v . '» (debe estar entre 0 y 5).';
+            $errors[] = t('imp.bad_rating', ['value' => $v]);
         } else {
             $row['rating'] = round($r, 1);
         }
@@ -330,7 +330,7 @@ function normalize_import_row(array $raw, string $defaultMarket, string $default
     if (($v = trim($raw['num_resenas'] ?? '')) !== '') {
         $n = parse_whole_number($v);
         if ($n === null) {
-            $warnings[] = 'Número de valoraciones abreviado o ilegible («' . $v . '»): no se guardó para no inventar la cifra exacta.';
+            $warnings[] = t('imp.reviews_abbrev', ['value' => $v]);
         } else {
             $row['review_count'] = $n;
         }
@@ -339,22 +339,22 @@ function normalize_import_row(array $raw, string $defaultMarket, string $default
         if (filter_var($v, FILTER_VALIDATE_URL) && str_starts_with(strtolower($v), 'https://') && mb_strlen($v) <= 600) {
             $row['image_url'] = $v;
         } else {
-            $warnings[] = 'El enlace de imagen no es https válido: no se guardó.';
+            $warnings[] = t('imp.bad_image');
         }
     }
     $dateRaw = trim($raw['fecha_consulta'] ?? '');
     if ($dateRaw !== '') {
         $d = parse_date_value($dateRaw);
         if ($d === null) {
-            $errors[] = 'Fecha no válida: «' . $dateRaw . '» (usa AAAA-MM-DD).';
+            $errors[] = t('imp.bad_date', ['value' => $dateRaw]);
         } elseif (strtotime($d) > time() + 86400) {
-            $errors[] = 'La fecha ' . $dateRaw . ' está en el futuro.';
+            $errors[] = t('imp.future_date', ['value' => $dateRaw]);
         } else {
             $row['observed_at'] = $d;
         }
     } else {
         $row['observed_at'] = now();
-        $warnings[] = 'Sin fecha de consulta: se usó la de hoy.';
+        $warnings[] = t('imp.today_assumed');
     }
     $row['errors'] = $errors;
     $row['warnings'] = $warnings;
@@ -430,9 +430,9 @@ function commit_import(array $rows, int $userId, string $sourceType, bool $isDem
 
 function csv_template(): string
 {
-    $headers = array_keys(import_columns());
+    $headers = (array) lang_raw('csv.headers');
     // El ASIN de ejemplo es inválido a propósito: si alguien olvida borrar la fila, se rechaza en la vista previa.
-    $example = ['amazon.com', 'ASIN-AQUI', '', 'Escribe aquí el título', 'Hogar y cocina', 'mas_vendidos', 'Cocina', '12', '24.99', 'USD', '4.6', '18342', 'Más de 1 mil comprados el mes pasado', '', 'Lista Más vendidos de Amazon (consulta manual)', date('Y-m-d'), 'Fila de ejemplo: bórrala antes de importar'];
+    $example = ['amazon.com', t('csv.ex_asin'), '', t('csv.ex_title'), t('csv.ex_category'), 'mas_vendidos', t('csv.ex_list'), '12', '24.99', 'USD', '4.6', '18342', t('csv.ex_bought'), '', t('csv.ex_source'), date('Y-m-d'), t('csv.ex_note')];
     $out = fopen('php://temp', 'r+');
     fwrite($out, "\xEF\xBB\xBF");
     fputcsv($out, $headers, ',', '"', '');

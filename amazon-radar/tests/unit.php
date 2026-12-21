@@ -9,7 +9,7 @@ $tmp = sys_get_temp_dir() . '/radar-unit-' . bin2hex(random_bytes(4)) . '.sqlite
 $mysql = getenv('RADAR_TEST_MYSQL') === '1';
 $GLOBALS['config'] = ['db' => $mysql
     ? ['driver' => 'mysql', 'host' => getenv('RADAR_TEST_HOST') ?: 'localhost', 'port' => 3306, 'name' => 'radar_test', 'user' => getenv('RADAR_TEST_USER') ?: 'radar', 'password' => getenv('RADAR_TEST_PASS') ?: '']
-    : ['driver' => 'sqlite', 'sqlite_path' => $tmp], 'timezone' => 'America/Bogota', 'debug' => true];
+    : ['driver' => 'sqlite', 'sqlite_path' => $tmp], 'timezone' => 'America/Bogota', 'debug' => true, 'default_locale' => 'es-CO', 'locales' => ['es-CO', 'en-US']];
 define('APP_ROOT', dirname(__DIR__));
 define('STORAGE', sys_get_temp_dir());
 function cfg(string $key, $default = null)
@@ -25,7 +25,7 @@ function cfg(string $key, $default = null)
 }
 function now(): string { return date('Y-m-d H:i:s'); }
 function app_log(string $l, string $m): void {}
-foreach (['db', 'http', 'auth', 'marketplaces', 'importer', 'products', 'posts', 'uploads', 'barcode', 'view'] as $lib) {
+foreach (['db', 'http', 'i18n', 'auth', 'marketplaces', 'importer', 'products', 'posts', 'uploads', 'barcode', 'view'] as $lib) {
     require APP_ROOT . "/app/lib/$lib.php";
 }
 date_default_timezone_set('America/Bogota');
@@ -98,6 +98,80 @@ check('sin encabezado: error claro', $err !== null && $rows === []);
 [$rows, $err] = parse_table_text(csv_template());
 check('la plantilla se puede volver a importar', $err === null && count($rows) === 1 && $rows[0]['marketplace'] === 'amazon.com');
 check('la fila de ejemplo de la plantilla nunca se guarda', normalize_import_row($rows[0], 'amazon.com', 'x')['errors'] !== []);
+
+// ── Idiomas (manual de imagen, sección 13) ──
+$langs = array_map('basename', glob(APP_ROOT . '/app/lang/*', GLOB_ONLYDIR));
+$tables = [];
+foreach ($langs as $code) {
+    $tables[$code] = lang_table($code);
+}
+$base = $tables['es-CO'];
+$varsOf = function ($v): array {
+    $all = [];
+    foreach ((array) $v as $text) {
+        preg_match_all('/\{(\w+)\}/', (string) $text, $m);
+        $all = array_merge($all, $m[1]);
+    }
+    $all = array_values(array_unique($all));
+    sort($all);
+    return $all;
+};
+foreach ($tables as $code => $table) {
+    $missing = array_diff(array_keys($base), array_keys($table));
+    $extra = array_diff(array_keys($table), array_keys($base));
+    check("$code: mismas claves que es-CO", !$missing && !$extra, implode(', ', array_slice(array_merge($missing, $extra), 0, 8)));
+    $badVars = [];
+    $badPlural = [];
+    $empty = [];
+    foreach ($base as $k => $v) {
+        if (!isset($table[$k])) {
+            continue;
+        }
+        if (str_starts_with($k, 'fmt.') || str_starts_with($k, 'csv.')) {
+            continue;
+        }
+        if ($varsOf($v) !== $varsOf($table[$k])) {
+            $badVars[] = $k;
+        }
+        if (is_array($v) && isset($v['other']) && (!is_array($table[$k]) || !isset($table[$k]['one'], $table[$k]['other']))) {
+            $badPlural[] = $k;
+        }
+        if ($table[$k] === '' || $table[$k] === []) {
+            $empty[] = $k;
+        }
+    }
+    check("$code: mismas variables {…} en cada texto", !$badVars, implode(', ', $badVars));
+    check("$code: plurales con forma one y other", !$badPlural, implode(', ', $badPlural));
+    check("$code: ningún texto vacío", !$empty, implode(', ', $empty));
+}
+// Toda clave que usa el código existe (nunca se muestra una clave técnica).
+$used = [];
+$it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator(APP_ROOT . '/app', FilesystemIterator::SKIP_DOTS));
+foreach ($it as $file) {
+    if ($file->getExtension() !== 'php' || str_contains($file->getPathname(), '/app/lang/')) {
+        continue;
+    }
+    preg_match_all("/(?<![\\w>\$])(?:t|tn|t_html|lang_raw)\\(\\s*'([a-z0-9_.]+)'/", file_get_contents($file->getPathname()), $m);
+    $used = array_merge($used, $m[1]);
+}
+$used = array_unique($used);
+$unknown = array_values(array_filter($used, fn ($k) => !array_key_exists($k, $base)));
+check('toda clave usada en app/ tiene texto (' . count($used) . ' claves)', $unknown === [], implode(', ', $unknown));
+check('clave inexistente no rompe: devuelve la clave sin texto vacío', t('no.existe') !== '');
+
+locale('en-US');
+check('inglés: fecha en formato de EE. UU.', fecha('2026-12-05 15:30:00') === 'Dec 5, 2026', fecha('2026-12-05 15:30:00'));
+check('inglés: hora con AM/PM', str_contains(fecha('2026-12-05 15:30:00', true), '3:30 PM'), fecha('2026-12-05 15:30:00', true));
+check('inglés: miles con coma', numero(12345.5, 1) === '12,345.5', numero(12345.5, 1));
+check('inglés: plural one/other', tn('label.captures', 1) === '1 capture' && tn('label.captures', 1200) === '1,200 captures', tn('label.captures', 1200));
+check('inglés: nombre del mercado', marketplaces()['amazon.com']['name'] === $tables['en-US']['market.amazon.com']);
+[$rows, $err] = parse_table_text(csv_template());
+check('inglés: la plantilla CSV se vuelve a importar', $err === null && count($rows) === 1 && $rows[0]['marketplace'] === 'amazon.com', (string) $err);
+check('inglés: su fila de ejemplo nunca se guarda', normalize_import_row($rows[0], 'amazon.com', 'x')['errors'] !== []);
+check('inglés: mensaje de error en inglés', str_contains(implode(' ', normalize_import_row(['_line' => 1, 'asin' => 'xx', 'marketplace' => 'amazon.com'], 'amazon.com', 'x')['errors']), 'ASIN'));
+locale('es-CO');
+check('español: fecha colombiana', fecha('2026-12-05 15:30:00') === '5 dic 2026', fecha('2026-12-05 15:30:00'));
+check('español: miles con punto', numero(12345.5, 1) === '12.345,5', numero(12345.5, 1));
 
 // ── Base de datos: duplicados, capturas, demo, aislamiento ──
 if ($mysql) {

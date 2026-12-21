@@ -8,27 +8,27 @@ declare(strict_types=1);
 function marketplaces(): array
 {
     return [
-        'amazon.com'    => ['name' => 'Estados Unidos', 'currency' => 'USD'],
-        'amazon.com.mx' => ['name' => 'México', 'currency' => 'MXN'],
-        'amazon.com.br' => ['name' => 'Brasil', 'currency' => 'BRL'],
-        'amazon.ca'     => ['name' => 'Canadá', 'currency' => 'CAD'],
-        'amazon.es'     => ['name' => 'España', 'currency' => 'EUR'],
-        'amazon.co.uk'  => ['name' => 'Reino Unido', 'currency' => 'GBP'],
-        'amazon.de'     => ['name' => 'Alemania', 'currency' => 'EUR'],
-        'amazon.fr'     => ['name' => 'Francia', 'currency' => 'EUR'],
-        'amazon.it'     => ['name' => 'Italia', 'currency' => 'EUR'],
-        'amazon.nl'     => ['name' => 'Países Bajos', 'currency' => 'EUR'],
-        'amazon.com.be' => ['name' => 'Bélgica', 'currency' => 'EUR'],
-        'amazon.se'     => ['name' => 'Suecia', 'currency' => 'SEK'],
-        'amazon.pl'     => ['name' => 'Polonia', 'currency' => 'PLN'],
-        'amazon.com.tr' => ['name' => 'Turquía', 'currency' => 'TRY'],
-        'amazon.ae'     => ['name' => 'Emiratos Árabes', 'currency' => 'AED'],
-        'amazon.sa'     => ['name' => 'Arabia Saudita', 'currency' => 'SAR'],
-        'amazon.eg'     => ['name' => 'Egipto', 'currency' => 'EGP'],
-        'amazon.in'     => ['name' => 'India', 'currency' => 'INR'],
-        'amazon.co.jp'  => ['name' => 'Japón', 'currency' => 'JPY'],
-        'amazon.sg'     => ['name' => 'Singapur', 'currency' => 'SGD'],
-        'amazon.com.au' => ['name' => 'Australia', 'currency' => 'AUD'],
+        'amazon.com'    => ['name' => t('market.amazon.com'), 'currency' => 'USD'],
+        'amazon.com.mx' => ['name' => t('market.amazon.com.mx'), 'currency' => 'MXN'],
+        'amazon.com.br' => ['name' => t('market.amazon.com.br'), 'currency' => 'BRL'],
+        'amazon.ca'     => ['name' => t('market.amazon.ca'), 'currency' => 'CAD'],
+        'amazon.es'     => ['name' => t('market.amazon.es'), 'currency' => 'EUR'],
+        'amazon.co.uk'  => ['name' => t('market.amazon.co.uk'), 'currency' => 'GBP'],
+        'amazon.de'     => ['name' => t('market.amazon.de'), 'currency' => 'EUR'],
+        'amazon.fr'     => ['name' => t('market.amazon.fr'), 'currency' => 'EUR'],
+        'amazon.it'     => ['name' => t('market.amazon.it'), 'currency' => 'EUR'],
+        'amazon.nl'     => ['name' => t('market.amazon.nl'), 'currency' => 'EUR'],
+        'amazon.com.be' => ['name' => t('market.amazon.com.be'), 'currency' => 'EUR'],
+        'amazon.se'     => ['name' => t('market.amazon.se'), 'currency' => 'SEK'],
+        'amazon.pl'     => ['name' => t('market.amazon.pl'), 'currency' => 'PLN'],
+        'amazon.com.tr' => ['name' => t('market.amazon.com.tr'), 'currency' => 'TRY'],
+        'amazon.ae'     => ['name' => t('market.amazon.ae'), 'currency' => 'AED'],
+        'amazon.sa'     => ['name' => t('market.amazon.sa'), 'currency' => 'SAR'],
+        'amazon.eg'     => ['name' => t('market.amazon.eg'), 'currency' => 'EGP'],
+        'amazon.in'     => ['name' => t('market.amazon.in'), 'currency' => 'INR'],
+        'amazon.co.jp'  => ['name' => t('market.amazon.co.jp'), 'currency' => 'JPY'],
+        'amazon.sg'     => ['name' => t('market.amazon.sg'), 'currency' => 'SGD'],
+        'amazon.com.au' => ['name' => t('market.amazon.com.au'), 'currency' => 'AUD'],
     ];
 }
 
@@ -41,25 +41,25 @@ function marketplace_name(string $key): string
 function rank_types(): array
 {
     return [
-        'mas_vendidos'   => 'Más vendidos',
-        'movimientos'    => 'Productos del momento (Movers & Shakers)',
-        'novedades'      => 'Novedades más vendidas',
-        'mas_deseados'   => 'Más deseados',
-        'mas_regalados'  => 'Más regalados',
-        'busqueda'       => 'Posición en una búsqueda',
-        'rank_ficha'     => 'Ranking de la ficha del producto (BSR)',
-        'otro'           => 'Otro',
+        'mas_vendidos'   => t('rank.mas_vendidos'),
+        'movimientos'    => t('rank.movimientos'),
+        'novedades'      => t('rank.novedades'),
+        'mas_deseados'   => t('rank.mas_deseados'),
+        'mas_regalados'  => t('rank.mas_regalados'),
+        'busqueda'       => t('rank.busqueda'),
+        'rank_ficha'     => t('rank.rank_ficha'),
+        'otro'           => t('rank.otro'),
     ];
 }
 
 function source_types(): array
 {
     return [
-        'url'    => 'Enlace pegado',
-        'pegado' => 'Filas pegadas de una hoja',
-        'csv'    => 'Archivo CSV',
-        'manual' => 'Alta manual',
-        'demo'   => 'Muestra demo',
+        'url'    => t('src.url'),
+        'pegado' => t('src.pegado'),
+        'csv'    => t('src.csv'),
+        'manual' => t('src.manual'),
+        'demo'   => t('src.demo'),
     ];
 }
 
@@ -71,17 +71,17 @@ function channels(): array
         'youtube'   => 'YouTube',
         'facebook'  => 'Facebook',
         'whatsapp'  => 'WhatsApp',
-        'blog'      => 'Blog o web',
-        'otro'      => 'Otro',
+        'blog'      => t('channel.blog'),
+        'otro'      => t('channel.otro'),
     ];
 }
 
 function post_statuses(): array
 {
     return [
-        'borrador'  => 'Borrador',
-        'revision'  => 'Listo para revisar',
-        'publicado' => 'Publicado',
+        'borrador'  => t('status.borrador'),
+        'revision'  => t('status.revision'),
+        'publicado' => t('status.publicado'),
     ];
 }
 
@@ -107,17 +107,17 @@ function parse_amazon_reference(string $text): array
         if (preg_match('#^(www\.|smile\.)?amazon\.#i', $text)) {
             $text = 'https://' . $text;
         } else {
-            return ['marketplace' => null, 'asin' => null, 'error' => 'No es un enlace de Amazon ni un ASIN (10 letras o números).', 'url' => null];
+            return ['marketplace' => null, 'asin' => null, 'error' => t('ref.not_amazon'), 'url' => null];
         }
     }
     $parts = parse_url($text);
     $host = strtolower($parts['host'] ?? '');
     $host = preg_replace('/^(www\.|smile\.|m\.)/', '', $host);
     if (in_array($host, ['amzn.to', 'a.co', 'amzn.eu', 'amzn.asia'], true)) {
-        return ['marketplace' => null, 'asin' => null, 'error' => 'Es un enlace corto: no trae el ASIN. Ábrelo en tu navegador y pega el enlace largo, o escribe el ASIN.', 'url' => null];
+        return ['marketplace' => null, 'asin' => null, 'error' => t('ref.short_link'), 'url' => null];
     }
     if (!isset(marketplaces()[$host])) {
-        return ['marketplace' => null, 'asin' => null, 'error' => 'El dominio ' . $host . ' no es un mercado de Amazon conocido.', 'url' => null];
+        return ['marketplace' => null, 'asin' => null, 'error' => t('ref.unknown_domain', ['host' => $host]), 'url' => null];
     }
     $path = $parts['path'] ?? '';
     $asin = null;
@@ -131,7 +131,7 @@ function parse_amazon_reference(string $text): array
         }
     }
     if (!$asin) {
-        return ['marketplace' => $host, 'asin' => null, 'error' => 'El enlace es de ' . $host . ' pero no trae un ASIN (¿es una búsqueda o una lista?).', 'url' => null];
+        return ['marketplace' => $host, 'asin' => null, 'error' => t('ref.no_asin', ['host' => $host]), 'url' => null];
     }
     return ['marketplace' => $host, 'asin' => $asin, 'error' => null, 'url' => product_url($host, $asin)];
 }

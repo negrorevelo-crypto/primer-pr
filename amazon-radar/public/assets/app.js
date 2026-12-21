@@ -3,6 +3,9 @@
   'use strict';
   var csrfMeta = document.querySelector('meta[name="csrf"]');
   var csrf = csrfMeta ? csrfMeta.getAttribute('content') : '';
+  var S = {};
+  try { S = JSON.parse((document.getElementById('js-strings') || {}).textContent || '{}'); } catch (e) { S = {}; }
+  function tx(key, fallback) { return S[key] || fallback; }
   var toastEl = document.querySelector('.toast');
   var toastTimer;
 
@@ -48,16 +51,16 @@
     }).then(function (r) {
       return r.json().then(function (data) { return { status: r.status, data: data }; });
     }).then(function (res) {
-      if (!res.data.ok) throw new Error(res.data.error || 'No se pudo guardar.');
+      if (!res.data.ok) throw new Error(res.data.error || tx('saveFailed', 'Error'));
       var saved = res.data.saved;
       button.setAttribute('aria-pressed', saved ? 'true' : 'false');
-      button.querySelector('span').textContent = saved ? 'Guardado' : 'Guardar';
+      button.querySelector('span').textContent = saved ? tx('saved', 'Saved') : tx('save', 'Save');
       actionInput.value = saved ? 'quitar' : 'guardar';
       var label = form.closest('.label');
       if (label) label.classList.toggle('is-saved', saved);
-      toast(saved ? 'Guardado en tu lista' : 'Quitado de guardados');
+      toast(saved ? tx('toastSaved', '✓') : tx('toastRemoved', '✓'));
     }).catch(function (err) {
-      toast(err.message || 'No se pudo guardar. Revisa tu conexión.', true);
+      toast(err.message || tx('saveFailed', 'Error'), true);
     }).then(function () {
       button.removeAttribute('aria-busy');
     });
@@ -75,7 +78,7 @@
     if (!el) return;
     var text = el.getAttribute('data-copy');
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { toast('Enlace copiado'); }, function () { window.prompt('Copia el enlace:', text); });
+      navigator.clipboard.writeText(text).then(function () { toast(tx('copied', '✓')); }, function () { window.prompt(tx('copyPrompt', ''), text); });
     } else {
       window.prompt('Copia el enlace:', text);
     }
@@ -93,7 +96,7 @@
     if (!input || !out) return;
     input.addEventListener('change', function () {
       var n = input.files.length;
-      out.textContent = n === 0 ? 'Ningún archivo elegido' : (n === 1 ? input.files[0].name : n + ' archivos elegidos');
+      out.textContent = n === 0 ? tx('noFile', '') : (n === 1 ? input.files[0].name : tx('filesChosen', '{n}').replace('{n}', n));
     });
   });
 
@@ -111,8 +114,53 @@
       if (e.target.type !== 'checkbox') return;
       if (list.querySelectorAll('input:checked').length > max) {
         e.target.checked = false;
-        toast('Puedes comparar hasta ' + max + ' productos', true);
+        toast(tx('compareMax', '{n}').replace('{n}', max), true);
       }
     });
   });
+
+  // Cambiar de idioma sin perder lo que se escribió (manual de imagen, sección 13).
+  // Se guarda solo en esta pestaña (sessionStorage) y solo para volver a la misma página.
+  var DRAFT = 'radar-lang-draft';
+  function pageKey() {
+    var params = new URLSearchParams(location.search);
+    params.delete('lang');
+    return location.pathname + '?' + params.toString();
+  }
+  function fieldsOf(form) {
+    return Array.prototype.filter.call(form.elements, function (el) {
+      return el.name && el.name !== '_csrf' && !/^(password|file|hidden|submit|button)$/.test(el.type);
+    });
+  }
+  document.querySelectorAll('.lang-switch a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      var forms = [];
+      document.querySelectorAll('main form[method="post"], main form[method="POST"]').forEach(function (form, i) {
+        var values = {};
+        fieldsOf(form).forEach(function (el) {
+          var key = el.name + (el.type === 'checkbox' || el.type === 'radio' ? '=' + el.value : '');
+          values[key] = (el.type === 'checkbox' || el.type === 'radio') ? el.checked : el.value;
+        });
+        forms.push(values);
+      });
+      try { sessionStorage.setItem(DRAFT, JSON.stringify({ page: pageKey(), forms: forms })); } catch (e) { /* sin espacio: se cambia igual */ }
+    });
+  });
+  try {
+    var draft = JSON.parse(sessionStorage.getItem(DRAFT) || 'null');
+    sessionStorage.removeItem(DRAFT);
+    if (draft && draft.page === pageKey()) {
+      document.querySelectorAll('main form[method="post"], main form[method="POST"]').forEach(function (form, i) {
+        var values = draft.forms[i];
+        if (!values) return;
+        fieldsOf(form).forEach(function (el) {
+          var key = el.name + (el.type === 'checkbox' || el.type === 'radio' ? '=' + el.value : '');
+          if (!(key in values)) return;
+          if (el.type === 'checkbox' || el.type === 'radio') el.checked = values[key];
+          else el.value = values[key];
+          el.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+      });
+    }
+  } catch (e) { /* sessionStorage no disponible */ }
 })();

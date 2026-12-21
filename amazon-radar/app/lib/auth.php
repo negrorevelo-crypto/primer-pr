@@ -26,7 +26,7 @@ function require_login(): array
     $user = current_user();
     if (!$user) {
         if (wants_json()) {
-            json_out(['ok' => false, 'error' => 'Tu sesión terminó. Vuelve a entrar.'], 401);
+            json_out(['ok' => false, 'error' => t('auth.session_ended')], 401);
         }
         redirect(url('entrar'));
     }
@@ -37,7 +37,7 @@ function require_admin(): array
 {
     $user = require_login();
     if (!(int) $user['is_admin']) {
-        render_error(403, 'Solo para el administrador', 'Esta sección la maneja quien instaló el radar.');
+        render_error(403, t('err.forbidden_title'), t('err.forbidden_text'));
     }
     return $user;
 }
@@ -55,10 +55,10 @@ function hash_password(string $plain): string
 function validate_password(string $plain): ?string
 {
     if (mb_strlen($plain) < 10) {
-        return 'La contraseña debe tener al menos 10 caracteres.';
+        return t('auth.pw_short');
     }
     if (mb_strlen($plain) > 200) {
-        return 'La contraseña es demasiado larga.';
+        return t('auth.pw_long');
     }
     return null;
 }
@@ -87,14 +87,14 @@ function attempt_login(string $email, string $password): ?string
 {
     $email = mb_strtolower(trim($email));
     if (login_blocked($email)) {
-        return 'Demasiados intentos. Espera ' . LOGIN_WINDOW_MINUTES . ' minutos e inténtalo de nuevo.';
+        return t('auth.too_many', ['minutes' => LOGIN_WINDOW_MINUTES]);
     }
     $user = q_one('SELECT id, password_hash FROM users WHERE email = ?', [$email]);
     // Verificar siempre un hash para no revelar por tiempo si el correo existe.
     $hash = $user['password_hash'] ?? password_hash('cuenta-inexistente', password_algo());
     if (!$user || !password_verify($password, $hash)) {
         record_failed_login($email);
-        return 'Correo o contraseña incorrectos.';
+        return t('auth.wrong');
     }
     if (password_needs_rehash($user['password_hash'], password_algo())) {
         q('UPDATE users SET password_hash = ? WHERE id = ?', [hash_password($password), $user['id']]);
@@ -138,16 +138,16 @@ function create_user(string $email, string $password, string $name, bool $admin 
     $email = mb_strtolower(trim($email));
     $name = trim($name);
     if (!filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email) > 190) {
-        return [null, 'Escribe un correo válido.'];
+        return [null, t('auth.bad_email')];
     }
     if ($name === '' || mb_strlen($name) > 80) {
-        return [null, 'Escribe tu nombre (máximo 80 caracteres).'];
+        return [null, t('auth.bad_name')];
     }
     if ($err = validate_password($password)) {
         return [null, $err];
     }
     if (q_value('SELECT id FROM users WHERE email = ?', [$email])) {
-        return [null, 'Ya existe una cuenta con ese correo.'];
+        return [null, t('auth.email_taken')];
     }
     q('INSERT INTO users (email, password_hash, display_name, slug, public_enabled, is_admin, created_at) VALUES (?, ?, ?, ?, 0, ?, ?)', [
         $email, hash_password($password), $name, unique_slug($name), $admin ? 1 : 0, now(),

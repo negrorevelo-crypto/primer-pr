@@ -1,7 +1,7 @@
 <?php
-$tabs = ['enlaces' => 'Pegar enlaces', 'hoja' => 'Pegar filas de una hoja', 'csv' => 'Subir CSV', 'manual' => 'Uno a mano'];
+$tabs = ['enlaces' => t('impv.tab_links'), 'hoja' => t('impv.tab_sheet'), 'csv' => t('impv.tab_csv'), 'manual' => t('impv.tab_manual')];
 $marketSelect = function (string $name, string $selected, bool $optional = false) {
-    $html = '<select name="' . e($name) . '">' . ($optional ? '<option value="">Sacarlo del enlace</option>' : '');
+    $html = '<select name="' . e($name) . '">' . ($optional ? '<option value="">' . e(t('impv.market_from_link')) . '</option>' : '');
     foreach (marketplaces() as $key => $m) {
         $html .= '<option value="' . e($key) . '"' . ($key === $selected ? ' selected' : '') . '>' . e($key . ' · ' . $m['name']) . '</option>';
     }
@@ -10,13 +10,13 @@ $marketSelect = function (string $name, string $selected, bool $optional = false
 ?>
 <header class="page-head">
   <div>
-    <h1>Importar productos</h1>
-    <p class="page-sub">Tú traes los datos que ves en Amazon; el radar los ordena. Nada se descarga de Amazon: el ASIN y el mercado se leen del propio enlace. Antes de guardar verás una vista previa.</p>
+    <h1><?= e(t('radar.import_btn')) ?></h1>
+    <p class="page-sub"><?= e(t('impv.sub')) ?></p>
   </div>
-  <a class="btn-quiet" href="<?= e(url('plantilla')) ?>"><?= icon('download') ?><span>Plantilla CSV</span></a>
+  <a class="btn-quiet" href="<?= e(url('plantilla')) ?>"><?= icon('download') ?><span><?= e(t('impv.template')) ?></span></a>
 </header>
 
-<nav class="tabs" aria-label="Forma de importar">
+<nav class="tabs" aria-label="<?= e(t('impv.tabs_aria')) ?>">
   <?php foreach ($tabs as $k => $label): ?>
     <a href="<?= e(url('importar', ['modo' => $k])) ?>"<?= $mode === $k ? ' aria-current="page"' : '' ?>><?= e($label) ?></a>
   <?php endforeach; ?>
@@ -27,49 +27,49 @@ $marketSelect = function (string $name, string $selected, bool $optional = false
 <form method="post" action="<?= e(url('importar', ['modo' => $mode])) ?>" enctype="multipart/form-data" class="panel form-grid">
   <?= csrf_field() ?>
   <?php if ($mode === 'enlaces'): ?>
-    <label class="field span-2"><span>Enlaces de Amazon o ASIN, uno por línea</span>
+    <label class="field span-2"><span><?= e(t('impv.links_label')) ?></span>
       <textarea name="enlaces" rows="8" required placeholder="https://www.amazon.com/dp/B0XXXXXXXX&#10;https://www.amazon.es/Producto/dp/B0YYYYYYYY/ref=…&#10;B0ZZZZZZZZ"><?= e(input('enlaces')) ?></textarea>
-      <small>Sirven los enlaces largos de la ficha (con /dp/ o /gp/product/). Los cortos (amzn.to) no traen el ASIN: ábrelos y copia el largo.</small>
+      <small><?= e(t('impv.links_help')) ?></small>
     </label>
-    <label class="field"><span>Mercado para los ASIN sueltos</span><?= $marketSelect('mercado', $defaultMarket) ?></label>
-    <label class="field"><span>Fecha en que los viste</span><input type="date" name="fecha_consulta" value="<?= e(input('fecha_consulta', date('Y-m-d'))) ?>" max="<?= e(date('Y-m-d')) ?>"></label>
-    <label class="field span-2"><span>¿Dónde los viste? (fuente)</span><input type="text" name="fuente" maxlength="160" value="<?= e(input('fuente')) ?>" placeholder="Ej. Más vendidos de Amazon, Cocina (consulta manual)"></label>
-    <p class="hint span-2">En la vista previa podrás escribir el título, la categoría y el puesto de cada uno.</p>
+    <label class="field"><span><?= e(t('impv.market_loose')) ?></span><?= $marketSelect('mercado', $defaultMarket) ?></label>
+    <label class="field"><span><?= e(t('impv.date_seen_pl')) ?></span><input type="date" name="fecha_consulta" value="<?= e(input('fecha_consulta', date('Y-m-d'))) ?>" max="<?= e(date('Y-m-d')) ?>"></label>
+    <label class="field span-2"><span><?= e(t('impv.where_pl')) ?></span><input type="text" name="fuente" maxlength="160" value="<?= e(input('fuente')) ?>" placeholder="<?= e(t('impv.where_ph')) ?>"></label>
+    <p class="hint span-2"><?= e(t('impv.links_hint')) ?></p>
   <?php elseif ($mode === 'hoja'): ?>
-    <label class="field span-2"><span>Filas copiadas de Google Sheets o Excel, con el encabezado</span>
-      <textarea name="filas" rows="10" required spellcheck="false" class="mono" placeholder="asin&#9;marketplace&#9;titulo&#9;puesto&#9;tipo_ranking&#9;fecha_consulta&#10;B0XXXXXXXX&#9;amazon.com&#9;…"><?= e((string) ($_POST['filas'] ?? '')) ?></textarea>
-      <small>La primera fila debe tener los nombres de columna de la <a href="<?= e(url('plantilla')) ?>">plantilla</a> (al menos «asin» o «url»). Se aceptan tabulaciones, comas o punto y coma.</small>
+    <label class="field span-2"><span><?= e(t('impv.sheet_label')) ?></span>
+      <textarea name="filas" rows="10" required spellcheck="false" class="mono" placeholder="<?= e(t('impv.sheet_ph')) ?>"><?= e((string) ($_POST['filas'] ?? '')) ?></textarea>
+      <small><?= t_html('impv.sheet_help', ['template' => raw('<a href="' . e(url('plantilla')) . '">' . e(t('impv.template_word')) . '</a>')]) ?></small>
     </label>
-    <label class="field"><span>Mercado si una fila no lo trae</span><?= $marketSelect('mercado', $defaultMarket) ?></label>
-    <label class="field"><span>Fuente si una fila no la trae</span><input type="text" name="fuente" maxlength="160" value="<?= e(input('fuente')) ?>" placeholder="Ej. Mi hoja de seguimiento"></label>
+    <label class="field"><span><?= e(t('impv.market_default')) ?></span><?= $marketSelect('mercado', $defaultMarket) ?></label>
+    <label class="field"><span><?= e(t('impv.source_default')) ?></span><input type="text" name="fuente" maxlength="160" value="<?= e(input('fuente')) ?>" placeholder="<?= e(t('impv.source_sheet_ph')) ?>"></label>
   <?php elseif ($mode === 'csv'): ?>
-    <div class="field span-2"><span>Archivo CSV (máximo 2 MB y 500 filas)</span><span class="file-field"><input class="file-input" type="file" name="archivo" accept=".csv,.txt,.tsv,text/csv" required id="f-archivo"><label class="btn-quiet" for="f-archivo"><?= icon('import') ?><span>Elegir archivo CSV</span></label><span class="file-name" aria-live="polite">Ningún archivo elegido</span></span>
-      <small>Descarga la <a href="<?= e(url('plantilla')) ?>">plantilla</a>, llénala y guárdala como «CSV UTF-8». Si un dato no lo tienes, deja la celda vacía: nunca se rellena solo.</small>
+    <div class="field span-2"><span><?= e(t('impv.csv_label')) ?></span><span class="file-field"><input class="file-input" type="file" name="archivo" accept=".csv,.txt,.tsv,text/csv" required id="f-archivo"><label class="btn-quiet" for="f-archivo"><?= icon('import') ?><span><?= e(t('impv.csv_choose')) ?></span></label><span class="file-name" aria-live="polite"><?= e(t('common.no_file')) ?></span></span>
+      <small><?= t_html('impv.csv_help', ['template' => raw('<a href="' . e(url('plantilla')) . '">' . e(t('impv.template_word')) . '</a>')]) ?></small>
     </div>
-    <label class="field"><span>Mercado si una fila no lo trae</span><?= $marketSelect('mercado', $defaultMarket) ?></label>
-    <label class="field"><span>Fuente si una fila no la trae</span><input type="text" name="fuente" maxlength="160" value="<?= e(input('fuente')) ?>" placeholder="Ej. Exportación de mi hoja"></label>
+    <label class="field"><span><?= e(t('impv.market_default')) ?></span><?= $marketSelect('mercado', $defaultMarket) ?></label>
+    <label class="field"><span><?= e(t('impv.source_default')) ?></span><input type="text" name="fuente" maxlength="160" value="<?= e(input('fuente')) ?>" placeholder="<?= e(t('impv.source_csv_ph')) ?>"></label>
   <?php else: ?>
-    <label class="field span-2"><span>Enlace de la ficha o ASIN</span><input type="text" name="url" required value="<?= e(input('url')) ?>" placeholder="https://www.amazon.com/dp/B0XXXXXXXX o B0XXXXXXXX"></label>
-    <label class="field"><span>Mercado (si pegaste solo el ASIN)</span><?= $marketSelect('mercado', $defaultMarket) ?></label>
-    <label class="field"><span>Fecha en que lo viste</span><input type="date" name="fecha_consulta" value="<?= e(input('fecha_consulta', date('Y-m-d'))) ?>" max="<?= e(date('Y-m-d')) ?>"></label>
-    <label class="field span-2"><span>Título</span><input type="text" name="titulo" maxlength="400" value="<?= e(input('titulo')) ?>"></label>
-    <label class="field"><span>Categoría del producto</span><input type="text" name="categoria" maxlength="160" value="<?= e(input('categoria')) ?>"></label>
-    <label class="field"><span>Tipo de ranking</span><select name="tipo_ranking"><option value="">Sin ranking</option><?php foreach (rank_types() as $k => $l): ?><option value="<?= e($k) ?>"<?= input('tipo_ranking') === $k ? ' selected' : '' ?>><?= e($l) ?></option><?php endforeach; ?></select></label>
-    <label class="field"><span>Lista o categoría del ranking</span><input type="text" name="categoria_ranking" maxlength="160" value="<?= e(input('categoria_ranking')) ?>" placeholder="Ej. Cocina"></label>
-    <label class="field"><span>Puesto en esa lista</span><input type="number" name="puesto" min="1" inputmode="numeric" value="<?= e(input('puesto')) ?>"></label>
-    <label class="field"><span>Precio que viste</span><input type="text" name="precio" inputmode="decimal" value="<?= e(input('precio')) ?>" placeholder="24,99"></label>
-    <label class="field"><span>Moneda</span><input type="text" name="moneda" maxlength="3" value="<?= e(input('moneda')) ?>" placeholder="USD" autocapitalize="characters"></label>
-    <label class="field"><span>Valoración (0 a 5)</span><input type="text" name="valoracion" inputmode="decimal" value="<?= e(input('valoracion')) ?>" placeholder="4,6"></label>
-    <label class="field"><span>Número de valoraciones</span><input type="text" name="num_resenas" inputmode="numeric" value="<?= e(input('num_resenas')) ?>" placeholder="18342"></label>
-    <label class="field span-2"><span>Indicador de compras que muestra Amazon (tal cual)</span><input type="text" name="compras_amazon" maxlength="80" value="<?= e(input('compras_amazon')) ?>" placeholder="Ej. Más de 1 mil comprados el mes pasado"></label>
-    <label class="field span-2"><span>Enlace de imagen (opcional, https)</span><input type="url" name="imagen_url" maxlength="600" value="<?= e(input('imagen_url')) ?>"></label>
-    <label class="field span-2"><span>¿Dónde lo viste? (fuente)</span><input type="text" name="fuente" maxlength="160" value="<?= e(input('fuente')) ?>" placeholder="Ej. Más vendidos de Amazon, Cocina (consulta manual)"></label>
-    <label class="field span-2"><span>Notas</span><textarea name="notas" rows="2" maxlength="1000"><?= e(input('notas')) ?></textarea></label>
+    <label class="field span-2"><span><?= e(t('impv.one_link')) ?></span><input type="text" name="url" required value="<?= e(input('url')) ?>" placeholder="<?= e(t('impv.one_link_ph')) ?>"></label>
+    <label class="field"><span><?= e(t('impv.one_market')) ?></span><?= $marketSelect('mercado', $defaultMarket) ?></label>
+    <label class="field"><span><?= e(t('impv.date_seen_one')) ?></span><input type="date" name="fecha_consulta" value="<?= e(input('fecha_consulta', date('Y-m-d'))) ?>" max="<?= e(date('Y-m-d')) ?>"></label>
+    <label class="field span-2"><span><?= e(t('col.titulo')) ?></span><input type="text" name="titulo" maxlength="400" value="<?= e(input('titulo')) ?>"></label>
+    <label class="field"><span><?= e(t('col.categoria')) ?></span><input type="text" name="categoria" maxlength="160" value="<?= e(input('categoria')) ?>"></label>
+    <label class="field"><span><?= e(t('col.tipo_ranking')) ?></span><select name="tipo_ranking"><option value=""><?= e(t('impv.no_ranking')) ?></option><?php foreach (rank_types() as $k => $l): ?><option value="<?= e($k) ?>"<?= input('tipo_ranking') === $k ? ' selected' : '' ?>><?= e($l) ?></option><?php endforeach; ?></select></label>
+    <label class="field"><span><?= e(t('col.categoria_ranking')) ?></span><input type="text" name="categoria_ranking" maxlength="160" value="<?= e(input('categoria_ranking')) ?>" placeholder="<?= e(t('impv.list_ph')) ?>"></label>
+    <label class="field"><span><?= e(t('col.puesto')) ?></span><input type="number" name="puesto" min="1" inputmode="numeric" value="<?= e(input('puesto')) ?>"></label>
+    <label class="field"><span><?= e(t('impv.price_seen')) ?></span><input type="text" name="precio" inputmode="decimal" value="<?= e(input('precio')) ?>" placeholder="<?= e(numero(24.99, 2)) ?>"></label>
+    <label class="field"><span><?= e(t('impv.currency')) ?></span><input type="text" name="moneda" maxlength="3" value="<?= e(input('moneda')) ?>" placeholder="USD" autocapitalize="characters"></label>
+    <label class="field"><span><?= e(t('col.valoracion')) ?></span><input type="text" name="valoracion" inputmode="decimal" value="<?= e(input('valoracion')) ?>" placeholder="<?= e(numero(4.6, 1)) ?>"></label>
+    <label class="field"><span><?= e(t('col.num_resenas')) ?></span><input type="text" name="num_resenas" inputmode="numeric" value="<?= e(input('num_resenas')) ?>" placeholder="18342"></label>
+    <label class="field span-2"><span><?= e(t('impv.bought_label')) ?></span><input type="text" name="compras_amazon" maxlength="80" value="<?= e(input('compras_amazon')) ?>" placeholder="<?= e(t('impv.bought_ph')) ?>"></label>
+    <label class="field span-2"><span><?= e(t('impv.image_label')) ?></span><input type="url" name="imagen_url" maxlength="600" value="<?= e(input('imagen_url')) ?>"></label>
+    <label class="field span-2"><span><?= e(t('impv.where_one')) ?></span><input type="text" name="fuente" maxlength="160" value="<?= e(input('fuente')) ?>" placeholder="<?= e(t('impv.where_ph')) ?>"></label>
+    <label class="field span-2"><span><?= e(t('col.notas')) ?></span><textarea name="notas" rows="2" maxlength="1000"><?= e(input('notas')) ?></textarea></label>
   <?php endif; ?>
-  <div class="form-actions span-2"><button class="btn" type="submit">Ver vista previa</button></div>
+  <div class="form-actions span-2"><button class="btn" type="submit"><?= e(t('impv.preview_btn')) ?></button></div>
 </form>
 
 <aside class="panel panel-quiet">
-  <h2>Por qué la entrada es manual</h2>
-  <p>Amazon prohíbe usar robots para extraer datos de sus páginas, su API para afiliados (Creators API) solo da acceso con ventas recientes y las herramientas de terceros son de pago. Por eso el radar no rastrea Amazon: tú copias lo que ves y queda guardado con la fuente y la fecha, para que nada se confunda con un dato inventado. Detalle en <em>docs/FUENTES.md</em>.</p>
+  <h2><?= e(t('impv.why_title')) ?></h2>
+  <p><?= t('impv.why_text') ?></p>
 </aside>

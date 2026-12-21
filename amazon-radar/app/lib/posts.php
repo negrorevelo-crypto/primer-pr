@@ -41,10 +41,10 @@ function validate_post_input(int $userId): array
         'show_on_profile' => input('show_on_profile') === '1' ? 1 : 0,
     ];
     if ($data['title'] === '') {
-        $errors['title'] = 'Ponle un nombre interno a la publicación.';
+        $errors['title'] = t('post.err_title');
     }
     if (!isset(channels()[$data['channel']])) {
-        $errors['channel'] = 'Elige un canal.';
+        $errors['channel'] = t('post.err_channel');
     }
     if (!isset(post_statuses()[$data['status']])) {
         $data['status'] = 'borrador';
@@ -53,28 +53,28 @@ function validate_post_input(int $userId): array
     if ($when !== '') {
         $ts = strtotime(str_replace('T', ' ', $when));
         if ($ts === false) {
-            $errors['scheduled_at'] = 'La fecha no es válida.';
+            $errors['scheduled_at'] = t('post.err_date');
         } else {
             $data['scheduled_at'] = date('Y-m-d H:i:s', $ts);
         }
     }
-    foreach (['video_url' => 'del video', 'published_url' => 'de la publicación'] as $field => $label) {
+    foreach (['video_url' => t('post.err_video'), 'published_url' => t('post.err_published')] as $field => $label) {
         if ($data[$field] === '') {
             $data[$field] = null;
         } elseif (!filter_var($data[$field], FILTER_VALIDATE_URL) || !preg_match('#^https?://#i', $data[$field]) || mb_strlen($data[$field]) > 600) {
-            $errors[$field] = 'El enlace ' . $label . ' no es válido (debe empezar por https://).';
+            $errors[$field] = $label;
         }
     }
     if ($data['product_id'] !== null) {
         $product = q_one('SELECT id, is_demo FROM products WHERE id = ? AND user_id = ?', [$data['product_id'], $userId]);
         if (!$product) {
-            $errors['product_id'] = 'Ese producto no está en tu radar.';
+            $errors['product_id'] = t('post.err_product');
         } elseif ((int) $product['is_demo'] && $data['show_on_profile']) {
-            $errors['show_on_profile'] = 'Un producto demo no puede salir en tu perfil público.';
+            $errors['show_on_profile'] = t('post.err_demo');
         }
     }
     if ($data['show_on_profile'] && $data['status'] !== 'publicado') {
-        $errors['show_on_profile'] = 'Solo las publicaciones marcadas como «Publicado» pueden salir en tu perfil público.';
+        $errors['show_on_profile'] = t('post.err_not_published', ['status' => t('status.publicado')]);
     }
     return [$data, $errors];
 }

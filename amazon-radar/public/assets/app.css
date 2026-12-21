@@ -375,3 +375,33 @@ input[type="checkbox"] { accent-color: var(--kraft-deep); }
 .help-status .badge { margin-right: 8px; vertical-align: 1px; }
 .help-faq dt { font-weight: 700; margin-top: 14px; }
 .help-faq dd { margin: 4px 0 0; color: var(--ink-2); }
+
+/* ───── Idioma y crédito ─────
+   Selector por nombre, nunca banderas (manual de imagen, sección 13).
+   El crédito de Revelco Digital es discreto: pequeño, al pie, sin color propio. */
+.lang-switch { display: flex; flex-wrap: wrap; gap: 2px; font-size: .875rem; }
+.lang-switch a, .lang-current { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 10px; border-radius: var(--radius); text-decoration: none; }
+.lang-current { font-weight: 600; }
+.lang-rail { margin: 8px 0 4px; }
+.lang-rail a { color: rgba(255, 255, 255, .85); }
+.lang-rail a:hover { color: #fff; background: rgba(255, 255, 255, .12); }
+.lang-rail .lang-current { color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .6); }
+.plain-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+.plain-top .brand-plain { margin-bottom: 0; }
+.lang-plain a { color: rgba(255, 255, 255, .88); }
+.lang-plain a:hover { color: #fff; background: rgba(255, 255, 255, .12); }
+.lang-plain .lang-current { color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .6); }
+.pub-top { display: flex; justify-content: flex-end; margin: -16px 0 12px; }
+.lang-public a { color: var(--ink-2); }
+.lang-public a:hover { background: var(--ground-2); color: var(--ink); }
+.lang-public .lang-current { color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.plain-foot { margin-top: 28px; display: flex; justify-content: center; }
+.credit { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink-3); font-size: .75rem; opacity: .8; transition: opacity .15s ease; }
+.credit:hover, .credit:focus-visible { opacity: 1; color: var(--ink-2); }
+.credit img { width: 82px; height: auto; display: block; }
+.credit-dark, .plain-foot .credit { color: rgba(255, 255, 255, .78); }
+.credit-dark:hover, .plain-foot .credit:hover { color: #fff; }
+.rail-foot .credit { margin-top: 10px; padding: 4px 0; }
+.pub-foot .credit { margin-top: 18px; }
+.lang-links { display: grid; gap: 6px; }
+.lang-links li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }

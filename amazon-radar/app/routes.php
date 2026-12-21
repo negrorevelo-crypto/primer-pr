@@ -7,7 +7,7 @@ function dispatch(string $route): never
         route_install();
     }
     if (!tables_exist_safe()) {
-        render('error', ['pageTitle' => 'Falta instalar', 'title' => 'El radar todavía no está instalado', 'message' => 'Abre la página de instalación con la clave de config.php para crear las tablas y tu cuenta.', 'detail' => null, 'installLink' => true], 'plain', 503);
+        render('error', ['pageTitle' => t('err.not_installed_title'), 'title' => t('err.not_installed_heading'), 'message' => t('err.not_installed_text'), 'detail' => null, 'installLink' => true], 'plain', 503);
     }
     $public = [
         'entrar' => 'route_login',
@@ -16,6 +16,7 @@ function dispatch(string $route): never
         'perfil' => 'route_public_profile',
         'media' => 'route_media',
         'plantilla' => 'route_template',
+        'idioma' => 'route_language',
     ];
     $private = [
         '' => 'route_radar',
@@ -39,7 +40,7 @@ function dispatch(string $route): never
         $user = require_login();
         ($private[$route])($user);
     }
-    render_error(404, 'Página no encontrada', 'Esa dirección no existe en el radar.');
+    render_error(404, t('err.404_title'), t('err.404_text'));
 }
 
 /* ───────────── Instalación ───────────── */
@@ -53,15 +54,15 @@ function route_install(): never
         if (is_post()) {
             csrf_check();
             if ($token === '' || !hash_equals($token, secret_input('token'))) {
-                render('install', ['pageTitle' => 'Actualizar', 'installed' => true, 'error' => 'La clave no coincide con setup_token de config.php.'], 'plain', 403);
+                render('install', ['pageTitle' => t('inst.update'), 'installed' => true, 'error' => t('inst.err_token_short')], 'plain', 403);
             }
             $applied = run_migrations();
-            render('install', ['pageTitle' => 'Actualizar', 'installed' => true, 'applied' => $applied], 'plain');
+            render('install', ['pageTitle' => t('inst.update'), 'installed' => true, 'applied' => $applied], 'plain');
         }
-        render('install', ['pageTitle' => 'Actualizar', 'installed' => true], 'plain');
+        render('install', ['pageTitle' => t('inst.update'), 'installed' => true], 'plain');
     }
     if ($token === '' || str_starts_with($token, 'CAMBIA')) {
-        render('install', ['pageTitle' => 'Instalar', 'installed' => false, 'error' => 'Primero cambia setup_token en config/config.php por una frase larga al azar.', 'blocked' => true], 'plain', 403);
+        render('install', ['pageTitle' => t('inst.install_btn'), 'installed' => false, 'error' => t('inst.err_token_cfg'), 'blocked' => true], 'plain', 403);
     }
     $error = null;
     $old = ['email' => '', 'name' => ''];
@@ -69,9 +70,9 @@ function route_install(): never
         csrf_check();
         $old = ['email' => input('email'), 'name' => input('name')];
         if (!hash_equals($token, secret_input('token'))) {
-            $error = 'La clave de instalación no coincide con setup_token de config.php.';
+            $error = t('inst.err_token');
         } elseif (secret_input('password') !== secret_input('password2')) {
-            $error = 'Las dos contraseñas no coinciden.';
+            $error = t('prof.err_pw_match');
         } else {
             run_migrations();
             [$id, $error] = create_user(input('email'), secret_input('password'), input('name'), true);
@@ -79,12 +80,13 @@ function route_install(): never
                 session_regenerate_id(true);
                 $_SESSION['uid'] = $id;
                 app_log('info', 'Instalación completa; cuenta de administración creada (id ' . $id . ').');
-                flash('ok', 'Radar instalado. Empieza importando productos o carga la muestra demo para ver cómo funciona.');
+                remember_locale(locale());
+                flash('ok', t('inst.done'));
                 redirect(url('radar'));
             }
         }
     }
-    render('install', ['pageTitle' => 'Instalar', 'installed' => false, 'error' => $error, 'old' => $old], 'plain');
+    render('install', ['pageTitle' => t('inst.install_btn'), 'installed' => false, 'error' => $error, 'old' => $old], 'plain');
 }
 
 /* ───────────── Sesión ───────────── */
@@ -99,10 +101,13 @@ function route_login(): never
         csrf_check();
         $error = attempt_login(input('email'), secret_input('password'));
         if (!$error) {
+            if (!saved_user_locale()) {
+                remember_locale(locale()); // primera vez: se guarda el idioma con el que entró
+            }
             redirect(url('radar'));
         }
     }
-    render('login', ['pageTitle' => 'Entrar', 'error' => $error, 'email' => input('email')], 'plain');
+    render('login', ['pageTitle' => t('auth.login'), 'error' => $error, 'email' => input('email')], 'plain');
 }
 
 function route_register(): never
@@ -113,21 +118,22 @@ function route_register(): never
         csrf_check();
         $invite = find_valid_invite($code);
         if (!$invite) {
-            $error = 'El código de invitación no existe, ya se usó o venció. Pide uno nuevo.';
+            $error = t('auth.bad_invite');
         } elseif (secret_input('password') !== secret_input('password2')) {
-            $error = 'Las dos contraseñas no coinciden.';
+            $error = t('prof.err_pw_match');
         } else {
             [$id, $error] = create_user(input('email'), secret_input('password'), input('name'));
             if ($id) {
                 q('UPDATE invites SET used_by = ?, used_at = ? WHERE id = ? AND used_by IS NULL', [$id, now(), $invite['id']]);
                 session_regenerate_id(true);
                 $_SESSION['uid'] = $id;
-                flash('ok', 'Cuenta creada. Bienvenido al radar.');
+                remember_locale(locale());
+                flash('ok', t('auth.welcome'));
                 redirect(url('radar'));
             }
         }
     }
-    render('register', ['pageTitle' => 'Crear cuenta', 'error' => $error, 'code' => $code, 'old' => ['email' => input('email'), 'name' => input('name')]], 'plain');
+    render('register', ['pageTitle' => t('auth.register'), 'error' => $error, 'code' => $code, 'old' => ['email' => input('email'), 'name' => input('name')]], 'plain');
 }
 
 function route_logout(): never
@@ -157,7 +163,7 @@ function route_radar(array $user): never
     }
     unset($p);
     render('radar', [
-        'pageTitle' => $f['guardados'] ? 'Guardados' : 'Radar',
+        'pageTitle' => $f['guardados'] ? t('nav.saved') : t('nav.radar'),
         'active' => $f['guardados'] ? 'guardados' : 'radar',
         'user' => $user, 'f' => $f, 'products' => $products, 'total' => $total, 'page' => $page, 'perPage' => $perPage,
         'categories' => user_categories($user['id'], $demo), 'markets' => user_markets($user['id'], $demo),
@@ -175,9 +181,9 @@ function route_toggle_save(array $user): never
     $save = input('accion') === 'guardar';
     $ok = set_saved($user['id'], $id, $save);
     if (wants_json()) {
-        $ok ? json_out(['ok' => true, 'saved' => $save]) : json_out(['ok' => false, 'error' => 'No encontramos ese producto en tu radar.'], 404);
+        $ok ? json_out(['ok' => true, 'saved' => $save]) : json_out(['ok' => false, 'error' => t('msg.product_missing')], 404);
     }
-    flash($ok ? 'ok' : 'error', $ok ? ($save ? 'Producto guardado.' : 'Producto quitado de guardados.') : 'No encontramos ese producto.');
+    flash($ok ? 'ok' : 'error', $ok ? ($save ? t('msg.saved') : t('msg.unsaved')) : t('msg.product_missing'));
     $back = input('volver');
     redirect(str_starts_with($back, 'index.php') ? $back : url('radar'));
 }
@@ -187,7 +193,7 @@ function route_product(array $user): never
     $id = (int) input('id');
     $product = get_product($user['id'], $id);
     if (!$product) {
-        render_error(404, 'Producto no encontrado', 'Ese producto no está en tu radar (o lo borraste).');
+        render_error(404, t('prod.not_found_title'), t('prod.not_found_text'));
     }
     $errors = [];
     if (is_post()) {
@@ -195,12 +201,12 @@ function route_product(array $user): never
         $action = input('accion');
         if ($action === 'borrar') {
             delete_product($user['id'], $id);
-            flash('ok', 'Producto borrado del radar, con todas sus capturas.');
+            flash('ok', t('msg.product_deleted'));
             redirect(url('radar', $product['is_demo'] ? ['datos' => 'demo'] : []));
         }
         if ($action === 'borrar_captura') {
             q('DELETE FROM observations WHERE id = ? AND product_id = ?', [(int) input('obs'), $id]);
-            flash('ok', 'Captura borrada.');
+            flash('ok', t('msg.capture_deleted'));
             redirect(url('producto', ['id' => $id]));
         }
         // Edición de los datos del producto (no de las capturas: esas son lo que se vio en una fecha).
@@ -210,19 +216,19 @@ function route_product(array $user): never
         $aff = input('affiliate_url');
         $notes = mb_substr(input('notes'), 0, 2000);
         if ($image !== '' && (!filter_var($image, FILTER_VALIDATE_URL) || !str_starts_with(strtolower($image), 'https://'))) {
-            $errors['image_url'] = 'El enlace de imagen debe empezar por https://.';
+            $errors['image_url'] = t('prod.err_image');
         }
         if ($aff !== '' && !valid_affiliate_url($aff)) {
-            $errors['affiliate_url'] = 'El enlace de afiliado debe ser https:// de un dominio de Amazon o amzn.to.';
+            $errors['affiliate_url'] = t('prod.err_aff');
         }
         if ($aff !== '' && (int) $product['is_demo']) {
-            $errors['affiliate_url'] = 'Un producto demo no puede llevar enlace de afiliado.';
+            $errors['affiliate_url'] = t('prod.err_aff_demo');
         }
         if (!$errors) {
             q('UPDATE products SET title = ?, category = ?, image_url = ?, affiliate_url = ?, notes = ?, updated_at = ? WHERE id = ? AND user_id = ?', [
                 $title ?: null, $category ?: null, $image ?: null, $aff ?: null, $notes ?: null, now(), $id, $user['id'],
             ]);
-            flash('ok', 'Cambios guardados.');
+            flash('ok', t('msg.changes_saved'));
             redirect(url('producto', ['id' => $id]));
         }
         $product = array_merge($product, ['title' => $title, 'category' => $category, 'image_url' => $image, 'affiliate_url' => $aff, 'notes' => $notes]);
@@ -257,7 +263,7 @@ function route_import(array $user): never
         if ($mode === 'enlaces') {
             $raw = parse_link_lines(input('enlaces'));
             if (!$raw) {
-                $error = 'Pega al menos un enlace de Amazon o un ASIN.';
+                $error = t('msg.paste_one');
             }
             foreach ($raw as &$r) {
                 $r['fecha_consulta'] = input('fecha_consulta');
@@ -268,11 +274,11 @@ function route_import(array $user): never
         } elseif ($mode === 'csv') {
             $file = $_FILES['archivo'] ?? null;
             if (!$file || $file['error'] !== UPLOAD_ERR_OK) {
-                $error = 'Elige un archivo CSV.';
+                $error = t('msg.choose_csv');
             } elseif ($file['size'] > IMPORT_MAX_BYTES) {
-                $error = 'El archivo supera 2 MB. Divídelo en partes.';
+                $error = t('imp.too_big');
             } elseif (!preg_match('/\.(csv|txt|tsv)$/i', (string) $file['name'])) {
-                $error = 'El archivo debe ser .csv (guárdalo desde tu hoja como «CSV UTF-8»).';
+                $error = t('msg.csv_ext');
             } else {
                 [$raw, $error] = parse_table_text((string) file_get_contents($file['tmp_name']));
             }
@@ -289,10 +295,10 @@ function route_import(array $user): never
             $rows = classify_rows($rows, $user['id']);
             $token = bin2hex(random_bytes(8));
             $_SESSION['import'] = ['token' => $token, 'rows' => $rows, 'source_type' => $sourceType, 'mode' => $mode];
-            render('import-preview', ['pageTitle' => 'Revisar importación', 'active' => 'importar', 'user' => $user, 'rows' => $rows, 'token' => $token, 'mode' => $mode]);
+            render('import-preview', ['pageTitle' => t('prev.title'), 'active' => 'importar', 'user' => $user, 'rows' => $rows, 'token' => $token, 'mode' => $mode]);
         }
     }
-    render('import', ['pageTitle' => 'Importar productos', 'active' => 'importar', 'user' => $user, 'mode' => $mode, 'error' => $error, 'defaultMarket' => $defaultMarket]);
+    render('import', ['pageTitle' => t('radar.import_btn'), 'active' => 'importar', 'user' => $user, 'mode' => $mode, 'error' => $error, 'defaultMarket' => $defaultMarket]);
 }
 
 function route_import_confirm(array $user): never
@@ -303,7 +309,7 @@ function route_import_confirm(array $user): never
     csrf_check();
     $pending = $_SESSION['import'] ?? null;
     if (!$pending || !hash_equals($pending['token'], input('token'))) {
-        flash('error', 'Esa vista previa ya no está disponible. Vuelve a cargar los datos.');
+        flash('error', t('msg.preview_gone'));
         redirect(url('importar'));
     }
     $rows = $pending['rows'];
@@ -341,14 +347,14 @@ function route_import_confirm(array $user): never
     $summary = commit_import($rows, $user['id'], $pending['source_type']);
     unset($_SESSION['import']);
     app_log('info', 'Importación usuario ' . $user['id'] . ': ' . json_encode($summary));
-    flash('ok', sprintf('Importación lista: %d productos nuevos, %d capturas guardadas, %d filas omitidas.', $summary['nuevos'], $summary['capturas'], $summary['omitidas']));
+    flash('ok', t('msg.import_done', ['new' => numero($summary['nuevos']), 'captures' => numero($summary['capturas']), 'skipped' => numero($summary['omitidas'])]));
     redirect(url('radar', ['orden' => 'reciente']));
 }
 
 function route_template(): never
 {
     header('Content-Type: text/csv; charset=utf-8');
-    header('Content-Disposition: attachment; filename="plantilla-radar-amazon.csv"');
+    header('Content-Disposition: attachment; filename="' . t('csv.file_name') . '"');
     echo csv_template();
     exit;
 }
@@ -361,13 +367,13 @@ function route_demo(array $user): never
     csrf_check();
     if (input('accion') === 'borrar') {
         $n = delete_demo_sample($user['id']);
-        flash('ok', 'Se borró la muestra demo (' . $n . ' productos). Tus datos reales siguen intactos.');
+        flash('ok', tn('msg.demo_deleted', (int) $n));
         redirect(url('radar'));
     }
     if ((int) q_value('SELECT COUNT(*) FROM products WHERE user_id = ? AND is_demo = 1', [$user['id']]) === 0) {
         load_demo_sample($user['id']);
     }
-    flash('ok', 'Muestra demo cargada. Está separada de tus datos reales y marcada con el sello DEMO.');
+    flash('ok', t('msg.demo_loaded'));
     redirect(url('radar', ['datos' => 'demo']));
 }
 
@@ -383,7 +389,7 @@ function route_compare(array $user): never
         $selected = array_slice(array_values(array_filter($saved, fn ($p) => !(int) $p['is_demo'])), 0, 3) ?: array_slice($saved, 0, 3);
     }
     $mixed = count(array_unique(array_map(fn ($p) => (int) $p['is_demo'], $selected))) > 1;
-    render('compare', ['pageTitle' => 'Comparar', 'active' => 'comparar', 'user' => $user, 'saved' => $saved, 'selected' => $selected, 'mixed' => $mixed]);
+    render('compare', ['pageTitle' => t('nav.compare'), 'active' => 'comparar', 'user' => $user, 'saved' => $saved, 'selected' => $selected, 'mixed' => $mixed]);
 }
 
 /* ───────────── Publicaciones ───────────── */
@@ -391,7 +397,7 @@ function route_compare(array $user): never
 function route_posts(array $user): never
 {
     $status = input('estado');
-    render('posts', ['pageTitle' => 'Publicaciones', 'active' => 'publicaciones', 'user' => $user, 'posts' => list_posts($user['id'], $status), 'status' => $status,
+    render('posts', ['pageTitle' => t('nav.posts'), 'active' => 'publicaciones', 'user' => $user, 'posts' => list_posts($user['id'], $status), 'status' => $status,
         'counts' => array_column(q_all('SELECT status, COUNT(*) AS n FROM posts WHERE user_id = ? GROUP BY status', [$user['id']]), 'n', 'status')]);
 }
 
@@ -400,7 +406,7 @@ function route_post_edit(array $user): never
     $id = ctype_digit(input('id')) ? (int) input('id') : null;
     $post = $id ? get_post($user['id'], $id) : null;
     if ($id && !$post) {
-        render_error(404, 'Publicación no encontrada', 'Esa publicación no existe o no es tuya.');
+        render_error(404, t('posts.not_found_title'), t('posts.not_found_text'));
     }
     $errors = [];
     if (is_post()) {
@@ -408,7 +414,7 @@ function route_post_edit(array $user): never
         $action = input('accion');
         if ($action === 'borrar' && $post) {
             delete_post($user['id'], $post['id']);
-            flash('ok', 'Publicación borrada.');
+            flash('ok', t('msg.post_deleted'));
             redirect(url('publicaciones'));
         }
         if ($action === 'quitar_imagen' && $post) {
@@ -416,7 +422,7 @@ function route_post_edit(array $user): never
             if ($media) {
                 delete_upload($media['path']);
                 q('DELETE FROM post_media WHERE id = ?', [$media['id']]);
-                flash('ok', 'Imagen quitada.');
+                flash('ok', t('msg.image_removed'));
             }
             redirect(url('publicacion', ['id' => $post['id']]));
         }
@@ -424,7 +430,7 @@ function route_post_edit(array $user): never
         $files = normalize_files($_FILES['imagenes'] ?? null);
         $existing = $post ? count(post_media($post['id'])) : 0;
         if (count($files) + $existing > UPLOAD_MAX_PER_POST) {
-            $errors['imagenes'] = 'Máximo ' . UPLOAD_MAX_PER_POST . ' imágenes por publicación.';
+            $errors['imagenes'] = t('posts.too_many_images', ['max' => UPLOAD_MAX_PER_POST]);
         }
         if (!$errors) {
             $postId = save_post($user['id'], $post['id'] ?? null, $data);
@@ -437,7 +443,7 @@ function route_post_edit(array $user): never
                     q('INSERT INTO post_media (post_id, path, mime, bytes, created_at) VALUES (?, ?, ?, ?, ?)', [$postId, $path, $mime, $bytes, now()]);
                 }
             }
-            flash($uploadErrors ? 'error' : 'ok', $uploadErrors ? 'Publicación guardada, pero algunas imágenes no se subieron: ' . implode(' · ', $uploadErrors) : 'Publicación guardada.');
+            flash($uploadErrors ? 'error' : 'ok', $uploadErrors ? t('msg.post_saved_partial', ['errors' => implode(' · ', $uploadErrors)]) : t('msg.post_saved'));
             redirect(url('publicacion', ['id' => $postId]));
         }
         $post = array_merge($post ?? [], $data);
@@ -446,12 +452,12 @@ function route_post_edit(array $user): never
         $productId = ctype_digit(input('producto')) ? (int) input('producto') : null;
         $post = ['id' => null, 'title' => '', 'body' => '', 'channel' => 'instagram', 'status' => 'borrador', 'scheduled_at' => null, 'video_url' => null, 'published_url' => null, 'product_id' => $productId, 'show_on_profile' => 0];
         if ($productId && ($pr = get_product($user['id'], $productId))) {
-            $post['title'] = mb_substr('Recomendación: ' . ($pr['title'] ?: $pr['asin']), 0, 160);
+            $post['title'] = mb_substr(t('posts.default_title', ['product' => $pr['title'] ?: $pr['asin']]), 0, 160);
         }
     }
     $products = q_all('SELECT id, title, asin, marketplace, is_demo, saved_at FROM products WHERE user_id = ? ORDER BY CASE WHEN saved_at IS NULL THEN 1 ELSE 0 END, is_demo, title', [$user['id']]);
     $linked = !empty($post['product_id']) ? get_product($user['id'], (int) $post['product_id']) : null;
-    render('post-edit', ['pageTitle' => $post['id'] ? 'Editar publicación' : 'Nueva publicación', 'active' => 'publicaciones', 'user' => $user, 'post' => $post, 'errors' => $errors,
+    render('post-edit', ['pageTitle' => $post['id'] ? t('posts.edit_title') : t('posts.new'), 'active' => 'publicaciones', 'user' => $user, 'post' => $post, 'errors' => $errors,
         'products' => $products, 'media' => !empty($post['id']) ? post_media((int) $post['id']) : [], 'linked' => $linked,
         'link' => $linked ? outbound_link($linked, affiliate_tags_for($user['id'])) : null]);
 }
@@ -481,15 +487,15 @@ function route_profile_edit(array $user): never
         if (input('accion') === 'clave') {
             $row = q_one('SELECT password_hash FROM users WHERE id = ?', [$user['id']]);
             if (!password_verify(secret_input('actual'), $row['password_hash'])) {
-                $errors['actual'] = 'La contraseña actual no es correcta.';
+                $errors['actual'] = t('prof.err_pw_current');
             } elseif (($err = validate_password(secret_input('nueva')))) {
                 $errors['nueva'] = $err;
             } elseif (secret_input('nueva') !== secret_input('nueva2')) {
-                $errors['nueva2'] = 'Las dos contraseñas no coinciden.';
+                $errors['nueva2'] = t('prof.err_pw_match');
             } else {
                 q('UPDATE users SET password_hash = ? WHERE id = ?', [hash_password(secret_input('nueva')), $user['id']]);
                 session_regenerate_id(true);
-                flash('ok', 'Contraseña cambiada.');
+                flash('ok', t('prof.pw_changed'));
                 redirect(url('mi_perfil'));
             }
         } else {
@@ -497,12 +503,12 @@ function route_profile_edit(array $user): never
             $bio = mb_substr(input('bio'), 0, 600);
             $slug = make_slug(input('slug') ?: $name);
             if ($name === '' || mb_strlen($name) > 80) {
-                $errors['display_name'] = 'Escribe tu nombre (máximo 80 caracteres).';
+                $errors['display_name'] = t('prof.err_name');
             }
             if (strlen($slug) < 3) {
-                $errors['slug'] = 'La dirección debe tener al menos 3 letras o números.';
+                $errors['slug'] = t('prof.err_slug_short');
             } elseif (q_value('SELECT id FROM users WHERE slug = ? AND id <> ?', [$slug, $user['id']])) {
-                $errors['slug'] = 'Esa dirección ya la usa otra persona.';
+                $errors['slug'] = t('prof.err_slug_taken');
             }
             [$avatar, , , $err] = store_image_upload($_FILES['avatar'] ?? ['error' => UPLOAD_ERR_NO_FILE], 'avatars');
             if ($err) {
@@ -518,7 +524,7 @@ function route_profile_edit(array $user): never
                 q('UPDATE users SET display_name = ?, bio = ?, slug = ?, public_enabled = ?, avatar_path = ? WHERE id = ?', [
                     $name, $bio ?: null, $slug, input('public_enabled') === '1' ? 1 : 0, $avatar === '' ? null : ($avatar ?? $user['avatar_path']), $user['id'],
                 ]);
-                flash('ok', 'Perfil actualizado.');
+                flash('ok', t('prof.updated'));
                 redirect(url('mi_perfil'));
             } elseif ($avatar) {
                 delete_upload($avatar);
@@ -527,7 +533,7 @@ function route_profile_edit(array $user): never
         }
     }
     $publicCount = count(public_posts($user['id']));
-    render('profile-edit', ['pageTitle' => 'Mi perfil', 'active' => 'mi_perfil', 'user' => $user, 'errors' => $errors, 'publicCount' => $publicCount,
+    render('profile-edit', ['pageTitle' => t('nav.profile'), 'active' => 'mi_perfil', 'user' => $user, 'errors' => $errors, 'publicCount' => $publicCount,
         'stats' => ['products' => (int) q_value('SELECT COUNT(*) FROM products WHERE user_id = ? AND is_demo = 0', [$user['id']]), 'saved' => (int) q_value('SELECT COUNT(*) FROM products WHERE user_id = ? AND saved_at IS NOT NULL AND is_demo = 0', [$user['id']])]]);
 }
 
@@ -538,8 +544,10 @@ function route_public_profile(): never
     $viewer = current_user();
     $isOwner = $viewer && $owner && $viewer['id'] === (int) $owner['id'];
     if (!$owner || (!(int) $owner['public_enabled'] && !$isOwner)) {
-        render_error(404, 'Perfil no disponible', 'Este perfil no existe o su dueño todavía no lo ha hecho público.');
+        render_error(404, t('pub.unavailable_title'), t('pub.unavailable_text'));
     }
+    // Dirección estable por idioma: sin ?lang= es el idioma inicial; nunca depende de la cookie ni del navegador.
+    locale(valid_locale(is_string($_GET['lang'] ?? null) ? $_GET['lang'] : null) ?? default_locale());
     $posts = public_posts((int) $owner['id']);
     $tags = affiliate_tags_for((int) $owner['id']);
     $hasAffiliate = false;
@@ -550,7 +558,13 @@ function route_public_profile(): never
     }
     unset($post);
     header('Cache-Control: public, max-age=300');
-    render('public-profile', ['pageTitle' => $owner['display_name'], 'owner' => $owner, 'posts' => $posts, 'hasAffiliate' => $hasAffiliate, 'isOwner' => $isOwner], 'public');
+    $alternates = [];
+    foreach (array_keys(available_locales()) as $code) {
+        $alternates[$code] = public_profile_url($owner['slug'], $code, true);
+    }
+    $alternates['x-default'] = public_profile_url($owner['slug'], default_locale(), true);
+    render('public-profile', ['pageTitle' => $owner['display_name'], 'owner' => $owner, 'posts' => $posts, 'hasAffiliate' => $hasAffiliate, 'isOwner' => $isOwner,
+        'alternates' => $alternates, 'canonical' => public_profile_url($owner['slug'], locale(), true), 'metaDescription' => t('pub.meta_description', ['name' => $owner['display_name']])], 'public');
 }
 
 /** Sirve imágenes subidas: avatares de perfiles públicos o propios; imágenes de publicaciones públicas o propias. */
@@ -590,26 +604,26 @@ function route_affiliate(array $user): never
         $market = input('marketplace');
         $tag = input('tag');
         if (!isset(marketplaces()[$market])) {
-            $errors['marketplace'] = 'Elige un mercado.';
+            $errors['marketplace'] = t('aff.err_market');
         } elseif (input('accion') === 'quitar') {
             q('DELETE FROM affiliate_tags WHERE user_id = ? AND marketplace = ?', [$user['id'], $market]);
-            flash('ok', 'Identificador quitado para ' . $market . '. Los enlaces de ese mercado vuelven a salir sin afiliado.');
+            flash('ok', t('aff.removed', ['market' => $market]));
             redirect(url('afiliacion'));
         } elseif (!valid_affiliate_tag($tag)) {
-            $errors['tag'] = 'El identificador solo admite letras, números, punto, guion y guion bajo (por ejemplo: minombre-20). Cópialo tal cual de tu cuenta de Afiliados.';
+            $errors['tag'] = t('aff.err_tag');
         } else {
             if (q_value('SELECT id FROM affiliate_tags WHERE user_id = ? AND marketplace = ?', [$user['id'], $market])) {
                 q('UPDATE affiliate_tags SET tag = ?, updated_at = ? WHERE user_id = ? AND marketplace = ?', [$tag, now(), $user['id'], $market]);
             } else {
                 q('INSERT INTO affiliate_tags (user_id, marketplace, tag, updated_at) VALUES (?, ?, ?, ?)', [$user['id'], $market, $tag, now()]);
             }
-            flash('ok', 'Identificador guardado para ' . $market . '.');
+            flash('ok', t('aff.saved', ['market' => $market]));
             redirect(url('afiliacion'));
         }
     }
     $rows = q_all('SELECT marketplace, tag, updated_at FROM affiliate_tags WHERE user_id = ? ORDER BY marketplace', [$user['id']]);
     $usedMarkets = user_markets($user['id'], false);
-    render('affiliate', ['pageTitle' => 'Afiliación', 'active' => 'afiliacion', 'user' => $user, 'rows' => $rows, 'errors' => $errors, 'usedMarkets' => $usedMarkets,
+    render('affiliate', ['pageTitle' => t('nav.affiliate'), 'active' => 'afiliacion', 'user' => $user, 'rows' => $rows, 'errors' => $errors, 'usedMarkets' => $usedMarkets,
         'ownLinks' => (int) q_value('SELECT COUNT(*) FROM products WHERE user_id = ? AND affiliate_url IS NOT NULL', [$user['id']])]);
 }
 
@@ -623,7 +637,7 @@ function route_invites(array $user): never
         csrf_check();
         if (input('accion') === 'anular') {
             q('DELETE FROM invites WHERE id = ? AND used_by IS NULL', [(int) input('id')]);
-            flash('ok', 'Invitación anulada.');
+            flash('ok', t('inv.cancelled'));
             redirect(url('invitaciones'));
         }
         $days = max(1, min(60, (int) input('dias', '14')));
@@ -632,7 +646,7 @@ function route_invites(array $user): never
     }
     $invites = q_all('SELECT i.*, u.display_name AS used_name FROM invites i LEFT JOIN users u ON u.id = i.used_by ORDER BY i.created_at DESC LIMIT 100');
     $users = q_all('SELECT id, display_name, email, slug, public_enabled, is_admin, created_at FROM users ORDER BY created_at');
-    render('invites', ['pageTitle' => 'Invitaciones', 'active' => 'invitaciones', 'user' => $user, 'invites' => $invites, 'newCode' => $newCode, 'users' => $users]);
+    render('invites', ['pageTitle' => t('nav.invites'), 'active' => 'invitaciones', 'user' => $user, 'invites' => $invites, 'newCode' => $newCode, 'users' => $users]);
 }
 
 /* ───────────── Ayuda ───────────── */
@@ -641,10 +655,33 @@ function route_help(array $user): never
 {
     $tags = affiliate_tags_for((int) $user['id']);
     render('help', [
-        'pageTitle' => 'Ayuda',
+        'pageTitle' => t('nav.help'),
         'active' => 'ayuda',
         'user' => $user,
         'hasTags' => (bool) $tags,
-        'publicUrl' => rtrim((string) cfg('base_url', ''), '/') . '/' . url('perfil', ['u' => $user['slug']]),
+        'publicUrl' => public_profile_url($user['slug'], locale(), true),
     ]);
+}
+
+/* ───────────── Idioma ───────────── */
+
+/** Cambia el idioma de la interfaz y vuelve a la misma página (con sus filtros). */
+function route_language(): never
+{
+    $code = valid_locale(input('a'));
+    if ($code) {
+        remember_locale($code);
+    }
+    redirect(safe_back(input('volver')));
+}
+
+/** Dirección pública estable de un perfil en un idioma (el idioma inicial va sin ?lang=). */
+function public_profile_url(string $slug, string $code, bool $absolute = false): string
+{
+    $params = ['u' => $slug];
+    if ($code !== default_locale()) {
+        $params['lang'] = $code;
+    }
+    $rel = url('perfil', $params);
+    return $absolute ? rtrim((string) cfg('base_url', ''), '/') . '/' . $rel : $rel;
 }

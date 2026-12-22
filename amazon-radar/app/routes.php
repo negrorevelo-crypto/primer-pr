@@ -24,6 +24,7 @@ function dispatch(string $route): never
         'radar' => 'route_radar',
         'guardar' => 'route_toggle_save',
         'producto' => 'route_product',
+        'captura' => 'route_capture_edit',
         'importar' => 'route_import',
         'importar_confirmar' => 'route_import_confirm',
         'demo' => 'route_demo',
@@ -258,6 +259,53 @@ function route_product(array $user): never
         'change' => rank_change($product), 'errors' => $errors,
         'posts' => q_all('SELECT id, title, status, channel FROM posts WHERE user_id = ? AND product_id = ? ORDER BY updated_at DESC', [$user['id'], $id]),
     ]);
+}
+
+/** Corrige una captura (lo que se vio en una fecha) sin borrarla. */
+function route_capture_edit(array $user): never
+{
+    $id = (int) input('id');
+    $product = get_product($user['id'], $id);
+    $obs = $product ? q_one('SELECT * FROM observations WHERE id = ? AND product_id = ?', [(int) input('obs'), $id]) : null;
+    if (!$obs) {
+        render_error(404, t('prod.not_found_title'), t('prod.not_found_text'));
+    }
+    $errors = [];
+    $values = [
+        'fecha_consulta' => substr((string) $obs['observed_at'], 0, 10),
+        'fuente' => (string) $obs['source_name'],
+        'tipo_ranking' => (string) $obs['rank_type'],
+        'categoria_ranking' => (string) $obs['rank_category'],
+        'puesto' => $obs['rank_position'] !== null ? (string) $obs['rank_position'] : '',
+        'precio' => $obs['price_amount'] !== null ? numero($obs['price_amount'], 2) : '',
+        'moneda' => (string) $obs['price_currency'],
+        'valoracion' => $obs['rating'] !== null ? numero($obs['rating'], 1) : '',
+        'num_resenas' => $obs['review_count'] !== null ? (string) $obs['review_count'] : '',
+        'compras_amazon' => (string) $obs['bought_badge'],
+    ];
+    if (is_post()) {
+        csrf_check();
+        foreach (array_keys($values) as $k) {
+            $values[$k] = input($k);
+        }
+        if ($values['fecha_consulta'] === '') {
+            $errors[] = t('cap.need_date');
+        }
+        $row = normalize_import_row($values + ['asin' => $product['asin'], 'marketplace' => $product['marketplace']], $product['marketplace'], '');
+        $errors = array_merge($errors, $row['errors']);
+        if (!$errors) {
+            // Si la fecha no cambió, se conserva la hora original de la captura.
+            $observed = substr((string) $obs['observed_at'], 0, 10) === substr((string) $row['observed_at'], 0, 10) ? $obs['observed_at'] : $row['observed_at'];
+            q('UPDATE observations SET observed_at = ?, source_name = ?, rank_type = ?, rank_category = ?, rank_position = ?, price_amount = ?, price_currency = ?, rating = ?, review_count = ?, bought_badge = ? WHERE id = ? AND product_id = ?', [
+                $observed, $row['source_name'] ?: null, $row['rank_type'], $row['rank_category'], $row['rank_position'],
+                $row['price_amount'], $row['price_currency'], $row['rating'], $row['review_count'], $row['bought_badge'], $obs['id'], $id,
+            ]);
+            q('UPDATE products SET updated_at = ? WHERE id = ? AND user_id = ?', [now(), $id, $user['id']]);
+            flash('ok', t('msg.capture_updated'));
+            redirect(url('producto', ['id' => $id]));
+        }
+    }
+    render('capture-edit', ['pageTitle' => t('cap.title'), 'active' => 'radar', 'user' => $user, 'p' => $product, 'obs' => $obs, 'v' => $values, 'errors' => $errors]);
 }
 
 /* ───────────── Importación ───────────── */

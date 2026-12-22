@@ -54,6 +54,11 @@ Usa **Filtros** para buscar por título o ASIN y para ver por mercado, categorí
 
 La pestaña **Muestra demo** tiene productos inventados para practicar. Llevan el sello **DEMO**, no tienen enlace a Amazon y nunca se mezclan con tus datos reales. Puedes borrarla cuando quieras.
 
+### Corregir o actualizar el precio
+
+- **El precio cambió otro día:** en la ficha del producto toca **«Añadir una captura nueva»**. Llega con el ASIN y el mercado ya puestos; escribe el precio nuevo y la fecha. Así queda el historial.
+- **Escribiste mal un dato:** en la ficha toca **«Corregir precio y datos de esta captura»**, o el lápiz de cualquier fila de «Capturas». Cambia precio, moneda, puesto, valoración, fuente o fecha y toca **«Guardar corrección»**. No se crea una captura nueva.
+
 ## 4. Guardar y comparar
 
 - Toca **Guardar** en una etiqueta: queda marcada en azul sin recargar la página. Vuelve a tocar para quitarla.

@@ -600,3 +600,11 @@ a.kpi:hover { color: var(--ink); transform: translateY(-2px); box-shadow: var(--
   .rail, .topbar, .filters, .label-actions, .data-tabs, .toolbar { display: none !important; }
   .workspace { margin: 0; }
 }
+
+/* Corregir una captura */
+.row-actions { display: inline-flex; align-items: center; gap: 4px; }
+.row-actions form { margin: 0; }
+.label-fix { margin: 0 0 10px; }
+.label-fix a { display: inline-flex; align-items: center; gap: 6px; font-size: .9rem; font-weight: 600; color: var(--blue); text-decoration: none; }
+.label-fix a:hover { text-decoration: underline; }
+.label-fix .icon { width: 16px; height: 16px; }

@@ -134,6 +134,22 @@ const u = (q) => BASE + (q ? '?' + q : '');
   check('ficha: ventas no disponibles', (await page.content()).includes('Amazon no publica unidades vendidas'));
   check('ficha: afiliación pendiente', (await page.content()).includes('Afiliación pendiente'));
   const productUrl = page.url();
+  const addHref = await page.locator('a:has-text("captura")').filter({ hasText: /Añadir|Agregar|nueva/i }).first().getAttribute('href');
+  check('añadir captura: la dirección no lleva enlaces (ModSecurity)', !!addHref && !/https?%3A|https?:\/\//i.test(addHref), addHref);
+  await page.goto(u(addHref.replace(/^.*\?/, '')));
+  check('añadir captura: llega con el ASIN y el mercado', (await page.inputValue('input[name=url]')) === 'B0TESTE2E1' && (await page.inputValue('select[name=mercado]')) === 'amazon.com', await page.inputValue('input[name=url]'));
+  await page.goto(productUrl);
+  const capsBefore = await page.locator('.table tbody tr').count();
+  await page.click('.label-fix a');
+  await page.waitForURL(/r=captura/);
+  await page.fill('input[name=precio]', '19,90');
+  await page.fill('input[name=moneda]', 'USD');
+  await page.click('button:has-text("Guardar corrección")');
+  await page.waitForURL(/r=producto/);
+  check('corregir captura: guarda el precio', (await page.textContent('.notice')).includes('Captura corregida') && (await page.textContent('.label-detail .label-fields')).includes('19,90 USD'));
+  check('corregir captura: no crea capturas nuevas', (await page.locator('.table tbody tr').count()) === capsBefore, capsBefore + ' → ' + String(await page.locator('.table tbody tr').count()));
+  const badObs = await page.request.get(u('r=captura&id=' + new URL(productUrl).searchParams.get('id') + '&obs=999999'));
+  check('corregir captura inexistente: 404', badObs.status() === 404, String(badObs.status()));
   await page.screenshot({ path: path.join(SHOTS, 'escritorio-ficha.png'), fullPage: true });
   await page.goto(u('r=afiliacion'));
   await page.selectOption('select[name=marketplace]', 'amazon.com');
@@ -149,7 +165,10 @@ const u = (q) => BASE + (q ? '?' + q : '');
 
   // 9. Comparar
   await page.goto(u('r=radar'));
-  for (const b of await page.locator('.label .btn-save[aria-pressed=false]').all()) { await b.click(); }
+  for (let i = 0; i < 10 && (await page.locator('.label .btn-save[aria-pressed=false]').count()) > 0; i++) {
+    await page.locator('.label .btn-save[aria-pressed=false]').first().click();
+    await page.waitForTimeout(300);
+  }
   await page.waitForFunction(() => document.querySelectorAll('.label .btn-save[aria-pressed=false]').length === 0);
   await page.goto(u('r=comparar'));
   check('comparar muestra 2 reales sin mezclar demo', (await page.locator('.compare-table thead th').count()) === 3 && !(await page.content()).includes('Estás comparando datos reales con datos demo'));

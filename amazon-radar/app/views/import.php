@@ -49,7 +49,7 @@ $marketSelect = function (string $name, string $selected, bool $optional = false
     <label class="field"><span><?= e(t('impv.market_default')) ?></span><?= $marketSelect('mercado', $defaultMarket) ?></label>
     <label class="field"><span><?= e(t('impv.source_default')) ?></span><input type="text" name="fuente" maxlength="160" value="<?= e(input('fuente')) ?>" placeholder="<?= e(t('impv.source_csv_ph')) ?>"></label>
   <?php else: ?>
-    <label class="field span-2"><span><?= e(t('impv.one_link')) ?></span><input type="text" name="url" required value="<?= e(input('url')) ?>" placeholder="<?= e(t('impv.one_link_ph')) ?>"></label>
+    <label class="field span-2"><span><?= e(t('impv.one_link')) ?></span><input type="text" name="url" required value="<?= e(input('url') ?: input('asin')) ?>" placeholder="<?= e(t('impv.one_link_ph')) ?>"></label>
     <label class="field"><span><?= e(t('impv.one_market')) ?></span><?= $marketSelect('mercado', $defaultMarket) ?></label>
     <label class="field"><span><?= e(t('impv.date_seen_one')) ?></span><input type="date" name="fecha_consulta" value="<?= e(input('fecha_consulta', date('Y-m-d'))) ?>" max="<?= e(date('Y-m-d')) ?>"></label>
     <label class="field span-2"><span><?= e(t('col.titulo')) ?></span><input type="text" name="titulo" maxlength="400" value="<?= e(input('titulo')) ?>"></label>

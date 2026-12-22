@@ -4,7 +4,7 @@ $rankTypes = rank_types();
 $sources = source_types();
 $statuses = post_statuses();
 ?>
-<p class="crumbs"><a href="<?= e(url('radar', $demo ? ['datos' => 'demo'] : [])) ?>"><?= e(t('nav.radar')) ?></a> / <?= e($p['asin']) ?></p>
+<p class="crumbs"><a href="<?= e(url('radar', $demo ? ['datos' => 'demo'] : [])) ?>"><?= e(t('nav.products')) ?></a> / <?= e($p['asin']) ?></p>
 <header class="page-head">
   <div>
     <h1 class="product-title"><?= $p['title'] ? e($p['title']) : e(t('prod.no_title')) ?></h1>
@@ -38,6 +38,7 @@ $statuses = post_statuses();
     </dl>
     <footer class="label-foot">
       <div class="label-code"><?= barcode_svg($p['asin']) ?><span class="label-asin">ASIN <?= e($p['asin']) ?></span></div>
+      <?php if (!empty($p['obs_id'])): ?><p class="label-fix"><a href="<?= e(url('captura', ['id' => $p['id'], 'obs' => $p['obs_id']])) ?>"><?= icon('edit') ?><span><?= e(t('cap.fix_latest')) ?></span></a></p><?php endif; ?>
       <p class="label-source"><span><?= e($p['source_name'] ?: ($sources[$p['source_type']] ?? '')) ?></span><span><?= e(t('prod.observed_imported', ['date' => fecha($p['observed_at'], true), 'imported' => fecha($p['imported_at'])])) ?></span></p>
     </footer>
   </section>
@@ -89,14 +90,15 @@ $statuses = post_statuses();
           <td data-th="<?= e(t('label.reviews')) ?>" class="num"><?= $o['review_count'] !== null ? e(numero($o['review_count'])) : missing() ?></td>
           <td data-th="<?= e(t('common.source')) ?>"><?php $typeLabel = $sources[$o['source_type']] ?? ''; $name = $o['source_name'] ?: $typeLabel; ?><?= e($name) ?><br><span class="muted small"><?= $name !== $typeLabel ? e($typeLabel) . ' · ' : '' ?><?= e(t('prod.imported', ['date' => fecha($o['imported_at'])])) ?></span></td>
           <td data-th="">
-            <form method="post" action="<?= e(url('producto', ['id' => $p['id']])) ?>"><?= csrf_field() ?><input type="hidden" name="accion" value="borrar_captura"><input type="hidden" name="obs" value="<?= (int) $o['id'] ?>"><button class="btn-icon" type="submit" data-confirm="<?= e(t('prod.capture_delete_confirm')) ?>" aria-label="<?= e(t('prod.capture_delete', ['date' => fecha($o['observed_at'])])) ?>"><?= icon('trash') ?></button></form>
+            <span class="row-actions"><a class="btn-icon" href="<?= e(url('captura', ['id' => $p['id'], 'obs' => $o['id']])) ?>" aria-label="<?= e(t('cap.fix', ['date' => fecha($o['observed_at'])])) ?>" title="<?= e(t('cap.fix', ['date' => fecha($o['observed_at'])])) ?>"><?= icon('edit') ?></a>
+            <form method="post" action="<?= e(url('producto', ['id' => $p['id']])) ?>"><?= csrf_field() ?><input type="hidden" name="accion" value="borrar_captura"><input type="hidden" name="obs" value="<?= (int) $o['id'] ?>"><button class="btn-icon" type="submit" data-confirm="<?= e(t('prod.capture_delete_confirm')) ?>" aria-label="<?= e(t('prod.capture_delete', ['date' => fecha($o['observed_at'])])) ?>"><?= icon('trash') ?></button></form></span>
           </td>
         </tr>
       <?php endforeach; ?>
       </tbody>
     </table>
   </div>
-  <p><a class="btn-quiet" href="<?= e(url('importar', ['modo' => 'manual', 'url' => product_url($p['marketplace'], $p['asin'])])) ?>"><?= icon('plus') ?><span><?= e(t('prod.add_capture')) ?></span></a></p>
+  <p><a class="btn-quiet" href="<?= e(url('importar', ['modo' => 'manual', 'asin' => $p['asin'], 'mercado' => $p['marketplace']])) ?>"><?= icon('plus') ?><span><?= e(t('prod.add_capture')) ?></span></a></p>
 </section>
 
 <form method="post" action="<?= e(url('producto', ['id' => $p['id']])) ?>" class="panel form-grid">

@@ -23,6 +23,7 @@
           <?php if ($gaps['draft']): ?><li><?= e(tn('pubo.draft', $gaps['draft'])) ?></li><?php endif; ?>
           <?php if ($gaps['hidden']): ?><li><?= e(tn('pubo.hidden', $gaps['hidden'], ['published' => $pub])) ?></li><?php endif; ?>
           <?php if ($gaps['demo']): ?><li><?= e(tn('pubo.demo', $gaps['demo'])) ?></li><?php endif; ?>
+          <?php if ($gaps['nophoto']): ?><li><?= e(tn('pubo.nophoto', $gaps['nophoto'])) ?></li><?php endif; ?>
         </ul>
       <?php endif; ?>
       <p class="owner-links"><a href="<?= e(url('publicaciones')) ?>"><?= e(t('pubo.go_posts')) ?></a><?php if ($gaps['saved']): ?> · <a href="<?= e(url('radar', ['guardados' => '1'])) ?>"><?= e(t('pubo.go_saved')) ?></a><?php endif; ?></p>
@@ -36,15 +37,27 @@
             <span class="label-market"><?= $post['marketplace'] ? e($post['marketplace']) : e(t('pub.recommendation')) ?></span>
             <span class="label-rank pub-channel"><small><?= e(t('common.channel')) ?></small><b><?= e($channels[$post['channel']] ?? $channels['otro']) ?></b></span>
           </header>
-          <div class="pub-body">
-            <?php if ($post['media']): ?><img class="pub-img" src="<?= e(media_url($post['media'][0]['path'])) ?>" alt="" loading="lazy"><?php endif; ?>
+          <div class="pub-body<?= ($post['media'] || $isOwner) ? ' has-media' : '' ?>">
+            <?php if ($post['media']): ?>
+              <div class="pub-media">
+                <a href="<?= e(media_url($post['media'][0]['path'])) ?>" target="_blank" rel="noopener"><img class="pub-img" src="<?= e(media_url($post['media'][0]['path'])) ?>" alt="<?= e($post['product_title'] ?: $post['title']) ?>" loading="lazy"></a>
+                <?php if (count($post['media']) > 1): ?>
+                  <div class="pub-thumbs">
+                    <?php foreach (array_slice($post['media'], 1) as $i => $m): ?><a href="<?= e(media_url($m['path'])) ?>" target="_blank" rel="noopener" aria-label="<?= e(t('pub.photo_n', ['n' => $i + 2])) ?>"><img src="<?= e(media_url($m['path'])) ?>" alt="" loading="lazy"></a><?php endforeach; ?>
+                  </div>
+                <?php endif; ?>
+              </div>
+            <?php elseif ($isOwner): ?>
+              <a class="pub-media pub-nophoto" href="<?= e(url('publicacion', ['id' => $post['id']])) ?>"><?= icon('camera') ?><span><?= e(t('pubo.add_photo')) ?></span></a>
+            <?php endif; ?>
             <div class="pub-text">
               <h2><?= e($post['product_title'] ?: $post['title']) ?></h2>
-              <?php if ($post['body']): ?><p><?= nl2br(e(mb_strimwidth($post['body'], 0, 600, '…'))) ?></p><?php endif; ?>
+              <?php if ($post['product_category']): ?><p class="pub-cat"><?= e($post['product_category']) ?></p><?php endif; ?>
+              <?php if ($post['body']): ?><div class="pub-desc"><?= nl2br(e($post['body'])) ?></div><?php endif; ?>
             </div>
           </div>
           <footer class="label-foot">
-            <?php if ($post['asin']): ?><div class="label-code"><?= barcode_svg($post['asin']) ?><span class="label-asin">ASIN <?= e($post['asin']) ?></span></div><?php endif; ?>
+            <?php if ($post['asin']): ?><span class="pub-asin">ASIN <?= e($post['asin']) ?></span><?php endif; ?>
             <p class="pub-links">
               <?php if (!empty($post['link']['url'])): ?><a class="btn" href="<?= e($post['link']['url']) ?>" target="_blank" rel="noopener noreferrer sponsored"><?= icon('external') ?><span><?= e(t('pub.view_amazon')) ?></span></a><?php endif; ?>
               <?php if ($post['published_url']): ?><a class="btn-quiet" href="<?= e($post['published_url']) ?>" target="_blank" rel="noopener noreferrer"><?= e(t('pub.view_on', ['channel' => $channels[$post['channel']] ?? $channels['otro']])) ?></a><?php endif; ?>

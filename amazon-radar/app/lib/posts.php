@@ -109,12 +109,13 @@ function public_page_gaps(int $userId): array
         'draft' => (int) q_value('SELECT COUNT(*) FROM posts ps LEFT JOIN products p ON p.id = ps.product_id WHERE ps.user_id = ? AND ps.status <> \'publicado\' AND (p.id IS NULL OR p.is_demo = 0)', [$userId]),
         'hidden' => (int) q_value('SELECT COUNT(*) FROM posts ps LEFT JOIN products p ON p.id = ps.product_id WHERE ps.user_id = ? AND ps.status = \'publicado\' AND ps.show_on_profile = 0 AND (p.id IS NULL OR p.is_demo = 0)', [$userId]),
         'demo' => (int) q_value('SELECT COUNT(*) FROM posts ps JOIN products p ON p.id = ps.product_id WHERE ps.user_id = ? AND p.is_demo = 1', [$userId]),
+        'nophoto' => (int) q_value('SELECT COUNT(*) FROM posts ps LEFT JOIN products p ON p.id = ps.product_id WHERE ps.user_id = ? AND ps.status = \'publicado\' AND ps.show_on_profile = 1 AND (p.id IS NULL OR p.is_demo = 0) AND NOT EXISTS (SELECT 1 FROM post_media m WHERE m.post_id = ps.id)', [$userId]),
     ];
 }
 
 function public_posts(int $userId): array
 {
-    return q_all('SELECT ps.id, ps.title, ps.body, ps.channel, ps.published_url, ps.video_url, ps.updated_at, p.id AS product_id, p.title AS product_title, p.marketplace, p.asin, p.affiliate_url, p.is_demo
+    return q_all('SELECT ps.id, ps.title, ps.body, ps.channel, ps.published_url, ps.video_url, ps.updated_at, p.id AS product_id, p.title AS product_title, p.category AS product_category, p.marketplace, p.asin, p.affiliate_url, p.is_demo
         FROM posts ps LEFT JOIN products p ON p.id = ps.product_id
         WHERE ps.user_id = ? AND ps.status = \'publicado\' AND ps.show_on_profile = 1 AND (p.id IS NULL OR p.is_demo = 0)
         ORDER BY ps.updated_at DESC LIMIT 60', [$userId]);

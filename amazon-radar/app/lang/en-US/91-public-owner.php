@@ -7,6 +7,9 @@ return [
     'pubo.draft' => ['one' => '1 post is still a draft or in review.', 'other' => '{n} posts are still drafts or in review.'],
     'pubo.hidden' => ['one' => '1 post is «{published}» but «Show on my public profile» is off.', 'other' => '{n} posts are «{published}» but «Show on my public profile» is off.'],
     'pubo.demo' => ['one' => '1 post is for a demo product; demo products never appear.', 'other' => '{n} posts are for demo products; demo products never appear.'],
+    'pubo.nophoto' => ['one' => '1 visible post has no photo; add one so it looks better.', 'other' => '{n} visible posts have no photo; add one so they look better.'],
+    'pubo.add_photo' => 'No photo: add one in the post',
+    'pub.photo_n' => 'View photo {n} full size',
     'pubo.go_posts' => 'Go to Posts',
     'pubo.go_saved' => 'See my saved products',
 ];

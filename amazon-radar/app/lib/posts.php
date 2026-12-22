@@ -101,6 +101,17 @@ function delete_post(int $userId, int $postId): void
     q('DELETE FROM posts WHERE id = ? AND user_id = ?', [$postId, $userId]);
 }
 
+/** Lo que falta para que la página pública muestre más (solo se enseña a su dueño). */
+function public_page_gaps(int $userId): array
+{
+    return [
+        'saved' => (int) q_value('SELECT COUNT(*) FROM products p WHERE p.user_id = ? AND p.is_demo = 0 AND p.saved_at IS NOT NULL AND NOT EXISTS (SELECT 1 FROM posts ps WHERE ps.product_id = p.id)', [$userId]),
+        'draft' => (int) q_value('SELECT COUNT(*) FROM posts ps LEFT JOIN products p ON p.id = ps.product_id WHERE ps.user_id = ? AND ps.status <> \'publicado\' AND (p.id IS NULL OR p.is_demo = 0)', [$userId]),
+        'hidden' => (int) q_value('SELECT COUNT(*) FROM posts ps LEFT JOIN products p ON p.id = ps.product_id WHERE ps.user_id = ? AND ps.status = \'publicado\' AND ps.show_on_profile = 0 AND (p.id IS NULL OR p.is_demo = 0)', [$userId]),
+        'demo' => (int) q_value('SELECT COUNT(*) FROM posts ps JOIN products p ON p.id = ps.product_id WHERE ps.user_id = ? AND p.is_demo = 1', [$userId]),
+    ];
+}
+
 function public_posts(int $userId): array
 {
     return q_all('SELECT ps.id, ps.title, ps.body, ps.channel, ps.published_url, ps.video_url, ps.updated_at, p.id AS product_id, p.title AS product_title, p.marketplace, p.asin, p.affiliate_url, p.is_demo

@@ -14,6 +14,20 @@
   <?php if ($hasAffiliate): ?>
     <p class="disclosure"><?= e(t('pub.disclosure')) ?></p>
   <?php endif; ?>
+  <?php if ($isOwner && (!$posts || array_sum($gaps) > 0)): $pub = t('status.publicado'); ?>
+    <aside class="notice owner-note" aria-label="<?= e(t('pubo.title')) ?>">
+      <p><strong><?= e(t('pubo.title')) ?>.</strong> <?= e(t('pubo.intro', ['published' => $pub])) ?></p>
+      <?php if (array_sum($gaps) > 0): ?>
+        <ul>
+          <?php if ($gaps['saved']): ?><li><?= e(tn('pubo.saved', $gaps['saved'])) ?></li><?php endif; ?>
+          <?php if ($gaps['draft']): ?><li><?= e(tn('pubo.draft', $gaps['draft'])) ?></li><?php endif; ?>
+          <?php if ($gaps['hidden']): ?><li><?= e(tn('pubo.hidden', $gaps['hidden'], ['published' => $pub])) ?></li><?php endif; ?>
+          <?php if ($gaps['demo']): ?><li><?= e(tn('pubo.demo', $gaps['demo'])) ?></li><?php endif; ?>
+        </ul>
+      <?php endif; ?>
+      <p class="owner-links"><a href="<?= e(url('publicaciones')) ?>"><?= e(t('pubo.go_posts')) ?></a><?php if ($gaps['saved']): ?> · <a href="<?= e(url('radar', ['guardados' => '1'])) ?>"><?= e(t('pubo.go_saved')) ?></a><?php endif; ?></p>
+    </aside>
+  <?php endif; ?>
   <?php if ($posts): ?>
     <ul class="pub-list">
       <?php foreach ($posts as $post): ?>

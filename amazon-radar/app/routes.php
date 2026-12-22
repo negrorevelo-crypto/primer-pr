@@ -623,13 +623,14 @@ function route_public_profile(): never
         $post['media'] = post_media((int) $post['id']);
     }
     unset($post);
-    header('Cache-Control: public, max-age=300');
+    // Sin caché: la persona que publica debe ver el cambio al recargar.
+    header('Cache-Control: no-cache');
     $alternates = [];
     foreach (array_keys(available_locales()) as $code) {
         $alternates[$code] = public_profile_url($owner['slug'], $code, true);
     }
     $alternates['x-default'] = public_profile_url($owner['slug'], default_locale(), true);
-    render('public-profile', ['pageTitle' => $owner['display_name'], 'owner' => $owner, 'posts' => $posts, 'hasAffiliate' => $hasAffiliate, 'isOwner' => $isOwner,
+    render('public-profile', ['pageTitle' => $owner['display_name'], 'owner' => $owner, 'posts' => $posts, 'hasAffiliate' => $hasAffiliate, 'isOwner' => $isOwner, 'gaps' => $isOwner ? public_page_gaps((int) $owner['id']) : [],
         'alternates' => $alternates, 'canonical' => public_profile_url($owner['slug'], locale(), true), 'metaDescription' => t('pub.meta_description', ['name' => $owner['display_name']])], 'public');
 }
 

@@ -28,7 +28,7 @@ $christmasEnabled = christmas_campaign_enabled();
   <script src="assets/js/language-init.js?v=20261125"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=20261126"><script defer src="assets/js/christmas-i18n.js?v=20261126"></script><script defer src="assets/js/i18n.js?v=20261126"></script><script defer src="assets/js/site.js?v=20261126"></script>
+  <link rel="stylesheet" href="assets/css/site.css?v=20261205"><script defer src="assets/js/christmas-i18n.js?v=20261205"></script><script defer src="assets/js/i18n.js?v=20261205"></script><script defer src="assets/js/site.js?v=20261126"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -121,6 +121,6 @@ $christmasEnabled = christmas_campaign_enabled();
   <footer class="site-footer"><div class="footer-top"><a class="footer-brand" href="./">Chelart Construction<span>Repairs · Remodeling · Interior design</span></a>
     <div class="footer-contact"><a href="mailto:chelartusa@gmail.com">chelartusa@gmail.com</a><a href="tel:+16892509674">(689) 250-9674</a><!-- PENDIENTE: correo con dominio propio, p. ej. hola@chelart… --></div>
     <a class="text-link" href="https://www.instagram.com/chelart_construction" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a></div>
-    <div class="footer-bottom"><span>© 2026 Chelart Construction LLC. All rights reserved.</span><span>DeBary · Orlando · Central Florida</span><a href="quote.php">Get a free quote →</a></div></footer>
+    <div class="footer-bottom"><span>© 2026 Chelart Construction LLC. All rights reserved.</span><span>DeBary · Orlando · Central Florida</span><span class="footer-credit">Website by <a href="https://digital.revelco.com.co/" target="_blank" rel="noopener">Revelco Digital</a></span><a href="quote.php">Get a free quote →</a></div></footer>
   <nav class="mobile-cta" aria-label="Quick contact"><a href="tel:+16892509674">Call</a><a href="quote.php">Quote</a></nav>
 </body></html>

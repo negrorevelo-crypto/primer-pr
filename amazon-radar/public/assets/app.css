@@ -627,3 +627,7 @@ a.kpi:hover { color: var(--ink); transform: translateY(-2px); box-shadow: var(--
 .owner-note ul { margin: 4px 0 8px; padding-left: 1.2em; }
 .owner-note .owner-links { margin: 0; font-weight: 600; }
 .owner-note a { color: var(--blue-deep); }
+
+/* Recuperar la cuenta de administración (instalador) */
+.auth-sep { border: 0; border-top: 1px solid var(--line); margin: 22px 0 16px; }
+.auth-form h2 { font-size: 1.1rem; margin-bottom: 6px; }

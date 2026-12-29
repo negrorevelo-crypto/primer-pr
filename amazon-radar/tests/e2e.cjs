@@ -255,6 +255,29 @@ const u = (q) => BASE + (q ? '?' + q : '');
   await other.fill('input[name=password]', 'una-clave-muy-larga');
   await other.click('button[type=submit]');
   check('tras 5 intentos fallidos se bloquea la entrada', (await other.content()).includes('Demasiados intentos'));
+
+  // Recuperar la cuenta de administración con la clave de instalación
+  const rec = await (await browser.newContext({ viewport: { width: 1366, height: 900 } })).newPage();
+  const recFill = async (tok) => {
+    await rec.goto(u('r=instalar'));
+    const f = rec.locator('form:has(input[name=accion][value=recuperar])');
+    await f.locator('input[name=token]').fill(tok);
+    await f.locator('input[name=password]').fill('clave-recuperada-123');
+    await f.locator('input[name=password2]').fill('clave-recuperada-123');
+    await f.locator('button[type=submit]').click();
+  };
+  await recFill('clave-equivocada');
+  check('recuperar: rechaza la clave equivocada', (await rec.content()).includes('no coincide'));
+  await recFill(TOKEN);
+  await rec.waitForURL(/r=panel/);
+  check('recuperar: entra y muestra el correo de administración', (await rec.textContent('.notice')).includes('carla@example.com'));
+  await rec.context().clearCookies();
+  await rec.goto(u('r=entrar'));
+  await rec.fill('input[name=email]', 'carla@example.com');
+  await rec.fill('input[name=password]', 'clave-recuperada-123');
+  await rec.click('form button[type=submit] >> nth=-1');
+  await rec.waitForURL(/r=panel/);
+  check('recuperar: la contraseña nueva sirve para entrar', rec.url().includes('r=panel'));
   const xss = await page.request.get(u('r=radar&q=%3Cscript%3Ealert(1)%3C/script%3E'));
   check('búsqueda escapa HTML', !(await xss.text()).includes('<script>alert(1)</script>'));
   for (const p of ['../app/bootstrap.php', '../config/config.php']) {

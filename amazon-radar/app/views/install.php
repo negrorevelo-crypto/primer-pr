@@ -11,6 +11,16 @@
       <label class="field"><span><?= e(t('inst.token_long')) ?></span><input type="password" name="token" required autocomplete="off"></label>
       <button class="btn btn-block" type="submit"><?= e(t('inst.apply')) ?></button>
     </form>
+    <hr class="auth-sep">
+    <h2 id="recuperar"><?= e(t('rec.title')) ?></h2>
+    <p class="muted"><?= e(t('rec.text')) ?></p>
+    <?php if (!empty($recError)): ?><p class="notice notice-error" role="alert"><?= e($recError) ?></p><?php endif; ?>
+    <form method="post" action="<?= e(url('instalar')) ?>#recuperar"><?= csrf_field() ?><input type="hidden" name="accion" value="recuperar">
+      <label class="field"><span><?= e(t('inst.token_long')) ?></span><input type="password" name="token" required autocomplete="off"></label>
+      <label class="field"><span><?= e(t('rec.new')) ?></span><input type="password" name="password" minlength="10" required autocomplete="new-password"></label>
+      <label class="field"><span><?= e(t('auth.password_repeat')) ?></span><input type="password" name="password2" minlength="10" required autocomplete="new-password"></label>
+      <button class="btn-quiet btn-block" type="submit"><?= e(t('rec.btn')) ?></button>
+    </form>
     <p class="small"><a href="<?= e(url('entrar')) ?>"><?= e(t('inst.go_login')) ?></a></p>
   <?php elseif (!empty($blocked)): ?>
     <h1><?= e(t('inst.missing_step')) ?></h1>

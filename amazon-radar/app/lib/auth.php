@@ -76,6 +76,13 @@ function login_blocked(string $email): bool
     return $count >= LOGIN_MAX_ATTEMPTS;
 }
 
+/** Intentos fallidos con la clave de instalación (no cuenta los de entrada normal, para poder recuperar la cuenta). */
+function setup_token_blocked(): bool
+{
+    $since = date('Y-m-d H:i:s', time() - LOGIN_WINDOW_MINUTES * 60);
+    return (int) q_value('SELECT COUNT(*) FROM login_attempts WHERE email_hash = ? AND attempted_at >= ?', [hash('sha256', 'setup-token'), $since]) >= LOGIN_MAX_ATTEMPTS;
+}
+
 function record_failed_login(string $email): void
 {
     [$ip, $em] = login_hashes($email);

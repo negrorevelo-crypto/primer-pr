@@ -112,3 +112,11 @@ Guía paso a paso para `amazon.revelco.com.co`. Todo se hace desde el panel de P
 | «El radar todavía no está instalado» | No se ejecutó el instalador | Paso 7 |
 | La foto no se sube | `storage` sin permiso de escritura o límite de PHP | Pasos 6 y 2 |
 | Se ve el listado de carpetas o un 403 en la raíz | Document root apunta a la carpeta del dominio | Paso 1.3: debe ser `…/public` |
+
+
+## Si pierdes el acceso de administración
+
+1. En Plesk, Administrador de archivos, abre `config/config.php` y copia el valor de `setup_token` (si lo borraste, escribe uno nuevo, largo y al azar, y guarda).
+2. Entra a `https://amazon.revelco.com.co/index.php?r=instalar`.
+3. En «¿Perdiste el acceso de administración?» pega la clave, escribe la contraseña nueva dos veces y toca «Poner contraseña nueva y entrar».
+4. El radar te deja adentro y te muestra el correo con el que entras.

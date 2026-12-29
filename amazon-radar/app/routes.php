@@ -52,7 +52,35 @@ function route_install(): never
     $token = (string) cfg('setup_token', '');
     $installed = tables_exist_safe() && (int) q_value('SELECT COUNT(*) FROM users') > 0;
     if ($installed) {
-        // Ya instalado: solo permite aplicar migraciones nuevas con la clave.
+        // Ya instalado: solo permite aplicar migraciones nuevas o recuperar la cuenta de administración, con la clave.
+        if (is_post() && input('accion') === 'recuperar') {
+            csrf_check();
+            $err = null;
+            if (setup_token_blocked()) {
+                $err = t('auth.too_many', ['minutes' => LOGIN_WINDOW_MINUTES]);
+            } elseif ($token === '' || !hash_equals($token, secret_input('token'))) {
+                record_failed_login('setup-token');
+                $err = t('inst.err_token_short');
+            } elseif (($pwErr = validate_password(secret_input('password')))) {
+                $err = $pwErr;
+            } elseif (secret_input('password') !== secret_input('password2')) {
+                $err = t('prof.err_pw_match');
+            }
+            $admin = $err ? null : q_one('SELECT id, email FROM users WHERE is_admin = 1 ORDER BY id LIMIT 1');
+            if (!$err && !$admin) {
+                $err = t('rec.no_admin');
+            }
+            if ($err) {
+                render('install', ['pageTitle' => t('inst.update'), 'installed' => true, 'recError' => $err], 'plain', 403);
+            }
+            q('UPDATE users SET password_hash = ? WHERE id = ?', [hash_password(secret_input('password')), $admin['id']]);
+            q('DELETE FROM login_attempts');
+            session_regenerate_id(true);
+            $_SESSION['uid'] = (int) $admin['id'];
+            app_log('warning', 'Contraseña de administración restablecida con setup_token (id ' . $admin['id'] . ').');
+            flash('ok', t('rec.done', ['email' => $admin['email']]));
+            redirect(url('panel'));
+        }
         if (is_post()) {
             csrf_check();
             if ($token === '' || !hash_equals($token, secret_input('token'))) {

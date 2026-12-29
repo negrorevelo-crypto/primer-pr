@@ -31,10 +31,7 @@ Este repositorio reúne varios proyectos independientes, cada uno en su carpeta.
 |---|---|---|
 | Microseries digitales desde Colombia (productora y distribuidora) | `microseries/` | `microseries/CLAUDE.md` |
 
-Proyectos en **otro repositorio**:
-- **Trattoria del Barrio y Cafetería · Toteat** (trattoria.revelco.com.co): diagnóstico financiero con Toteat y sitio con administración. Repositorio privado `negrorevelo-crypto/cafeteria-toteat`. Si el usuario habla de la trattoria, la cafetería, Imevi o Toteat, agrégalo a la sesión con `add_repo` y lee su `CLAUDE.md` y `docs/HISTORIA.md` (bitácora con estado y pendientes).
-
-Proyectos publicados que **no** están en ningún repositorio: Akkos Arquitectura (akkos.revelco.com.co). Radar BMC–SECOP tiene carpeta desde el 10-dic-2026 (código de la página traído de Plesk; falta `radar-robots`).
+Proyectos publicados que **no** están en este repositorio: Akkos Arquitectura (akkos.revelco.com.co). Radar BMC–SECOP tiene carpeta desde el 10-dic-2026 (código de la página traído de Plesk; falta `radar-robots`).
 
 ## Ramas y GitHub
 

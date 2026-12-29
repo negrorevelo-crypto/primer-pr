@@ -37,9 +37,8 @@ ICON = {
 def ico(name, cls='ico'):
     return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true">{ICON[name]}</svg>'
 
-MARK = ('<svg class="mark" viewBox="0 0 110 104" aria-hidden="true">'
-        '<circle cx="35" cy="30" r="25" fill="#173B67"/><circle cx="71" cy="27" r="27" fill="#168BD2"/>'
-        '<circle cx="35" cy="66" r="26" fill="#168BD2"/><circle cx="71" cy="66" r="25" fill="#173B67"/></svg>')
+MARK = ('<svg class="mark" viewBox="271 264 978 978" aria-hidden="true">'
+        '<circle cx="538" cy="534" r="233" fill="#7C8387"/><circle cx="1003" cy="516" r="246" fill="#7C8387"/><circle cx="516" cy="991" r="245" fill="#7C8387"/><circle cx="980" cy="978" r="233" fill="#7C8387"/><circle cx="540" cy="536" r="203" fill="#002541"/><circle cx="982" cy="982" r="205" fill="#002541"/><path d="M753.0 536.9A193 193 0 1 1 962.1 753.0A227 227 0 0 0 747.2 966.2A195 195 0 1 1 538.0 748.5A226 226 0 0 0 753.0 536.9Z" fill="#24BFDA"/></svg>')
 
 def e(t):
     return html.escape(t, quote=False)
@@ -208,13 +207,13 @@ CSS = f'''
 @font-face{{font-family:Inter;font-weight:100 900;src:url("{FONTS}inter-latin.woff2") format("woff2")}}
 *{{box-sizing:border-box;margin:0;padding:0}}
 body{{background:#666;font-family:Inter,sans-serif}}
-.frame{{position:relative;overflow:hidden;margin:20px;--ink:#1d2127;--ink2:#525a66;--acc:#168bd2}}
-.dark{{background:#102b4c;color:#f2f3f5;--ink:#fff;--ink2:#bfd0e4;--acc:#4fb0ec;
+.frame{{position:relative;overflow:hidden;margin:20px;--ink:#1d2127;--ink2:#525a66;--acc:#0a7690}}
+.dark{{background:#001a2f;color:#f2f3f5;--ink:#fff;--ink2:#bcd3df;--acc:#24bfda;
  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:54px 54px}}
 .light{{background:#f4f5f7;color:#1d2127;
- background-image:linear-gradient(rgba(23,59,103,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(23,59,103,.05) 1px,transparent 1px);background-size:54px 54px}}
+ background-image:linear-gradient(rgba(0,37,65,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,37,65,.05) 1px,transparent 1px);background-size:54px 54px}}
 .brand{{position:absolute;left:96px;top:84px;display:flex;align-items:center;gap:16px}}
-.brand .mark{{width:58px;height:55px}}
+.brand .mark{{width:58px;height:58px}}
 .wm{{font:300 40px/1 Montserrat;letter-spacing:-1px;color:var(--ink);display:flex;flex-direction:column}}
 .wm b{{font:700 15px/1 Montserrat;letter-spacing:7px;color:var(--acc);margin-top:6px}}
 .dark .wm{{color:#fff}}
@@ -267,22 +266,22 @@ h1 em,h2 em{{font-style:normal;color:var(--acc)}}
 .trio b{{display:block;font:800 52px Montserrat;color:var(--ink)}} .trio span{{font-size:36px;color:var(--ink2)}}
 .steps{{list-style:none;display:grid;gap:34px}}
 .steps li{{display:flex;gap:30px;align-items:flex-start}}
-.steps .n{{flex:none;width:72px;height:72px;border-radius:50%;background:#173b67;color:#fff;font:800 34px/72px Montserrat;text-align:center}}
-.dark .steps .n{{background:#168bd2}}
+.steps .n{{flex:none;width:72px;height:72px;border-radius:50%;background:#002541;color:#fff;font:800 34px/72px Montserrat;text-align:center}}
+.dark .steps .n{{background:#0e8eab}}
 .steps b{{display:block;font:800 42px Montserrat;color:var(--ink)}} .steps div span{{font-size:32px;line-height:1.35;color:var(--ink2)}}
 .cta{{position:absolute;left:96px;right:96px;top:320px}}
 .cta h1{{font-size:110px;margin:24px 0 70px}}
-.pill{{display:inline-flex;gap:18px;align-items:center;background:#168bd2;color:#fff;font:600 36px Montserrat;padding:28px 40px;border-radius:999px}}
+.pill{{display:inline-flex;gap:18px;align-items:center;background:#0a7690;color:#fff;font:600 36px Montserrat;padding:28px 40px;border-radius:999px}}
 .pill .ico{{width:44px;height:44px}}
 .url{{margin-top:40px;display:flex;gap:16px;align-items:center;font:600 36px Montserrat;color:var(--ink2)}}
 .chips{{position:absolute;left:96px;right:96px;bottom:220px;display:flex;flex-wrap:wrap;gap:16px}}
 .chip{{display:inline-flex;gap:12px;align-items:center;border:2px solid rgba(255,255,255,.25);border-radius:999px;padding:14px 24px;font:600 28px Montserrat;color:#fff}}
-.chip .ico{{width:32px;height:32px;color:#4fb0ec}}
+.chip .ico{{width:32px;height:32px;color:#24bfda}}
 .bigmark{{position:absolute;right:60px;bottom:120px;width:520px;opacity:.95}}
 .bigmark .mark{{width:100%;height:auto}}
-.hl{{background:#102b4c}}
+.hl{{background:#001a2f}}
 .hlc{{position:absolute;inset:0;display:grid;place-items:center}}
-.ring{{width:620px;height:620px;border-radius:50%;background:#173b67;display:grid;place-items:center;box-shadow:inset 0 0 0 14px #168bd2}}
+.ring{{width:620px;height:620px;border-radius:50%;background:#002541;display:grid;place-items:center;box-shadow:inset 0 0 0 14px #24bfda}}
 .ring .ico{{width:300px;height:300px;color:#fff;stroke-width:1.5}}
 .story{{position:absolute;inset:0;padding:240px 96px 200px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}}
 .story .brand{{top:110px}}
@@ -294,10 +293,10 @@ h1 em,h2 em{{font-style:normal;color:var(--acc)}}
 .story .pill{{margin-top:60px}}
 .slist{{list-style:none;display:grid;gap:34px;margin-top:20px}}
 .slist li{{display:flex;gap:26px;align-items:center;font:700 46px Montserrat;color:#fff}}
-.slist .ico{{width:58px;height:58px;color:#4fb0ec}}
+.slist .ico{{width:58px;height:58px;color:#24bfda}}
 .story .lede{{font-size:44px;margin-bottom:60px}}
 .story .steps b{{font-size:48px}} .story .steps div span{{font-size:36px}}
-.linkzone{{margin-top:80px;align-self:stretch;height:200px;border:4px dashed rgba(255,255,255,.35);border-radius:24px;display:flex;justify-content:center;align-items:center;gap:12px;font:600 34px Montserrat;color:#bfd0e4}}
+.linkzone{{margin-top:80px;align-self:stretch;height:200px;border:4px dashed rgba(255,255,255,.35);border-radius:24px;display:flex;justify-content:center;align-items:center;gap:12px;font:600 34px Montserrat;color:#bcd3df}}
 .pfp-bg{{background:#fff}}
 .pfp{{position:absolute;inset:0;display:grid;place-items:center}}
 .pfp .mark{{width:700px;height:auto}}

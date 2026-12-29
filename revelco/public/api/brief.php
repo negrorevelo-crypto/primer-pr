@@ -46,8 +46,8 @@ $company = $clean('company', 160);
 $message = $clean('message', 4000);
 $lang = ($_POST['lang'] ?? 'en') === 'es' ? 'es' : 'en';
 
-$budgets = ['small' => 'Small (a few pages)', 'medium' => 'Medium (forms or admin)', 'large' => 'Large (custom app or software)', 'unsure' => 'Not sure'];
-$types = ['website' => 'Website', 'app' => 'App', 'ecommerce' => 'E-commerce', 'software' => 'Business software', 'bi' => 'Business intelligence', 'automation' => 'Automation', 'unsure' => 'Not sure'];
+$budgets = ['small' => 'Up to 10 people', 'medium' => '11 to 50 people', 'large' => 'More than 50 people', 'unsure' => 'Prefers not to say'];
+$types = ['sales' => 'Sell more', 'service' => 'Better customer service', 'automation' => 'Automate tasks', 'bi' => 'Decide with data', 'website' => 'Website or online store', 'software' => 'Custom platform', 'unsure' => 'Not sure'];
 $budget = $budgets[$_POST['budget'] ?? ''] ?? '—';
 $picked = array_values(array_intersect_key($types, array_flip(array_map('strval', (array) ($_POST['type'] ?? [])))));
 
@@ -62,8 +62,8 @@ if ($errors) {
 $ref = 'RV-' . strtoupper(bin2hex(random_bytes(3)));
 $body = "New project brief $ref\n\n"
     . "Name: $name\nEmail: $email\nCompany: " . ($company ?: '—') . "\n"
-    . 'Building: ' . ($picked ? implode(', ', $picked) : '—') . "\n"
-    . "Size: $budget\nLanguage: " . strtoupper($lang) . "\n\n"
+    . 'Wants to improve: ' . ($picked ? implode(', ', $picked) : '—') . "\n"
+    . "Company size: $budget\nLanguage: " . strtoupper($lang) . "\n\n"
     . "Message:\n$message\n";
 
 $subject = '=?UTF-8?B?' . base64_encode("Revelco Digital brief $ref — $name") . '?=';

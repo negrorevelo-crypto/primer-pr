@@ -1,5 +1,7 @@
 # Instagram de Revelco Digital · kit de arranque
 
+> **Este es el kit del enfoque anterior.** El kit vigente (IA) y el plan para seguir publicando están en `kit-ia/` (ver `kit-ia/README.md` y `kit-ia/PLAN.md`).
+
 Todo lo que necesitas para abrir la cuenta y dejarla lista con 9 publicaciones, 5 historias destacadas y el perfil completo.
 
 ## Qué hay en esta carpeta

@@ -1,0 +1,9 @@
+Próximo caso: una tienda de mermeladas que va a atender con IA.
+
+Charlie & Co. ya recibe pedidos en su tienda en línea y los confirma por WhatsApp. El siguiente paso es un asistente que responda las preguntas de los clientes y tome pedidos a cualquier hora.
+
+Lo vamos a contar aquí mientras lo construimos: qué funcionó, qué no y qué aprendimos.
+
+Síguenos para ver cómo va.
+
+#InteligenciaArtificial #Emprendimiento #HechoEnColombia

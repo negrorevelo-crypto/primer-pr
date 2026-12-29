@@ -26,13 +26,15 @@ colors:
   ambar: "#855500"
   ambar-tinte: "#fbf1d9"
   escena: "#0f0e0b"
-  # Revelco Digital site (revelco/public): the original logo's navy and blue, graphite, white and silver gray. Every key below prefixed studio- is scoped to that site.
-  studio-navy: "#173b67"
-  studio-navy-deep: "#102b4c"
-  studio-navy-2: "#1f4a7c"
-  studio-navy-3: "#2f5a8c"
-  studio-blue: "#168bd2"
-  studio-blue-ink: "#0f6fae"
+  # Revelco Digital site (revelco/public): the Revelco Digital logo's navy, cyan and gray (logo of 6-dic-2026), graphite, white and silver gray. Every key below prefixed studio- is scoped to that site.
+  studio-navy: "#002541"
+  studio-navy-deep: "#001a2f"
+  studio-navy-2: "#0a3556"
+  studio-navy-3: "#1a4669"
+  studio-cyan: "#24bfda"
+  studio-blue: "#0e8eab"
+  studio-blue-ink: "#0a7690"
+  studio-gray-logo: "#7c8387"
   studio-err: "#b3261e"
   studio-err-tint: "#fdecea"
   studio-graphite: "#1b1e23"
@@ -936,9 +938,10 @@ Motion is calm and single-purpose: the hero laptop and phone cross-fade through 
 A neutral, enterprise palette: graphite at three depths, white and three silver grays, two text grays, and one red used sparingly.
 
 #### Primary
-- **Revelco Navy** (`studio-navy`, from the original logo): the fill of every primary pill button ("Hablemos de tu proyecto", "Enviar mensaje"), the about band, step numerals and step rules, the inline text link, text selection and the Revelco wordmark.
+- **Revelco Navy** (`studio-navy`, from the Revelco Digital logo): the fill of every primary pill button ("Hablemos de tu proyecto", "Enviar mensaje"), the about band, step numerals and step rules, the inline text link, text selection and the Revelco wordmark.
 - **Deep Navy** (`studio-navy-deep`): primary button hover. **Navy 2 / Navy 3** (`studio-navy-2`, `studio-navy-3`): the backing pill and the hairlines inside the about band.
-- **Revelco Blue** (`studio-blue`, from the original logo): the emphasised phrase of the hero headline (large text only), the focus outline and the text caret. **Blue Ink** (`studio-blue-ink`): the DIGITAL label under the wordmark.
+- **Logo Cyan** (`studio-cyan`, `#24bfda`): exactly the logo's cyan; only on navy (the value icons in the about band) and inside the logo. It is 2.2:1 on white, so it never sets text on light surfaces.
+- **Revelco Blue** (`studio-blue`, the logo cyan deepened to 3.8:1): the emphasised phrase of the hero headline (large text only), the focus outline and the text caret. **Blue Ink** (`studio-blue-ink`, 5.2:1): the DIGITAL label under the wordmark.
 - **Error** (`studio-err` on `studio-err-tint`): an invalid field's border and background and the form's error message, nothing else.
 
 #### Neutral
@@ -953,11 +956,11 @@ A neutral, enterprise palette: graphite at three depths, white and three silver 
 - **On Dark / On Dark 2** (`studio-on-dark`, `studio-on-dark-2`): text on the navy band; headings on the band are pure white.
 
 #### Named Rules
-**The Logo Colors Rule.** The two colors of the original Revelco logo carry the brand: navy for actions, the one band, step numerals and links; blue only for the emphasised hero phrase and for focus and caret. Blue never sets small text on white (3.4:1). Headings, icons, device frames, selected chips and carousel dots stay graphite. Red appears only as an error signal.
+**The Logo Colors Rule.** The Revelco Digital logo's navy and cyan carry the brand: navy for actions, the one band, step numerals and links; cyan (deepened as `studio-blue`) only for the emphasised hero phrase and for focus and caret, and the pure logo cyan only on navy. Blue never sets small text on white. Headings, icons, device frames, selected chips and carousel dots stay graphite. Red appears only as an error signal.
 
 **The One Band Rule.** Navy fills one full-width band per page, the Revelco backing section. Everywhere else graphite is type, frames and selected state on white or silver.
 
-The Revelco symbol is used unaltered in its own colors (grey, red `#e31e24`, near-black) beside the word "Revelco" over a spaced "DIGITAL"; those colors are the logo's, not tokens of this world.
+The Revelco Digital symbol (6-dic-2026): two navy circles `#002541` and a cyan S-shaped link `#24bfda` joining the other two, each over a gray `#7c8387` circle. It is used unaltered beside the word "Revelco" over a spaced "DIGITAL". Master files: `revelco/public/assets/img/brand/` (`revelco-digital-marca.svg` and `.png`, `revelco-digital-logo.png`, `revelco-digital-logo-blanco.png` for dark backgrounds, `apple-touch-icon.png`). On navy the symbol sits on a small white disc so its navy circles stay visible.
 
 ### Typography
 
@@ -1038,10 +1041,13 @@ Soft and round where the hand touches, square-edged in structure. Every control 
 - **Mobile:** under 960px a 44px menu button opens a full-width white sheet that slides down 8px and fades in; links run 17px with hairline separators and no underline; Escape closes it.
 
 #### Capability strip (signature)
-Five capabilities in one white strip at the bottom of the hero: 30px graphite line icon beside a Montserrat 600 15px label, cells divided by `studio-line` hairlines, the strip outlined on three sides with rounded top corners so it reads as the top edge of the page below.
+Five capabilities in one white strip at the bottom of the hero (the four lines of business plus "Sitios web que venden"): 30px graphite line icon beside a Montserrat 600 15px label, cells divided by `studio-line` hairlines, the strip outlined on three sides with rounded top corners so it reads as the top edge of the page below.
 
-#### Service grid
-Seven services plus an open cell on `studio-silver-1`: four columns divided by `studio-silver-3` hairlines, each cell a 30px icon, a 20px title and a 16px description. The last cell asks for other ideas and ends in a `studio-navy` text link with an arrow.
+#### Shift list (since 7-Dec-2026)
+The "No vendemos herramientas. Entregamos resultados." section on white, between the hero and services. A three-column list (`.78fr / 44px / 1.6fr`) under two small Montserrat 600 14px column labels ("Lo que suelen venderte" / "Lo que te entregamos"): the left item is Montserrat 500 18px `studio-text-2` struck through in `studio-silver-3`, a navy arrow, then a 22px title and a 16px description. Rows divide by `studio-line` hairlines. It closes with a navy Montserrat 600 18px promise line led by the shield icon. Under 600px the labels and arrows hide and each row stacks, the struck item at 15px above its title; the labels stay available to screen readers inside each row.
+
+#### Service grid (four lines, since 7-Dec-2026)
+Four lines of business on `studio-silver-1` in a two-column hairline grid (`studio-silver-3`): a 30px icon, a 24px Montserrat 800 title, a navy Montserrat 600 17px promise line, and a list of examples with 18px navy checks and 16px text. Under the grid a full-width row asks "¿No sabes por dónde empezar?" and ends in a navy text link. One column under 600px.
 
 #### Project carousel
 A horizontally scrolling, snapping row (scrollbar hidden, arrow keys when focused) driven by the two round arrow buttons, with 8px `studio-silver-3` dots below; the current dot stretches to a 24px graphite pill. A line under the dots names projects still to come. On hover a screenshot zooms to 1.025 inside its frame.

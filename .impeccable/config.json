@@ -146,6 +146,18 @@
         ],
         "createdAt": "2026-12-04T19:07:28.887Z",
         "reason": "Claude: DESIGN.md describe el portal Revelco; Tinto o Miedo es otra marca con su propia tipografía"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "dm sans",
+        "createdAt": "2026-12-07T19:12:17.187Z",
+        "reason": "Charlie & Co. ya usa DM Sans autoalojada en su tienda (styles.css del 5-dic); DESIGN.md no tiene sección de Charlie"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "playfair display",
+        "createdAt": "2026-12-07T19:12:17.195Z",
+        "reason": "Charlie & Co. ya usa Playfair Display autoalojada en su tienda (styles.css del 5-dic); DESIGN.md no tiene sección de Charlie"
       }
     ]
   }

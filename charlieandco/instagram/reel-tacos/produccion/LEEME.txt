@@ -1,0 +1,11 @@
+KIT DE FOTOS · REEL «NOCHE DE TACOS» · CHARLIE & CO. (12-dic-2026)
+
+1. Abre FICHA_PRODUCCION_FOTOS.pdf: dice, foto por foto, qué debe verse,
+   el tamaño y si va recortada (respuesta corta: NINGUNA se recorta).
+2. referencias_boceto/: las imágenes del boceto como guía de composición.
+   Línea dorada punteada = zona segura (todo lo importante va adentro).
+   Línea roja = recorte extra que se usa en el cierre (fotos 01 y 02).
+3. PLANTILLA_ENCUADRE_2400x1875.png: la misma guía, en grande, para el fotógrafo.
+4. Las fotos terminadas se nombran como dice la ficha (01_paquete-tortillas.jpg ...)
+   y se envían completas, sin recortar, sin filtros y sin texto. Con eso se
+   vuelve a generar el video automáticamente.

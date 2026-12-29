@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es-CO"><head><meta charset="utf-8"><title>Charlie & Co. · Lista de precios</title>
+<style>
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:400 700;src:url(fonts/playfair-display-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:400 700;src:url(fonts/playfair-display-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:400 700;src:url(fonts/playfair-display-italic-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:400 700;src:url(fonts/playfair-display-italic-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:400 700;src:url(fonts/dm-sans-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:400 700;src:url(fonts/dm-sans-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
+
+:root{
+  --cream:#f8efe4; --paper:#fffaf4; --line:#e2d3bf; --ink:#1e1a15; --ink-2:#4f463d; --ink-3:#6d6155;
+  --red:#a63826; --pine:#1f4634; --pine-2:#173627; --gold:#d8b04c; --on-dark:#f5ecdf; --on-dark-2:#cfd8cc;
+  --display:"Playfair Display",Georgia,serif; --sans:"DM Sans","Segoe UI",sans-serif;
+}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:9.5pt;line-height:1.4;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;font-variant-numeric:tabular-nums lining-nums}
+.page{width:210mm;height:297mm;padding:12mm 15mm 9mm;display:flex;flex-direction:column;position:relative;overflow:hidden;break-after:page}
+.page:last-child{break-after:auto}
+h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;letter-spacing:-.005em;text-wrap:balance}
+p{margin:0}
+
+/* cabezote */
+.mast{display:flex;align-items:center;gap:5mm;padding-bottom:4mm;border-bottom:.6pt solid var(--ink)}
+.mast img{width:19mm;height:19mm;mix-blend-mode:multiply}
+.mast .marca{font:600 25pt/1 var(--display)}
+.mast .marca small{display:block;font:italic 400 10.5pt/1.3 var(--display);color:var(--ink-3);margin-top:1.6mm}
+.mast .doc{margin-left:auto;text-align:right}
+.mast .doc h1{font:italic 500 27pt/1 var(--display);color:var(--red)}
+.mast .doc p{margin-top:2mm;color:var(--ink-2);font-size:9pt}
+.mast.mini{padding-bottom:3.5mm}
+.mast.mini img{width:12mm;height:12mm}
+.mast.mini .marca{font-size:16pt}
+.mast.mini .doc h1{font-size:15pt}
+
+.aviso{display:flex;justify-content:space-between;gap:6mm;margin:3mm 0 4mm;color:var(--ink-2);font-size:8.8pt}
+.aviso b{color:var(--ink);font-weight:600}
+
+/* temporada (franja verde) */
+.temporada{background:var(--pine);color:var(--on-dark);padding:5mm 7mm 4.5mm;border-radius:1.6mm}
+.temporada .tit{display:flex;align-items:baseline;justify-content:space-between;gap:4mm;padding-bottom:3mm;border-bottom:.6pt solid rgba(216,176,76,.55)}
+.temporada h2{font-size:19pt;color:var(--gold)}
+.temporada .tit p{font:italic 400 10pt/1.3 var(--display);color:var(--on-dark-2)}
+.temporada table{width:100%;border-collapse:collapse;margin-top:1mm}
+.temporada th{font:600 8pt/1 var(--sans);color:var(--gold);text-align:right;padding:2.2mm 0 1.2mm}
+.temporada th:first-child{text-align:left;font-weight:500;color:var(--on-dark-2)}
+.temporada td{padding:1.7mm 0;border-top:.5pt solid rgba(245,236,223,.16);vertical-align:baseline}
+.temporada tr:first-child td{border-top:0}
+.temporada td.n{text-align:right;font-weight:600;font-size:10.5pt;white-space:nowrap;width:19mm}
+.temporada .prod{font:600 12pt/1.2 var(--display)}
+.temporada .det{display:block;color:var(--on-dark-2);font-size:8.1pt;margin-top:.5mm}
+.temporada .det b{color:var(--gold);font-weight:600}
+.temporada .nota{margin-top:1.5mm;padding-top:2.2mm;border-top:.6pt solid rgba(216,176,76,.55);font-size:8.2pt;color:var(--on-dark-2)}
+.temporada .nota b{color:var(--on-dark);font-weight:600}
+
+/* categorías */
+.cat h2{font-size:16pt;line-height:1.1}
+.cat .lema,.seccion .lema{font:italic 400 9.5pt/1.3 var(--display);color:var(--ink-3);margin-top:1mm}
+.tabla{width:100%;border-collapse:collapse;margin-top:2.5mm}
+.tabla th{font:600 7.8pt/1 var(--sans);color:var(--ink-3);text-align:right;padding:0 0 1.8mm;border-bottom:.6pt solid var(--ink)}
+.tabla th:first-child{text-align:left}
+.tabla td{padding:1.6mm 0;border-bottom:.5pt solid var(--line);vertical-align:baseline}
+.tabla td:first-child{font-weight:500;font-size:10pt}
+.tabla td.n{text-align:right;font-weight:600;white-space:nowrap;width:19mm}
+.tabla td small{display:block;font-weight:400;color:var(--ink-3);font-size:8pt}
+
+/* pie */
+.pie{margin-top:auto;display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6mm;align-items:start;padding-top:4mm;border-top:.6pt solid var(--ink)}
+.pie .wa{font:600 15pt/1.1 var(--display);color:var(--red)}
+.pie .eti{font-size:8pt;color:var(--ink-3);margin-bottom:1mm}
+.pie p{font-size:8.8pt}
+.pie .legal{grid-column:1/-1;font-size:7.6pt;color:var(--ink-3);display:flex;justify-content:space-between}
+.pie.mini{grid-template-columns:1fr auto;gap:4mm;padding-top:3mm}
+.pie.mini p{font-size:8pt;color:var(--ink-2)}
+
+.grilla{display:grid;grid-template-columns:1fr 1fr;column-gap:12mm;row-gap:5.5mm;margin:6mm 0 5mm}
+</style></head><body>
+<main class="page">
+<header class="mast">
+  <img src="img/sello.png" alt="">
+  <div class="marca">Charlie &amp; Co.<small>Puro sabor, hecho en los Llanos</small></div>
+  <div class="doc"><h1>Lista de precios</h1><p>Vigente desde el 15 de diciembre de 2026</p></div>
+</header>
+<div class="aviso">
+  <p><b>Precios de venta al público sugeridos</b>, en pesos colombianos.</p>
+  <p>Condiciones para distribuidores: escríbenos por WhatsApp.</p>
+</div>
+<section class="temporada">
+  <div class="tit"><h2>Navideño Gourmet</h2><p>Charcutería artesanal de cerdo criollo y regalos</p></div>
+  <table><thead><tr><th>Producto</th><th>250 g</th><th>500 g</th><th>750 g</th></tr></thead><tbody><tr><td><span class="prod">Jamón Sellano ahumado</span><span class="det">Cerdo criollo Casco de Mula, sazonado con sal, horneado y ahumado. <b>·&nbsp;$100&nbsp;por&nbsp;gramo</b></span></td><td class="n">$25.000</td><td class="n">$50.000</td><td class="n">$75.000</td></tr><tr><td><span class="prod">Costilla ahumada</span><span class="det">Cerdo criollo Casco de Mula, ahumada y empacada al vacío. <b>·&nbsp;$100&nbsp;por&nbsp;gramo</b></span></td><td class="n">$25.000</td><td class="n">$50.000</td><td class="n">$75.000</td></tr><tr><td><span class="prod">Queso de cabeza artesanal</span><span class="det">Cerdo criollo de pastoreo, curado con especias y finas hierbas. <b>·&nbsp;$60&nbsp;por&nbsp;gramo</b></span></td><td class="n">$15.000</td><td class="n">$30.000</td><td class="n">$45.000</td></tr><tr><td><span class="prod">Set de regalo</span><span class="det">Mermeladas de mora, fresa y maracuyá con Charlie Churry, en caja de regalo con moño.</span></td><td></td><td class="n" colspan="2" style="text-align:right">Unidad&nbsp;&nbsp;$50.000</td></tr></tbody></table>
+  <p class="nota"><b>Peso variable.</b> Cada paquete se cobra según su peso exacto; los valores de 250, 500 y 750 g son de referencia.</p>
+</section>
+<div class="grilla"><section class="cat"><h2>Mermeladas</h2><p class="lema">Dulzura natural, sabor que enamora.</p>
+  <table class="tabla"><thead><tr><th>Sabor</th><th>110 cc</th><th>220 cc</th><th>370 cc</th></tr></thead><tbody><tr><td>Mora</td><td class="n">$8.000</td><td class="n">$15.000</td><td class="n">$25.000</td></tr><tr><td>Fresa</td><td class="n">$8.000</td><td class="n">$15.000</td><td class="n">$25.000</td></tr><tr><td>Maracuyá</td><td class="n">$14.000</td><td class="n">$28.000</td><td class="n">$47.000</td></tr></tbody></table></section><section class="cat"><h2>Charlie Churry</h2><p class="lema">Chimichurri gourmet para la parrilla.</p>
+  <table class="tabla"><thead><tr><th>Sabor</th><th>110 cc</th><th>220 cc</th><th>370 cc</th></tr></thead><tbody><tr><td>Tradicional</td><td class="n">$17.000</td><td class="n">$32.000</td><td class="n">$52.000</td></tr><tr><td>Picante</td><td class="n">$17.000</td><td class="n">$32.000</td><td class="n">$52.000</td></tr></tbody></table></section><section class="cat"><h2>Salsas</h2><p class="lema">Para carnes y filetes.</p>
+  <table class="tabla"><thead><tr><th>Producto</th><th>370 cc</th></tr></thead><tbody><tr><td>Salsa de Filet Mignon</td><td class="n">$38.000</td></tr></tbody></table></section><section class="cat"><h2>Caldos</h2><p class="lema">Caldo de hueso, rico en colágeno.</p>
+  <table class="tabla"><thead><tr><th>Producto</th><th>1 L</th><th>2 L</th></tr></thead><tbody><tr><td>Caldo de hueso con colágeno</td><td class="n">$85.000</td><td class="n">$150.000</td></tr></tbody></table></section><section class="cat"><h2>Zumos</h2><p class="lema">Zumo de puro limón.</p>
+  <table class="tabla"><thead><tr><th>Producto</th><th>0,5 L</th><th>1 L</th></tr></thead><tbody><tr><td>Luje, zumo de limón</td><td class="n">$10.000</td><td class="n">$20.000</td></tr></tbody></table></section><section class="cat"><h2>Gourmet</h2><p class="lema">Despensa para la mesa.</p>
+  <table class="tabla"><thead><tr><th>Producto</th><th>Paquete x 25</th></tr></thead><tbody><tr><td>Tortillas de maíz<small>100 % maíz nixtamalizado.</small></td><td class="n">$20.000</td></tr></tbody></table></section></div>
+<footer class="pie">
+  <div><p class="eti">Pedidos y distribución</p><p class="wa">WhatsApp 316 702 9243</p></div>
+  <div><p class="eti">Correo</p><p>pedidos@charlieandco.revelco.com.co</p></div>
+  <div><p class="eti">Tienda e Instagram</p><p>charlieandco.revelco.com.co<br>@charliechurry</p></div>
+  <p class="legal"><span>Precios sujetos a cambio sin previo aviso.</span><span>Lista vigente desde el 15 de diciembre de 2026.</span></p>
+</footer>
+</main>
+</body></html>

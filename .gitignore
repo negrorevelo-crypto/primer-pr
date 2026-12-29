@@ -39,3 +39,11 @@ revelco-sas/public/uploads/*
 !revelco-sas/public/uploads/.htaccess
 !revelco-sas/public/uploads/web.config
 revelco-sas.zip
+
+# Charlie & Co.: conexión a la base de datos, correo y claves del administrador, nunca al repositorio
+charlieandco/public/conexion.php
+charlieandco/public/enviar-correo-smtp.php
+charlieandco/public/config-admin.php
+charlieandco/public/PHPMailer/
+charlieandco/public/uploads/*
+!charlieandco/public/uploads/web/

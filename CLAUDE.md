@@ -21,9 +21,16 @@ Este repositorio reúne varios proyectos independientes, cada uno en su carpeta.
 
 Proyectos publicados que **no** están en este repositorio: Akkos Arquitectura (akkos.revelco.com.co), Charlie & Co. (charlieandco.revelco.com.co) y Radar BMC–SECOP (radar.revelco.com.co).
 
+Proyectos en **su propio repositorio**:
+- **Trattoria del Barrio y Cafetería · Toteat** (trattoria.revelco.com.co): diagnóstico financiero con Toteat y sitio con administración. Repositorio privado `negrorevelo-crypto/cafeteria-toteat`. Si el usuario habla de la trattoria, la cafetería, Imevi o Toteat, agrégalo a la sesión con `add_repo` y lee su `CLAUDE.md` y `docs/HISTORIA.md` (bitácora con estado y pendientes).
+
 ## Ramas y GitHub
 
-- La rama principal es `main` y tiene todo. Cada sesión trabaja en la rama que le asigne el entorno y, al terminar, se une a `main` **si el usuario lo pide**.
+- `main` es lo publicado de todos los proyectos. **Cada proyecto tiene su propia rama, con el nombre de su carpeta** (`amazon-radar`, `charlieandco`, `bodylaser`…), creada desde `main`. Nunca se trabajan dos proyectos en la misma rama.
+- Al empezar: si la rama que asigna el entorno no es la del proyecto, cambiarse a la del proyecto (traerla de `origin` o crearla desde `main`) y avisarle al usuario.
+- En la rama de un proyecto solo se cambia su carpeta y, en los archivos compartidos (`CLAUDE.md`, `DESIGN.md`, `.gitignore`, `.impeccable/`), solo la parte de ese proyecto.
+- La rama se une a `main` **cuando el usuario lo pida**, después de publicar y comprobar el sitio. Así `main` siempre es lo que está en Plesk.
+- Un proyecto grande o con datos privados va mejor en su propio repositorio, como la Trattoria.
 - Nunca subas secretos: `config/*-secrets.php`, `config/config.php`, `.env`. Ya están en `.gitignore`.
 
 ## Cómo trabaja el usuario

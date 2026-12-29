@@ -146,6 +146,12 @@
         ],
         "createdAt": "2026-12-04T19:07:28.887Z",
         "reason": "Claude: DESIGN.md describe el portal Revelco; Tinto o Miedo es otra marca con su propia tipografía"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-21T14:30:19.258Z",
+        "reason": "Radar Amazon: Inter es la alternativa de marca del manual de Revelco (amazon-radar/CLAUDE.md)"
       }
     ]
   }

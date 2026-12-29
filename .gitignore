@@ -39,3 +39,13 @@ revelco-sas/public/uploads/*
 !revelco-sas/public/uploads/.htaccess
 !revelco-sas/public/uploads/web.config
 revelco-sas.zip
+# Radar Amazon (amazon-radar): claves, base local, subidas y registros fuera del repo
+amazon-radar/config/config.php
+amazon-radar/config/*-secrets.php
+amazon-radar/storage/uploads/*
+!amazon-radar/storage/uploads/.gitkeep
+amazon-radar/storage/logs/*
+!amazon-radar/storage/logs/.gitkeep
+amazon-radar/storage/data/*
+!amazon-radar/storage/data/.gitkeep
+!amazon-radar/storage/web.config

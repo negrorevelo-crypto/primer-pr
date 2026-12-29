@@ -1255,3 +1255,17 @@ A working tool, not a page: `corp-light` ground, a sticky white bar with the mar
 - **Don't** use hard offset shadows; card shadows stay soft and low.
 - **Don't** mix in the portal's Segoe UI or the studio's Inter, navy or 14px frames.
 - **Don't** recolor or restyle the Revelco symbol.
+
+## Radar Amazon · productos virales (scope: amazon-radar/public)
+
+Herramienta de trabajo (modo Operate) para creadores: panel de control, productos, importación, guardados, comparación, publicaciones y perfil público (amazon.revelco.com.co). Mundo «panel de control» desde el 21-dic-2026, según la imagen de referencia del usuario (reemplaza la «etiqueta de envío»). Dirección en `.impeccable/surfaces/amazon-radar.md`; estilos en `amazon-radar/public/assets/app.css`.
+
+- **Colores:** barra lateral azul marino `#0b1b3f` → `#102657`, azul de acción `#1f5fe0` (hover `#1749b8`) para el ítem activo, botones principales y la línea de la gráfica; fondo `#f3f6fb`; tarjetas blancas con borde `#e3e8f1`, tinta `#101a33`. Indicadores con fondo pastel propio: azul, violeta, ámbar y verde (solo fondo e ícono, el número va en tinta). Verde solo para «subió» y «esta semana»; rojo `#b42318` para «bajó» y errores; sello DEMO en píldora magenta `#c0185a`. Estados de captura en píldoras: Publicado (verde), Guardado (azul), En el radar (gris).
+- **Tipo:** Inter variable (`public/assets/fonts/inter-latin*.woff2`), la alternativa de marca del manual de Revelco. Títulos 600–700 con interletra apretada; cifras tabulares en indicadores y tablas. El ASIN va en monoespaciada del sistema. Inter está en la lista de excepciones del detector (`.impeccable/config.json`).
+- **Estructura:** barra lateral fija (logo carrito-radar, menú principal, grupo cuenta, «Ayuda y recursos», crédito al pie); barra superior con menú de idioma (globo + código, sin banderas) y menú de cuenta (iniciales). El inicio es el **Panel**: título con mosaico de logo, 4 indicadores, «Evolución del puesto» (SVG desde el servidor, eje invertido: arriba es mejor), «Productos por mercado» (dona con leyenda país + dominio), «Últimas capturas» (búsqueda, Mercado, Categoría, botón «Capturar producto» y tabla).
+- **Formas:** tarjetas de radio 14 px, controles de 10 px, píldoras redondas para estados; sombras suaves y cortas. Gráficas sin estilos en línea (la CSP lo prohíbe): dos dibujos SVG (ancho y angosto) que se alternan por CSS.
+- **Productos (`r=radar`):** cuadrícula de tarjetas con mercado, puesto `#N`, datos y «Sin dato» en cursiva gris; el código de barras del ASIN solo en la ficha y en la página pública.
+- **Movimiento:** casi nada: menús desplegables, cajón lateral en celular y estado de «Guardar». Respeta `prefers-reduced-motion`.
+- **Celular (< 900 px):** barra superior azul marino con menú, el menú lateral como cajón; indicadores en 2 columnas; tabla convertida en tarjetas con rótulo a la izquierda.
+- **Crédito Revelco Digital:** «Un producto de» + logo en blanco al pie del menú; «Desarrollado por» en la entrada y la página pública. Única presencia de la marca Revelco.
+- **No:** cifras inventadas (variaciones solo entre dos capturas comparables); banderas en el idioma; logo ni naranja de Amazon; campana de avisos sin avisos reales; precios ni estrellas en la página pública; mezclar demo con datos reales.

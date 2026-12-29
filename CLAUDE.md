@@ -1,5 +1,7 @@
 # Proyectos de Revelco · reglas para Claude
 
+> **Esta rama (`readme-como-empezar`) ya no se usa desde el 29-dic-2026.** Cada proyecto tiene su propia rama, con el nombre de su carpeta, creada desde `main`: `amazon-radar`, `aturitmo`, `bodylaser`, `charlieandco`, `chelart`, `coralina`, `microseries`, `plano-casa-bogota`, `radar-bmc-secop`, `revelco`, `revelco-sas`, `tinto-o-miedo`. Las reglas generales y las herramientas de Claude están en `indice-proyectos`. Al empezar, cámbiate a la rama del proyecto (`git fetch origin <proyecto> && git checkout <proyecto>`) y trabaja solo ahí; si el proyecto no tiene rama, créala desde `main`. No guardes nada nuevo en esta rama.
+
 Este repositorio reúne varios proyectos independientes, cada uno en su carpeta. **Cada sesión trabaja en un solo proyecto.**
 
 ## Al empezar una sesión

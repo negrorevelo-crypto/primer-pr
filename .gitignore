@@ -39,3 +39,6 @@ revelco-sas/public/uploads/*
 !revelco-sas/public/uploads/.htaccess
 !revelco-sas/public/uploads/web.config
 revelco-sas.zip
+
+# BodyLaser: los diplomas llevan la cédula de la doctora; no van al repositorio
+bodylaser/dev/originales/certificados/

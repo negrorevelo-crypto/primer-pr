@@ -39,3 +39,9 @@ revelco-sas/public/uploads/*
 !revelco-sas/public/uploads/.htaccess
 !revelco-sas/public/uploads/web.config
 revelco-sas.zip
+
+# Radar BMC–SECOP: claves fuera del repo
+radar-bmc-secop/config/*-secrets.php
+radar-bmc-secop/config/config.php
+radar-bmc-secop/.env
+__pycache__/

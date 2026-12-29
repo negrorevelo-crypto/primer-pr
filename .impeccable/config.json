@@ -146,6 +146,12 @@
         ],
         "createdAt": "2026-12-04T19:07:28.887Z",
         "reason": "Claude: DESIGN.md describe el portal Revelco; Tinto o Miedo es otra marca con su propia tipografía"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "ui\",system-ui,-apple-system,sans-serif",
+        "createdAt": "2026-12-17T22:06:19.343Z",
+        "reason": "Claude: Plano Casa Bogotá es un visor 3D sin sección en DESIGN.md; fuente del sistema elegida a propósito para cargar rápido en celular"
       }
     ]
   }

@@ -18,6 +18,7 @@ Este repositorio reúne varios proyectos independientes, cada uno en su carpeta.
 | Portal de entrenamiento de corredores | `portal/` | `portal/CLAUDE.md` |
 | Calibrador de pantalla | `calibrador/` | `calibrador/CLAUDE.md` |
 | Xperia Z4 a Android 12 | `XPERIA_Z4_ANDROID12/` | `XPERIA_Z4_ANDROID12/CLAUDE.md` |
+| Plano Casa Bogotá (recorrido 3D del plano) | `plano-casa-bogota/` | `plano-casa-bogota/CLAUDE.md` |
 
 Proyectos publicados que **no** están en este repositorio: Akkos Arquitectura (akkos.revelco.com.co), Charlie & Co. (charlieandco.revelco.com.co) y Radar BMC–SECOP (radar.revelco.com.co).
 

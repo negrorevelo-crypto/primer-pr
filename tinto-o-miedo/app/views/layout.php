@@ -58,6 +58,7 @@ $tabs = [
             <form method="post" action="/salir" class="inline"><?= csrfField() ?><button class="linkish" type="submit">Cerrar sesión</button></form>
         <?php endif; ?>
     </nav>
+    <p class="foot__credit">Un desarrollo de <a href="https://digital.revelco.com.co/" target="_blank" rel="noopener">Revelco Digital</a></p>
     <?php if (isLocal()): ?><p class="foot__env">Entorno local de prueba · solo datos ficticios</p><?php endif; ?>
 </footer>
 

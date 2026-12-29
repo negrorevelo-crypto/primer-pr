@@ -42,7 +42,7 @@
   --shadow-pop: 0 2px 4px rgba(16, 26, 51, .06), 0 18px 40px -16px rgba(16, 26, 51, .38);
   --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-code: ui-monospace, "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
-  --rail-w: 252px;
+  --rail-w: 264px;
   color-scheme: light;
 }
 
@@ -88,8 +88,14 @@ p { margin: 0 0 .75em; }
 .rail ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .rail-group { margin-top: 14px !important; padding-top: 14px !important; border-top: 1px solid var(--navy-line) !important; }
 .rail nav { padding-top: 6px; }
-.rail nav a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 9px 14px; border-radius: var(--radius); color: var(--navy-text); text-decoration: none; font-weight: 500; transition: background-color .15s ease, color .15s ease; }
-.rail nav a .icon { width: 20px; height: 20px; }
+.rail nav a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 7px 14px; border-radius: var(--radius); color: var(--navy-text); text-decoration: none; font-weight: 500; transition: background-color .15s ease, color .15s ease; }
+.rail nav a .icon { width: 20px; height: 20px; flex: none; }
+.rail-title { margin: 16px 0 4px; padding: 12px 14px 0; border-top: 1px solid var(--navy-line); color: #8fa0c6; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.rail-text { display: grid; gap: 1px; min-width: 0; }
+.rail-label { line-height: 1.25; }
+.rail-desc { font-size: .74rem; font-weight: 400; line-height: 1.3; color: #8fa0c6; }
+.rail nav a:hover .rail-desc { color: #c3cde4; }
+.rail nav a[aria-current="page"] .rail-desc { color: rgba(255, 255, 255, .82); }
 .rail nav a:hover { background: rgba(255, 255, 255, .07); color: #fff; }
 .rail nav a[aria-current="page"] { background: var(--blue); color: #fff; font-weight: 600; box-shadow: 0 6px 16px -8px rgba(31, 95, 224, .9); }
 .rail :focus-visible { outline-color: #8fb4ff; }
@@ -631,3 +637,18 @@ a.kpi:hover { color: var(--ink); transform: translateY(-2px); box-shadow: var(--
 /* Recuperar la cuenta de administración (instalador) */
 .auth-sep { border: 0; border-top: 1px solid var(--line); margin: 22px 0 16px; }
 .auth-form h2 { font-size: 1.1rem; margin-bottom: 6px; }
+
+/* Mapa del radar (ayuda) */
+.help-map-flow { list-style: none; padding: 0 !important; display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 10px !important; counter-reset: none; }
+.help-map-flow li { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--blue-tint); }
+.help-map-flow b { display: block; color: var(--blue-deep); }
+.help-map-flow span { font-size: .9rem; color: var(--ink-2); }
+.help-map-group { margin-top: 18px; }
+.help-map-group h3 { margin: 0 0 4px !important; }
+.help-map-group > p { margin: 0 0 8px; color: var(--ink-3); font-size: .92rem; }
+.help-map dl { margin: 0; display: grid; gap: 10px; }
+.help-map dt { font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.help-map dt .icon { width: 18px; height: 18px; color: var(--blue); }
+.help-map dt small { font-weight: 500; color: var(--ink-3); font-size: .88rem; }
+.help-map dd { margin: 2px 0 0 26px; color: var(--ink-2); }
+@media (max-width: 640px) { .help-map-flow { grid-template-columns: 1fr; } }

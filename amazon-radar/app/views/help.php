@@ -12,6 +12,7 @@ $b = fn (string $text) => raw('<b>' . e($text) . '</b>');
 </header>
 
 <nav class="help-toc" aria-label="<?= e(t('help.toc')) ?>">
+  <a href="#mapa"><?= e(t('helpm.title')) ?></a>
   <a href="#empezar"><?= e(t('help.start')) ?></a>
   <a href="#dia"><?= e(t('help.daily')) ?></a>
   <a href="#instagram">Instagram</a>
@@ -19,6 +20,29 @@ $b = fn (string $text) => raw('<b>' . e($text) . '</b>');
   <a href="#reglas"><?= e(t('help.rules_short')) ?></a>
   <a href="#preguntas"><?= e(t('help.faq_short')) ?></a>
 </nav>
+
+<section class="panel help help-map" id="mapa">
+  <h2><?= e(t('helpm.title')) ?></h2>
+  <p><?= e(t('helpm.intro')) ?></p>
+  <ol class="help-map-flow" aria-label="<?= e(t('helpm.flow_aria')) ?>">
+    <li><b><?= e(t('navg.find')) ?></b><span><?= e(t('helpm.g_find')) ?></span></li>
+    <li><b><?= e(t('navg.choose')) ?></b><span><?= e(t('helpm.g_choose')) ?></span></li>
+    <li><b><?= e(t('navg.recommend')) ?></b><span><?= e(t('helpm.g_recommend')) ?></span></li>
+  </ol>
+  <?php $gNotes = ['inicio' => 'helpm.g_start', 'find' => 'helpm.g_find', 'choose' => 'helpm.g_choose', 'recommend' => 'helpm.g_recommend', 'account' => 'helpm.g_account'];
+  foreach (nav_groups($user) as $gid => [$gTitle, $items]): if ($gid === 'help') { continue; } ?>
+    <div class="help-map-group">
+      <h3><?= e($gTitle !== '' ? $gTitle : t('helpm.g_start')) ?></h3>
+      <?php if ($gTitle !== ''): ?><p><?= e(t($gNotes[$gid])) ?></p><?php endif; ?>
+      <dl>
+        <?php foreach ($items as $key => [$label, $href, $ic, $desc, $long]): ?>
+          <dt><?= icon($ic) ?><a href="<?= e($href) ?>"><?= e($label) ?></a> <small>(<?= e($desc) ?>)</small></dt>
+          <dd><?= e($long) ?></dd>
+        <?php endforeach; ?>
+      </dl>
+    </div>
+  <?php endforeach; ?>
+</section>
 
 <section class="panel help" id="empezar">
   <h2><?= e(t('help.start')) ?> <small><?= e(t('help.once')) ?></small></h2>

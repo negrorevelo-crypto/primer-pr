@@ -17,7 +17,8 @@ Radar de oportunidades de productos virales en Amazon para creadores: importar p
 
 ## Diseño
 - Panel de control (desde el 21-dic-2026, según la imagen de referencia del usuario): barra lateral azul marino con el ítem activo en azul, barra superior con idioma y cuenta, tarjetas blancas de radio 14 px, cuatro indicadores con fondo pastel propio, sello DEMO magenta. Tipo Inter (alternativa de marca del manual de Revelco), alojado en `public/assets/fonts`.
-- La página de inicio es el **Panel de control** (`r=panel`): indicadores, evolución del puesto de un producto, productos por mercado y últimas capturas. Solo cifras reales: nada de variaciones que no salgan de dos capturas comparables. «Productos» (`r=radar`) es la cuadrícula con filtros, guardados y demo.
+- La página de inicio es el **Panel de control** (`r=panel`): indicadores, evolución del puesto de un producto, productos por mercado y últimas capturas. Solo cifras reales: nada de variaciones que no salgan de dos capturas comparables. «Mis productos» (`r=radar`) es la cuadrícula con filtros, guardados y demo.
+- Menú por etapas (29-dic-2026): Panel → 1 Encontrar (Capturar productos, Mis productos) → 2 Elegir (Guardados, Comparar) → 3 Recomendar (Publicaciones, Mi página pública) → Tu cuenta → Ayuda. Cada ítem lleva una línea de para qué sirve. Se define una sola vez en `app/lib/menu.php` (lo usan el menú y el «Mapa del radar» de la ayuda).
 - La política de seguridad del sitio (CSP) prohíbe estilos en línea (`style="…"`): las gráficas se dibujan en SVG desde el servidor.
 - Dirección en `.impeccable/surfaces/amazon-radar.md`; sistema en la sección del proyecto en `DESIGN.md`. Usar las skills instaladas (ver `PROMPT.md`).
 

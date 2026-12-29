@@ -30,6 +30,7 @@ require __DIR__ . '/lib/posts.php';
 require __DIR__ . '/lib/uploads.php';
 require __DIR__ . '/lib/barcode.php';
 require __DIR__ . '/lib/view.php';
+require __DIR__ . '/lib/menu.php';
 
 set_exception_handler(function (Throwable $e): void {
     app_log('error', get_class($e) . ': ' . $e->getMessage() . ' @ ' . basename($e->getFile()) . ':' . $e->getLine());

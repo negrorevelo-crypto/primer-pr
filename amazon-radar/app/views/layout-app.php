@@ -1,26 +1,8 @@
 <?php
 /** @var string $content */
-$nav = [
-    'panel' => [t('nav.dashboard'), url('panel'), 'home'],
-    'radar' => [t('nav.products'), url('radar'), 'box'],
-    'importar' => [t('nav.import'), url('importar'), 'camera'],
-    'guardados' => [t('nav.saved'), url('radar', ['guardados' => '1']), 'saved'],
-    'comparar' => [t('nav.compare'), url('comparar'), 'compare'],
-    'publicaciones' => [t('nav.posts'), url('publicaciones'), 'posts'],
-];
-$account = [
-    'mi_perfil' => [t('nav.profile'), url('mi_perfil'), 'profile'],
-    'afiliacion' => [t('nav.affiliate'), url('afiliacion'), 'link'],
-];
-if (!empty($user['is_admin'])) {
-    $account['invitaciones'] = [t('nav.invites'), url('invitaciones'), 'users'];
-}
 $active = $active ?? '';
-$navList = function (array $items) use ($active) {
-    foreach ($items as $key => [$label, $href, $ic]) {
-        echo '<li><a href="' . e($href) . '"' . ($key === $active ? ' aria-current="page"' : '') . '>' . icon($ic) . '<span>' . e($label) . '</span></a></li>';
-    }
-};
+$user = $user ?? (current_user() ?: []);
+$groups = nav_groups($user);
 $name = (string) ($user['display_name'] ?? '');
 $initials = mb_strtoupper(implode('', array_map(fn ($w) => mb_substr($w, 0, 1), array_slice(preg_split('/\s+/u', trim($name)) ?: [], 0, 2)))) ?: '·';
 $publicHref = url('perfil', ['u' => $user['slug']] + (locale() !== default_locale() ? ['lang' => locale()] : []));
@@ -42,9 +24,14 @@ $publicHref = url('perfil', ['u' => $user['slug']] + (locale() !== default_local
 <aside class="rail" id="menu">
   <a class="brand brand-rail" href="<?= e(url('panel')) ?>"><?php partial('brand'); ?></a>
   <nav aria-label="<?= e(t('nav.aria')) ?>">
-    <ul><?php $navList($nav); ?></ul>
-    <ul class="rail-group"><?php $navList($account); ?></ul>
-    <ul class="rail-group"><?php $navList(['ayuda' => [t('nav.help_long'), url('ayuda'), 'help']]); ?></ul>
+    <?php foreach ($groups as $gid => [$gTitle, $items]): ?>
+      <?php if ($gTitle !== ''): ?><p class="rail-title" id="rail-<?= e($gid) ?>"><?= e($gTitle) ?></p><?php endif; ?>
+      <ul<?= $gTitle !== '' ? ' aria-labelledby="rail-' . e($gid) . '"' : '' ?>>
+        <?php foreach ($items as $key => [$label, $href, $ic, $desc, $long]): ?>
+          <li><a href="<?= e($href) ?>"<?= $key === $active ? ' aria-current="page"' : '' ?>><?= icon($ic) ?><span class="rail-text"><span class="rail-label"><?= e($label) ?></span><span class="rail-desc"><?= e($desc) ?></span></span></a></li>
+        <?php endforeach; ?>
+      </ul>
+    <?php endforeach; ?>
   </nav>
   <div class="rail-foot"><?php partial('credit', ['onDark' => true, 'productOf' => true]); ?></div>
 </aside>

@@ -2,8 +2,8 @@
 // Panel de control y navegación nueva · English (United States)
 return [
     'nav.dashboard' => 'Dashboard',
-    'nav.products' => 'Products',
-    'nav.help_long' => 'Help & resources',
+    'nav.products' => 'My products',
+    'nav.help_long' => 'Radar guide',
     'credit.product_of' => 'A product of',
     'dash.title' => 'Amazon product radar',
     'dash.sub' => 'Capture, organize and analyze Amazon products to find real opportunities.',

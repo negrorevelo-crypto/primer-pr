@@ -2,8 +2,8 @@
 // Panel de control y navegación nueva · Español (Colombia)
 return [
     'nav.dashboard' => 'Panel de control',
-    'nav.products' => 'Productos',
-    'nav.help_long' => 'Ayuda y recursos',
+    'nav.products' => 'Mis productos',
+    'nav.help_long' => 'Guía del radar',
     'credit.product_of' => 'Un producto de',
     'dash.title' => 'Radar de productos Amazon',
     'dash.sub' => 'Captura, organiza y analiza productos de Amazon para descubrir oportunidades reales.',

@@ -23,7 +23,7 @@ El radar no busca solo: tú decides qué entra. Las mejores pistas, gratis y a l
 
 Abre la lista en tu celular o computador y copia el enlace de cada producto que te interese.
 
-## 2. Pasarlos al radar (menú «Importar»)
+## 2. Pasarlos al radar (menú «Capturar productos»)
 
 | Forma | Cuándo usarla |
 |---|---|
@@ -41,7 +41,7 @@ Siempre verás una **vista previa** antes de guardar:
 
 En la vista previa puedes completar el título, la categoría y el puesto. Si un dato no lo tienes, **déjalo vacío**: el radar lo mostrará como «Sin dato» y nunca lo inventa.
 
-## 3. Revisar (menú «Productos»)
+## 3. Revisar (menú «Mis productos»)
 
 Cada producto es una **etiqueta** con:
 
@@ -80,7 +80,7 @@ Consejos que muestra el propio radar: no pongas precios ni estrellas en el texto
 - Marca «Hacer pública mi página». Solo aparecen las publicaciones en estado **Publicado** con «Mostrar en mi perfil público» marcado, y nunca productos demo.
 - La página muestra tu texto, tu foto y el botón «Ver en Amazon». No muestra precios ni valoraciones. Si hay enlaces de afiliado, añade el aviso de comisión automáticamente.
 
-## 7. Afiliación (menú «Afiliación»)
+## 7. Afiliación (menú «Enlaces de afiliado»)
 
 - Sin identificador, todo funciona y verás «Afiliación pendiente»: los enlaces no generan comisión.
 - Cuando tengas cuenta en el programa de Afiliados de un mercado, guarda su identificador (por ejemplo `minombre-20`). Los enlaces de ese mercado se arman como `…/dp/ASIN?tag=minombre-20`.

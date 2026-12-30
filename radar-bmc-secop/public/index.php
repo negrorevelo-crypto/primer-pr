@@ -655,5 +655,5 @@ $('#reload').onclick=()=>{cache.suppliers.clear();cache.detalle.clear();loadBmc(
 fitLayout();
 loadBmc();
 </script>
-</body>
+<script src="recorrido.js" defer></script></body>
 </html>

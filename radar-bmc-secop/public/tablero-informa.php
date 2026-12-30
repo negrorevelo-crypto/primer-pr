@@ -311,5 +311,5 @@ async function cargar(refrescar=false){
 }
 cargar();
 </script>
-</body>
+<script src="recorrido.js" defer></script></body>
 </html>

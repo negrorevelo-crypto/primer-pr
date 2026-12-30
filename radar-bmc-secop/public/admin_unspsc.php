@@ -136,7 +136,7 @@ if ($_SERVER['REQUEST_METHOD']==='POST' && ($_POST['action'] ?? '')==='login') {
 if (empty($_SESSION['unspsc_admin'])):
 ?>
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Administración UNSPSC</title>
-<style>body{font-family:Segoe UI,Arial;background:#f3f6fa;display:grid;place-items:center;min-height:100vh;margin:0;color:#172033}.box{background:white;padding:30px;border:1px solid #dce4ef;border-radius:14px;width:min(390px,90vw);box-shadow:0 8px 30px #10233f12}h1{font-size:22px;margin-top:0}label{display:block;font-size:13px;margin:18px 0 6px}input{box-sizing:border-box;width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px}button{margin-top:16px;padding:12px 16px;border:0;border-radius:8px;background:#1769aa;color:white;font-weight:700;width:100%;cursor:pointer}.err{color:#b42318;font-size:13px}</style></head><body><form class="box" method="post"><h1>Administrador UNSPSC</h1><p>Radar BMC–SECOP</p><input type="hidden" name="action" value="login"><label>Contraseña de administración</label><input type="password" name="password" required autofocus><button>Ingresar</button><?php if($error):?><p class="err"><?=htmlspecialchars($error,ENT_QUOTES,'UTF-8')?></p><?php endif;?></form></body></html>
+<style>body{font-family:Segoe UI,Arial;background:#f3f6fa;display:grid;place-items:center;min-height:100vh;margin:0;color:#172033}.box{background:white;padding:30px;border:1px solid #dce4ef;border-radius:14px;width:min(390px,90vw);box-shadow:0 8px 30px #10233f12}h1{font-size:22px;margin-top:0}label{display:block;font-size:13px;margin:18px 0 6px}input{box-sizing:border-box;width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px}button{margin-top:16px;padding:12px 16px;border:0;border-radius:8px;background:#1769aa;color:white;font-weight:700;width:100%;cursor:pointer}.err{color:#b42318;font-size:13px}</style></head><body><form class="box" method="post"><h1>Administrador UNSPSC</h1><p>Radar BMC–SECOP</p><input type="hidden" name="action" value="login"><label>Contraseña de administración</label><input type="password" name="password" required autofocus><button>Ingresar</button><?php if($error):?><p class="err"><?=htmlspecialchars($error,ENT_QUOTES,'UTF-8')?></p><?php endif;?></form><script src="recorrido.js" defer></script></body></html>
 <?php
 exit;
 endif;
@@ -197,4 +197,4 @@ async function children(code,level){currentTree={code,level};$('#tree').innerHTM
 $('#searchForm').onsubmit=e=>{e.preventDefault();search();};
 updateStats().catch(e=>msg(e.message,false));
 $('#logout').onclick=async()=>{const fd=new FormData();fd.append('action','logout');fd.append('csrf',csrf);try{await request(location.pathname,{method:'POST',body:fd});location.reload();}catch(e){msg(e.message,false);}};
-</script></body></html>
+</script><script src="recorrido.js" defer></script></body></html>

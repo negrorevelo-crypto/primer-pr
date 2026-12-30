@@ -170,5 +170,5 @@ $('#formPiloto').onsubmit=async ev=>{
   }finally{btn.disabled=false;btn.textContent='Consultar en Informa';}
 };
 </script>
-</body>
+<script src="recorrido.js" defer></script></body>
 </html>

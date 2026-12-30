@@ -17,6 +17,17 @@ for ruta in glob.glob(os.path.join(raiz, 'entregas', 'radar*.zip')):
     mal = [n for n in nombres if n.startswith('public/') or os.path.basename(n) in ('config.php', 'db.php', '.env') or n.endswith('-secrets.php')]
     if mal:
         problemas.append(f'{os.path.basename(ruta)}: {", ".join(mal[:5])}')
+# Radar Amazon (amazon-radar, 19-dic-2026): rutas desde la carpeta del dominio (public/, app/...), sin claves ni datos.
+for ruta in glob.glob(os.path.join(raiz, 'entregas', 'amazon-radar*.zip')):
+    if time.time() - os.path.getmtime(ruta) > 120:
+        continue
+    with zipfile.ZipFile(ruta) as z:
+        nombres = z.namelist()
+    mal = [n for n in nombres if os.path.basename(n) in ('config.php', '.env') or n.endswith(('-secrets.php', '.sqlite', '.log')) or n.startswith(('amazon-radar/', 'public/public/'))]
+    if 'public/index.php' not in nombres:
+        mal.append('falta public/index.php')
+    if mal:
+        problemas.append(f'{os.path.basename(ruta)}: {", ".join(mal[:5])}')
 if problemas:
     print('Zip del Radar mal armado (no debe llevar public/ ni claves): ' + ' | '.join(problemas), file=sys.stderr)
     sys.exit(2)

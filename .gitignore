@@ -56,3 +56,14 @@ __pycache__/
 
 # BodyLaser: los diplomas llevan la cédula de la doctora; no van al repositorio
 bodylaser/dev/originales/certificados/
+
+# Radar Amazon (amazon-radar): claves, base local, subidas y registros fuera del repo
+amazon-radar/config/config.php
+amazon-radar/config/*-secrets.php
+amazon-radar/storage/uploads/*
+!amazon-radar/storage/uploads/.gitkeep
+amazon-radar/storage/logs/*
+!amazon-radar/storage/logs/.gitkeep
+amazon-radar/storage/data/*
+!amazon-radar/storage/data/.gitkeep
+!amazon-radar/storage/web.config

@@ -1,0 +1,2 @@
+﻿marketplace,asin,url,titulo,categoria,tipo_ranking,categoria_ranking,puesto,precio,moneda,valoracion,num_resenas,compras_amazon,imagen_url,fuente,fecha_consulta,notas
+amazon.com,ASIN-AQUI,,"Escribe aquí el título","Hogar y cocina",mas_vendidos,Cocina,12,24.99,USD,4.6,18342,"Más de 1 mil comprados el mes pasado",,"Lista Más vendidos de Amazon (consulta manual)",2026-12-19,"Fila de ejemplo: bórrala antes de importar"

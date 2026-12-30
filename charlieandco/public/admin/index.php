@@ -46,7 +46,9 @@ function aviso(string $texto, string $tipo = 'ok'): void
 
 function ir(string $vista = 'productos', array $extra = []): void
 {
-    header('Location: ?' . http_build_query(['ver' => $vista] + $extra), true, 303);
+    $ancla = isset($extra['#']) ? '#' . $extra['#'] : '';
+    unset($extra['#']);
+    header('Location: ?' . http_build_query(['ver' => $vista] + $extra) . $ancla, true, 303);
     exit;
 }
 
@@ -429,6 +431,31 @@ if ($metodoPost) {
                 aviso($campo === 'vendido' ? ($valor ? 'Pieza marcada como vendida.' : 'La pieza volvió a la tienda.') : ($valor ? 'El producto se ve en la tienda.' : 'El producto quedó oculto.'));
                 ir('productos');
 
+            case 'pedido_estado':
+                $id = (int)($_POST['id'] ?? 0);
+                $estado = (string)($_POST['estado'] ?? '');
+                if (!isset(CH_ESTADOS[$estado])) {
+                    throw new RuntimeException('Elige un estado válido.');
+                }
+                if (!ch_cambiar_estado($pdo, $id, $estado, texto_post('nota_cliente', 300))) {
+                    throw new RuntimeException('Ese pedido ya no existe.');
+                }
+                aviso(ch_codigo_pedido($id) . ': ' . CH_ESTADOS[$estado] . '. Ahora toca «Avisar por WhatsApp» para contarle al cliente.');
+                header('Location: ?' . http_build_query(['ver' => 'pedidos', 'filtro' => (string)($_POST['filtro'] ?? 'pendientes')]) . '#p' . $id, true, 303);
+                exit;
+
+            case 'avisar':
+                // Abre WhatsApp (en otra pestaña) con el mensaje del estado ya escrito y anota que se avisó.
+                $q = $pdo->prepare('SELECT * FROM pedidos WHERE id = ?');
+                $q->execute([(int)($_POST['id'] ?? 0)]);
+                $pedido = $q->fetch();
+                if (!$pedido) {
+                    throw new RuntimeException('Ese pedido ya no existe.');
+                }
+                $pdo->prepare('UPDATE pedidos SET avisado_estado = estado WHERE id = ?')->execute([(int)$pedido['id']]);
+                header('Location: ' . ch_enlace_aviso($pedido), true, 303);
+                exit;
+
             case 'eliminar':
                 $pdo->prepare('DELETE FROM productos WHERE id = ?')->execute([(int)($_POST['id'] ?? 0)]);
                 aviso('Producto eliminado.');
@@ -458,6 +485,67 @@ if ($metodoPost) {
                 aviso('Ajustes guardados.');
                 ir('ajustes');
 
+            case 'aviso_whatsapp':
+                $numero = preg_replace('/\D/', '', (string)($_POST['aviso_numero'] ?? '')) ?? '';
+                if ($numero !== '' && (strlen($numero) < 10 || strlen($numero) > 13)) {
+                    throw new RuntimeException('Escribe tu celular completo, por ejemplo 316 831 8098.');
+                }
+                ch_guardar_ajuste($pdo, 'aviso_numero', $numero);
+                $clave = trim((string)($_POST['aviso_clave'] ?? ''));
+                if ($clave !== '') {
+                    ch_guardar_ajuste($pdo, 'aviso_clave', substr(preg_replace('/[^A-Za-z0-9_-]/', '', $clave) ?? '', 0, 40));
+                }
+                ch_guardar_ajuste($pdo, 'aviso_activo', isset($_POST['aviso_activo']) ? '1' : '0');
+                if (isset($_POST['probar'])) {
+                    [$ok, $detalle] = ch_aviso_whatsapp(ch_ajustes($pdo), "Prueba de Charlie & Co.: así te llegará el aviso de cada pedido nuevo.\nVer: " . ch_url_sitio() . '/admin/?ver=pedidos');
+                    aviso($ok ? 'Guardado. Te mandamos un mensaje de prueba: revisa tu WhatsApp (puede tardar un par de minutos).' : 'Guardado, pero la prueba no salió. ' . $detalle, $ok ? 'ok' : 'error');
+                } else {
+                    aviso('Aviso por WhatsApp guardado.');
+                }
+                ir('ajustes', ['#' => 'aviso']);
+
+            case 'aviso_telegram':
+                $token = trim((string)($_POST['telegram_token'] ?? ''));
+                $guardado = ch_ajustes($pdo);
+                if ($token !== '') {
+                    if (!preg_match('/^\d{5,15}:[A-Za-z0-9_-]{30,60}$/', $token)) {
+                        throw new RuntimeException('Ese no parece un token de Telegram. Debe verse así: 123456789:AAH… (cópialo completo desde @BotFather).');
+                    }
+                    if ($token !== ($guardado['telegram_token'] ?? '')) {
+                        ch_guardar_ajuste($pdo, 'telegram_token', $token);
+                        ch_guardar_ajuste($pdo, 'telegram_chat', '');
+                        ch_guardar_ajuste($pdo, 'telegram_nombre', '');
+                    }
+                }
+                ch_guardar_ajuste($pdo, 'telegram_activo', isset($_POST['telegram_activo']) ? '1' : '0');
+                if (isset($_POST['quitar'])) {
+                    foreach (['telegram_token', 'telegram_chat', 'telegram_nombre', 'telegram_activo'] as $clave) {
+                        ch_guardar_ajuste($pdo, $clave, '');
+                    }
+                    aviso('Se desconectó Telegram.');
+                    ir('ajustes', ['#' => 'aviso']);
+                }
+                $ajustesTg = ch_ajustes($pdo);
+                if (($ajustesTg['telegram_token'] ?? '') === '') {
+                    throw new RuntimeException('Pega el token de tu bot (te lo da @BotFather).');
+                }
+                if (isset($_POST['probar'])) {
+                    if (($ajustesTg['telegram_chat'] ?? '') === '') {
+                        [$chat, $nombre] = ch_telegram_buscar_chat($ajustesTg['telegram_token']);
+                        if ($chat === null) {
+                            throw new RuntimeException(str_starts_with($nombre, 'El token') ? $nombre : 'Token guardado, pero falta un paso: ' . $nombre);
+                        }
+                        ch_guardar_ajuste($pdo, 'telegram_chat', $chat);
+                        ch_guardar_ajuste($pdo, 'telegram_nombre', $nombre);
+                        $ajustesTg = ch_ajustes($pdo);
+                    }
+                    [$ok, $detalle] = ch_aviso_telegram($ajustesTg, "Prueba de Charlie & Co.: así te llegará el aviso de cada pedido nuevo.", ch_url_sitio() . '/admin/?ver=pedidos');
+                    aviso($ok ? 'Conectado. Te mandamos un mensaje de prueba a Telegram.' . (($ajustesTg['telegram_activo'] ?? '') === '1' ? '' : ' Marca «Avisarme por Telegram» para que lleguen los pedidos.') : 'No salió la prueba. ' . $detalle, $ok ? 'ok' : 'error');
+                } else {
+                    aviso('Aviso por Telegram guardado.');
+                }
+                ir('ajustes', ['#' => 'aviso']);
+
             case 'cargar_navidad':
                 $existe = $pdo->prepare('SELECT COUNT(*) FROM productos WHERE categoria = ?');
                 $existe->execute([$ajustes['categoria_navidad']]);
@@ -480,7 +568,10 @@ if ($metodoPost) {
     } catch (RuntimeException $e) {
         aviso($e->getMessage(), 'error');
         $volver = in_array($accion, ['guardar'], true) && !empty($_POST['id']) ? ['id' => (int)$_POST['id']] : [];
-        ir(match ($accion) { 'piezas' => 'piezas', 'guardar' => (empty($_POST['id']) ? 'nuevo' : 'editar'), 'ajustes' => 'ajustes', 'cambiar_clave' => 'clave', default => 'productos' }, $volver);
+        if (in_array($accion, ['aviso_whatsapp', 'aviso_telegram'], true)) {
+            $volver = ['#' => 'aviso'];
+        }
+        ir(match ($accion) { 'pedido_estado', 'avisar' => 'pedidos', 'piezas' => 'piezas', 'guardar' => (empty($_POST['id']) ? 'nuevo' : 'editar'), 'ajustes', 'aviso_whatsapp', 'aviso_telegram' => 'ajustes', 'cambiar_clave' => 'clave', default => 'productos' }, $volver);
     } catch (Throwable $e) {
         error_log('Administración: ' . $e->getMessage());
         aviso('No fue posible guardar los cambios. Inténtalo de nuevo.', 'error');
@@ -503,7 +594,7 @@ function pagina_inicio(string $titulo): void
   <meta name="robots" content="noindex, nofollow">
   <title><?= h($titulo) ?> · Administración Charlie &amp; Co.</title>
   <link rel="icon" href="../Images/favicon.png" type="image/png">
-  <link rel="stylesheet" href="admin.css?v=20261207">
+  <link rel="stylesheet" href="admin.css?v=20261218c">
 </head>
 <body>
 <?php
@@ -511,7 +602,7 @@ function pagina_inicio(string $titulo): void
 
 function pagina_fin(): void
 {
-    echo '<script src="admin.js?v=20261207" defer></script></body></html>';
+    echo '<script src="admin.js?v=20261218" defer></script></body></html>';
 }
 
 function menu(string $vista): void
@@ -674,19 +765,63 @@ elseif ($vista === 'piezas'):
     <?php
 
 elseif ($vista === 'pedidos'):
-    $pedidos = $pdo->query('SELECT * FROM pedidos ORDER BY fecha DESC LIMIT 200')->fetchAll();
+    $filtros = [
+        'pendientes' => ['Pendientes', "estado NOT IN ('entregado', 'cancelado')"],
+        'entregados' => ['Entregados', "estado = 'entregado'"],
+        'cancelados' => ['Cancelados', "estado = 'cancelado'"],
+        'todos' => ['Todos', '1 = 1'],
+    ];
+    $filtro = isset($filtros[$_GET['filtro'] ?? '']) ? (string)$_GET['filtro'] : 'pendientes';
+    $conteo = [];
+    foreach ($filtros as $clave => [, $condicion]) {
+        $conteo[$clave] = (int)$pdo->query("SELECT COUNT(*) FROM pedidos WHERE $condicion")->fetchColumn();
+    }
+    $pedidos = $pdo->query('SELECT * FROM pedidos WHERE ' . $filtros[$filtro][1] . ' ORDER BY fecha DESC, id DESC LIMIT 200')->fetchAll();
     ?>
-    <h1>Pedidos</h1>
-    <p class="suave">Los últimos <?= count($pedidos) ?> pedidos recibidos desde la tienda.</p>
-    <?php if (!$pedidos): ?><p class="tarjeta">Todavía no hay pedidos.</p><?php endif; ?>
+    <div class="cabeza"><h1>Pedidos</h1><a class="enlace" href="../pedido/" target="_blank" rel="noopener">Ver la página «Consulta tu pedido»</a></div>
+    <p class="suave">Cambia el estado de cada pedido y luego toca «Avisar por WhatsApp»: se abre el chat del cliente con el mensaje ya escrito, solo le das enviar. El cliente también puede ver cómo va en la página «Consulta tu pedido» con su número y su WhatsApp.</p>
+    <nav class="filtros" aria-label="Filtrar pedidos">
+      <?php foreach ($filtros as $clave => [$texto]): ?>
+        <a href="?ver=pedidos&amp;filtro=<?= h($clave) ?>"<?= $clave === $filtro ? ' aria-current="page"' : '' ?>><?= h($texto) ?> <span><?= $conteo[$clave] ?></span></a>
+      <?php endforeach; ?>
+    </nav>
+    <?php if (!$pedidos): ?><p class="tarjeta"><?= $filtro === 'pendientes' ? 'No hay pedidos pendientes. ¡Todo al día!' : 'No hay pedidos aquí.' ?></p><?php endif; ?>
     <div class="pedidos">
       <?php foreach ($pedidos as $pedido):
-          $numero = preg_replace('/\D/', '', (string)$pedido['telefono']);
-          if (strlen($numero) === 10) { $numero = '57' . $numero; } ?>
-        <article class="tarjeta pedido">
-          <header><strong><?= h($pedido['nombre']) ?></strong><time><?= h(date('d/m/Y g:i a', strtotime((string)$pedido['fecha']))) ?></time></header>
+          $id = (int)$pedido['id'];
+          $estado = isset(CH_ESTADOS[$pedido['estado'] ?? '']) ? (string)$pedido['estado'] : 'recibido';
+          $pedido['estado'] = $estado;
+          $avisado = ($pedido['avisado_estado'] ?? '') === $estado;
+          $numero = ch_telefono_whatsapp((string)$pedido['telefono']); ?>
+        <article class="tarjeta pedido estado-<?= h($estado) ?>" id="p<?= $id ?>">
+          <header>
+            <div><span class="codigo"><?= h(ch_codigo_pedido($id)) ?></span> <strong><?= h($pedido['nombre']) ?></strong></div>
+            <time><?= h(date('d/m/Y g:i a', strtotime((string)$pedido['fecha']))) ?></time>
+          </header>
           <p class="detalle"><?= nl2br(h($pedido['detalle'])) ?></p>
-          <footer><span class="total"><?= h(ch_formato_pesos((float)$pedido['total'])) ?></span><?php if ($numero): ?><a class="boton boton-chico" href="https://wa.me/<?= h($numero) ?>" target="_blank" rel="noopener">WhatsApp · <?= h($pedido['telefono']) ?></a><?php endif; ?></footer>
+          <p class="pedido-total"><span class="total"><?= h(ch_formato_pesos((float)$pedido['total'])) ?></span><?php if ($numero): ?> <a class="enlace" href="https://wa.me/<?= h($numero) ?>" target="_blank" rel="noopener">Chat · <?= h($pedido['telefono']) ?></a><?php endif; ?></p>
+          <form method="post" class="cambio-estado">
+            <?= campo_csrf() ?><input type="hidden" name="accion" value="pedido_estado"><input type="hidden" name="id" value="<?= $id ?>"><input type="hidden" name="filtro" value="<?= h($filtro) ?>">
+            <label>Estado
+              <select name="estado">
+                <?php foreach (CH_ESTADOS as $clave => $texto): ?><option value="<?= h($clave) ?>"<?= $clave === $estado ? ' selected' : '' ?>><?= h($texto) ?></option><?php endforeach; ?>
+              </select>
+            </label>
+            <label>Nota para el cliente <span class="suave">(opcional; sale en el mensaje y en su página)</span>
+              <input name="nota_cliente" maxlength="300" value="<?= h($pedido['nota_cliente'] ?? '') ?>" placeholder="Ej. Llega hoy entre 2 y 4 p. m. Envío: $8.000">
+            </label>
+            <button class="boton boton-chico boton-claro">Guardar estado</button>
+          </form>
+          <footer>
+            <span class="estado-pedido"><?= h(CH_ESTADOS[$estado]) ?><?= $avisado ? ' · <span class="avisado">cliente avisado ✓</span>' : '' ?></span>
+            <?php if ($numero): ?>
+              <form method="post" target="_blank" data-avisar>
+                <?= campo_csrf() ?><input type="hidden" name="accion" value="avisar"><input type="hidden" name="id" value="<?= $id ?>">
+                <button class="boton boton-chico<?= $avisado ? ' boton-claro' : ' boton-whatsapp' ?>"><?= $avisado ? 'Avisar otra vez' : 'Avisar por WhatsApp' ?></button>
+              </form>
+            <?php endif; ?>
+          </footer>
+          <details class="mensaje"><summary>Ver el mensaje que se enviará</summary><p><?= nl2br(h(ch_mensaje_estado($pedido))) ?></p></details>
         </article>
       <?php endforeach; ?>
     </div>
@@ -716,6 +851,59 @@ elseif ($vista === 'ajustes'):
       <p class="ayuda">Si lo cambias, se recalculan los precios de todas las piezas que no se han vendido.</p>
       <div class="acciones"><button class="boton">Guardar ajustes</button><a class="boton boton-claro" href="?ver=clave">Cambiar mi clave</a></div>
     </form>
+
+    <section class="tarjeta formulario estrecho" id="aviso">
+      <h2>Aviso de pedidos nuevos</h2>
+      <p class="suave">Cada vez que entra un pedido en la tienda te llega un mensaje con el número del pedido, lo que pidieron y el enlace para abrirlo aquí. Puedes recibirlo por Telegram, por WhatsApp o por los dos.</p>
+      <?php $tgListo = ch_telegram_listo($ajustes); $waListo = ch_whatsapp_listo($ajustes); ?>
+      <p class="estado-temporada <?= $tgListo || $waListo ? 'si' : 'no' ?>"><?= $tgListo && $waListo ? 'Encendido por Telegram y WhatsApp.' : ($tgListo ? 'Encendido por Telegram.' : ($waListo ? 'Encendido por WhatsApp.' : 'El aviso está apagado.')) ?></p>
+
+      <form method="post" class="canal">
+        <?= campo_csrf() ?><input type="hidden" name="accion" value="aviso_telegram">
+        <h3>Telegram <span class="suave">· gratis, recomendado</span></h3>
+        <?php $tgConectado = ($ajustes['telegram_chat'] ?? '') !== ''; ?>
+        <?php if ($tgConectado): ?>
+          <p class="conectado">Conectado<?= ($ajustes['telegram_nombre'] ?? '') !== '' ? ' con ' . h($ajustes['telegram_nombre']) : '' ?>.</p>
+        <?php endif; ?>
+        <details class="pasos-callmebot"<?= ($ajustes['telegram_token'] ?? '') === '' ? ' open' : '' ?>>
+          <summary>Cómo crear tu bot (se hace una sola vez)</summary>
+          <ol>
+            <li>En Telegram busca <strong>@BotFather</strong> (tiene la palomita azul) y mándale <strong>/newbot</strong>.</li>
+            <li>Te pide un nombre (por ejemplo <em>Pedidos Charlie</em>) y luego un usuario que termine en <em>bot</em> (por ejemplo <em>pedidos_charlie_bot</em>).</li>
+            <li>Te responde con un <strong>token</strong> largo, parecido a <em>123456789:AAH…</em>. Cópialo y pégalo abajo.</li>
+            <li>Toca el enlace <em>t.me/…</em> de tu bot nuevo y dale <strong>Iniciar</strong>.</li>
+            <li>Vuelve aquí y toca <strong>Conectar y enviar prueba</strong>.</li>
+          </ol>
+        </details>
+        <label>Token del bot<input name="telegram_token" maxlength="80" autocomplete="off" spellcheck="false" placeholder="<?= ($ajustes['telegram_token'] ?? '') !== '' ? 'Guardado (pega uno nuevo solo si cambia)' : '123456789:AAH…' ?>"></label>
+        <label class="opcion"><input type="checkbox" name="telegram_activo" value="1"<?= ($ajustes['telegram_activo'] ?? '') === '1' || ($ajustes['telegram_token'] ?? '') === '' ? ' checked' : '' ?>> Avisarme por Telegram</label>
+        <div class="acciones">
+          <button class="boton" name="probar" value="1"><?= $tgConectado ? 'Enviar prueba' : 'Conectar y enviar prueba' ?></button>
+          <button class="boton boton-claro">Solo guardar</button>
+          <?php if (($ajustes['telegram_token'] ?? '') !== ''): ?><button class="enlace" name="quitar" value="1">Desconectar</button><?php endif; ?>
+        </div>
+      </form>
+
+      <form method="post" class="canal">
+        <?= campo_csrf() ?><input type="hidden" name="accion" value="aviso_whatsapp">
+        <h3>WhatsApp <span class="suave">· con CallMeBot</span></h3>
+        <p class="ayuda">CallMeBot es gratis, pero a veces no recibe números nuevos («the bot is currently full»). Si te pasa, usa Telegram y vuelve a intentar aquí en unos días.</p>
+        <details class="pasos-callmebot"<?= ($ajustes['aviso_clave'] ?? '') === '' ? '' : '' ?>>
+          <summary>Cómo sacar la clave</summary>
+          <ol>
+            <li>Abre <a href="https://www.callmebot.com/blog/free-api-whatsapp-messages/" target="_blank" rel="noopener">la página de CallMeBot para WhatsApp</a> y guarda en tus contactos el número que aparece ahí.</li>
+            <li>Desde tu WhatsApp mándale a ese contacto este mensaje: <strong>I allow callmebot to send me messages</strong></li>
+            <li>Te responde con tu clave (<em>apikey</em>), un número de unas 6 o 7 cifras. Escríbela abajo.</li>
+          </ol>
+        </details>
+        <div class="dos">
+          <label>Tu celular<input name="aviso_numero" inputmode="tel" maxlength="20" value="<?= h($ajustes['aviso_numero'] ?? '') ?>" placeholder="316 831 8098"></label>
+          <label>Clave de CallMeBot<input name="aviso_clave" maxlength="40" autocomplete="off" placeholder="<?= ($ajustes['aviso_clave'] ?? '') !== '' ? 'Guardada (escribe solo si cambia)' : 'Ej. 1234567' ?>"></label>
+        </div>
+        <label class="opcion"><input type="checkbox" name="aviso_activo" value="1"<?= ($ajustes['aviso_activo'] ?? '') === '1' ? ' checked' : '' ?>> Avisarme por WhatsApp</label>
+        <div class="acciones"><button class="boton" name="probar" value="1">Guardar y enviar prueba</button><button class="boton boton-claro">Solo guardar</button></div>
+      </form>
+    </section>
     <?php
 
 else:

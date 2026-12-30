@@ -1,5 +1,7 @@
 # Proyectos de Revelco · reglas para Claude
 
+> **Esta rama (`readme-como-empezar`) ya no se usa desde el 29-dic-2026.** Cada proyecto tiene su propia rama, con el nombre de su carpeta, creada desde `main`: `amazon-radar`, `aturitmo`, `bodylaser`, `charlieandco`, `chelart`, `coralina`, `microseries`, `plano-casa-bogota`, `radar-bmc-secop`, `revelco`, `revelco-sas`, `tinto-o-miedo`. Las reglas generales y las herramientas de Claude están en `indice-proyectos`. Al empezar, cámbiate a la rama del proyecto (`git fetch origin <proyecto> && git checkout <proyecto>`) y trabaja solo ahí; si el proyecto no tiene rama, créala desde `main`. No guardes nada nuevo en esta rama.
+
 Este repositorio reúne varios proyectos independientes, cada uno en su carpeta. **Cada sesión trabaja en un solo proyecto.**
 
 ## Al empezar una sesión
@@ -22,6 +24,8 @@ Este repositorio reúne varios proyectos independientes, cada uno en su carpeta.
 | Radar BMC–SECOP (radar.revelco.com.co) | `radar-bmc-secop/` | `radar-bmc-secop/CLAUDE.md` |
 | La Coralina – El Desquite (POT Villavicencio) | `coralina/` | `coralina/CLAUDE.md` |
 | BodyLaser · Dra. Sandra Buitrago (bodylaser.revelco.com.co) | `bodylaser/` | `bodylaser/CLAUDE.md` |
+| Plano Casa Bogotá (recorrido 3D del plano) | `plano-casa-bogota/` | `plano-casa-bogota/CLAUDE.md` |
+| Radar Amazon · productos virales (amazon.revelco.com.co, por publicar) | `amazon-radar/` | `amazon-radar/CLAUDE.md` |
 
 ### Ideas de negocio (en estudio, sin sitio publicado)
 

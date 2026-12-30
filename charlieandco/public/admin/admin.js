@@ -87,4 +87,22 @@
       form.dataset.enviando = '1';
     });
   });
+  // «Avisar por WhatsApp» abre el chat en otra pestaña; aquí se marca como avisado sin recargar.
+  document.querySelectorAll('[data-avisar]').forEach((form) => {
+    form.addEventListener('submit', () => {
+      const boton = form.querySelector('button');
+      const estado = form.closest('footer') && form.closest('footer').querySelector('.estado-pedido');
+      window.setTimeout(() => {
+        boton.textContent = 'Avisar otra vez';
+        boton.classList.remove('boton-whatsapp');
+        boton.classList.add('boton-claro');
+        if (estado && !estado.querySelector('.avisado')) {
+          const marca = document.createElement('span');
+          marca.className = 'avisado';
+          marca.textContent = 'cliente avisado ✓';
+          estado.append(' · ', marca);
+        }
+      }, 300);
+    });
+  });
 })();

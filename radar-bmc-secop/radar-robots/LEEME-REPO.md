@@ -7,4 +7,4 @@ Copia de la carpeta privada `radar-robots` del servidor (paquete `radar-robotsbc
 - `db.php`: regla de la ficha del proyecto.
 - Los `*.txt` de diagnóstico (respuestas guardadas de la BMC) y `Importaciones/codigos-UNSPSC.zip` (6,5 MB).
 
-Este paquete trae los robots de detección (`run_bmc.php`, `run_secop.php`, `lib/`), pero **no** el robot complementario por pasos (`robot_bmc_complementario_pasos.php`, `bmc_lib.php`) que menciona la ficha: falta pedirlo.
+El paquete trae los robots de detección (`run_bmc.php`, `run_secop.php`, `lib/`). El robot complementario por pasos llegó aparte el 30-dic-2026 y se guardó como `robot_bmc_complementario_pasos.php` y `bmc_lib.php` (llegaron con el nombre `…_1.php`). `bmc_lib.php` carga `bmc_config.php`, que tiene las claves (`BMC_DB_*`, `BMC_CLAVE`) y **no** va a Git.

@@ -29,6 +29,9 @@
 - 30-dic-2026, arreglo: la ventana derecha cortaba la lista de empresas sin barra para bajar. Ahora, en computador, las dos columnas miden justo el alto visible de la pantalla (`fitLayout()`) y cada una baja con su propia barra.
 - Probado con datos reales copiados del servidor (consecutivo 572): sin errores en la consola, computador y celular (iPhone 13) sin desbordes. No se probó guardar la ficha de empresa (no se cambió esa parte).
 
+## Guion de entrega (30-dic-2026)
+Recorrido de unos 40 minutos para entregar el Radar a Alejandro Acuña, en Claude Docs: «Radar BMC–SECOP · Guion del recorrido de entrega», https://claude.ai/artifact/7Ptm9LNoiEFrm4FaNDPgUR. Preparación, mapa, 5 partes (oportunidades, ficha, empresas SECOP II, Informa, administración), cierre con lo que viene y lista de chequeo. Ejemplo: oportunidad 572.
+
 ## Secretos (nunca a Git)
 Todo lo de `radar-robots/config.php` y `db.php`. Si se trae esa carpeta, va a `radar-bmc-secop/radar-robots/` **sin** `config.php` (dejar un `config.example.php` con valores falsos). El hook `.claude/hooks/bloquear-secretos.py` frena el `git commit` si hay un `config.php`, `*-secrets.php` o `.env` preparado.
 

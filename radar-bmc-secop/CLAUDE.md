@@ -20,6 +20,14 @@
 - Robot complementario (en `radar-robots`, no en el repo): procesa un paso por ejecución, tarea de Plesk cada minuto, bloqueo MySQL, cola en `bmc_complementario_control`. Corrección de colaciones: `BINARY p.consecutivo = BINARY c.consecutivo`.
 - Colores del sitio: azul marino `#10233f`, azul `#1769aa`, cian `#1aa6a6`.
 
+## Navegación nueva de `index.php` (30-dic-2026, zip `entregas/radar-navegacion.zip`, falta subirlo)
+- Menú de pestañas fijo en el encabezado: Oportunidades · Piloto Informa · Tablero Informa · Configurar intereses. Los dos enlaces a la BMC quedaron como enlaces pequeños («Sitios de la BMC»).
+- Lista más compacta: producto, entidad, etapa (etiqueta oscura), interés (color), presupuesto, N.º y apertura.
+- Panel derecho **fijo a la vista** mientras se recorre la lista. Arriba: resumen y **línea de las 7 etapas** con la etapa actual resaltada. Debajo, pestañas: **Negociación** (cronología, seguimiento y lotes; abre primero), **Documentos (n)** (documentos clave + todos agrupados por etapa, del más reciente), **Empresas SECOP II (n)** (con filtro por nombre o NIT y de a 50) y **Clasificación**.
+- Al abrir una empresa y volver, se conserva el filtro. Las consultas se guardan mientras la página está abierta («Actualizar» las borra).
+- Celular: al tocar una oportunidad baja al panel; botón «Volver a la lista»; la línea de etapas solo muestra el nombre de la actual.
+- Probado con datos reales copiados del servidor (consecutivo 572): sin errores en la consola, computador y celular (iPhone 13) sin desbordes. No se probó guardar la ficha de empresa (no se cambió esa parte).
+
 ## Secretos (nunca a Git)
 Todo lo de `radar-robots/config.php` y `db.php`. Si se trae esa carpeta, va a `radar-bmc-secop/radar-robots/` **sin** `config.php` (dejar un `config.example.php` con valores falsos). El hook `.claude/hooks/bloquear-secretos.py` frena el `git commit` si hay un `config.php`, `*-secrets.php` o `.env` preparado.
 

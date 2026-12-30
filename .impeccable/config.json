@@ -146,6 +146,12 @@
         ],
         "createdAt": "2026-12-04T19:07:28.887Z",
         "reason": "Claude: DESIGN.md describe el portal Revelco; Tinto o Miedo es otra marca con su propia tipografía"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-30T17:58:57.488Z",
+        "reason": "Claude: recorrido.js reuses the Radar's existing font stack (Inter, Segoe UI, Arial in index.php) so the presenter panel matches the site"
       }
     ]
   }

@@ -80,7 +80,7 @@
   /* Pasos del Radar (index.php) */
   async function abrirEjemplo(t) {
     var activa = $('.item.active');
-    if (activa && /572/.test(activa.textContent) && $('.ptabs')) return;
+    if (activa && /N\.º 564\b/.test(activa.textContent) && $('.ptabs')) return;
     await esperar(t, '.item', 20000);
     var s = $('#state'), i = $('#interest');
     if ((s && s.value) || (i && i.value)) {
@@ -88,8 +88,8 @@
       if (s) s.dispatchEvent(new Event('change', { bubbles: true }));
       await sleep(400); await esperar(t, '.item', 20000);
     }
-    await escribir(t, '#search', '572');
-    var item = await esperar(t, function () { return porTexto('.item', /N\.º 572\b/) || $('.item'); });
+    await escribir(t, '#search', '564');
+    var item = await esperar(t, function () { return porTexto('.item', /N\.º 564\b/) || $('.item'); });
     if (item) await tocar(t, item);
     await esperar(t, '.ptabs', 15000);
   }
@@ -152,7 +152,7 @@
         await mostrar(t, '#reload');
       } },
 
-    { parte: P2, pag: 'index.php', decir: 'Abramos un ejemplo: la oportunidad 572, «Dotación deportiva». La ventana de la derecha se queda quieta mientras recorro la lista; cada columna baja con su propia barra.',
+    { parte: P2, pag: 'index.php', decir: 'Abramos un ejemplo: la oportunidad 564, «Servicio de vigilancia» del ICBF, por unos 20.000 millones de pesos. La ventana de la derecha se queda quieta mientras recorro la lista; cada columna baja con su propia barra.',
       hacer: async function (t) { await abrirEjemplo(t); await mostrar(t, '#detailCard'); } },
     { parte: P2, pag: 'index.php', decir: 'Arriba, el resumen: entidad, presupuesto, número, fecha de apertura y etapa actual.',
       hacer: async function (t) { await abrirEjemplo(t); await mostrar(t, '.summary .facts'); } },
@@ -160,7 +160,7 @@
       hacer: async function (t) { await abrirEjemplo(t); await mostrar(t, '.stepper'); } },
     { parte: P2, pag: 'index.php', decir: 'La pestaña Negociación abre primero: la cronología de etapas, con la etapa actual resaltada, su fecha, boletín y estado.',
       hacer: async function (t) { await pestana(t, 'negociacion'); await mostrar(t, '#pbody table'); } },
-    { parte: P2, pag: 'index.php', decir: 'Más abajo, el seguimiento de la negociación —operación, entrega, avance, adiciones e incumplimientos— y los lotes. Se llena cuando la negociación avanza.',
+    { parte: P2, pag: 'index.php', decir: 'Más abajo, el seguimiento de la negociación: por cada operación, la fecha de entrega final, el avance, las adiciones y si hubo incumplimiento. Y los lotes que se negociaron. Este ejemplo ya tiene operaciones en seguimiento.',
       hacer: async function (t) { await pestana(t, 'negociacion'); var tb = $$('#pbody .tablewrap'); await mostrar(t, tb[1] || '#pbody'); } },
     { parte: P2, pag: 'index.php', decir: 'Documentos: el número de la pestaña dice cuántos hay. Arriba, los documentos clave: estudios previos, ficha técnica de bienes y ficha técnica de negociación.',
       hacer: async function (t) { await pestana(t, 'documentos'); await mostrar(t, $('.featured-docs') || '#pbody'); } },

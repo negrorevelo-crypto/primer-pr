@@ -48,7 +48,8 @@ Todo lo de `radar-robots/config.php` y `db.php`. Si se trae esa carpeta, va a `r
 6. Validar el piloto completo: de la búsqueda de una oportunidad a la revisión y guardado del perfil del proveedor.
 7. **Piloto con Informa** (datos y API de empresas para complementar `empresas_perfil`): conexión construida el 10-dic-2026 (ver «Piloto Informa» abajo). Probado de punta a punta el 10-dic-2026 con el usuario sandbox. Falta: el usuario de preproducción de Informa.
 8. Limpieza: en el servidor hay copias viejas que se pueden abrir desde internet (`indexbck.php`, `indexbckp1.php`, `indexbcp1.php`, `suppliersbckp.php`, `suppliers.php_v3_bckp`, `api/bckp/`, `api/bmc_fulbck.php`, `api/company_profilebcp.php`, `api/Radar_API_v1.zip`). Conviene borrarlas.
-9. Traer `radar-robots` (sin `config.php`).
+9. `radar-robots`: el 30-dic-2026 llegó `radar-robotsbcp.zip` y quedó en `radar-bmc-secop/radar-robots/` (sin `config.php`, `configbcp.php`, `db.php`, `.txt` de diagnóstico ni el zip UNSPSC; ver `LEEME-REPO.md`). Trae `run_bmc.php`, `run_secop.php` y `lib/`, pero **no** el robot complementario por pasos (`robot_bmc_complementario_pasos.php`, `bmc_lib.php`): falta pedirlo.
+   - Exclusiones UNSPSC (`lib/Interes.php`): el robot sube del producto a la clase, la familia y el segmento; si alguno está excluido y activo para esa fuente (`bmc`, `secop` o `ambas`), marca `de_interes = 0` aunque haya palabras clave. No borra el proceso.
 
 ## Piloto Informa (API SEIYA, 10-dic-2026)
 - `api/informa.php` (pasa por `api_proxy.php`, endpoint `informa`). Acciones: `estado`, `buscar` (NIT en `nitEmpresa`, con o sin dígito de verificación; nombre en `nombreEmpresa`), `disponibles`, `guardado` y `informe` (solo POST y con confirmación: puede gastar consultas del plan; por ahora solo el abreviado IA-01).

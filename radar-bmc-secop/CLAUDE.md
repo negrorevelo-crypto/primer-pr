@@ -26,6 +26,7 @@
 - Panel derecho **fijo a la vista** mientras se recorre la lista. Arriba: resumen y **línea de las 7 etapas** con la etapa actual resaltada. Debajo, pestañas: **Negociación** (cronología, seguimiento y lotes; abre primero), **Documentos (n)** (documentos clave + todos agrupados por etapa, del más reciente), **Empresas SECOP II (n)** (con filtro por nombre o NIT y de a 50) y **Clasificación**.
 - Al abrir una empresa y volver, se conserva el filtro. Las consultas se guardan mientras la página está abierta («Actualizar» las borra).
 - Celular: al tocar una oportunidad baja al panel; botón «Volver a la lista»; la línea de etapas solo muestra el nombre de la actual.
+- 30-dic-2026, arreglo: la ventana derecha cortaba la lista de empresas sin barra para bajar. Ahora, en computador, las dos columnas miden justo el alto visible de la pantalla (`fitLayout()`) y cada una baja con su propia barra.
 - Probado con datos reales copiados del servidor (consecutivo 572): sin errores en la consola, computador y celular (iPhone 13) sin desbordes. No se probó guardar la ficha de empresa (no se cambió esa parte).
 
 ## Secretos (nunca a Git)
